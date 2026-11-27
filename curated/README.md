@@ -18,4 +18,4 @@ holds the decisions applied to the `output/` folder of the same name.
 | `data/code_corrections.csv` | wrong codes in the raw data (`data/code_usage.csv`): `year`, `data_code` as the data stores it, the `expenditure_code` it stands for in the codebook (empty: noise, no item), `reason` | the household checks of `correct` (`correct --check`); nothing else yet |
 
 After editing, run `uv run hiesir-codebook build --no-extract` and review
-the diff in `output/`. The columns are described in `docs/methods.md`.
+the diff in `output/`. The columns are described in `docs/methods/`.

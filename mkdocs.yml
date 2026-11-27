@@ -14,7 +14,12 @@ nav:
   - Explorer: explorer.md
   - Data files: data.md
   - Questionnaires: questionnaires.md
-  - Methods: methods.md
+  - Methods:
+      - methods/index.md
+      - Corrections: methods/corrections.md
+      - Matching items: methods/items.md
+      - Groups: methods/groups.md
+      - The code: methods/internals.md
   - Contributing: contributing.md
 
 plugins:
@@ -45,6 +50,10 @@ plugins:
             Data files: فایل‌های داده
             Questionnaires: پرسشنامه‌ها
             Methods: روش کار
+            Corrections: اصلاحات
+            Matching items: دنبال کردن اقلام
+            Groups: سرگروه‌ها
+            The code: کد
             Contributing: مشارکت
 
 theme:
@@ -65,6 +74,7 @@ theme:
   features:
     - navigation.tabs
     - navigation.sections
+    - navigation.indexes
     - navigation.top
     - navigation.footer
     - toc.follow

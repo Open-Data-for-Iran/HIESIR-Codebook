@@ -33,16 +33,16 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | فایل | هر سطر یعنی | جزئیات |
 |---|---|---|
 | `2_corrected/questionnaire_<year>.csv` | یک بخش، سرگروه یا قلمِ پرسشنامه آن سال | [ستون‌ها](#csv-columns) |
-| `2_corrected/autocorrect/canonical.csv` | عبارتی که به چند شکل چاپ شده، با نوشتاری که گروهش می‌گیرد و دلیل آن | [اصلاحات](methods.md#corrections) |
-| `2_corrected/autocorrect/words.csv` | واژه‌ای که به‌طور خودکار اصلاح شده: آموخته از گروه‌های عبارت‌ها، یکی‌شده (ی، ک، همزه)، یک شکل برای واژه‌ای که یک قلم به دو شکل چاپ کرده، یا یافته با فهرست واژه‌های hazm، با نوع، شمار کاربرد و شاهد آن | [اصلاحات](methods.md#corrections) |
-| `3_items/chains.csv` | یک قلم (زنجیره): یک کد با یک عبارت، تا زمانی که هر دو ثابت بمانند | [مرحله ۱](methods.md#matching-items-across-years) |
-| `3_items/changes.csv` | یک تغییر میان زنجیره‌ها: تغییری پیوسته که قلمی را ادامه می‌دهد (همان قلم، تغییر کد، ۱ ← ۱)، یا ادغام، تفکیک یا بازگروه‌بندی میان مجموعه‌هایی از زنجیره‌ها | [مرحله ۲](methods.md#matching-items-across-years) |
-| `3_items/series.csv` | یک سری: زنجیره‌هایی که تغییرهای پیوسته به هم وصل می‌کنند، یک کالا یا خدمت که تا ادغام، تفکیک یا بازگروه‌بندی دنبال می‌شود | [مرحله ۳](methods.md#matching-items-across-years) |
-| `3_items/suggested/changes.csv` | تغییری که برنامه پیدا کرده، همان‌گونه که پیدا کرده، با این‌که چه کسی و چگونه درباره‌اش تصمیم گرفته؛ ردشده‌ها و تصمیم‌نگرفته‌ها فقط این‌جا هستند | [مرحله ۲](methods.md#matching-items-across-years) |
-| `4_groups/groups.csv` | یک سرگروه: یک کد چاپی، تا زمانی که چاپ می‌شود | [سرگروه‌ها](methods.md#groups-across-years) |
-| `4_groups/members.csv` | یک قلم در یک سال: گروه آن در سطح ۲، ۳ و ۴ | [سرگروه‌ها](methods.md#groups-across-years) |
-| `4_groups/changes.csv` | دو گروهی که اقلامی میانشان جابه‌جا شده: ادامه، تفکیک، ادغام، بازگروه‌بندی، جابه‌جایی | [سرگروه‌ها](methods.md#groups-across-years) |
-| `4_groups/suggested/changes.csv` | تغییر گروهی که برنامه پیدا کرده، همان‌گونه که پیدا کرده، با این‌که چه کسی و چگونه درباره‌اش تصمیم گرفته | [سرگروه‌ها](methods.md#groups-across-years) |
+| `2_corrected/autocorrect/canonical.csv` | عبارتی که به چند شکل چاپ شده، با نوشتاری که گروهش می‌گیرد و دلیل آن | [اصلاحات](methods/corrections.md) |
+| `2_corrected/autocorrect/words.csv` | واژه‌ای که به‌طور خودکار اصلاح شده: آموخته از گروه‌های عبارت‌ها، یکی‌شده (ی، ک، همزه)، یک شکل برای واژه‌ای که یک قلم به دو شکل چاپ کرده، یا یافته با فهرست واژه‌های hazm، با نوع، شمار کاربرد و شاهد آن | [اصلاحات](methods/corrections.md) |
+| `3_items/chains.csv` | یک قلم (زنجیره): یک کد با یک عبارت، تا زمانی که هر دو ثابت بمانند | [مرحله ۱](methods/items.md#stage-1-chains) |
+| `3_items/changes.csv` | یک تغییر میان زنجیره‌ها: تغییری پیوسته که قلمی را ادامه می‌دهد (همان قلم، تغییر کد، ۱ ← ۱)، یا ادغام، تفکیک یا بازگروه‌بندی میان مجموعه‌هایی از زنجیره‌ها | [مرحله ۲](methods/items.md#stage-2-changes) |
+| `3_items/series.csv` | یک سری: زنجیره‌هایی که تغییرهای پیوسته به هم وصل می‌کنند، یک کالا یا خدمت که تا ادغام، تفکیک یا بازگروه‌بندی دنبال می‌شود | [مرحله ۳](methods/items.md#stage-3-series) |
+| `3_items/suggested/changes.csv` | تغییری که برنامه پیدا کرده، همان‌گونه که پیدا کرده، با این‌که چه کسی و چگونه درباره‌اش تصمیم گرفته؛ ردشده‌ها و تصمیم‌نگرفته‌ها فقط این‌جا هستند | [مرحله ۲](methods/items.md#stage-2-changes) |
+| `4_groups/groups.csv` | یک سرگروه: یک کد چاپی، تا زمانی که چاپ می‌شود | [سرگروه‌ها](methods/groups.md) |
+| `4_groups/members.csv` | یک قلم در یک سال: گروه آن در سطح ۲، ۳ و ۴ | [سرگروه‌ها](methods/groups.md) |
+| `4_groups/changes.csv` | دو گروهی که اقلامی میانشان جابه‌جا شده: ادامه، تفکیک، ادغام، بازگروه‌بندی، جابه‌جایی | [سرگروه‌ها](methods/groups.md) |
+| `4_groups/suggested/changes.csv` | تغییر گروهی که برنامه پیدا کرده، همان‌گونه که پیدا کرده، با این‌که چه کسی و چگونه درباره‌اش تصمیم گرفته | [سرگروه‌ها](methods/groups.md) |
 | `5_results/items.csv` | یک قلم در یک سال: عبارت فارسی و انگلیسی، زنجیره، سری، گروه در سطح ۲، ۳ و ۴، و جای چاپ آن: جدول پیوند با داده‌های خانوار | [نتیجه‌ها](#results) |
 | `5_results/chains.csv`، `series.csv`، `groups.csv` | یک زنجیره، سری یا گروه، با `label_fa` و `label_en` (برچسب سری همان برچسب آخرین زنجیره آن است) | [نتیجه‌ها](#results) |
 | `5_results/changes.csv`، `group_changes.csv` | یک تغییر میان زنجیره‌ها یا میان گروه‌ها، مانند `3_items/` و `4_groups/`، با ستون‌های متنی `from_label_fa` / `to_label_fa` | [نتیجه‌ها](#results) |

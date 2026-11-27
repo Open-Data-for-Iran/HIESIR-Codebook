@@ -33,16 +33,16 @@ The same files can be downloaded from this site:
 | File | One row per | Details |
 |---|---|---|
 | `2_corrected/questionnaire_<year>.csv` | section, group header or item of that year | [CSV columns](#csv-columns) |
-| `2_corrected/autocorrect/canonical.csv` | label printed in several ways, with the one wording its group gets and why | [Corrections](methods.md#corrections) |
-| `2_corrected/autocorrect/words.csv` | word fixed automatically: learned from the groups of labels, folded (ی, ک, hamza), one form of a word an item prints two ways, or found with hazm's word list, with its kind, uses and evidence | [Corrections](methods.md#corrections) |
-| `3_items/chains.csv` | item: one code with one label, followed while both stay the same | [Stage 1](methods.md#matching-items-across-years) |
-| `3_items/changes.csv` | change between chains: a continuing one (same, recoded, 1 → 1), or a merge, split or regrouping between sets of chains | [Stage 2](methods.md#matching-items-across-years) |
-| `3_items/series.csv` | series: the chains that continuing changes join, one good or service followed until a merge, split or regrouping ends it | [Stage 3](methods.md#matching-items-across-years) |
-| `3_items/suggested/changes.csv` | change the code found, as it found it, with who decided it and how; rejected and open ones are only here | [Who decides](methods.md#matching-items-across-years) |
-| `4_groups/groups.csv` | group header: one printed code, followed while it is printed | [Groups](methods.md#groups-across-years) |
-| `4_groups/members.csv` | item and year: its group at levels 2, 3 and 4 | [Groups](methods.md#groups-across-years) |
-| `4_groups/changes.csv` | pair of groups that items moved between: continued, split, merged, regrouped, moved | [Groups](methods.md#groups-across-years) |
-| `4_groups/suggested/changes.csv` | group change the code found, as it found it, with who decided it and how | [Groups](methods.md#groups-across-years) |
+| `2_corrected/autocorrect/canonical.csv` | label printed in several ways, with the one wording its group gets and why | [Corrections](methods/corrections.md) |
+| `2_corrected/autocorrect/words.csv` | word fixed automatically: learned from the groups of labels, folded (ی, ک, hamza), one form of a word an item prints two ways, or found with hazm's word list, with its kind, uses and evidence | [Corrections](methods/corrections.md) |
+| `3_items/chains.csv` | item: one code with one label, followed while both stay the same | [Stage 1](methods/items.md#stage-1-chains) |
+| `3_items/changes.csv` | change between chains: a continuing one (same, recoded, 1 → 1), or a merge, split or regrouping between sets of chains | [Stage 2](methods/items.md#stage-2-changes) |
+| `3_items/series.csv` | series: the chains that continuing changes join, one good or service followed until a merge, split or regrouping ends it | [Stage 3](methods/items.md#stage-3-series) |
+| `3_items/suggested/changes.csv` | change the code found, as it found it, with who decided it and how; rejected and open ones are only here | [Who decides](methods/items.md#who-decides) |
+| `4_groups/groups.csv` | group header: one printed code, followed while it is printed | [Groups](methods/groups.md) |
+| `4_groups/members.csv` | item and year: its group at levels 2, 3 and 4 | [Groups](methods/groups.md) |
+| `4_groups/changes.csv` | pair of groups that items moved between: continued, split, merged, regrouped, moved | [Groups](methods/groups.md) |
+| `4_groups/suggested/changes.csv` | group change the code found, as it found it, with who decided it and how | [Groups](methods/groups.md) |
 | `5_results/items.csv` | item and year: its Persian and English label, chain, series and group at levels 2, 3 and 4, and where it is printed: the crosswalk to join with the household data | [Results](#results) |
 | `5_results/chains.csv`, `series.csv`, `groups.csv` | chain, series or group, with `label_fa` and `label_en` (a series is labelled by its last chain) | [Results](#results) |
 | `5_results/changes.csv`, `group_changes.csv` | change between chains or between groups, as in `3_items/` and `4_groups/`, text columns named `from_label_fa` / `to_label_fa` | [Results](#results) |

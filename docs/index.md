@@ -48,7 +48,7 @@ wording change.
     How printing errors were corrected, how items are linked across years,
     and how each change was verified against household counts.
 
-    [Methods](methods.md)
+    [Methods](methods/index.md)
 
 </div>
 

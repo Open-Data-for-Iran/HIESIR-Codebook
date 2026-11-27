@@ -1,0 +1,278 @@
+# Matching items across years
+
+`output/3_items/` follows each item through the 1383–1403 questionnaires as a
+*series*: the same thing asked about year after year, even when its wording
+changes slightly, its code changes, or it is missing from a year.
+
+```bash
+uv run hiesir-codebook chains      # stage 1: output/2_corrected/ -> output/3_items/chains.csv
+uv run hiesir-codebook changes     # stage 2: chains.csv -> output/3_items/changes.csv
+uv run hiesir-codebook series      # stage 3: chains.csv + changes.csv -> output/3_items/series.csv
+```
+
+Matching runs in three stages.
+
+## Stage 1: chains
+
+A *chain* is one expenditure code with one label,
+followed from year to year while both stay the same (labels that differ only
+in spacing, ZWNJ, punctuation, hamza or digit style count as the same). Any
+other label change, or the code disappearing for more than two
+questionnaires, starts a new chain. So every chain has one code and one
+text, and every item of every year belongs to exactly one chain.
+`chains.csv` has one row per chain: `chain_id` (`C-`, code and first year, e.g.
+`C-011114-1387`), `section`, `expenditure_code`, `first_year`, `last_year`,
+`missing_years`, `text`.
+
+## Stage 2: changes
+
+A change is what happened to an item between two
+years. It joins a *set* of earlier chains to a *set* of later chains, and
+the shape gives its `type`:
+
+| `type` | Shape | Example |
+|---|---|---|
+| `same` | 1 → 1, same code | برنج چمپا و آشی → برنج آشی |
+| `recoded` | 1 → 1, new code | شیرینی خشک: 011837 → 011174 (1386) |
+| `merged` | n → 1 | باغبانی + سرایداری + میراب → one item (1386); 21-inch + other TVs → all TVs (1390) |
+| `split` | 1 → n | خدمات آمبولانس → G / NG (1395) |
+| `regrouped` | n → m | added by hand, e.g. the 1395 dental items |
+
+One example of each shape (codes and labels as printed):
+
+<!-- diagram: change-shapes -->
+
+The type says what a change does:
+
+- `same` and `recoded` (always 1 → 1) are *continuing* changes. The chains
+  such a change joins are one series, and the question to verify is how the label's
+  scope changed.
+- `merged`, `split` and `regrouped` are *breaking* changes: they *end* series and start others. The
+  question is which chains belong on each side. A chain that goes on with
+  its label unchanged can appear on both sides of a merge or split.
+
+All changes are in one table, `changes.csv`: `change_id` (`L0001`…),
+`from_chains` and `to_chains` (chain ids separated by spaces; one each for
+`same` and `recoded`), `type`, `detail` (for `same` and `recoded`:
+`minor`, `label_broadened`, `label_narrowed`, `label_reworded`, or empty
+when the label is the same), `year` (of the change), `score`, `decided_by`,
+`verified`, `note`, and both texts for reading.
+
+The ready-to-cook hamburger shows both at work. Its first label is printed
+only in 1383; in 1384 it adds کباب لقمه, a continuing change (`same`, broadened) that
+keeps one series. In 1389 the cutlet and steak items stop and the hamburger
+label takes them in: a merge (`L0021`) ends three series and starts one.
+From 1389 the hamburger alone has no match in 1388; the sum of the three
+does.
+
+<!-- diagram: hamburger -->
+
+All changes are found in one pass, because a merge is found by extending a
+`same` change. They must agree: a chain has at most one continuing change
+onward and one into it,
+and a chain that a merge, split or regrouping ends (or starts) has no
+continuing change onward from it (or into it), unless it appears on both sides. The build
+reports any breach, and a test fails on it.
+
+The code finds the 1 → 1 changes within a code, recodings (a chain that
+ends and a similar one that starts the next year under a new code, in the same
+section, or in another section with the same label: رفتگر 056215 → 044418 in
+1384), merges
+(an ending chain whose label lives on in another; a "سایر X" item that
+becomes "X" while the rest of its group vanishes), and splits (a new chain
+whose label was part of an older one; an item asked for all providers that
+becomes a G / NG pair).
+
+When a code's new label is unrelated, the code was reused for another
+item. That is no change, so nothing goes into `changes.csv`; the {{ code_reuse }}
+pairs (for example 053125: انواع آبگرمکن گازی → کولرگازی) are listed in
+`reports/code_reuse.csv` for review.
+
+## Stage 3: series
+
+The chains that continuing changes join are one series, so a series
+has one code in each year it is asked. `series.csv` has one row per series:
+`series_id` (`I-` and the code and first year of its first chain), `section`, `first_year`,
+`last_year`, `missing_years`, `codes` (in the order it used them: two or
+more when it was recoded), `chains`, `starts` and `ends` (the merges, splits
+and regroupings that started or ended it, so a series that begins out of a merge is not taken for
+a new item) and its latest `text`. The ready-to-cook
+hamburger is two series: `I-011241-1383` (1383–1388) and `I-011241-1389`, which
+`L0021` ends and starts.
+
+## Who decides
+
+Every change and group change has a `decided_by`
+column:
+
+| `decided_by` | Meaning |
+|---|---|
+| `code` | the code finds it and is sure: no row in `curated/` |
+| `curated` | a row in `curated/` decided it; `verified` says how (`confirmed`, `amended`, `added`, `rejected`) |
+| `open` | the code found it but is not sure, and nobody has decided yet |
+
+## Suggestions and results
+
+The code's suggestions and the results are
+kept in separate files. `output/3_items/suggested/changes.csv` and
+`output/4_groups/suggested/changes.csv` list everything
+the code found, as it found it (its type and detail, before any
+`amend`), with `decided_by` and `verified`; the rows with `open` are the
+ones still to review. `output/3_items/changes.csv` and
+`output/4_groups/changes.csv` hold only the results: decided by the code or
+in `curated/`, not rejected, with the decision's `note`. A suggestion and
+its result share an id (`L0001`, `GL0001`); an added one is only in
+the results, a rejected one only in the suggestions.
+
+A 1 → 1 change is *definite* (`decided_by` `code`) when both labels carry the same content words, so only punctuation,
+the conjunction (`،` / `و`), word order, spacing, generic words (`انواع`)
+or "etc." markers (`و نظایر آن` / `و ...`) differ: `جگر، دل، قلوه` →
+`جگر، دل و قلوه`. Every other 1 → 1 change, and every merge, split or
+regrouping, needs a check. Everything is now settled: of {{ changes.continuing.total }} 1 → 1 changes, {{ changes.continuing.code }} are
+definite and `curated/3_items/changes.csv` decides the rest ({{ changes.continuing.confirmed }} confirmed, {{ changes.continuing.amended }}
+amended, {{ changes.continuing.rejected }} rejected, {{ changes.continuing.added }} added), and all {{ changes.breaking.total }}
+merges, splits and regroupings ({{ changes.breaking.confirmed }} confirmed, {{ changes.breaking.rejected }} rejected, {{ changes.breaking.added }} added).
+
+Decisions go in `curated/3_items/changes.csv`, one row per change, named by
+its chains:
+
+| Column | Meaning |
+|---|---|
+| `from_chains`, `to_chains` | the chains of each side, ids separated by spaces (one each for `same` and `recoded`) |
+| `decision` | `confirm` (right as found), `reject` (not related this way), `amend` (right chains, use `type`/`detail` instead), or `add` (a change the code missed, e.g. a regrouping) |
+| `type`, `detail` | for `amend` and `add` |
+| `note` | why |
+| `agent` | who decided: the person, or the AI model and its effort |
+
+## Verification
+
+The 1 → 1 decisions were checked against the code usage table
+(`data/code_usage.csv`). The note gives the
+households reporting the old code in the year before the change and the new
+code in the year of the change, as a ratio relative to the other codes of the
+same group, so that survey-wide swings such as 1387 or the 1399 COVID year
+cancel out. It also says whether that ratio fits the scope change: a
+broadened label should not lose many households, and a narrowed one should
+not gain many. Counts under 100 are too few to tell. Where the
+label reading was wrong, the row is an `amend`. Dropping a qualifier or an
+exclusion (`در منزل`, `ساخت داخل`, `به جز بهمن`) broadens an item, and
+adding one (`ذرت` → `ذرت شیرین`) narrows it. The comparison counts words, so
+it reads these the other way round.
+
+`changes` computes this evidence for every change on each build and
+writes it to `reports/change_evidence.csv`, with the columns
+`before_year`, `before`, `after`, `group`, `ratio` and `verdict` (`fits`,
+`does not fit`, `too few`, `no data`). It also prints the verdicts of the
+changes still to verify. A test checks that the evidence quoted
+in the curated notes is still what the code computes.
+
+Merges and splits need a different yardstick, because the table counts
+households, not purchases: a household that reported two codes that are
+later merged counts once afterwards. So after a merge the count lies between
+the largest source and the sum of the sources. Before a split, the source
+lies between the largest target and the sum of the targets. The evidence
+gives this range (`expected x0.32-1.67`). A sibling code only enters the
+group comparison when one chain asks it in both years, so a code reused for
+another item does not distort it.
+
+What the verification found:
+
+- **Wrong direction.** Dropping a qualifier broadens an item, adding one
+  narrows it, and compare reads both the other way round (22 of the {{ changes.continuing.amended }}
+  amended changes, see above).
+- **"Outside the home" items (1386).** 062315, 062321, 062323, 062328 and
+  062331 ended when their "at home" twins dropped `در منزل`. These are
+  merges, not broadenings: vaccination at home (233 households) plus
+  outside (3,520) became one item (3,909).
+- **Hospital services (1386).** Each hospital type's seven cost items
+  (admin, bed, food, emergency, ambulance, drugs, equipment, 063411–063447)
+  became one item (063418/28/38/48). The code had sent the drug items to
+  special-disease drugs and the admin items to the urine test.
+- **The 1395 health redesign.** Outpatient and inpatient care were
+  regrouped and split by provider (G/NG): visits, dental care, radiology,
+  lab tests, paramedical services, dialysis and chemotherapy, medical
+  devices and inpatient bills. The visits at hospitals (0631, 0633) joined
+  the outpatient items. These are `add`ed regroupings. Medicines split into
+  with and without a prescription, and addiction treatment by place.
+- **New items mistaken for splits.** When the old item held its households
+  and the new one is not carved out of it, the split is rejected: bread
+  dough (011166) is not the yeast of 011934; children's sportswear (031262)
+  and other non-durables (056154) are new.
+- **Left out of merges.** The tonsil and appendix surgeries (1386),
+  hearing-aid repair (1386) and game meat 011219, which went to 011221 (it
+  added `شکار`), not to the game birds.
+- **Broadenings that were merges.** An item whose label drops an exclusion
+  or a qualifier, or adds words, just as another item that those words name
+  stops being asked, has absorbed that item: «انواع سیگار ایرانی به جز بهمن»
+  plus «سیگار بهمن» became «انواع سیگار ایرانی» (1390), and in 1386 the
+  foreign-made toothbrushes, toothpaste and face cream joined the domestic
+  ones, filming joined photography, recorded tapes and CDs joined the blank
+  ones, and in 1392 outpatient surgery added «کاشت مو» as the hair-transplant
+  item of section 12 ended. 21 changes read as broadenings were such merges
+  (18 merges and two regroupings of three items into two: the 1390 bicycles,
+  and in 1384 the toy bicycles, tricycles and walkers of 093115, whose
+  tricycles went to the 16-inch bicycle and whose walkers to the baby gear
+  of section 12). The
+  household counts agree in every case, and decide two: read as broadenings,
+  recorded CDs and 28-inch bicycles would have tripled. Two narrowings were
+  splits the same way round: «کرایه تاکسی و سواری داخل شهری» dropped «سواری»
+  as «کرایه سواری داخل شهری (مسافرکش شخصی)» started (1385), and the
+  electric-blanket item dropped the thermometer and hot-water bottle as
+  «تب‌سنج، کیسه آبجوش، کیسه یخ» started (1389). A search of every broadened
+  or narrowed change for an item that ended or started beside it, under words
+  the label gained or lost, finds no others in its group; the 1384
+  regrouping crosses groups and sections, and was found by reading the labels.
+
+Where the counts still do not fit, the note says why, for example: landline
+phones declining as mobiles spread; internet cafés closing under COVID in
+1399; reports moving between insurance codes; a survey-wide jump with the
+label unchanged (125112 in 1384, 127119 in 1387). Three notes leave the
+cause open: 053312 halving in 1390, the 1386 public surgery fees halving, and
+dialysis and chemotherapy rising from 36 to 207 households in 1395.
+
+The rows that do what the code would not do on its own come first:
+`add`, then `reject`, then `amend`; the confirmations follow, and each
+block is in chain-id order (`curated/4_groups/changes.csv` is kept the same
+way, and a test checks both). A `same` or `recoded` decision joins one
+chain to one; any other is an error. To correct the chains of a change,
+reject it and add the right one; when a merge replaces a `same` change (the
+"outside the home" items), reject that change. `changes.csv` records each
+decision in `verified` (`confirmed`, `rejected`, `amended`, `added`) and
+the `note`; rejected changes are left out of it and stay visible in
+`suggested/`. A decision whose change is not
+found (for example after a label correction merged two chains) is reported
+as stale, and the tests fail until it is updated. The rows still to check
+are those with `decided_by` `open` in `suggested/`.
+
+## How labels are compared
+
+`compare.py` is used by both stages. Two
+descriptions are compared with spacing, ZWNJ, punctuation, hamza and digit
+style ignored, then by character similarity (typos, joined words) and by
+overlap of content words (scope changes); two words one description writes
+as one in the other count as found, however short (`ظرف شویی` / `ظرفشویی`),
+while a short word alone is never found inside a longer one (`شیر` is not in
+`شیرینی`). The result is one of `same`,
+`minor`, `broadened`, `narrowed`, `reworded` or `different`. A `reworded`
+pair must still share its head noun, so آبگرمکن گازی → کولرگازی counts as
+`different`.
+
+## Collapsing into the residual item
+
+A group can collapse into its
+residual item: in 1390 "سایر انواع تلویزیون رنگی داخلی" (other domestic
+colour TVs) became "انواع تلویزیون رنگی داخلی" (all of them) while the
+21-inch item disappeared. When a "سایر X" item becomes "X" and related items
+of its code group vanish that year, they are all merged into the new chain
+(six cases: TVs and new cars in 1390, collections and surgery fees in 1386).
+
+## Providers
+
+Many health services are asked once per kind of provider:
+"(دولتی)" / "(خصوصی)" in 1383–1394, and "G" / "NG" from 1395. G covers
+centres owned by the medical universities and NG all other providers,
+including social security, the armed forces, private and charity, so NG
+covers more than خصوصی did. The qualifier stays in the text but is left out
+of the comparison, and a chain only continues as an item for the same provider:
+دولتی → G, خصوصی → NG. An item asked for all providers that becomes a G/NG
+pair is a split (e.g. خدمات آمبولانس in 1395).

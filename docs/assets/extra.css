@@ -77,12 +77,15 @@ body {
   --md-accent-fg-color--transparent: #8adfe71a;
 }
 
-/* Every section is one page, reached from the tabs, so on a wide screen the
+/* Most sections are one page, reached from the tabs, so on a wide screen the
    navigation column would hold the page's own name and nothing else: it is
-   left out there, and the tables get its width. Narrower screens keep it as
-   the drawer behind the menu button. */
+   left out there, and the tables get its width. A section with pages of its
+   own (Methods) keeps it. Narrower screens keep it as the drawer behind the
+   menu button. */
 @media screen and (min-width: 76.25em) {
-  .md-sidebar--primary { display: none; }
+  .md-sidebar--primary:not(:has(.md-nav--lifted > .md-nav__list > .md-nav__item--active.md-nav__item--nested)) {
+    display: none;
+  }
 }
 
 /* headings: a clear step from the body text instead of the theme's light weight */

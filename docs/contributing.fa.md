@@ -39,8 +39,8 @@ uv run hiesir-codebook check-structure       # check the corrected CSVs from the
 | `3_items/changes.csv` | تصمیم درباره تغییر میان زنجیره‌ها (`from_chains` ← `to_chains`: همان قلم، تغییر کد، ادغام، تفکیک، بازگروه‌بندی): افزودن، رد و اصلاح در بالا، تأیید در پایین | `changes` |
 | `4_groups/changes.csv` | تصمیم درباره تغییر میان سرگروه‌ها (`from_group` ← `to_group`: ادامه، تفکیک، ادغام، بازگروه‌بندی، جابه‌جایی): افزودن، رد و اصلاح در بالا، تأیید در پایین | `groups` |
 
-ستون‌های هر فایل در [روش کار](methods.md) آمده‌اند: [اصلاحات](methods.md#corrections)
-و [تصمیم‌های تغییر](methods.md#matching-items-across-years). پس از ویرایش،
+ستون‌های هر فایل در [روش کار](methods/index.md) آمده‌اند: [اصلاحات](methods/corrections.md)
+و [تصمیم‌های تغییر](methods/items.md). پس از ویرایش،
 `uv run hiesir-codebook build --no-extract` را اجرا کنید و تفاوت‌ها را در
 `output/` بازبینی کنید.
 

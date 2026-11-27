@@ -12,7 +12,7 @@ code scheme is not covered, so it is left out.)
   into, and whether it is comparable across years.
 - **Read the documentation:** <https://open-data-for-iran.github.io/HIESIR-Codebook/>
   (in English and Farsi), built from [`docs/`](docs/):
-  [data files](docs/data.md), [methods](docs/methods.md),
+  [data files](docs/data.md), [methods](docs/methods/index.md),
   [contributing](docs/contributing.md).
 
 ```

@@ -39,8 +39,8 @@ each with its reason:
 | `3_items/changes.csv` | decisions on changes between chains (`from_chains` → `to_chains`: same, recoded, merged, split, regrouped): add, reject, amend on top, confirm below | `changes` |
 | `4_groups/changes.csv` | decisions on changes between group headers (`from_group` → `to_group`: continued, split, merged, regrouped, moved): add, reject, amend on top, confirm below | `groups` |
 
-The columns of each are described in [Methods](methods.md): [corrections](methods.md#corrections)
-and [matching decisions](methods.md#matching-items-across-years). After editing,
+The columns of each are described in [Methods](methods/index.md): [corrections](methods/corrections.md)
+and [matching decisions](methods/items.md). After editing,
 run `uv run hiesir-codebook build --no-extract` and review the diff in `output/`.
 
 ## Tests

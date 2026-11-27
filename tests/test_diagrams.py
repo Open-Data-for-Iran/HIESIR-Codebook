@@ -52,7 +52,7 @@ def test_connectors_are_orthogonal():
 
 
 def test_markers_name_known_diagrams_on_both_sides():
-    for page in sorted((ROOT / "docs").glob("*.md")):
+    for page in sorted((ROOT / "docs").rglob("*.md")):
         if page.name.endswith(".fa.md"):
             continue
         fa = page.with_name(page.stem + ".fa.md")

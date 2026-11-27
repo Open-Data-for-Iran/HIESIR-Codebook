@@ -39,7 +39,7 @@ def test_metrics_add_up():
 def test_every_figure_in_the_docs_exists():
     """Each {{ name }} in docs/ names one figure of output/metrics.json."""
     m = metrics.json.loads((ROOT / "output" / "metrics.json").read_text(encoding="utf-8"))
-    for page in sorted((ROOT / "docs").glob("*.md")):
+    for page in sorted((ROOT / "docs").rglob("*.md")):
         text = page.read_text(encoding="utf-8")
         lang = "fa" if page.name.endswith(".fa.md") else "en"
         assert "{{" not in metrics.fill(text, m, lang, page.name), page.name
