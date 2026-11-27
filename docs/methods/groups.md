@@ -45,7 +45,7 @@ way item changes must: identical, or differing only in spacing, ZWNJ,
 punctuation, the conjunction (`،` / `و`), word order, generic words or
 "etc." markers (`روغن‌ها و چربی‌ها و کره` → `روغن‌ها، چربی‌ها و کره`). The
 others are `open` until a row in `curated/4_groups/changes.csv` decides
-them (`from_group`, `to_group`, `decision`, `type`, `note`, `agent`; the
+them (`from_group`, `to_group`, `decision`, `type`, `note`, `agent`, `checked`; the
 decisions of `curated/3_items/changes.csv`). The 1384 split of `هزینه آموزش` into
 `هزینه آموزش ابتدایی و پیش دبستانی` and the other levels is one of them:
 the codes are related but the labels narrowed. All {{ groups.changes.curated }} such changes are

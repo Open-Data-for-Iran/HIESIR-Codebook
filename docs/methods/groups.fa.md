@@ -46,7 +46,7 @@
 حرف ربط (`،` / `و`)، ترتیب واژه‌ها، واژه‌های عام یا نشانه‌های «و غیره» متفاوت
 (`روغن‌ها و چربی‌ها و کره` ← `روغن‌ها، چربی‌ها و کره`). بقیه `open` می‌مانند تا
 سطری در `curated/4_groups/changes.csv` درباره‌شان تصمیم بگیرد (`from_group`،
-`to_group`، `decision`، `type`، `note`، `agent`؛ همان تصمیم‌های `curated/3_items/changes.csv`). تفکیک
+`to_group`، `decision`، `type`، `note`، `agent`، `checked`؛ همان تصمیم‌های `curated/3_items/changes.csv`). تفکیک
 `هزینه آموزش` به `هزینه آموزش ابتدایی و پیش دبستانی` و سطح‌های دیگر در ۱۳۸۴
 یکی از آن‌هاست: کدها مرتبط‌اند ولی عنوان محدودتر شده. درباره هر {{ groups.changes.curated }} تغییر
 این‌چنینی تصمیم گرفته شده است ({{ groups.changes.confirmed }} تأیید؛ یک `split` به `continued` اصلاح

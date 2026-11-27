@@ -79,6 +79,8 @@ type         for ``amend`` and ``add``
 detail       for ``amend`` and ``add`` (may be empty)
 note         why
 agent        who decided (the person or the AI model and its effort)
+checked      true once a person has checked the decision; false: an AI
+             model's decision nobody has checked yet (the build does not read it)
 ============ ================================================================
 
 To correct the chains of a change, reject it and add the right one.  The

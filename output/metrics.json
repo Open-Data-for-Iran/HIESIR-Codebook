@@ -66,50 +66,50 @@
   "changes": {
     "continuing": {
       "total": 333,
-      "kept": 300,
+      "kept": 289,
       "code": 61,
       "curated": 272,
       "open": 0,
-      "confirmed": 175,
-      "amended": 61,
-      "rejected": 33,
+      "confirmed": 167,
+      "amended": 58,
+      "rejected": 44,
       "added": 3,
-      "same": 289,
+      "same": 278,
       "recoded": 11
     },
     "breaking": {
-      "total": 172,
-      "kept": 153,
+      "total": 182,
+      "kept": 161,
       "code": 0,
-      "curated": 172,
+      "curated": 182,
       "open": 0,
-      "confirmed": 89,
+      "confirmed": 87,
       "amended": 0,
-      "rejected": 19,
-      "added": 64,
-      "merged": 132,
-      "split": 8,
-      "regrouped": 13
+      "rejected": 21,
+      "added": 74,
+      "merged": 133,
+      "split": 7,
+      "regrouped": 21
     }
   },
   "code_reuse": 6,
   "groups": {
     "total": 309,
     "changes": {
-      "total": 118,
-      "kept": 114,
+      "total": 137,
+      "kept": 122,
       "code": 56,
-      "curated": 62,
+      "curated": 81,
       "open": 0,
-      "confirmed": 57,
+      "confirmed": 65,
       "amended": 1,
-      "rejected": 4,
+      "rejected": 15,
       "added": 0,
       "continued": 18,
-      "split": 33,
-      "merged": 14,
+      "split": 34,
+      "merged": 13,
       "regrouped": 15,
-      "moved": 34
+      "moved": 42
     }
   }
 }

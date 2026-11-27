@@ -143,6 +143,7 @@ its chains:
 | `type`, `detail` | for `amend` and `add` |
 | `note` | why |
 | `agent` | who decided: the person, or the AI model and its effort |
+| `checked` | `true` once a person has checked the decision; `false`: an AI model's decision nobody has checked yet |
 
 ## Verification
 
@@ -198,6 +199,27 @@ What the verification found:
   and the new one is not carved out of it, the split is rejected: bread
   dough (011166) is not the yeast of 011934; children's sportswear (031262)
   and other non-durables (056154) are new.
+- **Narrowings that were transfers.** A label that drops a word another
+  item lists is a transfer only when the item lost part of what it is, not
+  an example on its list: then it is not comparable across the change, and
+  the change is `regrouped`, with the receiving item on both sides when its
+  label did not change (it goes on; the item that lost the part starts a
+  new series). In 1384 the metal and plastic kitchenware (054028, 054032)
+  left dustpans to 055213 and 055214, the two glue items became `غیر
+  تحریری` and left stationery glue to 095422 (both halved), and the
+  household staff item 056211 lost gardeners and caretakers, two of its six
+  occupations, to 0444. In 1390 the other soft drinks went from 012218
+  (now only `یخ`) to 012211, and non-academic science books from 095121
+  (now reference books) to 095122; in 1388 the stationery item 095421 gave
+  up the calculators it had listed for two years. Where only an example
+  left the list and the item is still the same thing, the change stays a
+  narrowing and the note says where the word also stands: `ماست موسیر` in
+  plain yogurt (1387), `ماهوت‌پاک‌کن` among sponges and scourers (1387),
+  the electric shaver among razors and nail tools (1390), `ذغال` in
+  firewood (1384), `سرقت` in the home premium (1388). The new catch-all
+  054043 `سایر انواع ظروف` was not carved out of 054028. The two "other
+  ready chador" items each joined the black chador of their own group
+  (1389), not one of them.
 - **Left out of merges.** The tonsil and appendix surgeries (1386),
   hearing-aid repair (1386) and game meat 011219, which went to 011221 (it
   added `شکار`), not to the game birds.
