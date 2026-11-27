@@ -9,6 +9,7 @@ W, H, S = 800, 450, 2  # logical size, supersample factor
 FPS = 20
 DUR = 14.4
 FONTS = "C:/Windows/Fonts/"
+YEARS = list(range(1383, 1404))  # the years in the codebook (hiesir_codebook.SUPPORTED_YEARS)
 
 BG = (15, 23, 42)
 PANEL = (30, 41, 59)
@@ -171,11 +172,10 @@ ROWS = [
 def s_extract(c, t, a0, b0):
     a = scene_alpha(t, a0, b0)
     lt = t - a0
-    # 20 mini PDF pages
-    years = [y for y in range(1383, 1404) if y != 1401]
-    for i, yr in enumerate(years):
-        col, row = i % 5, i // 5
-        x, y = 50 + col * 46, 110 + row * 62
+    # a mini PDF page for each year
+    for i, yr in enumerate(YEARS):
+        col, row = i % 6, i // 6
+        x, y = 50 + col * 40, 110 + row * 62
         p = back(prog(lt, i * 0.03, 0.35 + i * 0.03))
         if p <= 0:
             continue
@@ -189,7 +189,7 @@ def s_extract(c, t, a0, b0):
         sp = prog(lt, 0.9 + row * 0.12, 1.3 + row * 0.12)
         if 0 < sp < 1:
             c.rect(x - 2, y - 2, 40, 54, outline=mix(SKY, a * (1 - sp)), r=4, width=1.5)
-    c.text(140, 360, "20 PDF forms", 13, mix(MUTED, a * prog(lt, 0.6, 1.0)), anchor="mm")
+    c.text(168, 360, f"{len(YEARS)} PDF forms", 13, mix(MUTED, a * prog(lt, 0.6, 1.0)), anchor="mm")
 
     # arrow
     ap = ease(prog(lt, 0.8, 1.2))
@@ -214,7 +214,7 @@ def s_extract(c, t, a0, b0):
         c.text(tx + 16 + dx, y + 6, code, 14, mix(SKY, a * rp, PANEL), "consola.ttf", "lm")
         c.text(tx + tw - 16 + dx, y + 6, lab, 14, mix(TXT, a * rp, PANEL), anchor="rm", fa=True)
 
-    n = int(21821 * ease(prog(lt, 1.3, 2.4)))
+    n = int(22864 * ease(prog(lt, 1.3, 2.4)))
     caption(c, f"{n:,} items read off the page", a * prog(lt, 1.3, 1.5), TXT)
 
 
@@ -277,12 +277,8 @@ def s_correct(c, t, a0, b0):
     )
 
 
-YEARS = [y for y in range(1383, 1404) if y != 1401]
-
-
 def yx(year):
-    i = YEARS.index(year) if year in YEARS else YEARS.index(1402) - 0.5
-    return 110 + i * (650 / (len(YEARS) - 1))
+    return 110 + YEARS.index(year) * (650 / (len(YEARS) - 1))
 
 
 def s_match(c, t, a0, b0):
@@ -409,7 +405,7 @@ def s_explore(c, t, a0, b0):
     c.text(
         W / 2,
         330 + 10 * (1 - tp),
-        "one item, followed across 20 years of forms",
+        f"one item, followed across {len(YEARS)} years of forms",
         20,
         mix(TXT, a * tp),
         "segoeuib.ttf",

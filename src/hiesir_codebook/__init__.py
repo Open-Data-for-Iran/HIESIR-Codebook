@@ -26,6 +26,7 @@ RESULTS = OUTPUT / "5_results"  # one flat table per thing, with the English lab
 CURATED_CORRECTED = CURATED / "2_corrected"  # corrections.csv, spelling.csv, labels_en.csv
 CURATED_ITEMS = CURATED / "3_items"  # changes.csv, labels_en.csv
 CURATED_GROUPS = CURATED / "4_groups"  # changes.csv, labels_en.csv
+CURATED_RESULTS = CURATED / "5_results"  # section_notes.csv
 CURATED_DATA = CURATED / "data"  # code_corrections.csv: wrong codes in the raw data
 
 # the years in the codebook: those whose PDF has a usable text layer (1363-1381
@@ -33,8 +34,17 @@ CURATED_DATA = CURATED / "data"  # code_corrections.csv: wrong codes in the raw 
 # years does not cover
 SUPPORTED_YEARS = list(range(1383, 1404))
 
-# the extraction code lives in extraction/ (after the paths and years it uses)
-from .extraction import CSV_COLUMNS, Row, build, extract, extract_year, write_csv  # noqa: E402
+# the extraction code lives in extraction/; its names are loaded when first
+# asked for, so a command that reads no PDF imports no PDF library
+_EXTRACTION = ("CSV_COLUMNS", "Row", "build", "extract", "extract_year", "write_csv")
+
+
+def __getattr__(name: str):
+    if name in _EXTRACTION:
+        from . import extraction
+
+        return getattr(extraction, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def build_all(data: Path = DATA_DIR, extract_pdfs: bool = True) -> None:
@@ -52,6 +62,8 @@ def build_all(data: Path = DATA_DIR, extract_pdfs: bool = True) -> None:
     from .linking import chains, changes, groups, series
 
     if extract_pdfs and (data / "pdf").is_dir():
+        from .extraction import build
+
         for y in SUPPORTED_YEARS:
             build(y, data, EXTRACTED)
         print(f"extracted {len(SUPPORTED_YEARS)} years -> {EXTRACTED}")

@@ -44,6 +44,48 @@ def test_labels_may_have_a_key_of_several_columns(tmp_path):
         results.read_labels(path, key, [("10", "آموزش"), ("10", "آموزش در ماه گذشته")])
 
 
+def _notes(path, *rows):
+    header = ["years", "section", "note_en", "note_fa"]
+    csv_io.write(path, header, [dict(zip(header, r, strict=True)) for r in rows])
+    return path
+
+
+PRINTED = [(str(y), s) for y in (1383, 1384, 1385) for s in ("2", "10")]
+
+
+def test_a_section_note_covers_a_year_or_a_range(tmp_path):
+    path = _notes(tmp_path / "n.csv", ("1383", "2", "blank", "سفید"), ("1384-1385", "10", "moved", "رفته"))
+    assert results.read_section_notes(path, PRINTED) == {
+        ("1383", "2"): ("blank", "سفید"),
+        ("1384", "10"): ("moved", "رفته"),
+        ("1385", "10"): ("moved", "رفته"),
+    }
+
+
+@pytest.mark.parametrize(
+    ("row", "problem"),
+    [
+        (("1385-1384", "10", "moved", "رفته"), "the range ends before it starts"),
+        (("1384–1385", "10", "moved", "رفته"), "years is not a year or a range"),
+        (("", "10", "moved", "رفته"), "years is not a year or a range"),
+        (("1384", "10", "moved", ""), "a note in one language only"),
+        (("1384", "10", "", ""), "a note in neither language"),
+        (("1384", "11", "moved", "رفته"), "1384 has no section 11"),
+        (("1383-1386", "10", "moved", "رفته"), "1386 has no section 10"),
+    ],
+)
+def test_a_bad_section_note_is_an_error(tmp_path, row, problem):
+    path = _notes(tmp_path / "n.csv", row)
+    with pytest.raises(ValueError, match=f"n.csv: .*{problem}"):
+        results.read_section_notes(path, PRINTED)
+
+
+def test_two_notes_for_one_section_and_year_is_an_error(tmp_path):
+    path = _notes(tmp_path / "n.csv", ("1383-1384", "10", "a", "آ"), ("1384", "10", "b", "ب"))
+    with pytest.raises(ValueError, match="1384 section 10 has two notes"):
+        results.read_section_notes(path, PRINTED)
+
+
 def test_every_section_has_an_english_label():
     assert all(r["label_en"] for r in csv_io.read(OUT / "sections.csv"))
 
@@ -117,6 +159,7 @@ def test_results_are_up_to_date(tmp_path):
         curated_corrected=ROOT / "curated" / "2_corrected",
         curated_items=ROOT / "curated" / "3_items",
         curated_groups=ROOT / "curated" / "4_groups",
+        curated_results=ROOT / "curated" / "5_results",
         curated_data=ROOT / "curated" / "data",
         data=ROOT / "data",
         out=tmp_path,

@@ -65,7 +65,7 @@ from pathlib import Path
 import polars as pl
 
 from .. import CORRECTED, CURATED_CORRECTED, SUPPORTED_YEARS, csv_io
-from ..extraction.parse import LAST_OLD_SCHEME_YEAR, header_level
+from ..extraction.layout import LAST_OLD_SCHEME_YEAR, header_level
 from ..usage import correct_codes, load_code_corrections, load_occurrence
 from ..utils import collapse_whitespace, parse_years
 

@@ -3,7 +3,7 @@
 The PDFs are not in git, so these tests skip when data/pdf/ is missing (CI
 downloads them from the release).  A failure means the extractor's output
 changed: if the change is intended, regenerate with `uv run hiesir-codebook
-all` and review the diff.
+build` and review the diff.
 """
 
 from pathlib import Path

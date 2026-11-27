@@ -12,10 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _collect():
     return explorer.collect(
-        corrected=ROOT / "output" / "2_corrected",
-        items=ROOT / "output" / "3_items",
+        results=ROOT / "output" / "5_results",
         source=ROOT / "curated" / "2_corrected" / "corrections.csv",
-        groups=ROOT / "output" / "4_groups",
     )
 
 
@@ -26,11 +24,11 @@ def test_every_chain_and_kept_change_is_embedded():
     for r in data["changes"]:
         assert set(r["from"]) | set(r["to"]) <= ids, r["id"]
         assert r["verified"] != "rejected"
-    # the group headers of an item come from the corrected questionnaire, outermost first
+    # the group headers of an item as printed in its last year, outermost first
     rice = next(c for c in data["chains"] if c["id"] == "C-011111-1383")
     assert [p[0] for p in rice["path"]] == ["011", "0111", "01111, 01112"]
     assert set(data["sections"]) == set(range(1, 15))
-    # and its groups in each year, from output/4_groups/ (indexes into data["groups"])
+    # and its groups in each year (indexes into data["groups"])
     (y0, path), *_ = rice["gp"]
     assert y0 == 1383 and [data["groups"][i][0] for i in path] == ["011", "0111", "01111, 01112"]
     assert [data["groupIds"][i] for i in path] == ["G-011-1383", "G-0111-1383", "G-01111+01112-1383"]

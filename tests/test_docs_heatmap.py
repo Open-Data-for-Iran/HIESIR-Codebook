@@ -38,10 +38,8 @@ def _hooks():
 
 def _collect():
     return explorer.collect(
-        corrected=ROOT / "output" / "2_corrected",
-        items=ROOT / "output" / "3_items",
+        results=ROOT / "output" / "5_results",
         source=ROOT / "curated" / "2_corrected" / "corrections.csv",
-        groups=ROOT / "output" / "4_groups",
     )
 
 

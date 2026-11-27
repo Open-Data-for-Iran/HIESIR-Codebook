@@ -1,8 +1,14 @@
 """The command line: every command is listed, loads, and parses its options."""
 
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 
-from hiesir_codebook.cli import LAZY, app, main
+from hiesir_codebook.cli import LAZY, app, main, repository
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_help_lists_every_command(capsys):
@@ -20,8 +26,6 @@ def test_each_lazy_command_loads(name, capsys):
 
 
 def test_options_reach_the_function():
-    from pathlib import Path
-
     _, bound, _ = app.parse_args(
         ["correct", "--check", "--usage", "a.csv"], print_error=False, exit_on_error=False
     )
@@ -30,3 +34,28 @@ def test_options_reach_the_function():
     assert bound.kwargs == {"no_extract": True}
     _, bound, _ = app.parse_args(["pdfs", "download", "1386", "1390"], print_error=False, exit_on_error=False)
     assert bound.args == ([1386, 1390],)
+
+
+def test_the_command_runs_from_the_repository_root(monkeypatch, capsys, tmp_path):
+    """The paths are relative to the repository: under it the command moves
+    to its root, outside one it stays where it is."""
+    assert repository(ROOT / "docs" / "assets") == ROOT
+    monkeypatch.chdir(ROOT / "docs")
+    assert main(["--help"]) == 0
+    assert Path.cwd() == ROOT
+    assert "paths are relative to the repository" in capsys.readouterr().err
+    assert repository(tmp_path) is None
+    monkeypatch.chdir(tmp_path)
+    assert main(["--help"]) == 0
+    assert Path.cwd() == tmp_path.resolve()
+
+
+@pytest.mark.parametrize("module", ["cli", "results", "bundle", "explorer", "metrics", "correction.correct"])
+def test_only_the_extraction_loads_the_pdf_libraries(module):
+    """--help stays quick, and a stage that reads no PDF needs no PDF library."""
+    code = (
+        f"import sys, hiesir_codebook.{module}; "
+        "print([m for m in ('pymupdf', 'fontTools') if m in sys.modules])"
+    )
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=ROOT)
+    assert (r.returncode, r.stdout.strip()) == (0, "[]"), r.stderr

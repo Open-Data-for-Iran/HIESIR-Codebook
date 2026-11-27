@@ -13,10 +13,27 @@ repaired, for review; both are tracked, so a change shows in the diff.
 from __future__ import annotations
 
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .. import DATA_DIR, EXTRACTED, csv_io
-from .parse import Row, extract, extract_year
-from .pdf_text import Note, Notes
+
+if TYPE_CHECKING:
+    from .parse import Row
+    from .pdf_text import Note
+
+# the names of parse and pdf_text, loaded when first asked for: they import
+# the PDF libraries, which pdfs (the list of PDFs, for results and the site)
+# and the writers here do not need
+_LAZY = {"Row": "parse", "extract": "parse", "extract_year": "parse", "Note": "pdf_text", "Notes": "pdf_text"}
+
+
+def __getattr__(name: str):
+    if name in _LAZY:
+        from importlib import import_module
+
+        return getattr(import_module(f".{_LAZY[name]}", __name__), name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 __all__ = [
     "CSV_COLUMNS",
@@ -113,6 +130,9 @@ def write_report(notes: list[Note], path: Path) -> None:
 def build(year: int, data: Path = DATA_DIR, csv_dir: Path = EXTRACTED) -> Path:
     """Extract one year's questionnaire to ``<csv_dir>/questionnaire_<year>.csv``
     and its report to ``<csv_dir>/reports/report_<year>.csv``."""
+    from .parse import extract_year
+    from .pdf_text import Notes
+
     notes = Notes()
     rows = extract_year(year, data, notes)
     out = csv_dir / f"questionnaire_{year}.csv"

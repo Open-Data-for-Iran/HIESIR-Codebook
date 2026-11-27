@@ -14,6 +14,7 @@ holds the decisions applied to the `output/` folder of the same name.
 | `2_corrected/labels_en.csv` | the English label of each section wording (`section`, `label_fa` as printed, `label_en`, `note`, `source`) | `results` |
 | `3_items/labels_en.csv` | the English label of each chain (`chain_id`, `label_en`, `note`: what was checked, `source`); a series takes its last chain's | `results` |
 | `4_groups/labels_en.csv` | the English label of each group (`group_id`, `label_en`, `note`, `source`) | `results` |
+| `5_results/section_notes.csv` | what to know about a section in some years, in English and Persian (`years`: one year or a range like `1384-1403`, `section`, `note_en`, `note_fa`): section 10 emptied into section 13 from 1384, the blank page of 1383 section 2 | `results` |
 | `data/code_corrections.csv` | wrong codes in the raw data (`data/code_usage.csv`): `year`, `data_code` as the data stores it, the `expenditure_code` it stands for in the codebook (empty: noise, no item), `reason` | the household checks of `correct` (`correct --check`); nothing else yet |
 
 After editing, run `uv run hiesir-codebook build --no-extract` and review

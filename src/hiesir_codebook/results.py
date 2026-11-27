@@ -32,6 +32,10 @@ item has one chain and one series and a group at each level, and that every
 section, chain and group has an English label and no label names a chain or group
 that is gone.
 
+The notes come in both languages, ``note_en`` and ``note_fa``: a year's from
+its status, a section's from ``curated/5_results/section_notes.csv`` (a
+section that moved, a page that is blank).
+
 Output: ``output/5_results/``.
 """
 
@@ -45,6 +49,7 @@ from . import (
     CURATED_DATA,
     CURATED_GROUPS,
     CURATED_ITEMS,
+    CURATED_RESULTS,
     DATA_DIR,
     GROUPS,
     ITEMS,
@@ -143,9 +148,9 @@ GROUP_CHANGE_COLUMNS = [
     "to_label_fa",
     "item_chains",
 ]
-YEAR_COLUMNS = ["year", "status", "pdfs", "items", "note"]
+YEAR_COLUMNS = ["year", "status", "pdfs", "items", "note_en", "note_fa"]
 PDF_COLUMNS = ["year", "area", "name", "kind", "bytes", "sha256", "url"]
-SECTION_COLUMNS = ["year", "section", "label_fa", "label_en", "recall_period", "page"]
+SECTION_COLUMNS = ["year", "section", "label_fa", "label_en", "recall_period", "page", "note_en", "note_fa"]
 HEADER_COLUMNS = [
     "year",
     "section",
@@ -163,11 +168,18 @@ CODE_CORRECTION_COLUMNS = ["year", "raw_code", "expenditure_code", "reason"]
 CODE_USAGE_COLUMNS = ["year", "raw_code", "households", "expenditure_share"]
 
 OLD_CODE_SCHEME = 1382
+# status -> (note_en, note_fa)
 YEAR_NOTES = {
-    "covered": "",
-    "old_code_scheme": "a text PDF, but its 3+2 digit codes are not matched across years",
-    "scan_only": "the PDF is a scan, without a text layer to extract",
-    "no_pdf": "no questionnaire PDF in the collection",
+    "covered": ("", ""),
+    "old_code_scheme": (
+        "a text PDF, but its 3+2 digit codes are not matched across years",
+        "PDF متنی است، اما کدهای ۳+۲ رقمی آن در میان سال‌ها جفت نشده‌اند",
+    ),
+    "scan_only": (
+        "the PDF is a scan, without a text layer to extract",
+        "PDF اسکن است و لایه متنی برای استخراج ندارد",
+    ),
+    "no_pdf": ("no questionnaire PDF in the collection", "PDF پرسشنامه‌ای در مجموعه نیست"),
 }
 
 
@@ -209,6 +221,39 @@ def read_labels(path: Path, key: str | tuple[str, ...], ids: list) -> dict:
     return labels
 
 
+def read_section_notes(path: Path, printed: list[tuple[str, str]]) -> dict[tuple[str, str], tuple[str, str]]:
+    """The note of each (year, section) from ``path`` (columns ``years``: one
+    year or a range ``1384-1403``, ``section``, ``note_en``, ``note_fa``).
+    Every note has both languages and names a section printed that year, once."""
+    known = set(printed)
+    notes: dict[tuple[str, str], tuple[str, str]] = {}
+    problems = []
+    for r in csv_io.read(path):
+        first, _, last = r["years"].partition("-")
+        en, fa = r["note_en"].strip(), r["note_fa"].strip()
+        if not (en and fa):
+            which = "one language only" if en or fa else "neither language"
+            problems.append(f"{r['years']} section {r['section']}: a note in {which}")
+        if not (first.isascii() and first.isdigit() and (not last or (last.isascii() and last.isdigit()))):
+            problems.append(
+                f"{r['years']!r} section {r['section']}: years is not a year or a range 1384-1403"
+            )
+            continue
+        if last and int(last) < int(first):
+            problems.append(f"{r['years']} section {r['section']}: the range ends before it starts")
+            continue
+        for y in range(int(first), int(last or first) + 1):
+            key = (str(y), r["section"])
+            if key not in known:
+                problems.append(f"{y} has no section {r['section']}")
+            elif key in notes:
+                problems.append(f"{y} section {r['section']} has two notes")
+            notes[key] = (en, fa)
+    if problems:
+        raise ValueError(f"{path.as_posix()}: " + "; ".join(problems[:10]))
+    return notes
+
+
 def build(
     corrected: Path = CORRECTED,
     items: Path = ITEMS,
@@ -216,6 +261,7 @@ def build(
     section_labels: Path = CURATED_CORRECTED / "labels_en.csv",
     chain_labels: Path = CURATED_ITEMS / "labels_en.csv",
     group_labels: Path = CURATED_GROUPS / "labels_en.csv",
+    section_notes: Path = CURATED_RESULTS / "section_notes.csv",
     data: Path = DATA_DIR,
     code_corrections: Path = CURATED_DATA / "code_corrections.csv",
     years: list[int] = YEARS,
@@ -263,6 +309,8 @@ def build(
                         "label_en": "",
                         "recall_period": recall_period(r["description"]),
                         "page": r["page"],
+                        "note_en": "",
+                        "note_fa": "",
                     }
                 )
                 continue
@@ -313,6 +361,9 @@ def build(
     en_section = read_labels(section_labels, ("section", "label_fa"), wordings)
     for r in section_rows:
         r["label_en"] = en_section[r["section"], r["label_fa"]]
+    notes = read_section_notes(section_notes, [(r["year"], r["section"]) for r in section_rows])
+    for r in section_rows:
+        r["note_en"], r["note_fa"] = notes.get((r["year"], r["section"]), ("", ""))
 
     out_chains = [
         {
@@ -385,7 +436,8 @@ def build(
                 "status": status,
                 "pdfs": str(pdfs_of.get(y, 0)),
                 "items": str(items_of.get(y, 0)) if status == "covered" else "",
-                "note": YEAR_NOTES[status],
+                "note_en": YEAR_NOTES[status][0],
+                "note_fa": YEAR_NOTES[status][1],
             }
         )
     out_pdfs = [
@@ -435,6 +487,7 @@ def main(
     curated_corrected: Path = CURATED_CORRECTED,
     curated_items: Path = CURATED_ITEMS,
     curated_groups: Path = CURATED_GROUPS,
+    curated_results: Path = CURATED_RESULTS,
     curated_data: Path = CURATED_DATA,
     data: Path = DATA_DIR,
     out: Path = RESULTS,
@@ -455,6 +508,8 @@ def main(
         The folder with labels_en.csv for the chains.
     curated_groups
         The folder with labels_en.csv for the groups.
+    curated_results
+        The folder with section_notes.csv.
     curated_data
         The folder with code_corrections.csv.
     data
@@ -469,6 +524,7 @@ def main(
         curated_corrected / "labels_en.csv",
         curated_items / "labels_en.csv",
         curated_groups / "labels_en.csv",
+        curated_results / "section_notes.csv",
         data,
         curated_data / "code_corrections.csv",
     )

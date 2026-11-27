@@ -19,7 +19,9 @@ The schema is a contract.  The version says what changed:
 
 - patch: corrections to the data;
 - minor: a new year, new changes, new columns or files;
-- major: a column renamed or removed, or its meaning changed.
+- major: a column renamed or removed, or its meaning changed (before 1.0.0
+  such a change raises the minor version: 0.3.0 renamed ``note`` of
+  ``years.csv`` to ``note_en``).
 
 The release is tagged ``data-v<version>``, apart from the questionnaire
 PDFs (``questionnaires``) and the Excel workbooks.
@@ -33,10 +35,11 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import RESULTS, csv_io
+from . import RESULTS, SUPPORTED_YEARS, csv_io
 from .excel import REPOSITORY, SITE
 
-DATA_VERSION = "0.2.0"
+DATA_VERSION = "0.3.0"
+SPAN = f"{SUPPORTED_YEARS[0]}-{SUPPORTED_YEARS[-1]}"  # the years in the codebook: 1383-1403
 NAME = "hies-expenditure-codebook"
 TAG = f"data-v{DATA_VERSION}"
 BUNDLE = Path("dist") / "bundle"
@@ -197,7 +200,14 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
 }
 OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
     ("years.csv", "items"): ("integer", "Items in the codebook that year; empty: not covered.", {}),
-    ("years.csv", "note"): ("string", "What the status means.", {}),
+    ("years.csv", "note_en"): ("string", "What the status means, in English.", {}),
+    ("years.csv", "note_fa"): ("string", "What the status means, in Persian.", {}),
+    ("sections.csv", "note_en"): (
+        "string",
+        "What to know about the section that year, in English: a section that moved, a page that is blank.",
+        {},
+    ),
+    ("sections.csv", "note_fa"): ("string", "The same note, in Persian.", {}),
     ("group_changes.csv", "change_id"): (
         "string",
         "A change between groups. GL<number>.",
@@ -330,7 +340,7 @@ def package(results: Path = RESULTS, commit: str = "", created: str = "") -> dic
         "title": "HIES expenditure codebook",
         "description": (
             "The expenditure items of the questionnaires of the Household Income and Expenditure "
-            "Survey of Iran (HIES), 1383-1403: extracted from the PDF forms, corrected, and matched "
+            f"Survey of Iran (HIES), {SPAN}: extracted from the PDF forms, corrected, and matched "
             "across years, with English labels. Join items.csv with the household data on year and "
             "int(expenditure_code) = Commodity_Code."
         ),
@@ -364,7 +374,7 @@ def package(results: Path = RESULTS, commit: str = "", created: str = "") -> dic
 README = """# HIES expenditure codebook, version {version}
 
 The expenditure items of the questionnaires of Iran's Household Income and
-Expenditure Survey, 1383-1403: extracted from the PDF forms, corrected and
+Expenditure Survey, {span}: extracted from the PDF forms, corrected and
 matched across years, with English labels.
 
 Start with `items.csv`: one row per year and expenditure code, with its
@@ -413,7 +423,12 @@ def write(results: Path, out: Path, commit: str, created: str) -> Path:
     files = "\n".join(f"| `{r['path']}` | {r['description']} |" for r in pkg["resources"])
     (folder / "README.md").write_text(
         README.format(
-            version=DATA_VERSION, files=files, site=SITE, repository=REPOSITORY, commit=commit or "?"
+            version=DATA_VERSION,
+            span=SPAN,
+            files=files,
+            site=SITE,
+            repository=REPOSITORY,
+            commit=commit or "?",
         ),
         encoding="utf-8",
         newline="\n",

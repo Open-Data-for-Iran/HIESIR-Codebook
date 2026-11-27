@@ -47,9 +47,9 @@ The same files can be downloaded from this site:
 | `5_results/chains.csv`, `series.csv`, `groups.csv` | chain, series or group, with `label_fa` and `label_en` (a series is labelled by its last chain) | [Results](#results) |
 | `5_results/changes.csv`, `group_changes.csv` | change between chains or between groups, as in `3_items/` and `4_groups/`, text columns named `from_label_fa` / `to_label_fa` | [Results](#results) |
 | `5_results/change_chains.csv` | chain on one side of a change: `from_chains` / `to_chains` in long form | [Results](#results) |
-| `5_results/years.csv` | year from 1363 to 1403: `covered`, `old_code_scheme` (1382), `scan_only` or `no_pdf`, with its PDFs and items | [Results](#results) |
+| `5_results/years.csv` | year from 1363 to 1403: `covered`, `old_code_scheme` (1382), `scan_only` or `no_pdf`, with its PDFs and items, and a note on the status in English and Persian (`note_en`, `note_fa`) | [Results](#results) |
 | `5_results/pdfs.csv` | questionnaire PDF: `data/pdfs.csv` with its download `url` | [Results](#results) |
-| `5_results/sections.csv`, `headers.csv` | section or group header as printed that year; a section with its `label_en` and `recall_period` (`month`, `12_months`), a header with its `group_id`; `page` and the box are empty where nothing was printed (1383 section 2: page 14 of that PDF is blank, the section is copied from 1384) | [Results](#results) |
+| `5_results/sections.csv`, `headers.csv` | section or group header as printed that year; a section with its `label_en` and `recall_period` (`month`, `12_months`), a header with its `group_id`; `page` and the box are empty where nothing was printed (1383 section 2: page 14 of that PDF is blank, the section is copied from 1384); a section with a note in English and Persian (`note_en`, `note_fa`) where there is something to know, from `curated/5_results/section_notes.csv` | [Results](#results) |
 | `5_results/code_corrections.csv`, `code_usage.csv` | `curated/data/code_corrections.csv` and `data/code_usage.csv`, the raw data's code as `raw_code`, `occurrence` as `households` | [Results](#results) |
 
 The `changes.csv` files outside `suggested/` are the results: every row in them was

@@ -1,12 +1,12 @@
 """The explorer's data and component, for the documentation site.
 
-:func:`collect` reads ``output/2_corrected/``, ``output/3_items/chains.csv``,
-``changes.csv``, ``output/4_groups/groups.csv``, ``members.csv``
-and ``curated/2_corrected/corrections.csv``; :func:`bundle_js` and
-:func:`bundle_css` join the component of ``web/explorer/`` into one script and
-one stylesheet. Nothing is written to ``output/``: ``scripts/mkdocs_hooks.py``
-calls these when the site is built and publishes ``explorer/data.json`` and
-``assets/explorer/``.
+:func:`collect` reads the tables of ``output/5_results/`` (sections, headers,
+items, chains, changes, groups and group changes: the same join the data
+release publishes) and ``curated/2_corrected/corrections.csv``;
+:func:`bundle_js` and :func:`bundle_css` join the component of
+``web/explorer/`` into one script and one stylesheet. Nothing is written to
+``output/``: ``scripts/mkdocs_hooks.py`` calls these when the site is built
+and publishes ``explorer/data.json`` and ``assets/explorer/``.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import math
 import re
 from pathlib import Path
 
-from . import CORRECTED, CURATED_CORRECTED, GROUPS, ITEMS, csv_io
+from . import CURATED_CORRECTED, RESULTS, csv_io
 from .linking.compare import YEARS
 
 # The component lives in web/explorer/ (website code, not Python; see its README);
@@ -31,36 +31,15 @@ def _read(path: Path) -> list[dict[str, str]]:
     return csv_io.read(path)
 
 
-def _questionnaire(
-    path: Path,
-) -> tuple[dict[str, str], dict[str, list[list[str]]], dict[str, int], dict[str, list[int]]]:
-    """Section titles and, for each expenditure code, its group headers (outermost
-    first), the PDF page it is printed on and its box on that page
-    ([top, bottom, left, right] in whole points from the top-left corner;
-    [top, bottom] when the row has no table around it)."""
-    sections: dict[str, str] = {}
-    paths: dict[str, list[list[str]]] = {}
-    pages: dict[str, int] = {}
-    boxes: dict[str, list[int]] = {}
-    stack: dict[int, list[str]] = {}
-    for r in _read(path):
-        if r["kind"] == "section":
-            sections[r["section"]] = r["description"]
-            stack = {}
-        elif r["kind"] == "header":
-            level = int(r["level"])
-            stack = {k: v for k, v in stack.items() if k < level}
-            stack[level] = [r["code"], r["description"]]
-        elif r["kind"] == "item" and r["expenditure_code"] not in paths:
-            paths[r["expenditure_code"]] = [stack[k] for k in sorted(stack)]
-            if r["page"]:  # items added by corrections.csv have no printed page
-                pages[r["expenditure_code"]] = int(r["page"])
-            if r["top"] and r["bottom"]:
-                box = [math.floor(float(r["top"])), math.ceil(float(r["bottom"]))]
-                if r["left"] and r["right"]:
-                    box += [math.floor(float(r["left"])), math.ceil(float(r["right"]))]
-                boxes[r["expenditure_code"]] = box
-    return sections, paths, pages, boxes
+def _box(r: dict[str, str]) -> list[int] | None:
+    """Where a row is printed: [top, bottom, left, right] in whole points from
+    the top-left corner; [top, bottom] when it has no table around it."""
+    if not (r["top"] and r["bottom"]):
+        return None
+    box = [math.floor(float(r["top"])), math.ceil(float(r["bottom"]))]
+    if r["left"] and r["right"]:
+        box += [math.floor(float(r["left"])), math.ceil(float(r["right"]))]
+    return box
 
 
 def _runs(by_year: dict[int, str]) -> list[list]:
@@ -73,60 +52,52 @@ def _runs(by_year: dict[int, str]) -> list[list]:
     return runs
 
 
-def _groups(path: Path) -> tuple[list[list], dict[tuple[int, str], list[int]], list[list], list[str]]:
-    """The groups as [code, label, level, section] (a fifth entry, the
-    wordings by year, is added by collect() when the label changed); for
-    every (year, expenditure code) the indexes of its groups, outermost first
-    (level 2, 3, 4 when printed); and the final group changes,
-    as [from index, to index, type, year, items]; and the group ids."""
-    rows = _read(path / "groups.csv")
-    index = {r["group_id"]: i for i, r in enumerate(rows)}
-    groups = [[r["code"], r["label"], int(r["level"]), int(r["section"])] for r in rows]
-    members = {
-        (int(m["year"]), m["expenditure_code"]): [
-            index[m[k]] for k in ("level_2", "level_3", "level_4") if m[k]
-        ]
-        for m in _read(path / "members.csv")
-    }
-    changes = [
-        [index[r["from_group"]], index[r["to_group"]], r["type"], int(r["year"]), int(r["items"] or 0)]
-        for r in _read(path / "changes.csv")
-    ]
-    return groups, members, changes, [r["group_id"] for r in rows]
-
-
 def collect(
-    corrected: Path = CORRECTED,
-    items: Path = ITEMS,
+    results: Path = RESULTS,
     source: Path = CURATED_CORRECTED / "corrections.csv",
     years: list[int] = YEARS,
-    groups: Path = GROUPS,
 ) -> dict:
     """Everything the page shows, as plain JSON-able data."""
+    # the section titles, the latest year's last
     sections: dict[str, str] = {}
-    paths: dict[int, dict[str, list[list[str]]]] = {}
-    pages: dict[int, dict[str, int]] = {}
-    boxes: dict[int, dict[str, list[int]]] = {}
     section_years: dict[int, dict[int, str]] = {}
-    for y in years:
-        s, paths[y], pages[y], boxes[y] = _questionnaire(corrected / f"questionnaire_{y}.csv")
-        sections.update(s)  # the latest year's title wins
-        for k, v in s.items():
-            section_years.setdefault(int(k), {})[y] = v
-    group_list, members, group_changes, group_ids = _groups(groups)
-    # the wording of each group in each year, read from the header printed
-    # above its items, so the page can show the words of the year picked
+    for r in _read(results / "sections.csv"):
+        sections[r["section"]] = r["label_fa"]
+        section_years.setdefault(int(r["section"]), {})[int(r["year"])] = r["label_fa"]
+    # the groups as [code, label, level, section]; a fifth entry, the wordings
+    # by year, is added below when the label changed
+    group_rows = _read(results / "groups.csv")
+    index = {r["group_id"]: i for i, r in enumerate(group_rows)}
+    group_list: list[list] = [
+        [r["code"], r["label_fa"], int(r["level"]), int(r["section"])] for r in group_rows
+    ]
+    # the header of each group as printed each year: [code, label]
+    header: dict[tuple[int, str], list[str]] = {}
     group_years: dict[int, dict[int, str]] = {}
-    for (y, code), idx in members.items():
-        printed = {p[0]: p[1] for p in paths[y].get(code, [])} if y in paths else {}
-        for gi in idx:
-            if group_list[gi][0] in printed:
-                group_years.setdefault(gi, {})[y] = printed[group_list[gi][0]]
+    for r in _read(results / "headers.csv"):
+        header[int(r["year"]), r["group_id"]] = [r["code"], r["label_fa"]]
+        group_years.setdefault(index[r["group_id"]], {})[int(r["year"])] = r["label_fa"]
     for gi, worded in group_years.items():
         if len(set(worded.values())) > 1:
             group_list[gi].append(_runs(worded))
+    # for every (year, expenditure code): the indexes of its groups, outermost
+    # first (level 2, 3, 4 when printed), their headers, its page and its box
+    members: dict[tuple[int, str], list[int]] = {}
+    paths: dict[tuple[int, str], list[list[str]]] = {}
+    pages: dict[tuple[int, str], int] = {}
+    boxes: dict[tuple[int, str], list[int]] = {}
+    for r in _read(results / "items.csv"):
+        key = (int(r["year"]), r["expenditure_code"])
+        ids = [r[k] for k in ("group_l2", "group_l3", "group_l4") if r[k]]
+        members[key] = [index[g] for g in ids]
+        paths[key] = [header[key[0], g] for g in ids]
+        if r["page"]:  # items added by corrections.csv have no printed page
+            pages[key] = int(r["page"])
+        box = _box(r)
+        if box:
+            boxes[key] = box
     chains = []
-    for c in _read(items / "chains.csv"):
+    for c in _read(results / "chains.csv"):
         first, last = int(c["first_year"]), int(c["last_year"])
         miss = [int(y) for y in c["missing_years"].split()]
         code = c["expenditure_code"]
@@ -141,16 +112,16 @@ def collect(
             {
                 "id": c["chain_id"],
                 "s": int(c["section"]),
-                "code": c["expenditure_code"],
+                "code": code,
                 "first": first,
                 "last": last,
                 "miss": miss,
-                "text": c["text"],
-                "path": paths[last].get(code, []),
+                "text": c["label_fa"],
+                "path": paths.get((last, code), []),
                 # the printed page in each year the chain is asked, in year order
-                "pg": [pages[y].get(code) for y in asked],
+                "pg": [pages.get((y, code)) for y in asked],
                 # and its box on that page, for the highlight
-                "bx": [boxes[y].get(code) for y in asked],
+                "bx": [boxes.get((y, code)) for y in asked],
                 "gp": gp,
             }
         )
@@ -166,7 +137,12 @@ def collect(
             "verified": r["verified"],
             "note": r["note"],
         }
-        for r in _read(items / "changes.csv")
+        for r in _read(results / "changes.csv")
+    ]
+    # the final group changes, as [from index, to index, type, year, items]
+    group_changes = [
+        [index[r["from_group"]], index[r["to_group"]], r["type"], int(r["year"]), int(r["items"] or 0)]
+        for r in _read(results / "group_changes.csv")
     ]
     corrections = [
         {k: r[k] for k in ("year", "action", "expenditure_code", "description", "value", "reason")}
@@ -179,8 +155,8 @@ def collect(
         "sectionYears": {k: _runs(v) for k, v in sorted(section_years.items()) if len(set(v.values())) > 1},
         "groups": group_list,
         "groupChanges": group_changes,
-        # the id of each group (G-, code and first year, as in output/4_groups/), for links to its page
-        "groupIds": group_ids,
+        # the id of each group (G-, code and first year, as in output/5_results/), for links to its page
+        "groupIds": [r["group_id"] for r in group_rows],
         "chains": chains,
         "changes": changes,
         "corrections": corrections,

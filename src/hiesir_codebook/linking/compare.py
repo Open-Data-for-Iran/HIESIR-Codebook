@@ -32,11 +32,12 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from .. import csv_io
+from .. import SUPPORTED_YEARS, csv_io
 from ..utils import loose_key, words
 
-# questionnaires with COICOP-based codes
-YEARS = list(range(1383, 1404))
+# questionnaires with COICOP-based codes: the years in the codebook, under the
+# name the matching stages use
+YEARS = SUPPORTED_YEARS
 MAX_GAP = 2  # how many questionnaires a series may skip
 
 #: provider qualifier at the end of a description

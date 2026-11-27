@@ -3,12 +3,13 @@
 They are added to the site at build time instead of being copied into docs/,
 so git holds one copy and the site always shows what output/ holds:
 
-    explorer.collect() over output/          -> explorer/data.json
+    explorer.collect() over output/5_results -> explorer/data.json
     web/explorer/src/ (bundled)              -> assets/explorer/explorer.js
     web/explorer/styles/ (bundled)           -> assets/explorer/explorer.css
     output/2_corrected/*.csv                 -> 2_corrected/*.csv
     output/3_items/*.csv                     -> 3_items/*.csv
     output/4_groups/*.csv                    -> 4_groups/*.csv
+    output/5_results/*.csv                   -> 5_results/*.csv
     output/2_corrected/ (hiesir_codebook.excel) -> excel/questionnaire_<year>.xlsx
     the questionnaire PDFs                   -> pdf/questionnaire_<year>[_<area>].pdf
 
@@ -82,12 +83,7 @@ def _pdf_dir() -> Path | None:
 def on_files(files: Files, config) -> Files:
     # added in every language build; mkdocs-static-i18n writes them once, at the
     # site root, and points the translated pages there
-    cwd = os.getcwd()
-    os.chdir(ROOT)  # explorer.collect() reads output/ and curated/ relative to the repository
-    try:
-        collected = explorer.collect()
-    finally:
-        os.chdir(cwd)
+    collected = explorer.collect(OUTPUT / "5_results", ROOT / "curated" / "2_corrected" / "corrections.csv")
     _heat.clear()
     _heat.update(year_changes(collected))
     data = explorer.to_json(collected)

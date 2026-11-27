@@ -1,18 +1,20 @@
 """The ``hiesir-codebook`` command: every stage of the build, and the data it needs.
 
 Each command is the ``main`` of its module, loaded only when it runs, so
-``hiesir-codebook --help`` stays quick and a command imports only what it uses.
+``hiesir-codebook --help`` stays quick and a command imports only what it uses
+(the PDF libraries load with the extraction alone).
 Their options come from the function's signature and its docstring.
 """
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 from cyclopts import App, Group, Parameter
 
-from . import DATA_DIR, EXTRACTED, SUPPORTED_YEARS
+from . import CURATED, DATA_DIR, EXTRACTED, OUTPUT, SUPPORTED_YEARS
 
 
 def _default(value: object) -> str | None:
@@ -104,11 +106,29 @@ for i, (name, path, group, short) in enumerate(LAZY, start=1):
     app.command(f"hiesir_codebook.{path}", name=name, group=group, help=short, sort_key=i)
 
 
+def repository(start: Path) -> Path | None:
+    """The checkout ``start`` is in: the nearest folder, from it upwards, that
+    holds curated/ and output/; None outside one."""
+    for folder in (start, *start.parents):
+        if (folder / CURATED).is_dir() and (folder / OUTPUT).is_dir():
+            return folder
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
-    """Run the command line; returns the exit code of the command."""
+    """Run the command line; returns the exit code of the command.
+
+    data/, curated/ and output/ are read from the repository: started in a
+    folder under it, the command moves to its root first (and says so), so a
+    path given as an option is relative to the root too."""
     # the reports name Persian words: a Windows console's code page cannot show them
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
+    here = Path.cwd()
+    root = repository(here)
+    if root is not None and root != here:
+        print(f"in {root.as_posix()}: paths are relative to the repository", file=sys.stderr)
+        os.chdir(root)
     result = app(argv, result_action="return_int_as_exit_code_else_zero")
     return result if isinstance(result, int) else 0

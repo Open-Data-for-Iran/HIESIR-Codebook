@@ -20,6 +20,7 @@ What a new year may need changed lives here, not in ``parse.py``:
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from ..utils import parse_years
@@ -103,3 +104,9 @@ QUIRKS = {
         _years("1386-1403"),
     ),
 }
+
+
+def header_level(code: str, old_scheme: bool) -> int:
+    """The level of a group header from its (first) code; see parse._assign_levels."""
+    n = len(re.sub(r"\D", "", code.split(",")[0]))
+    return n if old_scheme or (n <= 3 and code.startswith("3")) else n - 1

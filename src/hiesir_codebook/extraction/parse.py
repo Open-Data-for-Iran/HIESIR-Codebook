@@ -7,7 +7,15 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..utils import OPT_SPACE, collapse_whitespace, has_letters, has_persian
-from .layout import CELL_LABELS, DISTANCES, LAST_OLD_SCHEME_YEAR, QUIRKS, Distances, distances
+from .layout import (
+    CELL_LABELS,
+    DISTANCES,
+    LAST_OLD_SCHEME_YEAR,
+    QUIRKS,
+    Distances,
+    distances,
+    header_level,
+)
 from .pdf_text import (
     Line,
     Note,
@@ -521,9 +529,3 @@ def _assign_levels(rows: list[Row], old_scheme: bool) -> None:
             r.level = 5
         elif r.kind == "header":
             r.level = header_level(r.code, old_scheme)
-
-
-def header_level(code: str, old_scheme: bool) -> int:
-    """The level of a group header from its (first) code; see _assign_levels."""
-    n = len(re.sub(r"\D", "", code.split(",")[0]))
-    return n if old_scheme or (n <= 3 and code.startswith("3")) else n - 1

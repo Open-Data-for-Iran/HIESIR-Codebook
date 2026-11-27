@@ -148,8 +148,7 @@ def test_hreflang_links_are_dropped():
 
 def test_explorer_knows_the_printed_page():
     data = explorer.collect(
-        corrected=ROOT / "output" / "2_corrected",
-        items=ROOT / "output" / "3_items",
+        results=ROOT / "output" / "5_results",
         source=ROOT / "curated" / "2_corrected" / "corrections.csv",
     )
     for c in data["chains"]:
