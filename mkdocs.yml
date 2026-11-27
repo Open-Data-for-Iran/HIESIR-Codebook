@@ -34,6 +34,10 @@ plugins:
           name: فارسی
           build: true
           site_name: راهنمای کدهای هزینه و درآمد خانوار
+          copyright: >-
+            <a href="https://github.com/Open-Data-for-Iran">Open Data for Iran</a> ·
+            کد با <a href="https://github.com/Open-Data-for-Iran/HIESIR-Codebook/blob/main/LICENSE">پروانهٔ MIT</a> ·
+            ساخته‌شده با <a href="https://squidfunk.github.io/mkdocs-material/">Material for MkDocs</a>
           site_description: اقلام هزینه‌ای پرسشنامه‌های طرح هزینه و درآمد خانوار ۱۳۸۳ تا ۱۴۰۳، اصلاح‌شده و پیوندخورده در طول سال‌ها
           nav_translations:
             Home: خانه
@@ -50,13 +54,13 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: blue grey
-      accent: blue
+      primary: custom
+      accent: custom
       toggle: { icon: material/weather-night, name: Dark mode }
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: blue grey
-      accent: blue
+      primary: custom
+      accent: custom
       toggle: { icon: material/weather-sunny, name: Light mode }
   features:
     - navigation.tabs
@@ -67,8 +71,21 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
-  icon:
-    logo: material/table-search
+    - content.action.edit
+  # the mark and the colours (custom: docs/assets/extra.css) are the site's own
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+
+copyright: >-
+  <a href="https://github.com/Open-Data-for-Iran">Open Data for Iran</a> ·
+  code under the <a href="https://github.com/Open-Data-for-Iran/HIESIR-Codebook/blob/main/LICENSE">MIT licence</a> ·
+  built with <a href="https://squidfunk.github.io/mkdocs-material/">Material for MkDocs</a>
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Open-Data-for-Iran/HIESIR-Codebook
 
 extra_css:
   - assets/extra.css

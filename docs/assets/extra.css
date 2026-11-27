@@ -51,6 +51,40 @@ body {
   --md-code-font-family: "Vazirmatn FA text", var(--md-code-font, _), SFMono-Regular, Consolas, Menlo, monospace;
 }
 
+/* The site's colours (mkdocs.yml: primary and accent "custom"): a deep teal
+   for the header and the links, a brighter turquoise for the accent. The
+   heatmap, the diagrams and the explorer take theirs from these. */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #0e5a63;
+  --md-primary-fg-color--light: #3d848c;
+  --md-primary-fg-color--dark: #0a444b;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: #ffffffb3;
+}
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: #00838f;
+  --md-accent-fg-color--transparent: #00838f1a;
+  --md-accent-bg-color: #fff;
+  --md-accent-bg-color--light: #ffffffb3;
+}
+/* on the dark scheme the links and the accent are lighter, the header darker */
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: #0b4a52;
+  --md-typeset-a-color: #62c6d0;
+}
+[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+  --md-accent-fg-color: #8adfe7;
+  --md-accent-fg-color--transparent: #8adfe71a;
+}
+
+/* Every section is one page, reached from the tabs, so on a wide screen the
+   navigation column would hold the page's own name and nothing else: it is
+   left out there, and the tables get its width. Narrower screens keep it as
+   the drawer behind the menu button. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary { display: none; }
+}
+
 /* headings: a clear step from the body text instead of the theme's light weight */
 .md-typeset h1,
 .md-typeset h2 {
@@ -74,6 +108,11 @@ body {
 
 .md-typeset table:not([class]) {
   font-size: .78rem;
+}
+/* a file or column name in a table's first column stays in one piece
+   (2_corrected/questionnaire_<year>.csv); a cell with several breaks between them */
+.md-typeset table:not([class]) td:first-child code {
+  white-space: nowrap;
 }
 /* a table written with an empty header (| | |, a list of name and value)
    shows no blank header row */

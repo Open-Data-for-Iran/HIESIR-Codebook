@@ -1,0 +1,12 @@
+<!-- the site's mark: a corner of the home page's heatmap (sections by years), in white for the header -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff">
+  <rect x="2" y="2" width="5.6" height="5.6" rx="1.2" opacity=".45"/>
+  <rect x="9.2" y="2" width="5.6" height="5.6" rx="1.2"/>
+  <rect x="16.4" y="2" width="5.6" height="5.6" rx="1.2" opacity=".3"/>
+  <rect x="2" y="9.2" width="5.6" height="5.6" rx="1.2" opacity=".7"/>
+  <rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.2" opacity=".3"/>
+  <rect x="16.4" y="9.2" width="5.6" height="5.6" rx="1.2" opacity=".45"/>
+  <rect x="2" y="16.4" width="5.6" height="5.6" rx="1.2" opacity=".3"/>
+  <rect x="9.2" y="16.4" width="5.6" height="5.6" rx="1.2" opacity=".7"/>
+  <rect x="16.4" y="16.4" width="5.6" height="5.6" rx="1.2"/>
+</svg>
