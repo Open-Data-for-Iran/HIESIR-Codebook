@@ -5,27 +5,21 @@ work: `extraction/` (PDFs to `output/1_extracted/`), `correction/` (to
 `output/2_corrected/`) and `linking/` (chains, changes, series and groups
 across years, to `output/3_items/` and `output/4_groups/`).
 
-- `pdf_text.py` rebuilds right-to-left text from glyph positions. Glyphs without
-  a Unicode mapping (1382) are decoded through their glyph names. A gap wider than
-  0.15 of the font size is a space. A ZWNJ is recovered where a joining letter is
-  drawn in its final or isolated form and touches the next letter (`چراغ‌خوراک‌پزی`);
-  fonts that map each letter form to its own code map the isolated form to the
-  plain letter, so there a plain letter counts as isolated.
-- `glyph_db.py` repairs fonts whose ToUnicode map is wrong (1395, 1396, 1399,
-  1402: بخش extracts as لاوش). Each glyph's outline is hashed and looked up in
-  `src/hiesir_codebook/extraction/data/glyph_db.json` (tracked), which is built from the clean PDFs. A font is treated as
-  broken when its ToUnicode map disagrees with the database: clean PDFs agree
-  100%, broken fonts disagree on 0.8% or more. A text span names its font
-  without the subset prefix, and a page often embeds two subsets under one
-  name (a few digits, and the letters); the span's font is the one that has
-  outlines for its glyphs. The database keeps each glyph's
-  form as the clean PDFs' shaped fonts map it (ﻬ medial, ﻪ final, ه isolated), so
-  the ZWNJ recovery works in the repaired years too (میوه‌گیری). To rebuild the database:
-  `uv run hiesir-codebook glyph-db`. The extraction
-  stops with an error when the database is missing, or knows under 50% of a
-  PDF's glyph outlines (0.94–1.0 in 1383–1403, 0.82 in 1382): then the hashes no
-  longer match, for example after a fontTools change, and broken fonts would go
-  unnoticed. A unit test pins the hash of a known outline for the same reason.
+- `dabir_text.py` reads the PDFs with [Dabir](https://github.com/Open-Data-for-Iran/Dabir)
+  (since 2026-11-29). Dabir identifies each embedded font by its glyph shapes and takes every
+  character from a reference copy of the font, so the broken ToUnicode maps of 1395–1402 need no
+  repair here; it finds spaces and ZWNJs from the gaps between glyphs and splits a line at the
+  table's drawn column borders. This module writes the text in this project's conventions:
+  Dabir's characters, right to left as drawn, go through `normalize_visual`, so codes and Latin
+  letters come out as before (`03123 M`). It keeps two spacing rules (digits of one number may be
+  kerned apart; a space needs a gap on the page), flips positions to measure from the top of the
+  page, and counts the glyphs Dabir could not verify into the report. `lines.py` holds what it
+  gives `parse.py`: lines with their segments, table rules, and the report's notes.
+- The PyMuPDF reader used before, with its glyph database for the broken fonts
+  (`pdf_text.py`, `glyph_db.py`, `uv run hiesir-codebook glyph-db`), is kept on the branch
+  `pymupdf-extraction`. Against it, Dabir keeps every row of every year; the descriptions differ
+  in the ellipses (three dots are drawn, the old reader dropped one) and in one bracket in 1384
+  that Dabir's PDF parser cannot read (fixed in `curated/2_corrected/labels.csv`).
 - `parse.py` finds code lines and attaches wrapped description lines to them,
   using the table rules and column borders.
 - `layout.py` holds what a new year may need changed: the distances within a
@@ -40,16 +34,15 @@ across years, to `output/3_items/` and `output/4_groups/`).
 - Each extraction also writes `output/1_extracted/reports/report_<year>.csv` (tracked, so a change shows in the diff): the text it left
   out (not aligned to its column border, no code line near it, a code
   continuation with no header, a page number, a stray two-digit header, text
-  before the first section, a page whose text is turned sideways), the glyphs it could not read (a broken font's
-  glyph missing from the database, an unmapped glyph without a usable name)
+  before the first section, a page whose text is turned sideways), the glyphs it could not read (a glyph no font
+  could verify, kept as the PDF maps it)
   and every quirk repair it made (`repaired: ...`, `left out: ...`),
   one row per reason and text with its count and pages. A test fails when a
   repair turns up in a year `layout.QUIRKS` does not list for it: look at the
   PDF, then add the year there. Most rows are table
   headings repeated on every page; the rest is what to look at in a new year.
   Pages turned sideways (a /Rotate, or text drawn vertically on an upright
-  page) are not read: glyph boxes are read unrotated, so their text would fall
-  apart into letters. In every year they are the landscape income tables after
+  page) are not read. In every year they are the landscape income tables after
   the expenditure part.
 - `correct.py` reads every questionnaire of `output/1_extracted/` into one
   polars table and, with `--check`, tests the result against the code

@@ -100,7 +100,6 @@ LAZY = [
     ("bundle", "bundle:main", RELEASE, "output/5_results/ as a data package, without BOM -> dist/bundle/."),
     ("pdfs", "extraction.pdfs:cli", DATA, "Download, verify or list the questionnaire PDFs."),
     ("hazm", "hazm_data:cli", DATA, "Download, verify or list hazm's word list and data."),
-    ("glyph-db", "extraction.build_glyph_db:main", DATA, "Rebuild the glyph database from good PDFs."),
 ]
 for i, (name, path, group, short) in enumerate(LAZY, start=1):
     app.command(f"hiesir_codebook.{path}", name=name, group=group, help=short, sort_key=i)

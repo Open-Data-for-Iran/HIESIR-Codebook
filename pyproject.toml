@@ -11,9 +11,8 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = [
     "cyclopts>=5.5.2",
-    "fonttools>=4.68.0",
+    "dabir",
     "polars>=2.1.0",
-    "pymupdf>=2.1",
     "xlsxwriter>=3.3.4",
 ]
 
@@ -52,3 +51,6 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["slow: re-extracts every PDF (needs data/); skip with -m 'not slow'"]
+
+[tool.uv.sources]
+dabir = { path = "../OD4IR/Dabir", editable = true }

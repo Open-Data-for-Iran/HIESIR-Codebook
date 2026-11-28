@@ -1,9 +1,10 @@
 """Extraction: the questionnaire PDFs -> ``output/1_extracted/`` (as printed).
 
-``pdfs`` lists, checks and downloads the PDFs, ``pdf_text`` reads their text
-layer (``glyph_db`` repairs broken fonts, rebuilt by ``build_glyph_db``),
-``parse`` turns the lines into rows, with the layout and the print quirks of
-particular years in ``layout``.
+``pdfs`` lists, checks and downloads the PDFs, ``dabir_text`` reads their text
+with Dabir (glyphs read by their shapes) into the lines of ``lines``, ``parse``
+turns the lines into rows, with the layout and the print quirks of particular
+years in ``layout``. The PyMuPDF reader used before (with its glyph database)
+is kept on the branch ``pymupdf-extraction``.
 
 For each ``questionnaire_<year>.csv``, ``reports/report_<year>.csv`` lists what
 the extraction left out, the glyphs it could not read and the print quirks it
@@ -18,13 +19,13 @@ from typing import TYPE_CHECKING
 from .. import DATA_DIR, EXTRACTED, csv_io
 
 if TYPE_CHECKING:
+    from .lines import Note
     from .parse import Row
-    from .pdf_text import Note
 
-# the names of parse and pdf_text, loaded when first asked for: they import
+# the names of parse and lines, loaded when first asked for: parse imports
 # the PDF libraries, which pdfs (the list of PDFs, for results and the site)
 # and the writers here do not need
-_LAZY = {"Row": "parse", "extract": "parse", "extract_year": "parse", "Note": "pdf_text", "Notes": "pdf_text"}
+_LAZY = {"Row": "parse", "extract": "parse", "extract_year": "parse", "Note": "lines", "Notes": "lines"}
 
 
 def __getattr__(name: str):
@@ -130,8 +131,8 @@ def write_report(notes: list[Note], path: Path) -> None:
 def build(year: int, data: Path = DATA_DIR, csv_dir: Path = EXTRACTED) -> Path:
     """Extract one year's questionnaire to ``<csv_dir>/questionnaire_<year>.csv``
     and its report to ``<csv_dir>/reports/report_<year>.csv``."""
+    from .lines import Notes
     from .parse import extract_year
-    from .pdf_text import Notes
 
     notes = Notes()
     rows = extract_year(year, data, notes)

@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..utils import OPT_SPACE, collapse_whitespace, has_letters, has_persian
+from .dabir_text import page_count, page_lines, page_rules, page_turned, page_vrules
 from .layout import (
     CELL_LABELS,
     DISTANCES,
@@ -16,19 +17,7 @@ from .layout import (
     distances,
     header_level,
 )
-from .pdf_text import (
-    Line,
-    Note,
-    Notes,
-    Rule,
-    Segment,
-    VRule,
-    page_count,
-    page_lines,
-    page_rules,
-    page_turned,
-    page_vrules,
-)
+from .lines import Line, Note, Notes, Rule, Segment, VRule
 from .pdfs import published_name
 
 _CODE = r"(?:[AM] ?)?\d{2,5}(?: ?[AM])?"
@@ -180,7 +169,9 @@ def _main_segment(ln: Line) -> Segment:
     segs = ln.segments
     text, x0, x1 = segs[0].text, segs[0].x0, segs[0].x1
     for nxt in segs[1:]:
-        if not _CODE_ONLY.match(text):
+        # a code with a stray comma ("69 312,0") is code-only too: it can be a segment of its own
+        # when the code's column border splits it from the description
+        if not (_CODE_ONLY.match(text) or STRAY_COMMA_RE.fullmatch(text)):
             break
         text, x0 = f"{text} {nxt.text}", nxt.x0
     return Segment(text, x0, x1)

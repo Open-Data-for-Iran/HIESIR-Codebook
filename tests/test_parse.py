@@ -1,5 +1,6 @@
 import pytest
 
+from hiesir_codebook.extraction.lines import Line, Notes, Rule, Segment, VRule
 from hiesir_codebook.extraction.parse import (
     DROP_NO_CODE,
     DROP_PAGE_NUMBER,
@@ -12,7 +13,6 @@ from hiesir_codebook.extraction.parse import (
     _page_entries,
     normalize_code,
 )
-from hiesir_codebook.extraction.pdf_text import Line, Notes, Rule, Segment, VRule, glyph_name_to_text
 
 
 @pytest.mark.parametrize(
@@ -112,22 +112,6 @@ def test_cell_labels_are_not_descriptions():
     assert not NOT_DESC_RE.match("خاک قند)")
 
 
-@pytest.mark.parametrize(
-    ("name", "text"),
-    [
-        ("pehisolated", "پ"),
-        ("gafinitial", "گ"),
-        ("lamwithalefisolated", "لا"),
-        ("arabicindicdigitseven", "7"),
-        ("uni0628", "ب"),
-        ("parenleft", "("),
-        ("glyph00042", None),
-    ],
-)
-def test_glyph_name_to_text(name, text):
-    assert glyph_name_to_text(name) == text
-
-
 def test_stray_comma_in_code():
     # 1384/1385 print "0312" as "312,0" (read right-to-left)
     assert _classify("69 312,0 سایر انواع پوشاک بچگانه") == ("item", "0312", "69", "سایر انواع پوشاک بچگانه")
@@ -193,8 +177,8 @@ def test_quirks_are_reported():
 
 
 def test_row_box_snaps_to_the_table_row():
+    from hiesir_codebook.extraction.lines import Glyph, Rule
     from hiesir_codebook.extraction.parse import _Entry, _row_box
-    from hiesir_codebook.extraction.pdf_text import Glyph, Rule
 
     ln = Line(
         "11 0111 برنج",

@@ -55,7 +55,7 @@ def test_only_the_extraction_loads_the_pdf_libraries(module):
     """--help stays quick, and a stage that reads no PDF needs no PDF library."""
     code = (
         f"import sys, hiesir_codebook.{module}; "
-        "print([m for m in ('pymupdf', 'fontTools') if m in sys.modules])"
+        "print([m for m in ('dabir', 'playa', 'fontTools') if m in sys.modules])"
     )
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=ROOT)
     assert (r.returncode, r.stdout.strip()) == (0, "[]"), r.stderr

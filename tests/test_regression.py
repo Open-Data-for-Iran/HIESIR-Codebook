@@ -58,8 +58,8 @@ def test_extract_matches_tracked_csv(year, tmp_path):
 
 @pytest.mark.parametrize("year", REPAIRED_FONT_YEARS)
 def test_repaired_fonts_keep_zwnj(year):
-    """In the years whose fonts are repaired through glyph_db, a plain letter
-    from the database is an isolated glyph, so its ZWNJ is recovered."""
+    """In the years whose ToUnicode maps are broken, the glyphs are read by their shapes, and the
+    ZWNJ after a final ه is still recovered."""
     text = (EXTRACTED / f"questionnaire_{year}.csv").read_text(encoding="utf-8-sig")
     assert "میوه‌گیری" in text  # 053214, printed with a final ه
     assert "میوهگیری" not in text

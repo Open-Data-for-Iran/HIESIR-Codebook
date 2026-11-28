@@ -37,31 +37,31 @@
   },
   "labels": {
     "total": 28261,
-    "canonical": 3213,
-    "punctuation": 2994,
-    "spelling": 265,
-    "autocorrect": 4144,
-    "decisions": 92
+    "canonical": 2730,
+    "punctuation": 2748,
+    "spelling": 306,
+    "autocorrect": 4125,
+    "decisions": 93
   },
   "label_decisions": {
-    "total": 35
+    "total": 36
   },
   "spelling": {
-    "total": 53
+    "total": 57
   },
   "canonical": {
-    "total": 1246
+    "total": 1045
   },
   "autocorrect": {
-    "total": 448,
-    "compound": 58,
+    "total": 447,
+    "compound": 62,
     "folded": 5,
     "glued_vav": 69,
-    "glued_words": 38,
+    "glued_words": 42,
     "joined_plural": 7,
-    "learned": 197,
+    "learned": 182,
     "spaced_suffix": 18,
-    "variant": 56
+    "variant": 62
   },
   "chains": {
     "total": 1798,
