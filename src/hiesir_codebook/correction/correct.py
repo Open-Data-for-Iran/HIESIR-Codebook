@@ -18,8 +18,16 @@ column          what the step does                                       per yea
                 the groups, folded letter forms, variants, hazm's
                 rules; applied until the label stops changing
 ``spelling``    the ``word`` rows of ``spelling.csv``: the hand          yes
-                decisions, the corrected description
+                decisions on words
 =============== ======================================================== ==========
+
+and the ``label`` column last (:mod:`.labels`: ``labels.csv``, the hand
+decisions on single rows), the corrected description.  A corrected
+questionnaire has the columns of the extracted one and ``printed``, the
+description as the PDF prints it, next to ``description``, the normalized one:
+no two descriptions differ only in how they are written
+(:func:`.labels.unsettled`), so the stages after this one compare them as
+they are.
 
 (the files are described in :mod:`.fixes`).  A step runs once per distinct
 text (and year, for a step whose rows may be bound to some years): 27,000
@@ -48,7 +56,11 @@ from .. import CORRECTED, CSV_COLUMNS, EXTRACTED, SUPPORTED_YEARS, csv_io
 from ..usage import CODE_USAGE
 from .corrections import CORRECTIONS, check_occurrence, corrected_questionnaires, load_corrections, verify
 from .fixes import CANONICAL, SPELLING, WORDS, Fix, Fixes, read_spelling
+from .labels import LABELS, LabelFix, apply_labels, read_labels, unsettled
 from .rules import house_style
+
+# the columns of a corrected questionnaire: the label as printed next to the normalized one
+COLUMNS = [x for c in CSV_COLUMNS for x in ((c, "printed") if c == "description" else (c,))]
 
 
 class Step(NamedTuple):
@@ -102,12 +114,19 @@ def corrected(
     corrections: Path = CORRECTIONS,
     fixes: Fixes | None = None,
     upto: str = STEPS[-1],
+    labels: list[LabelFix] | None = None,
+    label_hits: list[int] | None = None,
 ) -> pl.DataFrame:
     """Every row of every year after step 1, traced through the label steps
-    up to ``upto`` (see :func:`trace`)."""
+    up to ``upto`` (see :func:`trace`); traced to the end, also ``label``:
+    the last step with the row decisions ``labels`` (``labels.csv`` when not
+    given) applied, see :func:`.labels.apply_labels`."""
     rows = corrected_questionnaires(years, extracted, load_corrections(corrections))
     traced = trace(rows.select("year", "description"), fixes or Fixes.load(), upto)
-    return pl.concat([rows.drop("description"), traced.drop("year")], how="horizontal")
+    df = pl.concat([rows.drop("description"), traced.drop("year")], how="horizontal")
+    if upto != STEPS[-1]:
+        return df
+    return apply_labels(df, read_labels() if labels is None else labels, STEPS[-1], label_hits)
 
 
 def labels(
@@ -133,6 +152,8 @@ def correct(
     spelling: Path = SPELLING,
     words: Path = WORDS,
     canonical: Path = CANONICAL,
+    labels: Path = LABELS,
+    label_hits: list[int] | None = None,
 ) -> pl.DataFrame:
     """Write ``out/questionnaire_<year>.csv`` for every year; return the traced
     table (see :func:`corrected`)."""
@@ -141,11 +162,11 @@ def correct(
     if unknown:
         raise ValueError(f"corrections for years not processed: {sorted(unknown)}")
     fixes = Fixes.load(spelling, words, canonical)
-    df = corrected(years, extracted, corrections, fixes)
+    df = corrected(years, extracted, corrections, fixes, labels=read_labels(labels), label_hits=label_hits)
     for (year,), rows in df.group_by("year", maintain_order=True):
-        columns = [c for c in CSV_COLUMNS if c in rows.columns]
+        columns = [c for c in COLUMNS if c in rows.columns]
         csv_io.write_frame(
-            rows.with_columns(pl.col("spelling").alias("description")).select(columns),
+            rows.with_columns(pl.col("label").alias("description")).select(columns),
             out / f"questionnaire_{year}.csv",
         )
     return df
@@ -164,6 +185,7 @@ def main(
     out: Path = CORRECTED,
     corrections: Path = CORRECTIONS,
     spelling: Path = SPELLING,
+    labels: Path = LABELS,
     check: bool = False,
     usage: Path = CODE_USAGE,
 ) -> int:
@@ -179,13 +201,16 @@ def main(
         The row corrections.
     spelling
         The spelling fixes.
+    labels
+        The row decisions on labels.
     check
         Also compare with the code usage table; fails when the raw data
         contradicts a correction or a corrected questionnaire.
     usage
         The code usage table.
     """
-    df = correct(SUPPORTED_YEARS, extracted, out, corrections, spelling)
+    label_hits: list[int] = []
+    df = correct(SUPPORTED_YEARS, extracted, out, corrections, spelling, labels=labels, label_hits=label_hits)
     fixes = load_corrections(corrections)
     by_year = {y: sum(c.year == y for c in fixes) for y in SUPPORTED_YEARS}
     print(
@@ -203,6 +228,16 @@ def main(
         # such a row may still work through the automatic fixes: it decides the
         # wording of a canonical group, or teaches a learned word fix
         print("label fixes that change no description themselves: " + ", ".join(unused))
+    decisions = read_labels(labels)
+    print(f"{len(decisions)} row decisions on labels changed {sum(label_hits)} descriptions")
+    idle = [f"{fx.code} {fx.find}".strip() for fx, n in zip(decisions, label_hits, strict=True) if not n]
+    if idle:
+        print("row decisions that match no row:\n    " + "\n    ".join(idle))
+    left = unsettled(df["label"])
+    if left:
+        print(f"{len(left)} groups of descriptions differ only in how they are written ({labels} decides):")
+        for group in left:
+            print("    " + " | ".join(group))
     if not check:
         return 0
     print("\nEvidence for each correction (households reporting the code):")

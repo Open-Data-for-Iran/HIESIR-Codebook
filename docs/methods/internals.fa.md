@@ -58,7 +58,9 @@
   ستونی به جدول می‌افزاید (هر عبارت متمایز یک بار): `canonical`
   (`canonical.csv`)، `house_style` (`rules.py`: فاصله‌گذاری نشانه‌ها، قواعد
   املایی فرهنگستان)، `letters` (سطرهای `text` فایل `spelling.csv`)، `words`
-  (`words.csv`) و `spelling` (سطرهای `word` فایل `spelling.csv`). `fixes.py` همه
+  (`words.csv`) و `spelling` (سطرهای `word` فایل `spelling.csv`)؛ سپس `labels.py`
+  تصمیم‌های سطری `labels.csv` را اعمال می‌کند (ستون `label`، شرح اصلاح‌شده) و
+  عبارت‌هایی را که هنوز دو جور نوشته شده‌اند می‌یابد. `fixes.py` همه
   فایل‌های اصلاح را می‌خواند؛ `metrics.py` می‌شمارد هر ستون چه چیزی را تغییر می‌دهد.
 - `words.py` (`hiesir-codebook autocorrect`) دو فایل اصلاحی را که ساخت اعمال می‌کند
   (`output/2_corrected/autocorrect/`) می‌نویسد: `canonical.csv` (`canonical.py`) و

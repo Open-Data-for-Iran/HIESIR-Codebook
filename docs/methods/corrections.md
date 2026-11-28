@@ -200,6 +200,33 @@ the first did, and a test checks both are up to date where the data is there:
 uv run hiesir-codebook autocorrect
 ```
 
+## Row decisions on labels
+
+The steps above settle a word wherever it stands. What they leave is the odd
+row: a label one year prints without a comma or a bracket that every other
+year has. No rule can settle these, since only the meaning says which side is
+right: `طالبی گرمک` is two fruits and needs its comma, `سیب‌زمینی ترشی` is one
+vegetable and must not get one. `curated/2_corrected/labels.csv` decides them,
+one row each, applied last ({{ label_decisions.total }} rows change
+{{ labels.decisions }} descriptions):
+
+| Column | Meaning |
+|---|---|
+| `years` | empty for all years, else years and ranges: `1386`, `1383-1385`, `1383-1385 1390` |
+| `code` | the item's expenditure code, or the header's code as in the CSV (`095 A`); empty: every row of those years with the label |
+| `find` | the whole label, as the steps before leave it |
+| `replace` | the label it should be |
+| `reason` | why |
+
+After this step no two descriptions differ only in how they are written
+(spacing, ZWNJs, punctuation, hamza and digits aside), so the matching stages
+meet one wording for one text. `hiesir-codebook correct` lists the groups
+still unsettled and the rows that match nothing, and a test fails on either.
+
+Nothing is lost by it: each corrected questionnaire keeps the label as the PDF
+prints it in `printed`, next to the normalized `description` (empty in a
+section copied from another year).
+
 ## Checks
 
 `hiesir-codebook correct --check` tests the corrections and the corrected

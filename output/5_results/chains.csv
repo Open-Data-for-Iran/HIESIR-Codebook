@@ -1134,7 +1134,7 @@ C-124116-1383,I-124116-1383,12,124116,1383,1403,,خدمات مراکز توان�
 C-125111-1383,I-125111-1383,12,125111,1383,1403,,حق بیمه عمر,Life insurance premiums
 C-125112-1383,I-125112-1383,12,125112,1383,1403,,حق بیمه حوادث (تحصیلی و ...),"Accident insurance premiums (student, etc.)"
 C-125311-1383,I-125311-1383,12,125311,1383,1385,,حق بیمه استعلاجی و بهداشتی مربوط به خدمات درمانی که بوسیله خانوار مستقیماً پرداخت شده و یا از حقوق اعضای خانوار کسر شده باشد,Sickness and health insurance premiums for medical services paid directly by the household or deducted from members' wages
-C-125312-1383,I-125312-1383,12,125312,1383,1403,,حق بیمه استعلاجی و بهداشتی مربوط به خدمات درمانی که بوسیله دولت پرداخت شده‌باشد,Sickness and health insurance premiums for medical services paid by the government
+C-125312-1383,I-125312-1383,12,125312,1383,1403,,حق بیمه استعلاجی و بهداشتی مربوط به خدمات درمانی که بوسیله دولت پرداخت شده باشد,Sickness and health insurance premiums for medical services paid by the government
 C-125313-1383,I-125313-1383,12,125313,1383,1403,,حق بیمه‌های اجتماعی مربوط به درمان (سهم مستخدم),Social insurance contributions for medical care (employee share)
 C-125314-1383,I-125314-1383,12,125314,1383,1403,,حق بیمه‌های اجتماعی مربوط به درمان (سهم کارفرما),Social insurance contributions for medical care (employer share)
 C-125315-1383,I-125315-1383,12,125315,1383,1403,,حق بیمه برای سایر انواع بیمه درمانی (البرز، دانا، آسیا و ...),"Premiums for other health insurance (Alborz, Dana, Asia, etc.)"
@@ -1194,17 +1194,17 @@ C-044412-1383,I-044412-1383,13,044412,1383,1403,,هزینه عمومی روشن�
 C-044413-1383,I-044413-1383,13,044413,1383,1403,,سایر هزینه‌های عمومی نگهداری آپارتمان,Other shared apartment maintenance charges
 C-051111-1383,I-051111-1383,13,051111,1383,1385,,تختخواب و میزتوالت,Beds and dressing tables
 C-051112-1383,I-051112-1383,13,051112,1383,1383,,کمد و درآور، بوفه و قفسه کتاب و لباس,"Wardrobes and chests of drawers, sideboards, bookcases and clothes cabinets"
-C-051112-1384,I-051112-1383,13,051112,1384,1385,,کمد و درآور، بوفه، قفسه کتاب و لباس و ظروف و نظایر آن,"Wardrobes and chests of drawers, sideboards, bookcases, clothes and dish cabinets and the like"
+C-051112-1384,I-051112-1383,13,051112,1384,1385,,کمد و دراور، بوفه، قفسه کتاب و لباس و ظروف و نظایر آن,"Wardrobes and chests of drawers, sideboards, bookcases, clothes and dish cabinets and the like"
 C-051113-1383,I-051113-1383,13,051113,1383,1385,,انواع میز و صندلی و نیمکت,"Tables, chairs and benches"
 C-051114-1383,I-051114-1383,13,051114,1383,1385,,مبل و کاناپه,Sofas and couches
 C-051121-1383,I-051121-1383,13,051121,1383,1385,,تختخواب و میزتوالت,Beds and dressing tables
 C-051122-1383,I-051122-1383,13,051122,1383,1383,,کمد و درآور، بوفه و قفسه کتاب و لباس,"Wardrobes and chests of drawers, sideboards, bookcases and clothes cabinets"
-C-051122-1384,I-051122-1383,13,051122,1384,1385,,کمد و درآور، بوفه، قفسه کتاب و لباس و ظروف و نظایر آن,"Wardrobes and chests of drawers, sideboards, bookcases, clothes and dish cabinets and the like"
+C-051122-1384,I-051122-1383,13,051122,1384,1385,,کمد و دراور، بوفه، قفسه کتاب و لباس و ظروف و نظایر آن,"Wardrobes and chests of drawers, sideboards, bookcases, clothes and dish cabinets and the like"
 C-051123-1383,I-051123-1383,13,051123,1383,1385,,انواع میز و صندلی و نیمکت,"Tables, chairs and benches"
 C-051124-1383,I-051124-1383,13,051124,1383,1385,,مبل و کاناپه,Sofas and couches
 C-051131-1383,I-051131-1383,13,051131,1383,1385,,تختخواب و میزتوالت,Beds and dressing tables
 C-051132-1383,I-051132-1383,13,051132,1383,1383,,کمد و درآور، بوفه و قفسه کتاب و لباس,"Wardrobes and chests of drawers, sideboards, bookcases and clothes cabinets"
-C-051132-1384,I-051132-1383,13,051132,1384,1385,,کمد و درآور، بوفه، قفسه کتاب و لباس و ظروف و نظایر آن,"Wardrobes and chests of drawers, sideboards, bookcases, clothes and dish cabinets and the like"
+C-051132-1384,I-051132-1383,13,051132,1384,1385,,کمد و دراور، بوفه، قفسه کتاب و لباس و ظروف و نظایر آن,"Wardrobes and chests of drawers, sideboards, bookcases, clothes and dish cabinets and the like"
 C-051133-1383,I-051133-1383,13,051133,1383,1385,,انواع میز و صندلی و نیمکت,"Tables, chairs and benches"
 C-051134-1383,I-051134-1383,13,051134,1383,1385,,مبل و کاناپه,Sofas and couches
 C-051135-1383,I-051135-1383,13,051135,1383,1385,,مواد خریداری شده جهت تعمیر موارد بالا توسط خانوار,Materials bought by the household to repair the items above

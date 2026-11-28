@@ -40,7 +40,11 @@
     "canonical": 3213,
     "punctuation": 2994,
     "spelling": 265,
-    "autocorrect": 4144
+    "autocorrect": 4144,
+    "decisions": 92
+  },
+  "label_decisions": {
+    "total": 35
   },
   "spelling": {
     "total": 53

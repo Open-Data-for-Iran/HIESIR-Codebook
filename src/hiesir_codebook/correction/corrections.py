@@ -200,11 +200,16 @@ def corrected_questionnaires(
     years: Iterable[int], extracted: Path, corrections: list[Correction]
 ) -> pl.DataFrame:
     """Every year's questionnaire with its corrections, in one table with a
-    ``year`` column, in year and row order."""
+    ``year`` column, in year and row order.  ``printed`` keeps each
+    description as that year's PDF prints it, whatever a ``retext`` then makes
+    of it (empty in a section copied from another year)."""
     return pl.concat(
-        apply_corrections(y, read_questionnaire(extracted, y), corrections, extracted).with_columns(
-            pl.lit(y).alias("year")
-        )
+        apply_corrections(
+            y,
+            read_questionnaire(extracted, y).with_columns(pl.col("description").alias("printed")),
+            corrections,
+            extracted,
+        ).with_columns(pl.lit(y).alias("year"))
         for y in years
     )
 

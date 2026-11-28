@@ -7,6 +7,7 @@ holds the decisions applied to the `output/` folder of the same name.
 |---|---|---|
 | `2_corrected/corrections.csv` | single items and group headers in a single year: wrong codes, wrong texts, missing sections | `correct` |
 | `2_corrected/spelling.csv` | the errors no rule settles: typos, truncated words, glued words, text the PDF reading mangled | `correct` |
+| `2_corrected/labels.csv` | single rows whose label differs from the other years only in how it is written (a missing comma or bracket), where the meaning decides (`years`, `code`, `find`, `replace`, `reason`) | `correct` |
 | `2_corrected/words.csv` | correct words that hazm's word list lacks (`word`, `reason`), so the automatic fixes leave them alone (`والک`, a plant, is not و + الک) | `autocorrect` |
 | `2_corrected/header_exceptions.csv` | items printed under a header whose code does not cover them, accepted as printed | `check-structure` (a check, it changes nothing) |
 | `3_items/changes.csv` | decisions on changes between chains (`from_chains` → `to_chains`: same, recoded, merged, split, regrouped): add, reject, amend on top, confirm below | `changes` |

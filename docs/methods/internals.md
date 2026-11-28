@@ -61,7 +61,9 @@ across years, to `output/3_items/` and `output/4_groups/`).
   `canonical` (`canonical.csv`), `house_style`
   (`rules.py`: punctuation spacing, the Academy's spelling rules), `letters`
   (the `text` rows of `spelling.csv`), `words` (`words.csv`) and
-  `spelling` (the `word` rows of `spelling.csv`). `fixes.py` reads every file of
+  `spelling` (the `word` rows of `spelling.csv`); `labels.py` then applies the
+  row decisions of `labels.csv` (the `label` column, the corrected description)
+  and finds the labels still written two ways. `fixes.py` reads every file of
   fixes; `metrics.py` counts what each column changes.
 - `words.py` (`hiesir-codebook autocorrect`) writes the two files of fixes
   the build applies (`output/2_corrected/autocorrect/`): `canonical.csv`

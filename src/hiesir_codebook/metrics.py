@@ -22,6 +22,7 @@ import polars as pl
 from . import CORRECTED, CURATED_CORRECTED, EXTRACTED, GROUPS, ITEMS, OUTPUT, SUPPORTED_YEARS, csv_io
 from .correction import corrections as step1
 from .correction.fixes import Fixes, read_spelling
+from .correction.labels import LabelFix, read_labels
 from .linking.chains import read_chains
 from .linking.changes import BREAKING, CONTINUING, code_reuse
 from .linking.compare import YEARS
@@ -72,13 +73,13 @@ def _decisions(
     return out
 
 
-def _labels(extracted: Path, corrections: Path, fixes: Fixes) -> dict[str, int]:
+def _labels(extracted: Path, corrections: Path, fixes: Fixes, rows: list[LabelFix]) -> dict[str, int]:
     """How many descriptions (items, headers and section titles, all years)
     each label step of the correction changes: the columns of the traced table
     compared one with the next."""
     from .correction.correct import corrected
 
-    df = corrected(SUPPORTED_YEARS, extracted, corrections, fixes)
+    df = corrected(SUPPORTED_YEARS, extracted, corrections, fixes, labels=rows)
 
     def changed(*pairs: tuple[str, str]) -> int:
         return df.select(pl.any_horizontal(pl.col(a) != pl.col(b) for a, b in pairs).sum()).item()
@@ -89,6 +90,7 @@ def _labels(extracted: Path, corrections: Path, fixes: Fixes) -> dict[str, int]:
         "punctuation": changed(("canonical", "house_style")),
         "autocorrect": changed(("letters", "words")),
         "spelling": changed(("house_style", "letters"), ("words", "spelling")),
+        "decisions": changed(("spelling", "label")),
     }
 
 
@@ -107,7 +109,8 @@ def compute(
 
     fixes = step1.load_corrections(corrections)
     label_fixes = Fixes.load(labels, auto, canonical)
-    changed = _labels(extracted, corrections, label_fixes)
+    label_rows = read_labels(curated / "labels.csv")
+    changed = _labels(extracted, corrections, label_fixes, label_rows)
     auto_rows = csv_io.read(auto) if auto.exists() else []
     canonical_rows = csv_io.read(canonical) if canonical.exists() else []
 
@@ -139,7 +142,9 @@ def compute(
             "punctuation": changed["punctuation"],
             "spelling": changed["spelling"],
             "autocorrect": changed["autocorrect"],
+            "decisions": changed["decisions"],
         },
+        "label_decisions": {"total": len(label_rows)},
         "spelling": {"total": len(read_spelling(labels))},
         "canonical": {"total": len(canonical_rows)},
         "autocorrect": {

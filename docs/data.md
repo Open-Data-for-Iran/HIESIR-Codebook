@@ -88,7 +88,7 @@ a column.
 | Folder | Content | In git | Edited by |
 |---|---|---|---|
 | `data/` | external inputs: the PDFs, the code usage table | the code usage table and `pdfs.csv` (the PDFs are in a GitHub release) | nobody (only replaced) |
-| `curated/` | hand-kept decisions: `2_corrected/` (`corrections.csv`: item and header fixes; `spelling.csv`; `words.csv`: words hazm lacks; `header_exceptions.csv`; `labels_en.csv`: English labels of sections), `3_items/` (`changes.csv`; `labels_en.csv`: English labels of chains), `4_groups/` (`changes.csv`; `labels_en.csv`: English labels of groups): the decisions for the `output/` folder of the same name; `data/` (`code_corrections.csv`): wrong codes in the raw data, kept for later | yes | people |
+| `curated/` | hand-kept decisions: `2_corrected/` (`corrections.csv`: item and header fixes; `spelling.csv`; `labels.csv`: row decisions on labels; `words.csv`: words hazm lacks; `header_exceptions.csv`; `labels_en.csv`: English labels of sections), `3_items/` (`changes.csv`; `labels_en.csv`: English labels of chains), `4_groups/` (`changes.csv`; `labels_en.csv`: English labels of groups): the decisions for the `output/` folder of the same name; `data/` (`code_corrections.csv`): wrong codes in the raw data, kept for later | yes | people |
 | `output/` | every stage's result: `1_extracted/`, `2_corrected/`, `3_items/`, `4_groups/`, `5_results/` and `metrics.json` (the figures of the build, which these pages quote) | yes | the pipeline only |
 | `reports/` | review aids: `change_evidence.csv` (household counts behind each change) and `code_reuse.csv` (codes reused for another item) | no | the pipeline only |
 
@@ -102,7 +102,8 @@ a column.
 | `code` | code as printed, normalised: `0111`, `091 A`, `01111, 01112` |
 | `sub` | two-digit item sub-code |
 | `expenditure_code` | full code of an item: `code` digits followed by `sub` (`0111` + `11` → `011111`); empty for sections and headers |
-| `description` | item description, or the full section title for section rows |
+| `description` | item description, or the full section title for section rows; in `2_corrected/` the normalized one: no two differ only in how they are written |
+| `printed` | `2_corrected/` only: the description as the PDF prints it (as in `1_extracted/`); empty for rows not printed in the PDF |
 | `page` | 1-based PDF page |
 | `top`, `bottom`, `left`, `right` | the table row it is printed in on that page, in points (1/72 inch) from the page's top-left corner: between the row's rules and across the table's outer borders (where a row has no rule, the extent of its code line and wrapped description lines); empty for rows not printed in the PDF, such as a section copied from another year. The explorer uses them to highlight the row on the printed form |
 
