@@ -47,7 +47,8 @@ src/app/               putting it together
   element.js           <hies-explorer>: loads the data once, mounts in each element
 src/explorer.js        the entry: defines <hies-explorer>
 styles/explorer.css    the entry stylesheet: @imports the partials in cascade order
-styles/*.css           tokens (colours, the comparability colours), theme-mkdocs,
+styles/*.css           tokens (colours, the comparability colours, from the palette of
+                       Open Data for Iran in docs/assets/brand/tokens.css), theme-mkdocs,
                        base, list, card, timeline, history, changes, about,
                        viewer, states, responsive; all scoped under .hx
 package.json           "type": "module", so Node and bundlers read src/ as ES modules

@@ -1,5 +1,6 @@
 /* HIES explorer: the styles, in cascade order. Browsers follow these @imports
    as they are; the build inlines them into one file (hiesir_codebook.explorer). */
+@import "../../../docs/assets/brand/tokens.css";
 @import "tokens.css";
 @import "theme-mkdocs.css";
 @import "base.css";

@@ -1,12 +1,10 @@
-<!-- the site's mark: a corner of the home page's heatmap (sections by years), in white for the header -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff">
-  <rect x="2" y="2" width="5.6" height="5.6" rx="1.2" opacity=".45"/>
-  <rect x="9.2" y="2" width="5.6" height="5.6" rx="1.2"/>
-  <rect x="16.4" y="2" width="5.6" height="5.6" rx="1.2" opacity=".3"/>
-  <rect x="2" y="9.2" width="5.6" height="5.6" rx="1.2" opacity=".7"/>
-  <rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.2" opacity=".3"/>
-  <rect x="16.4" y="9.2" width="5.6" height="5.6" rx="1.2" opacity=".45"/>
-  <rect x="2" y="16.4" width="5.6" height="5.6" rx="1.2" opacity=".3"/>
-  <rect x="9.2" y="16.4" width="5.6" height="5.6" rx="1.2" opacity=".7"/>
-  <rect x="16.4" y="16.4" width="5.6" height="5.6" rx="1.2"/>
+<!-- the icon of HIESIR Codebook for the navy header: a house (the household) with a list in it (what it was asked), in the colours of Open Data for Iran; the small cut, from VisualProfile/exports/projects/hiesir-codebook/icon-small-dark.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
+<title>HIESIR Codebook</title>
+<mask id="cut"><rect width="32" height="32" fill="#fff"/><polyline points="11,24.2 21,24.2" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></mask>
+<g mask="url(#cut)">
+<rect x="6.6" y="14" width="18.8" height="14.8" rx="2" fill="#E9EEF1"/>
+<polyline points="3.5,14.6 16,4.7 28.5,14.6" fill="none" stroke="#E9EEF1" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<polyline points="11,18.8 21,18.8" fill="none" stroke="#2CC2B7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

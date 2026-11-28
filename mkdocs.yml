@@ -82,7 +82,9 @@ theme:
     - search.highlight
     - content.code.copy
     - content.action.edit
-  # the mark and the colours (custom: docs/assets/extra.css) are the site's own
+  # the icon is the project's own (a house with a list in it), in the colours of
+  # Open Data for Iran; the colours (custom: docs/assets/extra.css) are its
+  # palette, docs/assets/brand/tokens.css
   logo: assets/logo.svg
   favicon: assets/favicon.svg
 
@@ -98,6 +100,7 @@ extra:
       link: https://github.com/Open-Data-for-Iran/HIESIR-Codebook
 
 extra_css:
+  - assets/brand/tokens.css
   - assets/extra.css
 
 markdown_extensions:

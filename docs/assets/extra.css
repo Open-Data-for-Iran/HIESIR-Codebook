@@ -51,30 +51,62 @@ body {
   --md-code-font-family: "Vazirmatn FA text", var(--md-code-font, _), SFMono-Regular, Consolas, Menlo, monospace;
 }
 
-/* The site's colours (mkdocs.yml: primary and accent "custom"): a deep teal
-   for the header and the links, a brighter turquoise for the accent. The
-   heatmap, the diagrams and the explorer take theirs from these. */
+/* The site's colours (mkdocs.yml: primary and accent "custom") are the palette
+   of Open Data for Iran (assets/brand/tokens.css, the --od-* colours): a navy
+   header, navy text, turquoise links and accent, and navy for the dark scheme's
+   page. The heatmap, the diagrams and the explorer take theirs from these.
+   The --od-* role colours follow the scheme by themselves (color-scheme, which
+   the theme sets on the body). */
+:root:has([data-md-color-scheme="default"]) { color-scheme: light; }
+:root:has([data-md-color-scheme="slate"]) { color-scheme: dark; }
 [data-md-color-primary="custom"] {
-  --md-primary-fg-color: #0e5a63;
-  --md-primary-fg-color--light: #3d848c;
-  --md-primary-fg-color--dark: #0a444b;
+  --md-primary-fg-color: var(--od-navy);
+  --md-primary-fg-color--light: var(--od-navy-600);
+  --md-primary-fg-color--dark: var(--od-navy-900);
   --md-primary-bg-color: #fff;
   --md-primary-bg-color--light: #ffffffb3;
 }
 [data-md-color-accent="custom"] {
-  --md-accent-fg-color: #00838f;
-  --md-accent-fg-color--transparent: #00838f1a;
-  --md-accent-bg-color: #fff;
-  --md-accent-bg-color--light: #ffffffb3;
+  --md-accent-fg-color: var(--od-accent);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--od-accent) 12%, transparent);
+  --md-accent-bg-color: var(--od-on-accent);
+  --md-accent-bg-color--light: color-mix(in srgb, var(--od-on-accent) 70%, transparent);
 }
-/* on the dark scheme the links and the accent are lighter, the header darker */
+[data-md-color-scheme][data-md-color-primary="custom"] {
+  --md-typeset-a-color: var(--od-link);
+  --md-footer-bg-color: var(--od-navy);
+  --md-footer-bg-color--dark: var(--od-navy-900);
+}
+/* light: navy in place of the theme's black, at the theme's four strengths */
+[data-md-color-scheme="default"][data-md-color-primary="custom"] {
+  --md-default-fg-color: var(--od-navy);
+  --md-default-fg-color--light: var(--od-fg-muted);
+  --md-default-fg-color--lighter: color-mix(in srgb, var(--od-navy) 32%, transparent);
+  --md-default-fg-color--lightest: color-mix(in srgb, var(--od-navy) 8%, transparent);
+  --md-code-fg-color: var(--od-ink);
+  --md-code-bg-color: var(--od-slate-50);
+}
+/* dark: the page is the brand's navy, the header and the footer a step darker */
 [data-md-color-scheme="slate"][data-md-color-primary="custom"] {
-  --md-primary-fg-color: #0b4a52;
-  --md-typeset-a-color: #62c6d0;
+  --md-hue: 210;
+  --md-primary-fg-color: var(--od-navy-900);
+  --md-default-bg-color: var(--od-navy);
+  --md-default-bg-color--light: color-mix(in srgb, var(--od-navy) 54%, transparent);
+  --md-default-bg-color--lighter: color-mix(in srgb, var(--od-navy) 26%, transparent);
+  --md-default-bg-color--lightest: color-mix(in srgb, var(--od-navy) 7%, transparent);
+  --md-code-bg-color: var(--od-navy-700);
+  --md-footer-bg-color: var(--od-navy-900);
+  --md-footer-bg-color--dark: #08121c;
 }
-[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
-  --md-accent-fg-color: #8adfe7;
-  --md-accent-fg-color--transparent: #8adfe71a;
+/* a navy button would sink into the navy page: the accent there */
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  background-color: var(--od-accent);
+  border-color: var(--od-accent);
+  color: var(--od-on-accent);
+}
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary:is(:hover, :focus) {
+  background-color: var(--od-seq-5);
+  border-color: var(--od-seq-5);
 }
 
 /* Most sections are one page, reached from the tabs, so on a wide screen the
