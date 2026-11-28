@@ -76,8 +76,12 @@ _DOTS = r"\.+"
 # folded before the letters: (pattern, replacement in Python, in polars); the
 # patterns need no lookaround, so polars' regex runs them alike
 _PHRASES = (
-    # "etc." as a word is an ellipsis
-    (r"(^|[\s(،,])غیره($|[\s)،,.])", r"\1...\2", "${1}...${2}"),
+    # "etc." in words (غیره, نظایر آن, امثال آن) is an ellipsis
+    (
+        r"(^|[\s(،,])(?:غ[یيئ]ره|نظا[یيئ]ر\s+آن(?:[ ‌]?ها)?|امثال\s+آن(?:[ ‌]?ها)?)($|[\s)،,.])",
+        r"\1...\2",
+        "${1}...${2}",
+    ),
     # an ellipsis, with the و or comma before it, says only "and so on": dropped
     (r"[\s،,]*(?:و\s*)?(?:\.\s*){2,}", "", ""),
     # items listed with a comma or with و: one separator, و (with the spaces

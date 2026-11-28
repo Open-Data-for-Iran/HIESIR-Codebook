@@ -33,7 +33,7 @@ def test_metrics_add_up():
     assert continuing["same"] + continuing["recoded"] == continuing["kept"]
     assert sum(breaking[k] for k in ("merged", "split", "regrouped")) == breaking["kept"]
     assert sum(m["questionnaires"]["items_by_year"].values()) == m["questionnaires"]["items"]
-    assert m["labels"]["spelling"] <= m["labels"]["total"]
+    assert m["labels"]["spacing"] <= m["labels"]["total"]
 
 
 def test_every_figure_in_the_docs_exists():

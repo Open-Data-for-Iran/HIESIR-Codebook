@@ -4,7 +4,7 @@ One of the finders of the automatic word fixes (:mod:`.words`).  An item
 (one expenditure code; for a header or section title, its kind, section and
 code) is printed every year; where two consecutive years print it with one
 word written otherwise, and the two forms differ by one letter, the labels
-should write that word one way, never in a form a row of ``spelling.csv``
+should write that word one way, never in a form a row of ``typos.csv`` or ``spacing.csv``
 rewrites.  It gets hazm's form when hazm's corpus writes it at least
 HAZM_LEAD times as often as the others (``درآمد`` / ``درامد``, ``برآورد`` /
 ``براورد``, ``زغال`` / ``ذغال``); otherwise the form most rows of all the

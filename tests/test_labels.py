@@ -12,40 +12,63 @@ ROOT = Path(__file__).resolve().parents[1]
 
 ROWS = pl.DataFrame(
     [
-        (1383, "item", "0116", "011643", "طالبی گرمک"),
-        (1386, "item", "0116", "011643", "طالبی گرمک"),
+        (1383, "item", "0116", "011643", "طالبی گرمک، دستنبو"),
+        (1386, "item", "0116", "011643", "طالبی گرمک، دستنبو"),
         (1383, "item", "0116", "011644", "طالبی گرمک"),
         (1383, "header", "0116", "", "طالبی گرمک"),
     ],
-    schema=["year", "kind", "code", "expenditure_code", "spelling"],
+    schema=["year", "kind", "code", "expenditure_code", "typos"],
     orient="row",
 )
 
 
-def _fix(years: str, code: str) -> LabelFix:
-    return LabelFix(parse_years(years), code, "طالبی گرمک", "طالبی، گرمک", "two fruits")
+def _fix(years: str, code: str, find: str = "طالبی گرمک", replace: str = "طالبی، گرمک") -> LabelFix:
+    return LabelFix(parse_years(years), code, find, replace, "two fruits")
 
 
-def test_a_row_decision_changes_only_its_years_and_code():
+def test_a_row_decision_changes_only_its_stretch_in_its_years_and_code():
     hits: list[int] = []
-    out = apply_labels(ROWS, [_fix("1383-1385", "011643")], "spelling", hits)
-    assert out["label"].to_list() == ["طالبی، گرمک", "طالبی گرمک", "طالبی گرمک", "طالبی گرمک"]
+    out = apply_labels(ROWS, [_fix("1383", "011643")], "typos", hits)
+    assert out["intended"].to_list() == [
+        "طالبی، گرمک، دستنبو",
+        "طالبی گرمک، دستنبو",
+        "طالبی گرمک",
+        "طالبی گرمک",
+    ]
     assert hits == [1]
-    assert out["spelling"].equals(ROWS["spelling"])  # the step before is kept
+    assert out["typos"].equals(ROWS["typos"])  # the step before is kept
 
 
-def test_a_header_is_found_by_its_code_and_no_code_means_every_row():
-    assert apply_labels(ROWS, [_fix("", "0116")], "spelling")["label"].to_list()[3] == "طالبی، گرمک"
-    assert apply_labels(ROWS, [_fix("", "0116")], "spelling")["label"].to_list()[0] == "طالبی گرمک"
-    assert apply_labels(ROWS, [_fix("1383", "")], "spelling")["label"].to_list().count("طالبی، گرمک") == 3
+def test_a_header_is_found_by_its_code():
+    out = apply_labels(ROWS, [_fix("1383", "0116")], "typos")["intended"].to_list()
+    assert out == ["طالبی گرمک، دستنبو", "طالبی گرمک، دستنبو", "طالبی گرمک", "طالبی، گرمک"]
 
 
-def test_every_row_needs_a_reason(tmp_path):
+def test_a_decision_must_find_its_stretch_once_in_every_year():
+    fixed_1386 = ROWS.with_columns(
+        pl.when(pl.col("year") == 1386).then(pl.lit("طالبی، گرمک، دستنبو")).otherwise("typos").alias("typos")
+    )
+    with pytest.raises(ValueError, match=r"not found in \[1386\]"):
+        apply_labels(fixed_1386, [_fix("1383 1386", "011643")], "typos")
+    with pytest.raises(ValueError, match="not found"):
+        apply_labels(ROWS, [_fix("1386", "011643", "انگور", "x")], "typos")
+    with pytest.raises(ValueError, match="occurs 2 times"):
+        apply_labels(
+            ROWS.with_columns(pl.lit("طالبی گرمک، طالبی گرمک").alias("typos")),
+            [_fix("1383", "011644")],
+            "typos",
+        )
+
+
+def test_every_row_needs_a_code_and_a_reason(tmp_path):
     path = tmp_path / "labels.csv"
-    row = {"years": "", "code": "", "find": "الف", "replace": "ب", "reason": ""}
-    csv_io.write(path, list(row), [row])
-    with pytest.raises(ValueError, match="needs find, replace and reason"):
-        read_labels(path)
+    for row in (
+        {"years": "", "code": "011643", "find": "الف", "replace": "ب", "reason": ""},
+        {"years": "", "code": "", "find": "الف", "replace": "ب", "reason": "why"},
+    ):
+        csv_io.write(path, list(row), [row])
+        with pytest.raises(ValueError, match="needs code, find and reason"):
+            read_labels(path)
     assert read_labels(tmp_path / "none.csv") == []
 
 
@@ -69,5 +92,31 @@ def test_a_corrected_questionnaire_keeps_the_label_as_printed():
     name = f"questionnaire_{year}.csv"
     out = csv_io.read_frame(ROOT / "output" / "2_corrected" / name)
     assert out.columns == COLUMNS
-    printed = set(csv_io.read_frame(ROOT / "output" / "1_extracted" / name)["description"])
+    # the label as read, with the misreads put right (misreads.csv)
+    from hiesir_codebook.correction.misreads import apply_misreads, read_misreads
+
+    read = csv_io.read_frame(ROOT / "output" / "1_extracted" / name)
+    printed = set(apply_misreads(year, read, read_misreads())["description"])
     assert set(out["printed"]) - {""} <= printed
+
+
+def test_intended_differs_from_printed_only_where_a_fix_says_so():
+    """``intended`` is ``printed`` unless a row correction (corrections.csv),
+    a typo (typos.csv) or a row decision (labels.csv) changed it, and the
+    corrected questionnaires hold it."""
+    from hiesir_codebook.correction.correct import INTENDED
+
+    df = corrected(SUPPORTED_YEARS, ROOT / "output" / "1_extracted", upto=INTENDED)
+    printed = df.filter(pl.col("printed") != "")
+    unexplained = printed.filter(
+        (pl.col("printed") != pl.col("intended"))
+        & (pl.col("description") == pl.col("printed"))  # no row correction
+        & (pl.col(f"{INTENDED}_hits").list.len() == 0)  # no typo
+        & (pl.col(INTENDED) == pl.col("intended"))  # no row decision
+    )
+    assert unexplained.height == 0, unexplained.select("year", "printed", "intended").rows()[:5]
+    written = pl.concat(
+        csv_io.read_frame(ROOT / "output" / "2_corrected" / f"questionnaire_{y}.csv").select("intended")
+        for y in SUPPORTED_YEARS
+    )
+    assert written["intended"].to_list() == df["intended"].to_list()

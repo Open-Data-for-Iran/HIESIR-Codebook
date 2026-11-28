@@ -33,6 +33,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .. import SUPPORTED_YEARS, csv_io
+from ..correction.rules import AND_SO_ON
 from ..utils import loose_key, words
 
 # questionnaires with COICOP-based codes: the years in the codebook, under the
@@ -157,7 +158,10 @@ def compare(old: str, new: str) -> Relation:
 
     Words added or dropped decide first (``broadened`` / ``narrowed``); only
     when content words change on both sides do near-identical texts count as
-    ``minor`` (a respelled word, a typo)."""
+    ``minor`` (a respelled word, a typo).  The corrected labels write every
+    "and so on" ``و نظایر آن``; it is read as the bare ellipsis most of them
+    printed, so its letters weigh nothing in the score."""
+    old, new = old.replace(AND_SO_ON, "و ..."), new.replace(AND_SO_ON, "و ...")
     ka, kb = loose_key(old), loose_key(new)
     if ka == kb:
         return Relation("same", 1.0, 1.0, 1.0)

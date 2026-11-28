@@ -1,0 +1,34 @@
+﻿find,replace,match,years,reason
+دیبرستان,دبیرستان,word,,"typo (دبیرستان, high school)"
+رایو,رادیو,word,,"typo (رادیو, radio); 1384 has the right spelling"
+قرمه,قورمه,word,,typo (گوشت قورمه)
+قره قورت,قره‌قروت,word,,typo (قره‌قروت)
+گه,که,word,1386,typo (نوشیدنی‌هایی که)
+بابر,باربر,word,,"typo (باربر, porter)"
+پتیکور,پدیکور,word,,typo (پدیکور)
+زمی,زمین,word,1383-1384,truncated word (ارزش زمین)
+ویازم,و یا زمین,word,,typo (و یا زمین)
+گرانبه,گرانبها,word,,truncated word (گرانبها)
+شده باش,شده باشد,word,1384,truncated word (باشد)
+نگهداری با مسافران,نگهداری بار مسافران,word,1386,"typo: بار (luggage), as in other years"
+نوارقلب ءنوارمغز,نوار قلب، نوار مغز,word,,"stray hamza for a comma, joined words"
+وتزینات,و تزیینات,word,,typo (تزیینات)
+قبلآ,قبلاً,word,,typo (قبلاً)
+کارت کدملی,کارت ملی,word,,the document is کارت ملی (national ID card)
+تراکتو,تراکتور,word,,truncated word (تراکتور)
+تحصیلی و،,تحصیلی و,word,,stray comma
+روبدوشامبروبیژاما,روبدوشامبر و پیژاما,word,,"glued words, typo (پیژاما)"
+اعضاخانوارکسرشده,اعضای خانوار کسر شده,word,,spaces lost (glued words)
+هزنیه,هزینه,text,,typo (found through relations): هزینه
+سبزی خردک,سبزی خردکن,word,,typo (found through relations): truncated خردکن
+قفس کتاب,قفسه کتاب,word,,"typo (found through relations): قفسه (shelf), as from 1387"
+ماهوت پاک کردن,ماهوت پاک‌کن,word,,"typo (found through relations): ماهوت پاک‌کن (clothes brush), as in other years"
+اعضاءخانوار,اعضای خانوار,word,,glued words (found through relations)
+واستخرشنای باد,و استخر شنای بادی,word,,"typo: بادی, as from 1384; glued words"
+مشاورهای سرمایه,مشاوره‌های سرمایه,text,,"plural suffix attached (investment consultancies), as printed in 1383-1385"
+مسافرهای دستجمعی,مسافرتهای دستجمعی,word,,typo (مسافرتهای); other years have the right spelling
+تمبر هندی,تمر هندی,word,,"typo (تمر هندی, tamarind), as from 1386"
+اانواع,انواع,word,1384,"typo: a doubled alef, as printed (p. 60: اانواع کتاب‌های علمی)"
+وموسسه ها مالی,وموسسه های مالی,word,1384-1385,"typo: موسسه‌های مالی (financial institutions), as 1387 onwards print it; printed with its و glued on"
+موسسه‌ها مالی,موسسه‌های مالی,word,1386,"typo: موسسه‌های مالی (financial institutions), as 1387 onwards print it"
+مربوط آن,مربوط به آن,word,1386,"به is missing: مربوط به آن, as every other year prints it"

@@ -158,7 +158,7 @@ def test_find_fixes_proposes_each_fix_once():
 
 
 def test_protected_stretch_is_left_to_its_row():
-    """Where a word row of spelling.csv matches, the rules leave it alone."""
+    """Where a word row of typos.csv or spacing.csv matches, the rules leave it alone."""
     df = find_fixes(_labels((1383, "ماهی ویخ زده")), LEX, FixList([Fix("ویخ زده", "یخ‌زده")]))
     assert df.height == 0
 
@@ -408,6 +408,7 @@ def test_label_key_ignores_spacing_and_letter_forms():
     assert label_key("حق‌بیمه") == label_key("حق بیمه")
     assert label_key("موسسات و . .") == label_key("مؤسسات و ...")
     assert label_key("تخم مرغ") != label_key("تخم مرغ محلی")
+    assert label_key("زیپ و نظایر آن") == label_key("زیپ و ...") == label_key("زیپ")
 
 
 def test_label_key_ignores_list_separators_and_etc():

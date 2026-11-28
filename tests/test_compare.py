@@ -60,3 +60,10 @@ def test_added_word_is_broadened_even_when_texts_are_close():
     assert compare("آرد برنج، آرد جو، آرد نخودچی", "آرد برنج، آرد جو، نخودچی").kind == "narrowed"
     # glued "etc." is not a content word
     assert compare("کت، ژیله و نظایرآن", "کت، ژیله و ...").kind == "minor"
+
+
+def test_and_so_on_weighs_nothing():
+    from hiesir_codebook.linking.compare import compare
+
+    old, new = "هزینه محمولات پستی شامل تمبر و ارسال", "هزینه مرسولات پستی شامل تمبر و ارسال"
+    assert compare(old, new + " و نظایر آن") == compare(old, new + " و ...")

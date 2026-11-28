@@ -19,7 +19,7 @@ across years, to `output/3_items/` and `output/4_groups/`).
   (`pdf_text.py`, `glyph_db.py`, `uv run hiesir-codebook glyph-db`), is kept on the branch
   `pymupdf-extraction`. Against it, Dabir keeps every row of every year; the descriptions differ
   in the ellipses (three dots are drawn, the old reader dropped one) and in one bracket in 1384
-  that Dabir's PDF parser cannot read (fixed in `curated/2_corrected/labels.csv`).
+  that Dabir's PDF parser cannot read (put back in `curated/2_corrected/misreads.csv`).
 - `parse.py` finds code lines and attaches wrapped description lines to them,
   using the table rules and column borders.
 - `layout.py` holds what a new year may need changed: the distances within a
@@ -46,17 +46,20 @@ across years, to `output/3_items/` and `output/4_groups/`).
   the expenditure part.
 - `correct.py` reads every questionnaire of `output/1_extracted/` into one
   polars table and, with `--check`, tests the result against the code
-  usage table. `corrections.py` first applies
+  usage table. `misreads.py` first puts right what the PDF reader misread
+  (`curated/2_corrected/misreads.csv`), and the label is kept as `printed`;
+  `corrections.py` then applies
   `curated/2_corrected/corrections.csv` (codes, rows, sections) and holds the
   structure check, with `curated/2_corrected/header_exceptions.csv` (see
   [Corrections](corrections.md)). Then each description goes through the label
   steps, each adding a column to the table (each distinct label once):
-  `canonical` (`canonical.csv`), `house_style`
+  `typos` (`typos.csv`), then `labels.py` applies the row decisions of
+  `labels.csv` (the `intended` column, the label as the form meant it), then
+  the steps that normalize: `canonical` (`canonical.csv`), `house_style`
   (`rules.py`: punctuation spacing, the Academy's spelling rules), `letters`
-  (the `text` rows of `spelling.csv`), `words` (`words.csv`) and
-  `spelling` (the `word` rows of `spelling.csv`); `labels.py` then applies the
-  row decisions of `labels.csv` (the `label` column, the corrected description)
-  and finds the labels still written two ways. `fixes.py` reads every file of
+  (the `text` rows of `spacing.csv`), `words` (`words.csv`) and `spelling`
+  (the `word` rows of `spacing.csv`, the `label` column, the corrected
+  description); `labels.py` also finds the labels still written two ways. `fixes.py` reads every file of
   fixes; `metrics.py` counts what each column changes.
 - `words.py` (`hiesir-codebook autocorrect`) writes the two files of fixes
   the build applies (`output/2_corrected/autocorrect/`): `canonical.csv`

@@ -10,7 +10,7 @@ label steps make of them (:func:`variant_groups`: so a list joined with ``،``
 or with ``و``, with or without "and so on", and the words the steps settle
 keep no two labels apart), and every variant of a group gets the best finished
 form of the group (:func:`choose_wordings`): what the label steps as they
-stand make of each variant (so a hand fix of ``spelling.csv`` counts), judged
+stand make of each variant (so a hand fix of ``typos.csv`` or ``spacing.csv`` counts), judged
 by how many words hazm does not know (:func:`unknown_words`), then by how often
 the variant is printed, then by the latest year.  The later steps then meet each
 group already fixed, and find work only in labels printed one way.  The
@@ -36,7 +36,7 @@ so a label printed only once gains from the others:
   ways, the way more uses stand behind;
 - ``folded`` (:func:`folded_fixes`): every word the labels write with other
   forms of ی, ک or hamza gets the house's spelling (ی over ئ, no hamza after a
-  final ا), then hazm's, then the majority, never one a row of spelling.csv
+  final ا), then hazm's, then the majority, never one a row of typos.csv or spacing.csv
   rewrites.
 """
 
@@ -281,7 +281,7 @@ def folded_fixes(texts: pl.Series, lex: Lexicon, spelling: FixList | None = None
     one the labels write most (تزئینی / تزیینی -> تزیینی: the house style
     writes یی for ئی only after a vowel, so the texts it leaves may still
     differ so).  ZWNJs are the plural's and the compound rules' business, so
-    they do not count.  A form that a row of spelling.csv rewrites (دائره ->
+    they do not count.  A form that a row of typos.csv or spacing.csv rewrites (دائره ->
     دایره) is never chosen: the hand decision wins."""
     uses = (
         texts.str.extract_all(WORD.pattern)

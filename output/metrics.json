@@ -26,71 +26,83 @@
       "1403": 1042
     }
   },
+  "misreads": {
+    "total": 7,
+    "labels": 11,
+    "caption": 5,
+    "lost_mark": 1,
+    "split_glyphs": 1
+  },
   "corrections": {
-    "total": 28,
+    "total": 23,
     "years": "1383–1390",
     "add_section": 1,
     "recode": 10,
     "recode_header": 4,
-    "retext": 12,
+    "retext": 7,
     "retext_header": 1
   },
   "labels": {
     "total": 28261,
-    "canonical": 2730,
-    "punctuation": 2748,
-    "spelling": 306,
-    "autocorrect": 4125,
-    "decisions": 93
+    "canonical": 2848,
+    "punctuation": 3541,
+    "typos": 105,
+    "intended": 211,
+    "spacing": 224,
+    "autocorrect": 3961,
+    "decisions": 87
   },
   "label_decisions": {
-    "total": 36
+    "total": 49
   },
-  "spelling": {
-    "total": 57
+  "typos": {
+    "total": 33
+  },
+  "spacing": {
+    "total": 22
   },
   "canonical": {
-    "total": 1045
+    "total": 1080
   },
   "autocorrect": {
-    "total": 447,
-    "compound": 62,
+    "total": 392,
+    "compound": 60,
     "folded": 5,
-    "glued_vav": 69,
-    "glued_words": 42,
-    "joined_plural": 7,
-    "learned": 182,
-    "spaced_suffix": 18,
-    "variant": 62
+    "glued_vav": 59,
+    "glued_words": 38,
+    "joined_plural": 6,
+    "learned": 171,
+    "spaced_suffix": 14,
+    "variant": 39
   },
   "chains": {
-    "total": 1798,
+    "total": 1756,
     "asked_last_year": 1042
   },
   "changes": {
     "continuing": {
-      "total": 333,
-      "kept": 289,
-      "code": 61,
-      "curated": 272,
+      "total": 289,
+      "kept": 247,
+      "code": 25,
+      "curated": 264,
       "open": 0,
-      "confirmed": 167,
-      "amended": 58,
-      "rejected": 44,
-      "added": 3,
-      "same": 278,
+      "confirmed": 164,
+      "amended": 57,
+      "rejected": 42,
+      "added": 1,
+      "same": 236,
       "recoded": 11
     },
     "breaking": {
-      "total": 182,
+      "total": 183,
       "kept": 161,
       "code": 0,
-      "curated": 182,
+      "curated": 183,
       "open": 0,
-      "confirmed": 87,
+      "confirmed": 88,
       "amended": 0,
-      "rejected": 21,
-      "added": 74,
+      "rejected": 22,
+      "added": 73,
       "merged": 133,
       "split": 7,
       "regrouped": 21

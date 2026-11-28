@@ -1,0 +1,8 @@
+﻿years,code,find,replace,kind,reason
+1383-1385,042212, مبلغ رهن(ریال),,caption,"pp. 19, 20, 18: the caption of the amount box, printed in the description cell to the left of the label, is read as part of it; 1386 onwards print the item without it"
+1383-1385,125315, تعداد افرادبیمه شده,,caption,"pp. 46, 62, 59: the caption of the count box, printed in the description cell to the left of the label, is read as part of it"
+1385,125311, تعداد افراد بیمه شده,,caption,"p. 59: the caption of the count box, printed in the description cell to the left of the label, is read as part of it"
+1386,125112, تعداد افراد بیمه شده,,caption,"p. 67: the caption of the count box, printed in the description cell to the left of the label, is read as part of it; 1385 and 1387 are read without it"
+1387,126112, مبلغ وام,,caption,"p. 55: the caption of the amount box, printed in the description cell to the left of the label, is read as part of it; 126111 on the row above is read without its own"
+1384,031119,وجیر طبیعی,وجیر (طبیعی,lost_mark,"p. 16: the page prints the opening bracket (چرم،پوست وجیر (طبیعی ومصنوعی)), but it sits in a text array the PDF reader cannot parse, so it is left out"
+1385,123215,قابل‌حمل‌ب‌چه,قابل‌حمل‌بچه,split_glyphs,"p. 45: the page squeezes قابلحملبچه into small print at the edge of the cell, and the reader sets ب apart from چه with a ZWNJ; the words themselves are printed with no space (the label steps part them)"

@@ -21,8 +21,9 @@ import polars as pl
 
 from . import CORRECTED, CURATED_CORRECTED, EXTRACTED, GROUPS, ITEMS, OUTPUT, SUPPORTED_YEARS, csv_io
 from .correction import corrections as step1
-from .correction.fixes import Fixes, read_spelling
+from .correction.fixes import Fixes, read_hand
 from .correction.labels import LabelFix, read_labels
+from .correction.misreads import Misread, read_misreads
 from .linking.chains import read_chains
 from .linking.changes import BREAKING, CONTINUING, code_reuse
 from .linking.compare import YEARS
@@ -86,12 +87,26 @@ def _labels(extracted: Path, corrections: Path, fixes: Fixes, rows: list[LabelFi
 
     return {
         "rows": df.height,
-        "canonical": changed(("description", "canonical")),
+        "typos": changed(("description", "typos")),
+        "decisions": changed(("typos", "intended")),
+        "intended": df.select((pl.col("printed") != pl.col("intended")).sum()).item(),
+        "canonical": changed(("intended", "canonical")),
         "punctuation": changed(("canonical", "house_style")),
         "autocorrect": changed(("letters", "words")),
-        "spelling": changed(("house_style", "letters"), ("words", "spelling")),
-        "decisions": changed(("spelling", "label")),
+        "spacing": changed(("house_style", "letters"), ("words", "spelling")),
     }
+
+
+def _misread_labels(extracted: Path, misreads: list[Misread]) -> int:
+    """How many labels (one row in one year) the misreads put right."""
+    n = 0
+    for y in SUPPORTED_YEARS:
+        rows = _read(extracted / f"questionnaire_{y}.csv")
+        keys = [r["expenditure_code"] if r["kind"] == "item" else r["code"] for r in rows]
+        for m in misreads:
+            if m.years is None or y in m.years:
+                n += sum(k == m.code and m.find in r["description"] for k, r in zip(keys, rows, strict=True))
+    return n
 
 
 def compute(
@@ -103,12 +118,13 @@ def compute(
 ) -> dict:
     """Every figure, as plain JSON-able data."""
     corrections = curated / "corrections.csv"
-    labels = curated / "spelling.csv"
+    hand = (curated / "typos.csv", curated / "spacing.csv")
     auto = corrected / "autocorrect" / "words.csv"
     canonical = corrected / "autocorrect" / "canonical.csv"
 
     fixes = step1.load_corrections(corrections)
-    label_fixes = Fixes.load(labels, auto, canonical)
+    misreads = read_misreads(curated / "misreads.csv")
+    label_fixes = Fixes.load(hand, auto, canonical)
     label_rows = read_labels(curated / "labels.csv")
     changed = _labels(extracted, corrections, label_fixes, label_rows)
     auto_rows = csv_io.read(auto) if auto.exists() else []
@@ -131,6 +147,11 @@ def compute(
             "items": sum(item_years.values()),
             "items_by_year": item_years,
         },
+        "misreads": {
+            "total": len(misreads),
+            "labels": _misread_labels(extracted, misreads),
+            **dict(sorted(Counter(m.kind for m in misreads).items())),
+        },
         "corrections": {
             "total": len(fixes),
             "years": _span([c.year for c in fixes]),
@@ -140,12 +161,15 @@ def compute(
             "total": changed["rows"],
             "canonical": changed["canonical"],
             "punctuation": changed["punctuation"],
-            "spelling": changed["spelling"],
+            "typos": changed["typos"],
+            "intended": changed["intended"],
+            "spacing": changed["spacing"],
             "autocorrect": changed["autocorrect"],
             "decisions": changed["decisions"],
         },
         "label_decisions": {"total": len(label_rows)},
-        "spelling": {"total": len(read_spelling(labels))},
+        "typos": {"total": len(read_hand(hand[0]))},
+        "spacing": {"total": len(read_hand(hand[1]))},
         "canonical": {"total": len(canonical_rows)},
         "autocorrect": {
             "total": len(auto_rows),

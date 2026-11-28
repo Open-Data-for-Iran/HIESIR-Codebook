@@ -4,6 +4,7 @@ before the letter, automatic and spelling fixes.  :func:`house_style` runs
 the rules in order:
 
 - :func:`tidy_punctuation`: the same punctuation spacing everywhere
+- :func:`and_so_on`: one wording for the "and so on" that ends a list
 - :func:`standard_spelling`: the Academy's spelling rules that need no word list
 
 A rule replaces a list of words: add one here when a pattern, not a word,
@@ -18,8 +19,9 @@ from ..utils import ZWNJ, collapse_whitespace
 
 
 def house_style(text: str) -> str:
-    """Punctuation spacing, then the spelling rules that need no word list."""
-    return standard_spelling(tidy_punctuation(text))
+    """Punctuation spacing, one "and so on", then the spelling rules that need
+    no word list."""
+    return standard_spelling(and_so_on(tidy_punctuation(text)))
 
 
 _OPENING = re.escape("([«")
@@ -42,6 +44,9 @@ def tidy_punctuation(s: str) -> str:
     - two or more dots, spaced or not, become "..." with a space before it
       (not after an opening bracket) and before a following word:
       "و.." / "و. . ." -> "و ...", "و...وسایر" -> "و ... وسایر"
+    - a و glued to the word before an ellipsis is set apart: "کامپیوترو..."
+      -> "کامپیوتر و ...", "اورژانس‌و..." -> "اورژانس و ..." (no label prints a
+      word ending in و right before an ellipsis)
     - a lone dot is never a full stop in the labels: after و it is an
       ellipsis cut short ("ختنه اطفال و.)" -> "ختنه اطفال و ...)"), between
       two words it joins a separator ("نوارقلب.نوارمغز" -> "نوارقلب، نوارمغز"),
@@ -61,6 +66,9 @@ def tidy_punctuation(s: str) -> str:
     s = re.sub(rf"([{_MARKS}])(?:\s*\1)+", r"\1", s)  # "دیس،،" -> "دیس،"
     s = re.sub(rf"{ZWNJ}و(?=\s|$)", " و", s)  # "وسایل‌و لوازم" -> "وسایل و لوازم"
     s = re.sub(r"\.(?:\s*\.)+", "...", s)
+    # a و glued to the word before an ellipsis is the conjunction: no label
+    # prints a word ending in و right before one ("کامپیوترو...", "اورژانس‌و...")
+    s = re.sub(rf"(?<=[{_PERSIAN_LETTER}A-Za-z]){ZWNJ}?و(?=\.\.\.)", " و", s)
     # a lone dot is never a full stop in the labels: after و it is an ellipsis
     # cut short, between two words joined by it a separator, else a stray mark
     s = re.sub(r"(?:^|(?<=[\s(،]))و\s*\.(?!\.)", "و ...", s)
@@ -80,6 +88,43 @@ def tidy_punctuation(s: str) -> str:
     s = re.sub(rf"([{_CLOSING}])(?=[^\s{_CLOSING}{_MARKS}.])", r"\1 ", s)
     s = re.sub(rf"\s+([{_CLOSING}{_MARKS}])", r"\1", s)  # "آشپز، )" -> "آشپز،)"
     return collapse_whitespace(s)
+
+
+#: the one wording of "and so on" (see :func:`and_so_on`)
+AND_SO_ON = "و نظایر آن"
+_YE = "یيئ"
+# the words that say "and so on" after و: غیره, امثال آن, نظایر آن (آن cut
+# short to آ, or left out); never followed by a letter or digit
+# آن and آنها, also written آن ها / آن‌ها
+_AAN = rf"آن(?:[ {ZWNJ}]?ها)?"
+_AND_SO_ON_WORDS = (
+    rf"(?:غ[{_YE}]ره|امثال(?:\s+{_AAN}|هم)?|نظا[{_YE}]ر(?:\s+{_AAN}|\s+آ)?)"
+    rf"(?![ء-ٟٮ-ۓە۰-۹{ZWNJ}A-Za-z0-9])"
+)
+# a و glued to the word that says "and so on": ونظایر, وغیره, وامثال
+_GLUED_AND = re.compile(rf"(?<![^\s(،])و(?=(?:نظا[{_YE}]ر|غ[{_YE}]ره|امثال)(?![ء-ٟٮ-ۓە۰-۹{ZWNJ}]))")
+_AND_SO_ON = re.compile(
+    # after a word (not the و of the list itself), maybe with a comma between
+    rf"(?<=[^\s{_OPENING}،])(?<![\s{_OPENING}]و)(?:\s*،)?"
+    rf"(?:(?:\s+و){{0,2}}\s*\.\.\.|(?:\s+و){{1,2}}\s+{_AND_SO_ON_WORDS})"
+)
+# the same with no word before it: "(و ...)", a label that is only "و ..."
+_LONE_AND_SO_ON = re.compile(rf"(?<=[\s{_OPENING}])و\s*(?:\.\.\.|{_AND_SO_ON_WORDS})")
+
+
+def and_so_on(s: str) -> str:
+    """Every "and so on" that ends a list is written ``و نظایر آن``, however it
+    is printed: an ellipsis, with or without و or a comma before it ("و ...",
+    "هواپیما ...", "سکه، ..."), "و غیره", "و امثال آن", "و نظایر آن‌ها", "و نظایر"
+    and "و نظایر آ" cut short, with the و glued or not ("ونظایر آن ها"); at the
+    end of a label, before a bracket or before more words alike:
+    "(تالاسمی و ...)" -> "(تالاسمی و نظایر آن)".  An ellipsis right after an
+    opening bracket ("(...") says nothing of a list and stays.
+    """
+    # a leading space, so a و that opens the label is a word of its own too
+    s = _GLUED_AND.sub("و ", f" {s}")
+    s = _AND_SO_ON.sub(f" {AND_SO_ON}", s)
+    return collapse_whitespace(_LONE_AND_SO_ON.sub(AND_SO_ON, s))
 
 
 # the suffix ی after ا / و, at the end of a word or before ان / ها (but not in

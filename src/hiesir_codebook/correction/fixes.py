@@ -6,23 +6,45 @@ into a :class:`FixList`, which applies them to a text in order:
 ================================================ =========== ===============
 file                                             written by  applied in step
 ================================================ =========== ===============
+``curated/2_corrected/typos.csv``                hand        ``typos``
+                                                             (first: the
+                                                             label as
+                                                             intended)
 ``output/2_corrected/autocorrect/canonical.csv`` autocorrect ``canonical``
                                                              (whole labels)
-``curated/2_corrected/spelling.csv``, ``text``   hand        ``letters``
+``curated/2_corrected/spacing.csv``, ``text``    hand        ``letters``
 rows
 ``output/2_corrected/autocorrect/words.csv``     autocorrect ``words``
-``curated/2_corrected/spelling.csv``, ``word``   hand        ``spelling``
+``curated/2_corrected/spacing.csv``, ``word``    hand        ``spelling``
 rows
 ================================================ =========== ===============
+
+The hand fixes are two files of one form:
+
+- ``typos.csv``, applied first, to the label as printed (after the row
+  corrections): where the print is wrong and the label reads otherwise once
+  fixed: a wrong or doubled letter (دیبرستان -> دبیرستان), a word cut off
+  (گرانبه -> گرانبها), a stray mark, a wrong word (کارت کدملی -> کارت ملی);
+  a row that also parts glued words belongs here when it changes a letter
+  (ویازم -> و یا زمین);
+- ``spacing.csv``, applied with the steps that normalize: where only the
+  spaces and ZWNJs are wrong, so the label reads the same once fixed: glued words (برگمو -> برگ مو), a glued و
+  (کباب پزو -> کباب پز و), a suffix or compound set apart (صرافی ها ->
+  صرافی‌ها).
+
+A test keeps them apart: a row of ``spacing.csv`` leaves the
+:func:`.text.label_key` of what it finds unchanged, a row of ``typos.csv``
+changes it.
 
 The build itself needs none of hazm's data: it applies these files (the
 ``autocorrect`` command writes the two of ``output/``, see :mod:`.words`).
 
-Columns of ``spelling.csv``:
+Columns of ``typos.csv`` and ``spacing.csv``:
 
 ========== ===================================================================
-find       the wrong form (may be several words), as it reads after the
-           house style; ZWNJs are ignored (شدهباشد finds شده‌باشد)
+find       the wrong form (may be several words): in ``typos.csv`` as
+           printed, in ``spacing.csv`` as it reads after the house style;
+           ZWNJs are ignored (شدهباشد finds شده‌باشد)
 replace    the right form
 match      ``word``: only as whole words (not inside a longer word);
            ``text``: anywhere in the label (letters inside words: تزئین ->
@@ -41,7 +63,7 @@ changes no word (``UNGUARDED``: a suffix joined to its word) may cross it.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
@@ -52,7 +74,10 @@ from .. import CORRECTED, CURATED_CORRECTED, csv_io
 from ..utils import ZWNJ, parse_years
 from .text import bare, whole
 
-SPELLING = CURATED_CORRECTED / "spelling.csv"
+TYPOS = CURATED_CORRECTED / "typos.csv"
+SPACING = CURATED_CORRECTED / "spacing.csv"
+#: the hand fixes, in the order they apply
+HAND = (TYPOS, SPACING)
 AUTOCORRECT_DIR = CORRECTED / "autocorrect"
 CANONICAL = AUTOCORRECT_DIR / "canonical.csv"
 WORDS = AUTOCORRECT_DIR / "words.csv"
@@ -186,9 +211,15 @@ def _read(path: Path, columns: list[str]) -> pl.DataFrame:
     return csv_io.read_frame(path)
 
 
-def read_spelling(path: Path = SPELLING) -> FixList:
-    """``spelling.csv``, in file order; every row needs a find and a reason,
-    and ``match`` is ``word`` (the default) or ``text``."""
+def read_hand(paths: Path | Sequence[Path] = HAND) -> FixList:
+    """The hand fixes (``typos.csv``, then ``spacing.csv``), each file in
+    order; every row needs a find and a reason, and ``match`` is ``word``
+    (the default) or ``text``."""
+    paths = [paths] if isinstance(paths, Path) else list(paths)
+    return FixList(fx for path in paths for fx in _read_hand(path))
+
+
+def _read_hand(path: Path) -> FixList:
     df = _read(path, ["find", "replace", "match", "years", "reason"]).with_columns(
         pl.when(pl.col("match") == "").then(pl.lit("word")).otherwise("match").alias("match"),
         pl.col("reason").alias("kind"),
@@ -219,17 +250,29 @@ def read_variants(path: Path = CANONICAL) -> dict[str, str]:
 class Fixes:
     """Every fix the build applies, by the step that applies it."""
 
+    typos: FixList = field(default_factory=FixList)  # typos.csv: the print errors, before the rest
     variants: dict[str, str] = field(default_factory=dict)  # canonical.csv
-    letters: FixList = field(default_factory=FixList)  # spelling.csv, text rows
+    letters: FixList = field(default_factory=FixList)  # spacing.csv: text rows
     words: FixList = field(default_factory=FixList)  # words.csv: the automatic word fixes
-    spelling: FixList = field(default_factory=FixList)  # spelling.csv, word rows: the hand decisions
+    spelling: FixList = field(default_factory=FixList)  # spacing.csv: word rows, the hand decisions
 
     @classmethod
-    def load(cls, spelling: Path = SPELLING, words: Path = WORDS, canonical: Path = CANONICAL) -> Fixes:
-        hand = read_spelling(spelling)
+    def load(
+        cls, hand: Path | Sequence[Path] = HAND, words: Path = WORDS, canonical: Path = CANONICAL
+    ) -> Fixes:
+        """The fixes at these paths; ``hand`` is ``(typos.csv, spacing.csv)``
+        (a single path: the typos alone)."""
+        typos, spacing = (hand, None) if isinstance(hand, Path) else hand
+        rows = read_hand(spacing) if spacing is not None else FixList()
         return cls(
+            typos=read_hand(typos),
             variants=read_variants(canonical),
-            letters=hand.where(lambda fx: fx.match == "text"),
+            letters=rows.where(lambda fx: fx.match == "text"),
             words=read_words(words),
-            spelling=hand.where(lambda fx: fx.match == "word"),
+            spelling=rows.where(lambda fx: fx.match == "word"),
         )
+
+    @property
+    def hand(self) -> FixList:
+        """Every hand fix (typos.csv, then spacing.csv)."""
+        return FixList((*self.typos, *self.letters, *self.spelling))

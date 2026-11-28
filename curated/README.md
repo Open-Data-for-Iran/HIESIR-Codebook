@@ -5,9 +5,11 @@ holds the decisions applied to the `output/` folder of the same name.
 
 | File | What it fixes | Applied by |
 |---|---|---|
+| `2_corrected/misreads.csv` | where the PDF reader got the page wrong (a box caption read into a label, a printed bracket left out, the letters of a word set apart), so `printed` is the label as the page prints it (`years`, `code`, `find`, `replace`, `kind`, `reason`); applied first | `correct` |
 | `2_corrected/corrections.csv` | single items and group headers in a single year: wrong codes, wrong texts, missing sections | `correct` |
-| `2_corrected/spelling.csv` | the errors no rule settles: typos, truncated words, glued words, text the PDF reading mangled | `correct` |
-| `2_corrected/labels.csv` | single rows whose label differs from the other years only in how it is written (a missing comma or bracket), where the meaning decides (`years`, `code`, `find`, `replace`, `reason`) | `correct` |
+| `2_corrected/typos.csv` | the print errors no rule settles that change what a label reads: wrong letters, words cut off, stray marks, wrong words (`find`, `replace`, `match`, `years`, `reason`) | `correct` |
+| `2_corrected/spacing.csv` | the same for spaces and ZWNJs alone: glued words, a glued و, a suffix set apart; the label reads the same once fixed (same columns) | `correct` |
+| `2_corrected/labels.csv` | single rows that miss a comma, a bracket or a colon the meaning needs, or have one too many; each row names only the stretch it changes, in the label as intended (`years`, `code`, `find`, `replace`, `reason`); applied right after the typos | `correct` |
 | `2_corrected/words.csv` | correct words that hazm's word list lacks (`word`, `reason`), so the automatic fixes leave them alone (`والک`, a plant, is not و + الک) | `autocorrect` |
 | `2_corrected/header_exceptions.csv` | items printed under a header whose code does not cover them, accepted as printed | `check-structure` (a check, it changes nothing) |
 | `3_items/changes.csv` | decisions on changes between chains (`from_chains` → `to_chains`: same, recoded, merged, split, regrouped): add, reject, amend on top, confirm below | `changes` |

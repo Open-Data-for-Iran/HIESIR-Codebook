@@ -32,9 +32,11 @@ each with its reason:
 
 | File | What it fixes | Applied by |
 |---|---|---|
+| `2_corrected/misreads.csv` | where the PDF reader got the page wrong (a box caption read into a label, a printed bracket left out), so `printed` is the label as printed; applied first | `correct` |
 | `2_corrected/corrections.csv` | single items and group headers in a single year: wrong codes, wrong texts, missing sections | `correct` |
-| `2_corrected/spelling.csv` | the misspellings no rule settles: typos, truncated words, glued words, text the PDF reading mangled | `correct` |
-| `2_corrected/labels.csv` | single rows whose label differs from the other years only in how it is written (a missing comma or bracket), where the meaning decides | `correct` |
+| `2_corrected/typos.csv` | the print errors no rule settles that change what a label reads: wrong letters, words cut off, stray marks, wrong words | `correct` |
+| `2_corrected/spacing.csv` | the same for spaces and ZWNJs alone: glued words, a glued و, a suffix set apart | `correct` |
+| `2_corrected/labels.csv` | single rows that miss a comma, a bracket or a colon the meaning needs, or have one too many; each row names only the stretch it changes | `correct` |
 | `2_corrected/words.csv` | correct words that hazm's word list lacks, so the automatic fixes leave them alone | `autocorrect` |
 | `2_corrected/header_exceptions.csv` | items printed under a header whose code does not cover them, accepted as printed (a check, it changes nothing) | `check-structure` |
 | `3_items/changes.csv` | decisions on changes between chains (`from_chains` → `to_chains`: same, recoded, merged, split, regrouped): add, reject, amend on top, confirm below | `changes` |

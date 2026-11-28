@@ -8,7 +8,7 @@ It writes two files, which the build applies without hazm's data:
 - ``canonical.csv``: one wording for each group of labels printed in several
   ways (:mod:`.canonical`), applied to whole labels in the ``canonical`` step;
 - ``words.csv``: every word fix found automatically, applied in the ``words``
-  step, after ``letters`` and before the hand decisions of ``spelling.csv``.
+  step, after ``letters`` and before the hand decisions of ``typos.csv`` and ``spacing.csv``.
 
 ``words.csv`` comes from a chain of finders.  Each reads the labels as the
 steps up to ``letters`` and the finders before it leave them, and proposes
@@ -44,7 +44,7 @@ and the first ``example``; a fix that changes nothing is dropped, so every
 row of the file does something.
 
 Like the build, the finders leave the stretches a ``word`` row of
-``spelling.csv`` matches to that row (a hand decision wins), and a fix that
+``typos.csv`` or ``spacing.csv`` matches to that row (a hand decision wins), and a fix that
 changes no word (``spaced_suffix``) may cross them.
 
 ``canonical.csv`` is chosen first, by what the steps as they stand make of
@@ -69,7 +69,7 @@ from . import hazm_rules
 from .canonical import choose_wordings, folded_fixes, learned_fixes, unknown_words, variant_groups
 from .correct import labels as step1_labels
 from .correct import trace
-from .fixes import CANONICAL, SPELLING, WORDS, Fixes, FixList, read_spelling
+from .fixes import CANONICAL, HAND, SPACING, TYPOS, WORDS, Fixes, FixList
 from .lexicon import Lexicon, hazm_lexicon
 from .rules import house_style
 from .text import years_text
@@ -91,7 +91,7 @@ class Context:
     printed: pl.DataFrame  # the same, as the steps up to letters leave them: what the labels write
     variants: pl.DataFrame  # canonical.csv, and ``finished``: what the steps make of each winner
     lex: Lexicon
-    hand: FixList  # every row of spelling.csv
+    hand: FixList  # every row of typos.csv and spacing.csv
     guard: FixList  # its word rows: the hand decisions
     found: pl.DataFrame = dataclasses.field(default_factory=pl.DataFrame)  # the fixes found so far
 
@@ -239,13 +239,13 @@ def find_words(
 
 
 def find_all(
-    spelling: Path = SPELLING, words: Path = WORDS, canonical: Path = CANONICAL
+    spelling: Path | tuple[Path, ...] = HAND, words: Path = WORDS, canonical: Path = CANONICAL
 ) -> tuple[pl.DataFrame, pl.DataFrame]:
     """``canonical.csv`` and ``words.csv`` as the finders make them today,
     each variant judged by the steps with the files at these paths."""
     lex = hazm_lexicon()
     fixes = Fixes.load(spelling, words, canonical)
-    labels = step1_labels()
+    labels = step1_labels(typos=spelling[0] if isinstance(spelling, tuple) else spelling)
 
     def finish(texts: pl.Series) -> pl.Series:
         return trace(pl.DataFrame({"year": 0, "description": texts}), fixes)["spelling"]
@@ -254,25 +254,29 @@ def find_all(
     learning = groups.with_columns(finish(groups["replace"]).alias("finished"))
     fixes = dataclasses.replace(fixes, variants=dict(zip(groups["find"], groups["replace"], strict=True)))
     at_letters = trace(labels, fixes, upto="letters").select("year", "key", pl.col("letters").alias("label"))
-    return groups, find_words(at_letters, learning, lex, read_spelling(spelling), fixes.spelling)
+    return groups, find_words(at_letters, learning, lex, fixes.hand, fixes.spelling)
 
 
-def main(*, spelling: Path = SPELLING, canonical: Path = CANONICAL, words: Path = WORDS) -> None:
+def main(
+    *, typos: Path = TYPOS, spacing: Path = SPACING, canonical: Path = CANONICAL, words: Path = WORDS
+) -> None:
     """Write the automatic fixes (canonical.csv, words.csv) with hazm's word list.
 
     Needs hazm's data (``hiesir-codebook hazm download``).
 
     Parameters
     ----------
-    spelling
-        The hand decisions, which the automatic fixes leave alone.
+    typos
+        The hand fixes that change what a label reads, which the automatic fixes leave alone.
+    spacing
+        The hand fixes of spaces and ZWNJs alone, which the automatic fixes leave alone too.
     canonical
         One wording for each group of labels printed in several ways.
     words
         The automatic word fixes.
     """
     for n in range(1, ROUNDS + 1):  # noqa: B007 (n is reported below)
-        groups, found = find_all(spelling, words, canonical)
+        groups, found = find_all((typos, spacing), words, canonical)
         found = found.with_columns(pl.col("uses").cast(pl.String))
         settled = canonical.exists() and words.exists()
         settled = (

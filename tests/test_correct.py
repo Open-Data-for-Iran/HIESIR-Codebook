@@ -6,7 +6,7 @@ import pytest
 from hiesir_codebook import CSV_COLUMNS, SUPPORTED_YEARS, csv_io
 from hiesir_codebook.correction.correct import correct
 from hiesir_codebook.correction.corrections import Correction, apply_corrections
-from hiesir_codebook.correction.fixes import Fix, FixList, read_spelling
+from hiesir_codebook.correction.fixes import Fix, FixList, read_hand
 from hiesir_codebook.utils import parse_years
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,7 +123,7 @@ def test_corrected_is_up_to_date(tmp_path):
         ROOT / "output" / "1_extracted",
         tmp_path,
         ROOT / "curated" / "2_corrected" / "corrections.csv",
-        ROOT / "curated" / "2_corrected" / "spelling.csv",
+        (ROOT / "curated" / "2_corrected" / "typos.csv", ROOT / "curated" / "2_corrected" / "spacing.csv"),
     )
     for year in SUPPORTED_YEARS:
         name = f"questionnaire_{year}.csv"
@@ -156,11 +156,13 @@ def test_build_applies_the_canonical_word_fixes(tmp_path):
         tmp_path / "no_spelling.csv",
         words=tmp_path / "words.csv",
         canonical=tmp_path / "no_canonical.csv",
+        labels=tmp_path / "no_labels.csv",
+        misreads=tmp_path / "no_misreads.csv",
     )
     assert csv_io.read(out / "questionnaire_1383.csv")[0]["description"] == "سایر وسایل"
 
 
-# --- the fixes of spelling.csv ---------------------------------------------------
+# --- the hand fixes: typos.csv, spacing.csv ---------------------------------------
 
 
 def _fix(find, replace, match="word", years=""):
@@ -211,23 +213,46 @@ def test_guard_leaves_a_hand_decision_alone():
 
 
 def test_spelling_rows_need_a_reason_and_a_known_match(tmp_path):
-    path = tmp_path / "spelling.csv"
+    path = tmp_path / "typos.csv"
     columns = ["find", "replace", "match", "years", "reason"]
     csv_io.write(
         path, columns, [{"find": "بجز", "replace": "به جز", "match": "", "years": "", "reason": " "}]
     )
     with pytest.raises(ValueError, match="reason"):
-        read_spelling(path)
+        read_hand(path)
     csv_io.write(
         path, columns, [{"find": "بجز", "replace": "به جز", "match": "all", "years": "", "reason": "x"}]
     )
     with pytest.raises(ValueError, match="'word' or 'text'"):
-        read_spelling(path)
+        read_hand(path)
     csv_io.write(
         path, columns, [{"find": "بجز", "replace": "به جز", "match": "", "years": "1390", "reason": "x"}]
     )
-    (fx,) = read_spelling(path)
+    (fx,) = read_hand(path)
     assert (fx.match, fx.years, fx.kind) == ("word", frozenset({1390}), "x")
+
+
+def test_hand_fixes_read_typos_then_spacing(tmp_path):
+    columns = ["find", "replace", "match", "years", "reason"]
+    csv_io.write(tmp_path / "typos.csv", columns, [{"find": "a", "replace": "b", "reason": "typo"}])
+    csv_io.write(tmp_path / "spacing.csv", columns, [{"find": "c", "replace": "d", "reason": "glued"}])
+    fixes = read_hand((tmp_path / "typos.csv", tmp_path / "spacing.csv"))
+    assert [fx.find for fx in fixes] == ["a", "c"]
+
+
+def test_typos_change_what_a_label_reads_and_spacing_does_not():
+    """A row of spacing.csv leaves the loose key of what it finds unchanged
+    (only spaces and ZWNJs differ), a row of typos.csv changes it.  A row
+    around the "and so on" wording is left out: the key folds that wording,
+    so it cannot tell."""
+    from hiesir_codebook.correction.text import label_key
+
+    folder = ROOT / "curated" / "2_corrected"
+    for name, same in (("typos.csv", False), ("spacing.csv", True)):
+        for fx in read_hand(folder / name):
+            if "نظایر" in fx.find:
+                continue
+            assert (label_key(fx.find) == label_key(fx.replace)) == same, f"{name}: {fx.find}"
 
 
 def test_corrected_codes_agree_with_the_raw_data(capsys):

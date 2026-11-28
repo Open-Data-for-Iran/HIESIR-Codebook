@@ -147,8 +147,8 @@ G-1051M-1383,Education not definable by level,,,false
 G-111-1383,Catering services,,,false
 G-1111-1383,"Food in restaurants, cafés and the like",,,false
 G-1112-1383,Canteens and self-service eateries,,,false
-G-112-1383,"Accommodation services (guesthouses, hotels, inns, etc.)",,,false
-G-1120-1383,"Accommodation services (guesthouses, hotels, inns, etc.)",,,false
+G-112-1383,"Accommodation services (guesthouses, hotels, inns and the like)",,,false
+G-1120-1383,"Accommodation services (guesthouses, hotels, inns and the like)",,,false
 G-121-1383,Personal care,,,false
 G-1211-1383,Hairdressing and personal grooming services,,,false
 G-1212-1383,Electric appliances for personal care (semi-durable),,,false
@@ -260,7 +260,7 @@ G-1051-1384,Education not definable by level,,,false
 G-124A-1384,Social protection,,,false
 G-1241A-1384,Social protection,,,false
 G-125-1384,Insurance,,,false
-G-1251-1384,"Non-health insurance (pension, etc.)",,,false
+G-1251-1384,Non-health insurance (pension and the like),,,false
 G-1253-1384,Insurance connected with health,,,false
 G-1254-1384,Insurance connected with transport,,,false
 G-1255-1384,Other insurance (services),,,false
@@ -305,6 +305,6 @@ G-062A-1395,Outpatient services,,,false
 G-0621A-1395,Medical services,,,false
 G-063-1396,Hospital services,,,false
 G-0631-1396,Hospital services,,,false
-G-112M-1397,"Accommodation services (guesthouses, hotels, inns, etc.)",,,false
-G-1120M-1397,"Accommodation services (guesthouses, hotels, inns, etc.)",,,false
+G-112M-1397,"Accommodation services (guesthouses, hotels, inns and the like)",,,false
+G-1120M-1397,"Accommodation services (guesthouses, hotels, inns and the like)",,,false
 G-0961-1399,Package holidays (group tours),,,false

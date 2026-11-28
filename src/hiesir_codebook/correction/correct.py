@@ -1,38 +1,44 @@
 """The correction stage: ``output/1_extracted/`` -> ``output/2_corrected/``.
 
 Every questionnaire is read into one polars table (a ``year`` column added),
+its misreads put right (:mod:`.misreads`) and the label kept as ``printed``;
 step 1 (:mod:`.corrections`: ``curated/2_corrected/corrections.csv``) fixes
 its codes, rows and sections, and :func:`trace` then takes each description
-through the label steps, adding one column per step:
+through the label steps, adding one column per step.  The first repairs the
+print and leaves the label as ``intended``; the others normalize it:
 
 =============== ======================================================== ==========
 column          what the step does                                       per year
 =============== ======================================================== ==========
+``typos``       the print errors (``typos.csv``): wrong letters, words    yes
+                cut off, stray marks; the label as intended
 ``canonical``   a label printed in several ways gets its group's wording no
                 (``canonical.csv``)
 ``house_style`` punctuation spacing and the Academy's spelling rules     no
                 (:mod:`.rules`)
-``letters``     the ``text`` rows of ``spelling.csv``: letters inside    yes
-                words (تزئین -> تزیین)
+``letters``     the ``text`` rows of ``spacing.csv``: letters inside     yes
+                words
 ``words``       the automatic word fixes (``words.csv``): learned from   no
                 the groups, folded letter forms, variants, hazm's
                 rules; applied until the label stops changing
-``spelling``    the ``word`` rows of ``spelling.csv``: the hand          yes
+``spelling``    the ``word`` rows of ``spacing.csv``: the hand           yes
                 decisions on words
 =============== ======================================================== ==========
 
 and the ``label`` column last (:mod:`.labels`: ``labels.csv``, the hand
 decisions on single rows), the corrected description.  A corrected
-questionnaire has the columns of the extracted one and ``printed``, the
-description as the PDF prints it, next to ``description``, the normalized one:
-no two descriptions differ only in how they are written
+questionnaire has the columns of the extracted one, ``description`` the
+normalized label, and next to it ``printed``, the label as the PDF prints it,
+and ``intended``, the label as the form meant it (``printed`` with the row
+corrections and the typos fixed, written as printed).  No two normalized
+descriptions differ only in how they are written
 (:func:`.labels.unsettled`), so the stages after this one compare them as
 they are.
 
 (the files are described in :mod:`.fixes`).  A step runs once per distinct
 text (and year, for a step whose rows may be bound to some years): 27,000
 rows hold about 3,500 distinct labels.  The ``words`` step leaves the
-stretches a ``word`` row of ``spelling.csv`` matches to that row, so a hand
+stretches a ``word`` row of ``spacing.csv`` matches to that row, so a hand
 decision always wins.
 
 The ``autocorrect`` command (:mod:`.words`) writes ``canonical.csv`` and
@@ -55,12 +61,17 @@ import polars as pl
 from .. import CORRECTED, CSV_COLUMNS, EXTRACTED, SUPPORTED_YEARS, csv_io
 from ..usage import CODE_USAGE
 from .corrections import CORRECTIONS, check_occurrence, corrected_questionnaires, load_corrections, verify
-from .fixes import CANONICAL, SPELLING, WORDS, Fix, Fixes, read_spelling
+from .fixes import CANONICAL, HAND, SPACING, TYPOS, WORDS, Fix, Fixes, read_hand
 from .labels import LABELS, LabelFix, apply_labels, read_labels, unsettled
+from .misreads import MISREADS, read_misreads
 from .rules import house_style
 
-# the columns of a corrected questionnaire: the label as printed next to the normalized one
-COLUMNS = [x for c in CSV_COLUMNS for x in ((c, "printed") if c == "description" else (c,))]
+# the columns of a corrected questionnaire: the normalized label, then the
+# label as printed and as intended
+COLUMNS = [x for c in CSV_COLUMNS for x in ((c, "printed", "intended") if c == "description" else (c,))]
+#: the label step after which the row decisions of labels.csv apply: the
+#: label they leave is the label as intended, and the steps after normalize it
+INTENDED = "typos"
 
 
 class Step(NamedTuple):
@@ -72,6 +83,7 @@ class Step(NamedTuple):
 def steps(fixes: Fixes) -> list[Step]:
     """The label steps, in order, with the fixes each applies."""
     return [
+        Step("typos", fixes.typos.apply, True),
         Step("canonical", lambda text, year, hits: fixes.variants.get(text, text), False),
         Step("house_style", lambda text, year, hits: house_style(text), False),
         Step("letters", fixes.letters.apply, True),
@@ -83,12 +95,16 @@ def steps(fixes: Fixes) -> list[Step]:
 STEPS = [s.name for s in steps(Fixes())]
 
 
-def trace(labels: pl.DataFrame, fixes: Fixes, upto: str = STEPS[-1]) -> pl.DataFrame:
+def trace(
+    labels: pl.DataFrame, fixes: Fixes, upto: str = STEPS[-1], after: str | None = None
+) -> pl.DataFrame:
     """``labels`` (``year``, ``description``) with a column for each label step
-    up to ``upto``: the text as that step leaves it, and ``<step>_hits``, the
-    finds of the fixes that matched it."""
+    up to ``upto`` (from the step after ``after``, when given): the text as
+    that step leaves it, and ``<step>_hits``, the finds of the fixes that
+    matched it."""
     df, text = labels, "description"
-    for step in steps(fixes)[: STEPS.index(upto) + 1]:
+    first = STEPS.index(after) + 1 if after else 0
+    for step in steps(fixes)[first : STEPS.index(upto) + 1]:
         keys = [text, "year"] if step.per_year else [text]
         todo = df.select(keys).unique(maintain_order=True)
         done, hits = [], []
@@ -116,32 +132,52 @@ def corrected(
     upto: str = STEPS[-1],
     labels: list[LabelFix] | None = None,
     label_hits: list[int] | None = None,
+    misreads: Path = MISREADS,
 ) -> pl.DataFrame:
     """Every row of every year after step 1, traced through the label steps
-    up to ``upto`` (see :func:`trace`); traced to the end, also ``label``:
-    the last step with the row decisions ``labels`` (``labels.csv`` when not
-    given) applied, see :func:`.labels.apply_labels`."""
-    rows = corrected_questionnaires(years, extracted, load_corrections(corrections))
-    traced = trace(rows.select("year", "description"), fixes or Fixes.load(), upto)
-    df = pl.concat([rows.drop("description"), traced.drop("year")], how="horizontal")
-    if upto != STEPS[-1]:
+    up to ``upto`` (see :func:`trace`): the typos, then ``intended``, the row
+    decisions ``labels`` (``labels.csv`` when not given, see
+    :func:`.labels.apply_labels`), then the steps that normalize; traced to
+    the end, also ``label``, the corrected description."""
+    rows = corrected_questionnaires(years, extracted, load_corrections(corrections), read_misreads(misreads))
+    fixes = fixes or Fixes.load()
+    first = trace(rows.select("year", "description"), fixes, INTENDED)
+    df = pl.concat([rows.drop("description"), first.drop("year")], how="horizontal")
+    df = apply_labels(df, read_labels() if labels is None else labels, INTENDED, label_hits)
+    if upto == INTENDED:
         return df
-    return apply_labels(df, read_labels() if labels is None else labels, STEPS[-1], label_hits)
+    rest = trace(df.select("year", pl.col("intended").alias("description")), fixes, upto, after=INTENDED)
+    df = pl.concat([df, rest.drop("year", "description")], how="horizontal")
+    return df.with_columns(pl.col(STEPS[-1]).alias("label")) if upto == STEPS[-1] else df
 
 
 def labels(
-    years: Iterable[int] = SUPPORTED_YEARS, extracted: Path = EXTRACTED, corrections: Path = CORRECTIONS
+    years: Iterable[int] = SUPPORTED_YEARS,
+    extracted: Path = EXTRACTED,
+    corrections: Path = CORRECTIONS,
+    misreads: Path = MISREADS,
+    typos: Path = TYPOS,
+    decisions: Path = LABELS,
 ) -> pl.DataFrame:
     """``year``, ``key`` (the item: its expenditure code; for a header or a
     section title, its kind, section and code) and ``description`` of every row
-    as step 1 leaves it, before the label steps."""
-    rows = corrected_questionnaires(years, extracted, load_corrections(corrections))
+    as intended: after step 1, the typos and the row decisions, before the
+    steps that normalize."""
+    df = corrected(
+        years,
+        extracted,
+        corrections,
+        Fixes(typos=read_hand(typos)),
+        upto=INTENDED,
+        labels=read_labels(decisions),
+        misreads=misreads,
+    )
     key = (
         pl.when(pl.col("kind") == "item")
         .then(pl.col("expenditure_code"))
         .otherwise(pl.concat_str("kind", "section", "code", separator=" "))
     )
-    return rows.select("year", key.alias("key"), "description")
+    return df.select("year", key.alias("key"), pl.col("intended").alias("description"))
 
 
 def correct(
@@ -149,11 +185,12 @@ def correct(
     extracted: Path = EXTRACTED,
     out: Path = CORRECTED,
     corrections: Path = CORRECTIONS,
-    spelling: Path = SPELLING,
+    spelling: Path | tuple[Path, ...] = HAND,
     words: Path = WORDS,
     canonical: Path = CANONICAL,
     labels: Path = LABELS,
     label_hits: list[int] | None = None,
+    misreads: Path = MISREADS,
 ) -> pl.DataFrame:
     """Write ``out/questionnaire_<year>.csv`` for every year; return the traced
     table (see :func:`corrected`)."""
@@ -162,19 +199,26 @@ def correct(
     if unknown:
         raise ValueError(f"corrections for years not processed: {sorted(unknown)}")
     fixes = Fixes.load(spelling, words, canonical)
-    df = corrected(years, extracted, corrections, fixes, labels=read_labels(labels), label_hits=label_hits)
+    df = corrected(
+        years,
+        extracted,
+        corrections,
+        fixes,
+        labels=read_labels(labels),
+        label_hits=label_hits,
+        misreads=misreads,
+    )
     for (year,), rows in df.group_by("year", maintain_order=True):
+        rows = rows.with_columns(pl.col("label").alias("description"))
         columns = [c for c in COLUMNS if c in rows.columns]
-        csv_io.write_frame(
-            rows.with_columns(pl.col("label").alias("description")).select(columns),
-            out / f"questionnaire_{year}.csv",
-        )
+        csv_io.write_frame(rows.select(columns), out / f"questionnaire_{year}.csv")
     return df
 
 
 def spelling_hits(df: pl.DataFrame) -> dict[str, int]:
-    """How many descriptions each row of spelling.csv matched, from a traced table."""
-    hits = pl.concat([df.select(h=c).explode("h") for c in ("letters_hits", "spelling_hits")]).drop_nulls()
+    """How many descriptions each hand fix (typos.csv, spacing.csv) matched, from a traced table."""
+    columns = ("typos_hits", "letters_hits", "spelling_hits")
+    hits = pl.concat([df.select(h=c).explode("h") for c in columns]).drop_nulls()
     counts = hits.group_by("h").len()
     return dict(zip(counts["h"], counts["len"], strict=True))
 
@@ -184,7 +228,8 @@ def main(
     extracted: Path = EXTRACTED,
     out: Path = CORRECTED,
     corrections: Path = CORRECTIONS,
-    spelling: Path = SPELLING,
+    typos: Path = TYPOS,
+    spacing: Path = SPACING,
     labels: Path = LABELS,
     check: bool = False,
     usage: Path = CODE_USAGE,
@@ -194,13 +239,15 @@ def main(
     Parameters
     ----------
     extracted
-        The questionnaires as printed.
+        The questionnaires as read.
     out
         Where the corrected questionnaires go.
     corrections
         The row corrections.
-    spelling
-        The spelling fixes.
+    typos
+        The typos: the hand fixes that change what a label reads.
+    spacing
+        The hand fixes of spaces and ZWNJs alone.
     labels
         The row decisions on labels.
     check
@@ -210,7 +257,11 @@ def main(
         The code usage table.
     """
     label_hits: list[int] = []
-    df = correct(SUPPORTED_YEARS, extracted, out, corrections, spelling, labels=labels, label_hits=label_hits)
+    df = correct(
+        SUPPORTED_YEARS, extracted, out, corrections, (typos, spacing), labels=labels, label_hits=label_hits
+    )
+    misreads = read_misreads()
+    print(f"{len(misreads)} misreads put right before the label is kept as printed")
     fixes = load_corrections(corrections)
     by_year = {y: sum(c.year == y for c in fixes) for y in SUPPORTED_YEARS}
     print(
@@ -218,7 +269,7 @@ def main(
         + ", ".join(f"{y}: {n}" for y, n in by_year.items() if n)
     )
     hits = spelling_hits(df)
-    rows = read_spelling(spelling)
+    rows = read_hand((typos, spacing))
     print(f"{len(rows)} label fixes changed {sum(hits.values())} descriptions")
     if check:
         for fx in rows:

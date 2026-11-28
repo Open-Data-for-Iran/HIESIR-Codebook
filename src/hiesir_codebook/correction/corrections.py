@@ -1,10 +1,12 @@
 """Correction step 1: the structure of each questionnaire.
 
-``output/1_extracted/`` holds each questionnaire exactly as printed, typos
-included.  ``curated/2_corrected/corrections.csv`` lists every deviation from
-the print in codes, rows and sections, one row each, with the reason;
-:func:`apply_corrections` applies them to a questionnaire read as a polars
-table.  The descriptions then go through the label steps of :mod:`.correct`.
+``output/1_extracted/`` holds each questionnaire as the PDF reader reads it,
+typos included; ``curated/2_corrected/misreads.csv`` first puts back what the
+page prints where the reader got it wrong (:mod:`.misreads`), and the label
+as printed is kept in ``printed``.  ``curated/2_corrected/corrections.csv``
+then lists every deviation from the print in codes, rows and sections, one
+row each, with the reason; :func:`apply_corrections` applies them to a
+questionnaire read as a polars table.  The descriptions then go through the label steps of :mod:`.correct`.
 
 Columns of ``corrections.csv``:
 
@@ -68,6 +70,7 @@ from .. import CORRECTED, CURATED_CORRECTED, SUPPORTED_YEARS, csv_io
 from ..extraction.layout import LAST_OLD_SCHEME_YEAR, header_level
 from ..usage import correct_codes, load_code_corrections, load_occurrence
 from ..utils import collapse_whitespace, parse_years
+from .misreads import Misread, apply_misreads, read_misreads
 
 CORRECTIONS = CURATED_CORRECTED / "corrections.csv"
 HEADER_EXCEPTIONS = CURATED_CORRECTED / "header_exceptions.csv"
@@ -157,14 +160,18 @@ def _delete(rows: pl.DataFrame, mask: pl.Series) -> pl.DataFrame:
     return rows.filter(~orphan)
 
 
-def _add_section(rows: pl.DataFrame, c: Correction, extracted: Path) -> pl.DataFrame:
+def _add_section(
+    rows: pl.DataFrame, c: Correction, extracted: Path, misreads: list[Misread] = ()
+) -> pl.DataFrame:
     """``rows`` with section ``c.description`` copied from the year ``c.value``
-    (as printed), before the first section after it; the copy has no page."""
+    (as printed: with that year's ``misreads``), before the first section
+    after it; the copy has no page."""
     section = c.description
     if (rows["section"] == section).any():
         raise ValueError(f"{c.year}: section {section} already present")
+    source = int(c.value)
     added = (
-        read_questionnaire(extracted, int(c.value))
+        apply_misreads(source, read_questionnaire(extracted, source), list(misreads))
         .filter(pl.col("section") == section)
         .with_columns(pl.lit("").alias(k) for k in _BOX)
     )
@@ -174,14 +181,19 @@ def _add_section(rows: pl.DataFrame, c: Correction, extracted: Path) -> pl.DataF
 
 
 def apply_corrections(
-    year: int, rows: pl.DataFrame, corrections: list[Correction], extracted: Path
+    year: int,
+    rows: pl.DataFrame,
+    corrections: list[Correction],
+    extracted: Path,
+    misreads: list[Misread] = (),
 ) -> pl.DataFrame:
-    """One questionnaire with that year's corrections applied, in order."""
+    """One questionnaire with that year's corrections applied, in order (a
+    section copied from another year with that year's ``misreads``)."""
     for c in corrections:
         if c.year != year:
             continue
         if c.action == "add_section":
-            rows = _add_section(rows, c, extracted)
+            rows = _add_section(rows, c, extracted, misreads)
             continue
         mask = _target(rows, c)
         if c.action == "recode":
@@ -197,18 +209,26 @@ def apply_corrections(
 
 
 def corrected_questionnaires(
-    years: Iterable[int], extracted: Path, corrections: list[Correction]
+    years: Iterable[int],
+    extracted: Path,
+    corrections: list[Correction],
+    misreads: list[Misread] | None = None,
 ) -> pl.DataFrame:
-    """Every year's questionnaire with its corrections, in one table with a
-    ``year`` column, in year and row order.  ``printed`` keeps each
+    """Every year's questionnaire with its misreads put right
+    (``misreads.csv`` when not given) and its corrections, in one table with
+    a ``year`` column, in year and row order.  ``printed`` keeps each
     description as that year's PDF prints it, whatever a ``retext`` then makes
     of it (empty in a section copied from another year)."""
+    misreads = read_misreads() if misreads is None else misreads
     return pl.concat(
         apply_corrections(
             y,
-            read_questionnaire(extracted, y).with_columns(pl.col("description").alias("printed")),
+            apply_misreads(y, read_questionnaire(extracted, y), misreads).with_columns(
+                pl.col("description").alias("printed")
+            ),
             corrections,
             extracted,
+            misreads,
         ).with_columns(pl.lit(y).alias("year"))
         for y in years
     )

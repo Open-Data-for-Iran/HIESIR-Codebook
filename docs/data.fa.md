@@ -87,7 +87,7 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | پوشه | محتوا | در git | ویرایش توسط |
 |---|---|---|---|
 | `data/` | ورودی‌های بیرونی: فایل‌های PDF و جدول تعداد خانوارهای گزارش‌دهنده هر کد | جدول تعداد خانوار و `pdfs.csv` (PDFها در یک انتشار GitHub‌اند) | هیچ‌کس (فقط جایگزین می‌شود) |
-| `curated/` | تصمیم‌های دستی: `2_corrected/` (`corrections.csv`: اصلاح اقلام و سرگروه‌ها؛ `spelling.csv`؛ `labels.csv`: تصمیم‌های سطری درباره عبارت‌ها؛ `words.csv`: واژه‌هایی که hazm ندارد؛ `header_exceptions.csv`؛ `labels_en.csv`: برچسب انگلیسی بخش‌ها)، `3_items/` (`changes.csv`؛ `labels_en.csv`: برچسب انگلیسی زنجیره‌ها)، `4_groups/` (`changes.csv`؛ `labels_en.csv`: برچسب انگلیسی گروه‌ها): تصمیم‌های پوشه هم‌نام در `output/`؛ `data/` (`code_corrections.csv`): کدهای اشتباه داده خام، برای بعد | بله | افراد |
+| `curated/` | تصمیم‌های دستی: `2_corrected/` (`misreads.csv`: جاهایی که خواننده PDF صفحه را نادرست خوانده؛ `corrections.csv`: اصلاح اقلام و سرگروه‌ها؛ `typos.csv` و `spacing.csv`: اصلاح دستی حرف‌ها و فاصله‌ها؛ `labels.csv`: تصمیم‌های سطری درباره عبارت‌ها؛ `words.csv`: واژه‌هایی که hazm ندارد؛ `header_exceptions.csv`؛ `labels_en.csv`: برچسب انگلیسی بخش‌ها)، `3_items/` (`changes.csv`؛ `labels_en.csv`: برچسب انگلیسی زنجیره‌ها)، `4_groups/` (`changes.csv`؛ `labels_en.csv`: برچسب انگلیسی گروه‌ها): تصمیم‌های پوشه هم‌نام در `output/`؛ `data/` (`code_corrections.csv`): کدهای اشتباه داده خام، برای بعد | بله | افراد |
 | `output/` | خروجی همه مراحل: `1_extracted/`، `2_corrected/`، `3_items/`، `4_groups/`، `5_results/` و `metrics.json` (اعداد ساخت، که همین صفحه‌ها نقل می‌کنند) | بله | فقط برنامه |
 | `reports/` | کمک‌های بازبینی: `change_evidence.csv` (تعداد خانوارهای پشت هر تغییر) و `code_reuse.csv` (کدهایی که برای قلم دیگری به کار رفته‌اند) | خیر | فقط برنامه |
 
@@ -102,7 +102,8 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | `sub` | کد فرعی دورقمی قلم |
 | `expenditure_code` | کد کامل قلم: رقم‌های `code` و سپس `sub` (`0111` + `11` ← `011111`)؛ برای بخش‌ها و سرگروه‌ها خالی |
 | `description` | شرح قلم، یا عنوان کامل بخش در سطرهای بخش؛ در `2_corrected/` شرح یکدست‌شده: هیچ دو شرحی فقط در شیوه نوشتن تفاوت ندارند |
-| `printed` | فقط در `2_corrected/`: شرح همان‌طور که در PDF چاپ شده (مانند `1_extracted/`)؛ خالی برای سطرهایی که در PDF چاپ نشده‌اند |
+| `printed` | فقط در `2_corrected/`: شرح همان‌طور که در PDF چاپ شده: مانند `1_extracted/`، با اصلاح خوانش‌های نادرست `curated/2_corrected/misreads.csv`؛ خالی برای سطرهایی که در PDF چاپ نشده‌اند |
+| `intended` | فقط در `2_corrected/`: شرح همان‌طور که پرسشنامه منظور داشته: `printed` با اصلاح سطرهای `corrections.csv` و غلط‌های تایپی `typos.csv`، هنوز به نوشتار چاپی (فاصله‌گذاری، نشانه‌گذاری و املا همان‌طور که در PDF است)؛ `description` همین شرح یکدست‌شده است |
 | `page` | شماره صفحه PDF (از ۱) |
 | `top`، `bottom`، `left`، `right` | سطر جدولی که قلم در آن چاپ شده، در همان صفحه، بر حسب پوینت (۱/۷۲ اینچ) از گوشه بالا و چپ صفحه: میان خطوط آن سطر و تا مرزهای بیرونی جدول (جایی که سطر خط ندارد، محدوده سطر کد و سطرهای شکسته شرح)؛ برای سطرهایی که در PDF چاپ نشده‌اند (مثلاً بخشی که از سال دیگر کپی شده) خالی است. جست‌وجوی اقلام با آن‌ها سطر را روی فرم چاپی برجسته می‌کند |
 

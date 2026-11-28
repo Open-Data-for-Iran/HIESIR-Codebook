@@ -1,5 +1,37 @@
 # Corrections
 
+## Misreads
+
+`output/1_extracted/` holds each label as the PDF reader reads it, and in a few
+places the reader gets the page wrong. `curated/2_corrected/misreads.csv` puts
+back what the page prints, before anything else, so the `printed` column of the
+corrected questionnaires is the label as printed:
+
+| Column | Meaning |
+|---|---|
+| `years`, `code` | the row: its years and its code (an item's expenditure code, a header's code) |
+| `find` | the stretch of the label as read; it must occur exactly once in that row's label, in every one of the years |
+| `replace` | what the page prints there (empty: the stretch goes) |
+| `kind` | `caption` (text of another box read into the label), `lost_mark` (a printed mark the reader leaves out), `split_glyphs` (the letters of a word read apart) |
+| `reason` | what the page shows, with the page number |
+
+The {{ misreads.total }} rows put right {{ misreads.labels }} labels:
+
+- **Box captions read into a label:** the caption of the amount or count box,
+  printed in the description cell to the left of the label, such as
+  `مبلغ رهن (ریال)` (042212, 1383–1385), `تعداد افراد بیمه شده` (125311,
+  125315, 125112) and `مبلغ وام` (126112, 1387).
+- **A lost bracket:** 031119 in 1384 prints `(طبیعی ومصنوعی)`, but its opening
+  bracket sits in a text array the reader cannot parse.
+- **Letters set apart:** `قابلحملبچه`, squeezed into small print in 123215
+  (1385), is read with a ZWNJ inside `بچه`.
+
+A misspelling, or a word cut off at the edge of the cell, that the page really
+prints is not a misread: the corrections and label steps below fix it. A row
+that no longer matches stops the build.
+
+## Row corrections
+
 `curated/2_corrected/corrections.csv` lists the errors in the questionnaires themselves,
 one row per fix, each with its evidence:
 
@@ -19,8 +51,6 @@ The {{ corrections.total }} corrections, all in {{ corrections.years }}, are of 
 - **Labels in the wrong row:** two 1386 descriptions copied from the row
   above, and labels whose end was printed in the next row (093124/093125 in
   1386–1389, 123215/123216 in 1386).
-- **Table labels read into a description:** a column or cell label such as
-  `مبلغ رهن (ریال)` (042212, 1383–1385), and two more in 1386 and 1387.
 - **Cut-off endings:** three section 14 labels (34170, 34250, 34261) in
   1383–1384.
 - **A missing section:** section 2 (tobacco), whose page is blank in the
@@ -56,6 +86,16 @@ style (`correction/rules.py`: `tidy_punctuation`), {{ labels.punctuation }} desc
 - a slash between words gets a space on each side: `دبیرستان/ متوسطه` →
   `دبیرستان / متوسطه` (`1/2` stays).
 
+The same step writes every "and so on" that ends a list one way, `و نظایر آن`
+(`rules.and_so_on`), however the form prints it: an ellipsis with or without
+و or a comma before it (`تالاسمی و ...`, `هواپیما ...`), `و غیره`,
+`و امثال آن`, and `و نظایر` with آن left out or cut short. All of these say
+only that the list is open, so the corrected labels use one wording; the
+`printed` column keeps what the form prints. An ellipsis right after an
+opening bracket stays. The matching of items across years
+(`linking/compare.py`) reads `و نظایر آن` as a bare ellipsis, so its letters
+add nothing to how alike two labels look.
+
 The same step applies the spelling rules of the Academy of Persian Language
 and Literature that need no word list (`rules.standard_spelling`):
 
@@ -68,33 +108,50 @@ and Literature that need no word list (`rules.standard_spelling`):
 - no harakat (fatha, damma, kasra, shadda, sukun), which the labels never
   need: `آّبرنگ` → `آبرنگ`; tanwin stays (`قبلاً`).
 
-A rule replaces a list of words: the first made 15 rows of `spelling.csv`
+A rule replaces a list of words: the first made 15 rows of the hand fixes
 unnecessary.
 
-## The spelling list
+## Typos and spacing
 
-Then `curated/2_corrected/spelling.csv` fixes spellings that recur across rows and
-years, applied to every description in file order. It is the last resort,
-for a misspelling no other step settles:
+Two hand-kept files fix what no other step settles, each applied to every
+description in file order:
+
+- `curated/2_corrected/typos.csv`, the first label step, on the label as
+  printed (after the row corrections): where the print is wrong and the label
+  reads otherwise once fixed: a wrong or doubled letter (`دیبرستان` →
+  `دبیرستان`, `اانواع` → `انواع`), a word cut off (`گرانبه` → `گرانبها`), a
+  stray mark (`تحصیلی و،` → `تحصیلی و`), a wrong word (`کارت کدملی` →
+  `کارت ملی`); a row that also parts glued words belongs here when it changes
+  a letter (`ویازم` → `و یا زمین`);
+- `curated/2_corrected/spacing.csv`, with the steps that normalize: where only
+  spaces and ZWNJs are wrong, so the label reads the same once fixed: glued words (`برگمو` → `برگ مو`), a
+  glued و (`کباب پزو` → `کباب پز و`), a suffix or compound set apart
+  (`صرافی ها` → `صرافی‌ها`).
+
+A test keeps them apart: a row of `spacing.csv` leaves the loose key of what
+it finds unchanged, a row of `typos.csv` changes it. Both have the same
+columns:
 
 | Column | Meaning |
 |---|---|
-| `find` | the wrong form (may be several words), as it reads after the punctuation rules; ZWNJs are ignored, so `شدهباشد` also finds `شده‌باشد` |
+| `find` | the wrong form (may be several words): in `typos.csv` as printed, in `spacing.csv` as it reads after the punctuation rules; ZWNJs are ignored, so `شدهباشد` also finds `شده‌باشد` |
 | `replace` | the right form |
 | `match` | `word`: whole words only (`بجز` does not touch `بجزروانی`); `text`: anywhere in the label |
 | `years` | empty for all years, or years and ranges: `1386`, `1383-1385 1390` |
 | `reason` | why |
 
-Its word rows run after the automatic fixes (below), so it holds only the
+The label after `typos.csv` is the `intended` column of the corrected
+questionnaires: the form's own wording, with what it got wrong put right; the
+steps after it only normalize how it is written. The word rows of
+`spacing.csv` run after the automatic fixes (below). Both files hold only the
 errors no rule settles: a row goes as soon as a rule or a finder does its
-work, and it is kept small by checking that the output stays the same without
-each row. Where the questionnaires print a word in two acceptable ways, the
-rules decide (one form per word, below), not a row of this file; where no
-rule decides, the label keeps the form it is printed with. Its
-{{ spelling.total }} rows change {{ labels.spelling }} descriptions. They fix
-typos, truncated words, words glued together and text the PDF reading mangled
-(`دیبرستان` → `دبیرستان`, `رایو` → `رادیو`, `کارت کدملی` → `کارت ملی`,
-`روبدوشامبروبیژاما` → `روبدوشامبر و پیژاما`, `قابل‌حمل‌ب‌چه` → `قابل حمل بچه`).
+work, and the files are kept small by checking that the output stays the same
+without each row. Where the questionnaires print a word in two acceptable
+ways, the rules decide (one form per word, below), not a row of these files;
+where no rule decides, the label keeps the form it is printed with. The
+{{ typos.total }} typos change {{ labels.typos }} descriptions, and the
+{{ spacing.total }} spacing rows {{ labels.spacing }}. Text the PDF reader got wrong is not
+here: `misreads.csv` puts it right before `printed` is kept.
 
 `correct --check` lists how many descriptions each row changed, and every
 run lists the rows that change no description themselves (such a row may
@@ -104,13 +161,13 @@ of `canonical.csv` or teach a `learned` word fix).
 ## One wording per label
 
 Before the house style, the automatic fixes and
-`spelling.csv`, `output/2_corrected/autocorrect/canonical.csv` gives every label
+the hand fixes, `output/2_corrected/autocorrect/canonical.csv` gives every label
 printed in several ways one wording. `canonical.py` reads the labels as the
 corrections leave them and groups those whose finished forms (what the steps
 make of them, so a glued word or a respelling the steps settle counts for
 nothing) differ only in spaces, ZWNJs, the Arabic forms of ی and ک, hamza, the
 length of an ellipsis, how the items of a list are joined (`،` or `و`) and
-whether the list ends in "and so on" (`و ...`, `غیره`): `تختخواب و میزتوالت` /
+whether the list ends in "and so on" (`و ...`, `غیره`, `و نظایر آن`): `تختخواب و میزتوالت` /
 `تختخواب و میز توالت`, `لوله‌کشی آب ونصب کنتور` / `لوله‌کشی آب، نصب کنتور`. It judges what the steps make of
 each variant by how many words hazm does not know, then by how often the variant
 is printed, then by the latest year, and gives the whole group the best label
@@ -123,7 +180,7 @@ out the same from nothing. It holds {{ canonical.total }} variants, which change
 ## Automatic word fixes
 
 After the house style and the letter fixes of
-`spelling.csv` (its `text` rows: `تزئین` → `تزیین`, `هزنیه` → `هزینه`), and before
+the hand fixes (their `text` rows: `هزنیه` → `هزینه`), and before
 its word rows, `output/2_corrected/autocorrect/words.csv` applies every word fix
 found automatically, one row per fix (`find`, `replace`, `kind`, `uses`, `years`,
 `evidence`, `example`); the build applies the file as whole-word fixes, so it
@@ -140,7 +197,7 @@ others leave:
    `میز توالت`), kept when two thirds of the uses behind it agree.
 2. `folded`: a word written with other forms of ی, ک or hamza gets the house's
    spelling (ی over ئ, no hamza after a final ا: `اعضاء` → `اعضا`), then hazm's,
-   then the majority, never one a row of `spelling.csv` rewrites.
+   then the majority, never one a row of the hand fixes rewrites.
 3. `variant`: one form for a word the same item prints two ways in
    consecutive years (`variants.py`), so an item reads alike across the years
    and its chain holds. The two forms differ only in spaces and ZWNJs
@@ -183,7 +240,7 @@ lacks. The rules, each a `kind` of `words.csv`:
 | `compound` | two words hazm lists as one compound with a ZWNJ, joined even where the questionnaires always print them apart, or as one written joined, where the questionnaires print it joined too (`صورت حساب`, never printed joined, stays); never with a function word, a verb phrase (`پرداخت شده`) or a head the house style writes apart (`قابل`, `غیر`) | `تخم مرغ` → `تخم‌مرغ`, `لوله کشی` → `لوله‌کشی`, `نمک سود` → `نمک‌سود`, `زرشک پلو` → `زرشک‌پلو`, `زرد آلو` → `زردآلو`, `جارو برقی` → `جاروبرقی` |
 | `spaced_suffix` | a known word and a suffix written apart (ها, های, هایی, ترین, and ای after ه), on the labels as `glued_vav` leaves them: joined with a ZWNJ, or with nothing after `ا د ذ ر ز ژ و`; left alone when the two together are a word of their own | `نمایش های` → `نمایش‌های`, `پارچه ای` → `پارچه‌ای`, `پودر های` → `پودرهای`; `تن ها` stays (`تنها`) |
 
-Where a word row of `spelling.csv` matches a label, the automatic fixes leave
+Where a word row of the hand fixes matches a label, the automatic fixes leave
 that stretch of the label to it, both when they are found and when the build
 applies them, so a hand decision always wins (only `spaced_suffix`, which
 changes no word, may cross it). hazm's list is read with the hamza forms folded
@@ -192,7 +249,7 @@ changes no word, may cross it). hazm's list is read with the hamza forms folded
 
 It holds {{ autocorrect.total }} fixes, which change {{ labels.autocorrect }}
 descriptions. One command regenerates both files, after changing the
-corrections, the house style, `spelling.csv` or the finders, with hazm's data
+corrections, the house style, the hand fixes or the finders, with hazm's data
 downloaded (`uv run hiesir-codebook hazm download`); a second run finds what
 the first did, and a test checks both are up to date where the data is there:
 
@@ -207,25 +264,33 @@ row: a label one year prints without a comma or a bracket that every other
 year has. No rule can settle these, since only the meaning says which side is
 right: `طالبی گرمک` is two fruits and needs its comma, `سیب‌زمینی ترشی` is one
 vegetable and must not get one. `curated/2_corrected/labels.csv` decides them,
-one row each, applied last ({{ label_decisions.total }} rows change
-{{ labels.decisions }} descriptions):
+one row each, right after the typos and before the steps that normalize: the
+label they leave is the `intended` column ({{ label_decisions.total }} rows
+change {{ labels.decisions }} descriptions). A row names only the stretch it
+changes, as the label reads at that point (written as printed, the typos
+fixed), so the difference shows at a glance: `طالبی گرمک` → `طالبی، گرمک`.
 
 | Column | Meaning |
 |---|---|
 | `years` | empty for all years, else years and ranges: `1386`, `1383-1385`, `1383-1385 1390` |
-| `code` | the item's expenditure code, or the header's code as in the CSV (`095 A`); empty: every row of those years with the label |
-| `find` | the whole label, as the steps before leave it |
-| `replace` | the label it should be |
+| `code` | the item's expenditure code, or the header's code as in the CSV (`095 A`) |
+| `find` | the stretch to change; it must occur exactly once in the row's label, in every one of the years |
+| `replace` | what it should be |
 | `reason` | why |
 
-After this step no two descriptions differ only in how they are written
+A row whose stretch no longer occurs in one of its years stops the build. A
+change only of spaces or ZWNJs is no decision: `spacing.csv` or the rules
+make it.
+
+After the label steps no two descriptions differ only in how they are written
 (spacing, ZWNJs, punctuation, hamza and digits aside), so the matching stages
 meet one wording for one text. `hiesir-codebook correct` lists the groups
 still unsettled and the rows that match nothing, and a test fails on either.
 
-Nothing is lost by it: each corrected questionnaire keeps the label as the PDF
-prints it in `printed`, next to the normalized `description` (empty in a
-section copied from another year).
+Nothing is lost by it: each corrected questionnaire keeps, next to the
+normalized `description`, the label as the PDF prints it in `printed` (empty
+in a section copied from another year) and as the form meant it in
+`intended`.
 
 ## Checks
 

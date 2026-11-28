@@ -1,6 +1,6 @@
 import pytest
 
-from hiesir_codebook.correction.rules import house_style, standard_spelling, tidy_punctuation
+from hiesir_codebook.correction.rules import and_so_on, house_style, standard_spelling, tidy_punctuation
 from hiesir_codebook.utils import ZWNJ
 
 
@@ -22,6 +22,9 @@ from hiesir_codebook.utils import ZWNJ
         ("انواع ویدئو (VHS)، سی دی", "انواع ویدئو (VHS)، سی دی"),
         ("کاهدان و. . .)", "کاهدان و ...)"),
         ("کله‌پاچه و...وسایر", "کله‌پاچه و ... وسایر"),
+        ("(انواع بازی های کامپیوترو...)", "(انواع بازی های کامپیوتر و ...)"),
+        ("اورژانس‌و...)", "اورژانس و ...)"),
+        ("(CD خام وDVDو...)", "(CD خام وDVD و ...)"),
         ("در12ماه گذشته", "در 12 ماه گذشته"),
         ("پژو405", "پژو 405"),
         ("MP3، MP4 Player", "MP3، MP4 Player"),
@@ -79,3 +82,32 @@ def test_harakat_go_tanwin_stays():
 
 def test_house_style_runs_both():
     assert house_style("دمپائی ، کفش") == "دمپایی، کفش"
+
+
+@pytest.mark.parametrize(
+    ("raw", "out"),
+    [
+        ("هزینه دارو (تالاسمی و ...)", "هزینه دارو (تالاسمی و نظایر آن)"),
+        ("کنسرو مرغ و ...", "کنسرو مرغ و نظایر آن"),
+        ("کنسرو ...", "کنسرو و نظایر آن"),  # و ends the word: still a word before the ellipsis
+        ("(انجمن اولیا و مربیان ...)", "(انجمن اولیا و مربیان و نظایر آن)"),
+        ("سکه، ...", "سکه و نظایر آن"),
+        ("نوار مغز و ... G", "نوار مغز و نظایر آن G"),
+        ("نعل‌بندی و غیره برای اسب", "نعل‌بندی و نظایر آن برای اسب"),
+        ("انواع سرم و امثال آن", "انواع سرم و نظایر آن"),
+        ("لنج قایق و نظایر", "لنج قایق و نظایر آن"),
+        ("اندوسکوپی و نظایر آ", "اندوسکوپی و نظایر آن"),
+        ("کمربند و و ...)", "کمربند و نظایر آن)"),
+        ("ساک (و ...)", "ساک (و نظایر آن)"),
+        ("کله‌پاچه و ... وسایر", "کله‌پاچه و نظایر آن وسایر"),
+        ("زیپ و نظایر آن", "زیپ و نظایر آن"),  # already the house wording
+        ("نذر ونظایر آن ها", "نذر و نظایر آن"),
+        ("نذر و نظایر آن\u200cها", "نذر و نظایر آن"),
+        ("زیپ وغیره", "زیپ و نظایر آن"),
+        ("(...)", "(...)"),  # no list before it
+        ("(... نظایر)", "(... نظایر)"),
+    ],
+)
+def test_and_so_on(raw, out):
+    assert and_so_on(raw) == out
+    assert and_so_on(out) == out
