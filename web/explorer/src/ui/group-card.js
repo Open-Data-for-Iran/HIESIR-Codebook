@@ -3,7 +3,7 @@
  * year by year, its subgroups and items, its links with other headings. */
 import { gcompare } from "../core/compare.js";
 import { codesSnippet } from "../core/snippets.js";
-import { seriesLink, code, esc, fat, gLink, locateBtns } from "./html.js";
+import { seriesLink, code, esc, fat, gLink, locateBtns, scorePct } from "./html.js";
 
 export function createGroupCard(ctx) {
   const { M, t, pdfBase, pdfUrl, state: S } = ctx;
@@ -97,13 +97,26 @@ export function createGroupCard(ctx) {
 
     // links with other headings
     if (n.kind === "g") {
-      const mine = new Set(n.gis);
-      const gl = (M.DATA.groupChanges || []).filter(l => mine.has(l[0]) || mine.has(l[1])).sort((a, b) => a[3] - b[3]);
+      const mine = new Set(n.gis), pct = s => num(scorePct(s));
+      const touches = l => (mine.has(l[0]) || mine.has(l[1])) && !(mine.has(l[0]) && mine.has(l[1]));
+      // between this heading and others: the content that crossed, with the
+      // header change of the same two groups on the same card
+      const key = l => `${l[0]}|${l[1]}|${l[3]}`;
+      const heads = new Map((M.DATA.headerChanges || []).filter(touches).map(l => [key(l), l]));
+      const gl = (M.DATA.groupChanges || []).filter(touches).map(l => { const hc = heads.get(key(l)); heads.delete(key(l)); return { l, hc, c: l }; });
+      for (const hc of heads.values()) gl.push({ l: hc, hc, c: null });
+      gl.sort((a, b) => a.l[3] - b.l[3] || (b.c ? b.c[4] : 0) - (a.c ? a.c[4] : 0));
       if (gl.length) {
         const side = (i, y) => { const id = M.nodeOfG[i]?.id, lab = `${code(M.G[i][0])} ${fat(M.groupLabel(i, y))}`; return mine.has(i) || !id ? `<div class="me">${lab}</div>` : `<div>${gLink(id, lab)}</div>`; };
-        h += `<h3>${t.g.links}</h3>` + gl.map(([a, b, rel, y, k]) => `<div class="rel"><div class="hd"><b>${yr(y)}</b> <span class="pill ${rel === "continued" ? "info" : "bad"}">${t.ch.grel[rel] || rel}</span>` +
-          (k ? ` <span class="muted">${t.g.nItems(num(k))}</span>` : "") + `</div><div class="sides">${side(a, M.YEARS[M.YEARS.indexOf(y) - 1])}<span class="arrow">${ARROW}</span>${side(b, y)}</div></div>`).join("");
+        const pills = ({ hc, c }) => (hc ? `<span class="pill">${t.ch.hrel[hc[2]] || hc[2]}</span> ` : "") +
+          (c ? `<span class="pill ${c[5] >= 0.95 ? "info" : "bad"}">${t.ch.grel[c[2]] || c[2]}</span> <span class="muted">${t.g.nItems(num(c[4]))} · ${t.ch.score(pct(c[5]))}</span>` : "");
+        h += `<h3>${t.g.links}</h3>` + gl.map(e => `<div class="rel"><div class="hd"><b>${yr(e.l[3])}</b> ${pills(e)}</div>` +
+          `<div class="sides">${side(e.l[0], M.YEARS[M.YEARS.indexOf(e.l[3]) - 1])}<span class="arrow">${ARROW}</span>${side(e.l[1], e.l[3])}</div></div>`).join("");
       }
+      // within the heading: how compatible it stayed from one year to the next, where not wholly
+      const own = (M.DATA.groupChanges || []).filter(l => mine.has(l[0]) && mine.has(l[1]) && l[5] < 1).sort((a, b) => a[3] - b[3]);
+      if (own.length) h += `<h3>${t.g.compat}</h3><div class="compat">` +
+        own.map(l => `<span class="pill ${l[5] >= 0.95 ? "info" : "bad"}"><b>${yr(l[3])}</b> ${pct(l[5])}%</span>`).join(" ") + `</div>`;
     }
     return h;
   }

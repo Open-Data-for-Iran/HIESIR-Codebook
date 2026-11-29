@@ -139,10 +139,16 @@ def collect(
         }
         for r in _read(results / "changes.csv")
     ]
-    # the final group changes, as [from index, to index, type, year, items]
+    # the content changes between groups, as [from index, to index, type, year, items, score]
     group_changes = [
-        [index[r["from_group"]], index[r["to_group"]], r["type"], int(r["year"]), int(r["items"] or 0)]
+        [index[r["from_group"]], index[r["to_group"]], r["type"], int(r["year"]), int(r["items"] or 0),
+         float(r["score"])]
         for r in _read(results / "group_changes.csv")
+    ]  # fmt: skip
+    # the header changes, as [from index, to index, type, year, detail]
+    header_changes = [
+        [index[r["from_group"]], index[r["to_group"]], r["type"], int(r["year"]), r["detail"]]
+        for r in _read(results / "group_header_changes.csv")
     ]
     corrections = [
         {k: r[k] for k in ("year", "action", "expenditure_code", "description", "value", "reason")}
@@ -155,6 +161,7 @@ def collect(
         "sectionYears": {k: _runs(v) for k, v in sorted(section_years.items()) if len(set(v.values())) > 1},
         "groups": group_list,
         "groupChanges": group_changes,
+        "headerChanges": header_changes,
         # the id of each group (G-, code and first year, as in output/5_results/), for links to its page
         "groupIds": [r["group_id"] for r in group_rows],
         "series": series,

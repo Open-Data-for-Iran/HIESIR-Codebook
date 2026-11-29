@@ -73,8 +73,7 @@ across years, to `output/3_items/` and `output/4_groups/`).
   column alike.
 - `compare.py` compares two descriptions (`same`, `minor`, `broadened`, ...)
   and handles provider qualifiers; shared by the matching stages.
-- `series.py` builds the series and lists what normalization folded
-  (matching stage 1), `changes.py` finds the changes between them (stage 2),
+- `series.py` builds the series (matching stage 1), `changes.py` finds the changes between them (stage 2),
   and `groups.py` follows the group headers.
 - `pdfs.py` lists the PDFs in `data/pdfs.csv` (name, year, form, size,
   SHA-256), downloads them from the release and checks a copy against it.

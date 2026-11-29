@@ -14,15 +14,15 @@ def _labels(path, key, rows):
 
 
 def test_every_id_needs_an_english_label(tmp_path):
-    path = _labels(tmp_path / "l.csv", "series_id", [("I-1-1383", "Rice"), ("I-2-1383", "")])
-    with pytest.raises(ValueError, match="no English label for 1: I-2-1383"):
-        results.read_labels(path, "series_id", ["I-1-1383", "I-2-1383"])
+    path = _labels(tmp_path / "l.csv", "series_id", [("S-1-1383", "Rice"), ("S-2-1383", "")])
+    with pytest.raises(ValueError, match="no English label for 1: S-2-1383"):
+        results.read_labels(path, "series_id", ["S-1-1383", "S-2-1383"])
 
 
 def test_a_label_for_a_series_that_is_gone_is_an_error(tmp_path):
-    path = _labels(tmp_path / "l.csv", "series_id", [("I-1-1383", "Rice"), ("I-9-1383", "Old")])
-    with pytest.raises(ValueError, match="no longer exist: I-9-1383"):
-        results.read_labels(path, "series_id", ["I-1-1383"])
+    path = _labels(tmp_path / "l.csv", "series_id", [("S-1-1383", "Rice"), ("S-9-1383", "Old")])
+    with pytest.raises(ValueError, match="no longer exist: S-9-1383"):
+        results.read_labels(path, "series_id", ["S-1-1383"])
 
 
 def test_two_labels_for_one_id_is_an_error(tmp_path):

@@ -1,7 +1,7 @@
 import pytest
 
 from hiesir_codebook.linking.compare import Item
-from hiesir_codebook.linking.series import build_series, folds, read_series, write_series
+from hiesir_codebook.linking.series import build_series, read_series, write_series
 
 YEARS = [1, 2, 3, 4, 5]
 
@@ -21,14 +21,14 @@ DATA = {
 
 def test_one_code_and_one_label_per_series():
     series = {s.id: s for s in build_series(DATA, max_gap=2)}
-    assert series["I-011-1"].years == [1, 2, 4]  # trivial differences, missing in year 3
-    assert series["I-012-1"].years == [1]
-    assert series["I-012-2"].years == [2, 3, 4]  # "کولرگازی" / "کولر گازی": same label
-    assert series["I-013-1"].years == [1]
-    assert series["I-013-2"].years == [2, 3]  # broadened label: a new series
+    assert series["S-011-1"].years == [1, 2, 4]  # trivial differences, missing in year 3
+    assert series["S-012-1"].years == [1]
+    assert series["S-012-2"].years == [2, 3, 4]  # "کولرگازی" / "کولر گازی": same label
+    assert series["S-013-1"].years == [1]
+    assert series["S-013-2"].years == [2, 3]  # broadened label: a new series
     # missing from three questionnaires: more than the gap allows
-    assert series["I-014-1"].years == [1]
-    assert series["I-014-5"].years == [5]
+    assert series["S-014-1"].years == [1]
+    assert series["S-014-5"].years == [5]
 
 
 def test_code_printed_twice_is_refused():
@@ -43,17 +43,6 @@ def test_every_item_in_one_series():
     assert covered == sorted((y, it.code) for y, items in DATA.items() for it in items)
 
 
-def test_folds_list_the_labels_normalization_joined():
-    # the same label after normalization, though a word was dropped as intended
-    data = {
-        1: [Item(1, 1, "044111", "آب لوله‌کشی", "آب لوله‌کشی و قبض آب"), Item(1, 1, "045111", "برق", "برق،")],
-        2: [Item(2, 1, "044111", "آب لوله‌کشی", "آب لوله‌کشی"), Item(2, 1, "045111", "برق", "برق")],
-    }
-    series = build_series(data)
-    assert len(series) == 2  # each goes on
-    assert [(s.code, a, b, how) for s, a, b, how in folds(series)] == [("044111", 1, 2, "narrowed")]
-
-
 def test_series_round_trip(tmp_path):
     series = build_series(DATA)
     write_series(series, tmp_path / "series.csv", YEARS)
@@ -64,7 +53,7 @@ def test_series_round_trip(tmp_path):
 
 
 def test_matched_is_up_to_date(tmp_path):
-    """output/3_items/series.csv, folded.csv and changes.csv must match
+    """output/3_items/series.csv and changes.csv must match
     output/2_corrected/, and curated/ must decide every change; if this fails,
     run `uv run hiesir-codebook build --no-extract`."""
     from pathlib import Path
@@ -79,13 +68,11 @@ def test_matched_is_up_to_date(tmp_path):
     )
     from hiesir_codebook.linking.compare import YEARS as ALL_YEARS
     from hiesir_codebook.linking.compare import load_year
-    from hiesir_codebook.linking.series import write_folds
 
     root = Path(__file__).resolve().parents[1]
     matched = root / "output" / "3_items"
     series = build_series({y: load_year(y, root / "output" / "2_corrected") for y in ALL_YEARS})
     write_series(series, tmp_path / "series.csv", ALL_YEARS)
-    write_folds(series, tmp_path / "folded.csv")
     decisions = load_decisions(root / "curated" / "3_items" / "changes.csv")
     changes, stale = build_changes(series, decisions, ALL_YEARS)
     assert not stale, [str(d) for d in stale]
@@ -94,16 +81,16 @@ def test_matched_is_up_to_date(tmp_path):
     assert not undecided(changes), [f"{r.sources[0].id} -> {r.targets[0].id}" for r in undecided(changes)]
     write_changes(changes, tmp_path / "changes.csv")
     write_suggested(changes, tmp_path / "suggested")
-    for name in ("series.csv", "folded.csv", "changes.csv", "suggested/changes.csv"):
+    for name in ("series.csv", "changes.csv", "suggested/changes.csv"):
         assert (tmp_path / name).read_bytes() == (matched / name).read_bytes(), name
 
 
 def test_recall_period_breaks_a_series():
     data = {
-        1: [Item(1, 1, "061", "دیالیز", "", "month")],
-        2: [Item(2, 2, "061", "دیالیز", "", "12_months")],
-        3: [Item(3, 2, "061", "دیالیز", "", "")],  # no recall printed: never breaks
+        1: [Item(1, 1, "061", "دیالیز", "month")],
+        2: [Item(2, 2, "061", "دیالیز", "12_months")],
+        3: [Item(3, 2, "061", "دیالیز", "")],  # no recall printed: never breaks
     }
     series = {s.id: s for s in build_series(data)}
-    assert series["I-061-1"].years == [1] and series["I-061-1"].recall == "month"
-    assert series["I-061-2"].years == [2, 3] and series["I-061-2"].recall == "12_months"
+    assert series["S-061-1"].years == [1] and series["S-061-1"].recall == "month"
+    assert series["S-061-2"].years == [2, 3] and series["S-061-2"].recall == "12_months"

@@ -244,7 +244,6 @@ class Item:
     section: int
     code: str  # expenditure code, e.g. "011111"
     text: str  # the label, normalized (``description``)
-    intended: str = ""  # the label as intended, before normalization
     recall: str = ""  # the recall period of its section: month, 12_months, or "" (not printed)
 
 
@@ -267,7 +266,6 @@ def load_year(year: int, source: Path) -> list[Item]:
             int(r["section"]),
             r["expenditure_code"],
             r["description"],
-            r["intended"],
             recall.get(r["section"], ""),
         )
         for r in rows

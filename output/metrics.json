@@ -44,45 +44,44 @@
   },
   "labels": {
     "total": 28261,
-    "canonical": 2912,
-    "punctuation": 3535,
+    "canonical": 2927,
+    "punctuation": 3533,
     "typos": 126,
-    "intended": 233,
-    "writing": 738,
+    "intended": 235,
+    "writing": 730,
     "wordings": 163,
-    "autocorrect": 3494,
-    "decisions": 88
+    "autocorrect": 3485,
+    "decisions": 90
   },
   "label_decisions": {
-    "total": 50
+    "total": 51
   },
   "typos": {
     "total": 36
   },
   "writing": {
-    "total": 44
+    "total": 49
   },
   "wordings": {
     "total": 43
   },
   "canonical": {
-    "total": 1106
+    "total": 1118
   },
   "autocorrect": {
-    "total": 372,
+    "total": 367,
     "compound": 60,
     "folded": 4,
-    "glued_vav": 57,
+    "glued_vav": 56,
     "glued_words": 38,
     "joined_plural": 6,
-    "learned": 159,
+    "learned": 155,
     "spaced_suffix": 14,
     "variant": 34
   },
   "series": {
     "total": 1711,
-    "asked_last_year": 1042,
-    "folded": 65
+    "asked_last_year": 1042
   },
   "changes": {
     "one_to_one": {
@@ -114,21 +113,29 @@
   },
   "code_reuse": 6,
   "groups": {
-    "total": 309,
+    "total": 769,
     "changes": {
-      "suggested": 142,
-      "kept": 125,
-      "confirm": 124,
-      "amend": 1,
+      "total": 594,
+      "continued": 414,
+      "split": 63,
+      "merged": 39,
+      "regrouped": 78,
+      "score_1": 311,
+      "score_95": 132,
+      "score_50": 54,
+      "score_low": 97
+    },
+    "header_changes": {
+      "suggested": 93,
+      "kept": 93,
+      "confirm": 84,
+      "amend": 9,
       "add": 0,
       "replaced": 0,
-      "unrelated": 17,
+      "unrelated": 0,
       "undecided": 0,
-      "continued": 18,
-      "split": 34,
-      "merged": 13,
-      "regrouped": 15,
-      "moved": 45
+      "relabeled": 13,
+      "recoded": 80
     }
   }
 }

@@ -37,19 +37,19 @@ def test_same_code_and_code_reuse():
         ),
     }
     series, _, shape = _find(data, [1, 2])
-    r = shape[("I-011-1", "I-011-2")]
+    r = shape[("S-011-1", "S-011-2")]
     assert (r.type, r.detail) == ("relabeled", "minor")  # the same content words
-    r = shape[("I-012-1", "I-012-2")]
+    r = shape[("S-012-1", "S-012-2")]
     assert (r.type, r.detail) == ("relabeled", "label_broadened")
     assert all(not r.decision and not r.final for r in shape.values())  # the code decides none
-    assert ("I-013-1", "I-013-2") not in shape  # a reused code is no change
-    assert [(a.id, b.id) for a, b, _ in code_reuse(series, [1, 2])] == [("I-013-1", "I-013-2")]
+    assert ("S-013-1", "S-013-2") not in shape  # a reused code is no change
+    assert [(a.id, b.id) for a, b, _ in code_reuse(series, [1, 2])] == [("S-013-1", "S-013-2")]
 
 
 def test_recoded():
     data = {1: _items(1, ("021", "میز و صندلی")), 2: _items(2, ("022", "میز و صندلی"))}
     _, _, shape = _find(data, [1, 2])
-    r = shape[("I-021-1", "I-022-2")]
+    r = shape[("S-021-1", "S-022-2")]
     assert (r.type, r.detail, r.decision) == ("recoded", "", "")
 
 
@@ -72,11 +72,11 @@ def test_merged_and_split():
         ),
     }
     _, _, shape = _find(data, [1, 2])
-    assert shape[("I-031-1 I-032-1", "I-031-2")].type == "merged"
+    assert shape[("S-031-1 S-032-1", "S-031-2")].type == "merged"
     # the source goes on with its label unchanged, so it is also a target
-    assert shape[("I-041-1", "I-041-1 I-042-2")].type == "split"
-    assert shape[("I-041-1", "I-041-1 I-042-2")].year == 2
-    assert shape[("I-051-1", "I-052-2 I-053-2")].type == "split"  # public / private pair
+    assert shape[("S-041-1", "S-041-1 S-042-2")].type == "split"
+    assert shape[("S-041-1", "S-041-1 S-042-2")].year == 2
+    assert shape[("S-051-1", "S-052-2 S-053-2")].type == "split"  # public / private pair
     assert all(not r.decision for r in shape.values())
 
 
@@ -91,7 +91,7 @@ def test_collapsed_group():
         2: _items(2, ("01128", "انواع تلویزیون رنگی داخلی")),
     }
     _, _, shape = _find(data, [1, 2])
-    assert shape[("I-01112-1 I-01114-1", "I-01128-2")].type == "merged"
+    assert shape[("S-01112-1 S-01114-1", "S-01128-2")].type == "merged"
 
 
 def test_decisions():
@@ -116,17 +116,17 @@ def test_decisions():
     f = frozenset
     # a row states what happened; how it relates to the suggestions is derived
     decisions = [
-        Decision(f({"I-012-1"}), f({"I-012-2"}), "relabeled", "label_broadened", "checked"),
-        Decision(f({"I-013-1"}), f({"I-013-2"}), "relabeled", "label_reworded", "code reuse misjudged"),
-        Decision(f({"I-014-1", "I-015-1"}), f({"I-016-2", "I-017-2"}), "regrouped", "", "1395 dental"),
-        Decision(f({"I-012-1"}), f({"I-999-1"}), "unrelated", "", "no such suggestion"),
+        Decision(f({"S-012-1"}), f({"S-012-2"}), "relabeled", "label_broadened", "checked"),
+        Decision(f({"S-013-1"}), f({"S-013-2"}), "relabeled", "label_reworded", "code reuse misjudged"),
+        Decision(f({"S-014-1", "S-015-1"}), f({"S-016-2", "S-017-2"}), "regrouped", "", "1395 dental"),
+        Decision(f({"S-012-1"}), f({"S-999-1"}), "unrelated", "", "no such suggestion"),
     ]
     rels, stale = apply_decisions(rels, decisions, series)
     got = {r.key: (r.type, r.detail, r.decision, r.final) for r in rels}
-    assert got[(f({"I-012-1"}), f({"I-012-2"}))] == ("relabeled", "label_broadened", "confirm", True)
-    assert got[(f({"I-013-1"}), f({"I-013-2"}))] == ("relabeled", "label_reworded", "add", True)
-    assert got[(f({"I-014-1", "I-015-1"}), f({"I-016-2", "I-017-2"}))] == ("regrouped", "", "add", True)
-    assert [str(d) for d in stale] == ["I-012-1 -> I-999-1 unrelated"]
+    assert got[(f({"S-012-1"}), f({"S-012-2"}))] == ("relabeled", "label_broadened", "confirm", True)
+    assert got[(f({"S-013-1"}), f({"S-013-2"}))] == ("relabeled", "label_reworded", "add", True)
+    assert got[(f({"S-014-1", "S-015-1"}), f({"S-016-2", "S-017-2"}))] == ("regrouped", "", "add", True)
+    assert [str(d) for d in stale] == ["S-012-1 -> S-999-1 unrelated"]
 
 
 def test_a_stated_change_replaces_the_suggestions_inside_it():
@@ -161,7 +161,7 @@ def test_change_decision():
     f = frozenset
     rels, stale = apply_decisions(
         find_changes(series, [1, 2]),
-        [Decision(f({"I-012-1"}), f({"I-012-2"}), "relabeled", "minor", "only packaging added")],
+        [Decision(f({"S-012-1"}), f({"S-012-2"}), "relabeled", "minor", "only packaging added")],
         series,
     )
     (r,) = rels
@@ -304,7 +304,7 @@ def test_curated_decisions_in_order():
     root = Path(__file__).resolve().parents[1] / "curated"
     for path, key in (
         (root / "3_items" / "changes.csv", ("from_series", "to_series")),
-        (root / "4_groups" / "changes.csv", ("from_group", "to_group")),
+        (root / "4_groups" / "header_changes.csv", ("from_group", "to_group")),
     ):
         rows = csv_io.read(path)
         assert rows == decision_order(rows, key), f"{path}: rows out of order"
@@ -342,7 +342,7 @@ def test_suggestions_apart_from_results(tmp_path):
     found = csv_io.read(tmp_path / "suggested" / "changes.csv")
     # the results: only what curated/ states, numbered, with its detail and how it relates to the suggestion
     assert [(r["change_id"], r["from_series"], r["decision"], r["detail"]) for r in final] == [
-        ("L0001", "011-1", "amend", "")
+        ("C0001", "011-1", "amend", "")
     ]
     # the suggestions: everything the code found, as found, and nothing of the decisions
     assert [(r["from_series"], r["detail"]) for r in found] == [
@@ -359,23 +359,23 @@ def test_conflicts_between_one_to_one_changes():
     from hiesir_codebook.linking.series import Series
 
     a, b, c = (Series(i, 1, i[:3], "x", [y]) for i, y in (("011-1", 1), ("012-1", 1), ("011-2", 2)))
-    relabel = Change([a], [c], "relabeled", id="L0001")
-    merge = Change([a, b], [c], "merged", id="L0002")
+    relabel = Change([a], [c], "relabeled", id="C0001")
+    merge = Change([a, b], [c], "merged", id="C0002")
     assert relabel.is_one_to_one and not merge.is_one_to_one
     # a ends in the merge yet continues; c starts in it yet continues a
     assert len(conflicts([relabel, merge])) == 2
     relabel.decision = "replaced"
     assert conflicts([relabel, merge]) == []
     # a series that goes on with its label on both sides of a merge keeps its 1 -> 1 change
-    keep = Change([a, b], [a], "merged", id="L0003")
-    assert conflicts([Change([a], [c], "relabeled", id="L0004"), keep]) == []
+    keep = Change([a, b], [a], "merged", id="C0003")
+    assert conflicts([Change([a], [c], "relabeled", id="C0004"), keep]) == []
 
 
 def test_recall_change_breaks_the_series():
-    month = [Item(1, 1, "061", "دیالیز", "", "month")]
-    year = [Item(2, 2, "061", "دیالیز", "", "12_months")]
+    month = [Item(1, 1, "061", "دیالیز", "month")]
+    year = [Item(2, 2, "061", "دیالیز", "12_months")]
     _, _, shape = _find({1: month, 2: year}, [1, 2])
-    r = shape[("I-061-1", "I-061-2")]
+    r = shape[("S-061-1", "S-061-2")]
     assert (r.type, r.recall, r.recall_factor) == ("recall_changed", "month -> 12_months", 12.0)
 
 

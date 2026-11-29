@@ -28,8 +28,8 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 
 The same files can be downloaded from this site:
 [2_corrected/questionnaire_1403.csv](2_corrected/questionnaire_1403.csv) (any year in place of 1403),
-[3_items/series.csv](3_items/series.csv), [3_items/changes.csv](3_items/changes.csv), [3_items/folded.csv](3_items/folded.csv),
-[4_groups/groups.csv](4_groups/groups.csv), [4_groups/members.csv](4_groups/members.csv) and [4_groups/changes.csv](4_groups/changes.csv); the results: [5_results/years.csv](5_results/years.csv), [5_results/pdfs.csv](5_results/pdfs.csv), [5_results/sections.csv](5_results/sections.csv), [5_results/headers.csv](5_results/headers.csv), [5_results/items.csv](5_results/items.csv), [5_results/series.csv](5_results/series.csv), [5_results/groups.csv](5_results/groups.csv), [5_results/changes.csv](5_results/changes.csv), [5_results/change_series.csv](5_results/change_series.csv), [5_results/group_changes.csv](5_results/group_changes.csv), [5_results/code_corrections.csv](5_results/code_corrections.csv) and [5_results/code_usage.csv](5_results/code_usage.csv).
+[3_items/series.csv](3_items/series.csv), [3_items/changes.csv](3_items/changes.csv),
+[4_groups/groups.csv](4_groups/groups.csv), [4_groups/members.csv](4_groups/members.csv), [4_groups/changes.csv](4_groups/changes.csv) and [4_groups/header_changes.csv](4_groups/header_changes.csv); the results: [5_results/years.csv](5_results/years.csv), [5_results/pdfs.csv](5_results/pdfs.csv), [5_results/sections.csv](5_results/sections.csv), [5_results/headers.csv](5_results/headers.csv), [5_results/items.csv](5_results/items.csv), [5_results/series.csv](5_results/series.csv), [5_results/groups.csv](5_results/groups.csv), [5_results/changes.csv](5_results/changes.csv), [5_results/change_series.csv](5_results/change_series.csv), [5_results/group_changes.csv](5_results/group_changes.csv), [5_results/group_header_changes.csv](5_results/group_header_changes.csv), [5_results/code_corrections.csv](5_results/code_corrections.csv) and [5_results/code_usage.csv](5_results/code_usage.csv).
 
 | File | One row per | Details |
 |---|---|---|
@@ -37,16 +37,16 @@ The same files can be downloaded from this site:
 | `2_corrected/autocorrect/canonical.csv` | label printed in several ways, with the one wording its group gets and why | [Corrections](methods/corrections.md) |
 | `2_corrected/autocorrect/words.csv` | word fixed automatically: learned from the groups of labels, folded (ی, ک, hamza), one form of a word an item prints two ways, or found with hazm's word list, with its kind, uses and evidence | [Corrections](methods/corrections.md) |
 | `3_items/series.csv` | series: one code with one label and one recall period (`recall_period`), followed while all stay the same | [Stage 1](methods/items.md#stage-1-series) |
-| `3_items/folded.csv` | place where a series goes on although its label as intended gained, lost or reworded a word: what normalization folded together | [Stage 1](methods/items.md#stage-1-series) |
 | `3_items/changes.csv` | change between series: relabeled, recoded or recall_changed (1 → 1), or a merge, split or regrouping between sets of series; every change ends the series before it and starts those after it | [Stage 2](methods/items.md#stage-2-changes) |
 | `3_items/suggested/changes.csv` | change the code found, as it found it: no id, no decision, no note | [Suggestions and decisions](methods/items.md#who-decides) |
-| `4_groups/groups.csv` | group header: one printed code, followed while it is printed | [Groups](methods/groups.md) |
+| `4_groups/groups.csv` | group: one printed header with its code and label, while the series under it stay the same | [Groups](methods/groups.md) |
 | `4_groups/members.csv` | item and year: its group at levels 2, 3 and 4 | [Groups](methods/groups.md) |
-| `4_groups/changes.csv` | pair of groups that items moved between: continued, split, merged, regrouped, moved | [Groups](methods/groups.md) |
-| `4_groups/suggested/changes.csv` | group change the code found, as it found it: no id, no decision, no note | [Groups](methods/groups.md) |
+| `4_groups/changes.csv` | content change: two groups that items went on between (continued, split, merged, regrouped), with a `score` of how compatible they are; found by the code | [Content changes](methods/groups.md#content-changes) |
+| `4_groups/header_changes.csv` | header change that curated/ states: relabeled or recoded | [Header changes](methods/groups.md#header-changes) |
+| `4_groups/suggested/header_changes.csv` | header change the code found, as it found it: no id, no decision, no note | [Header changes](methods/groups.md#header-changes) |
 | `5_results/items.csv` | item and year: its Persian and English label, series and group at levels 2, 3 and 4, and where it is printed: the crosswalk to join with the household data | [Results](#results) |
 | `5_results/series.csv`, `groups.csv` | series or group, with `label_fa` and `label_en`; a series also with the changes that started and ended it (`starts`, `ends`) | [Results](#results) |
-| `5_results/changes.csv`, `group_changes.csv` | change between series or between groups, as in `3_items/` and `4_groups/`, text columns named `from_label_fa` / `to_label_fa` | [Results](#results) |
+| `5_results/changes.csv`, `group_changes.csv`, `group_header_changes.csv` | change between series, in what groups hold, or in a group's header, as in `3_items/` and `4_groups/`, text columns named `from_label_fa` / `to_label_fa` | [Results](#results) |
 | `5_results/change_series.csv` | series on one side of a change: `from_series` / `to_series` in long form | [Results](#results) |
 | `5_results/years.csv` | year from 1363 to 1403: `covered`, `old_code_scheme` (1382), `scan_only` or `no_pdf`, with its PDFs and items, and a note on the status in English and Persian (`note_en`, `note_fa`) | [Results](#results) |
 | `5_results/pdfs.csv` | questionnaire PDF: `data/pdfs.csv` with its download `url` | [Results](#results) |
@@ -65,7 +65,7 @@ folder, without knowing the stages. Nothing in it is decided anew: it joins
 `2_corrected/`, `3_items/` and `4_groups/` with the English labels kept by
 hand in `curated/2_corrected/labels_en.csv` (one per section wording),
 `curated/3_items/labels_en.csv` (one per series) and
-`curated/4_groups/labels_en.csv` (one per group). Every text column is
+`curated/4_groups/labels_en.csv` (one per wording of a group header). Every text column is
 `label_fa` or `label_en`.
 
 The English labels take their wording from COICOP's English titles where

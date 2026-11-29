@@ -41,7 +41,7 @@ each with its reason:
 | `2_corrected/words.csv` | correct words that hazm's word list lacks, so the automatic fixes leave them alone | `autocorrect` |
 | `2_corrected/header_exceptions.csv` | items printed under a header whose code does not cover them, accepted as printed (a check, it changes nothing) | `check-structure` |
 | `3_items/changes.csv` | the changes between series that happened, one row each (`from_series` → `to_series`, `type`: relabeled, recoded, recall_changed, merged, split, regrouped), or `unrelated` for a suggestion that is none; a suggestion a stated change covers needs no row | `changes` |
-| `4_groups/changes.csv` | the changes between group headers that happened, one row each (`from_group` → `to_group`, `type`: continued, split, merged, regrouped, moved), or `unrelated` for a suggestion that is none | `groups` |
+| `4_groups/header_changes.csv` | the changes of group headers that happened, one row each (`from_group` → `to_group`, `type`: relabeled or recoded, `detail`), or `unrelated` for a suggestion that is none | `groups` |
 
 The columns of each are described in [Methods](methods/index.md): [corrections](methods/corrections.md)
 and [matching decisions](methods/items.md). After editing,
@@ -119,7 +119,7 @@ gets a card with what it takes to judge it:
 - the note.
 
 *Approve selected* sets `checked` to `true` in `curated/3_items/changes.csv`
-or `curated/4_groups/changes.csv`, *Take back* to `false`; nothing else in
+or `curated/4_groups/header_changes.csv`, *Take back* to `false`; nothing else in
 the file changes. A decision you disagree with stays unapproved: change the
 row and rebuild.
 

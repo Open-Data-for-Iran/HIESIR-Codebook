@@ -1,6 +1,8 @@
 /* HTML pieces every view uses. Each returns a string. */
 
 export const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+// a compatibility score as a whole percent: 100 only when wholly compatible
+export const scorePct = s => s >= 1 ? 100 : Math.min(99, Math.round(s * 100));
 // Persian text, right to left inside any page
 export const fat = (s, tag = "span", cls = "") => `<${tag} class="fa ${cls}">${esc(s)}</${tag}>`;
 export const code = s => `<span class="code">${esc(s)}</span>`;

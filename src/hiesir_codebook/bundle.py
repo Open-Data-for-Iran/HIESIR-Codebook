@@ -45,7 +45,7 @@ TAG = f"data-v{DATA_VERSION}"
 BUNDLE = Path("dist") / "bundle"
 
 CODE = r"[0-9]{5,6}"
-SERIES = rf"I-{CODE}-[0-9]{{4}}"
+SERIES = rf"S-{CODE}-[0-9]{{4}}"
 GROUP = r"G-[0-9A-Z+]+-[0-9]{4}(-[0-9]+)?"
 
 
@@ -83,12 +83,13 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
     "series_id": (
         "string",
         "A series: one code with one label, followed across the years while both stay the same; "
-        "any other change of the label or the code starts a new one. I-<code>-<first year>.",
+        "any other change of the label or the code starts a new one. S-<code>-<first year>.",
         {"pattern": f"^{SERIES}$"},
     ),
     "group_id": (
         "string",
-        "A group header followed across the years. G-<code>-<first year>.",
+        "A group: one group header while its label and the series under it stay the same; any other "
+        "change starts a new one. G-<code>-<first year>.",
         {"pattern": f"^{GROUP}$"},
     ),
     "group_l2": ("string", "The item's group at level 2 that year.", {"pattern": f"^{GROUP}$"}),
@@ -120,15 +121,15 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
     "starts": (
         "string",
         "The changes the series starts with, space-separated; empty: none (a new item).",
-        {"pattern": _list("L[0-9]{4}")},
+        {"pattern": _list("C[0-9]{4}")},
     ),
     "ends": (
         "string",
         "The changes the series ends with, space-separated; empty: none (dropped, or still asked).",
-        {"pattern": _list("L[0-9]{4}")},
+        {"pattern": _list("C[0-9]{4}")},
     ),
     "items": ("integer", "Items under the group, at any depth, in its last year.", {}),
-    "change_id": ("string", "A change between series. L<number>.", {"pattern": "^L[0-9]{4}$"}),
+    "change_id": ("string", "A change between series. C<number>.", {"pattern": "^C[0-9]{4}$"}),
     "type": (
         "string",
         "relabeled (the same code, a new label), recoded (a new code), recall_changed (the same code and "
@@ -170,8 +171,14 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
     "from_label_fa": ("string", "The Persian label(s) before the change.", {}),
     "to_label_fa": ("string", "The Persian label(s) after the change.", {}),
     "side": ("string", "from: before the change; to: after it.", {"enum": ["from", "to"], "required": True}),
-    "from_group": ("string", "The group the items moved from.", {"pattern": f"^{GROUP}$"}),
-    "to_group": ("string", "The group the items moved to.", {"pattern": f"^{GROUP}$"}),
+    "from_group": ("string", "The group before the change.", {"pattern": f"^{GROUP}$"}),
+    "to_group": ("string", "The group after the change.", {"pattern": f"^{GROUP}$"}),
+    "from_code": (
+        "string",
+        "The code of the group header before the change, as printed.",
+        {"required": True},
+    ),
+    "to_code": ("string", "The code of the group header after the change, as printed.", {"required": True}),
     "from_items": ("integer", "Items under the group before, that year.", {}),
     "to_items": ("integer", "Items under the group after, that year.", {}),
     "item_series": ("string", "The item series that moved, space-separated.", {"pattern": _list(SERIES)}),
@@ -220,17 +227,43 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
     ("sections.csv", "note_fa"): ("string", "The same note, in Persian.", {}),
     ("group_changes.csv", "change_id"): (
         "string",
-        "A change between groups. GL<number>.",
-        {"pattern": "^GL[0-9]{4}$"},
+        "A change in what groups hold, found by the code. GC<number>.",
+        {"pattern": "^GC[0-9]{4}$"},
     ),
     ("group_changes.csv", "type"): (
         "string",
-        "continued, split, merged, regrouped, or moved (items left for a group that existed already).",
-        {"enum": ["continued", "split", "merged", "regrouped", "moved"], "required": True},
+        "continued (one group goes on as one), split (in several), merged (several in one) or "
+        "regrouped (several in several).",
+        {"enum": ["continued", "split", "merged", "regrouped"], "required": True},
     ),
-    ("group_changes.csv", "items"): ("integer", "Item series that moved.", {}),
+    ("group_changes.csv", "score"): (
+        "number",
+        "How compatible the two groups are, 0 to 1: the expenditure share of the series carried from one "
+        "to the other over that of every series of both, each side in its own year; 1: every series "
+        "is carried.",
+        {"minimum": 0, "maximum": 1, "required": True},
+    ),
+    ("group_changes.csv", "items"): ("integer", "Item series that went from the one group to the other.", {}),
     ("group_changes.csv", "from_label_fa"): ("string", "The Persian label of the group before.", {}),
     ("group_changes.csv", "to_label_fa"): ("string", "The Persian label of the group after.", {}),
+    ("group_header_changes.csv", "change_id"): (
+        "string",
+        "A change in a group's header, stated in curated/. GH<number>.",
+        {"pattern": "^GH[0-9]{4}$"},
+    ),
+    ("group_header_changes.csv", "type"): (
+        "string",
+        "relabeled (the same code, a new label) or recoded (one header ends, another starts and "
+        "takes its items).",
+        {"enum": ["relabeled", "recoded"], "required": True},
+    ),
+    ("group_header_changes.csv", "detail"): (
+        "string",
+        "How the label changed: minor, label_broadened, label_narrowed, label_reworded; empty: not at all.",
+        {"enum": ["minor", "label_broadened", "label_narrowed", "label_reworded"]},
+    ),
+    ("group_header_changes.csv", "from_label_fa"): ("string", "The Persian label of the group before.", {}),
+    ("group_header_changes.csv", "to_label_fa"): ("string", "The Persian label of the group after.", {}),
     ("change_series.csv", "change_id"): FIELDS["change_id"],
     ("headers.csv", "code"): (
         "string",
@@ -272,7 +305,7 @@ RESOURCES: dict[str, tuple[str, list[str], list[tuple[list[str], str, list[str]]
     ),
     "series.csv": ("A series: one code with one label, while both stay the same.", ["series_id"], []),
     "groups.csv": (
-        "A group header across years.",
+        "A group: one group header while its label and the series under it stay the same.",
         ["group_id"],
         [(["parent_id"], "groups", ["group_id"])],
     ),
@@ -283,7 +316,12 @@ RESOURCES: dict[str, tuple[str, list[str], list[tuple[list[str], str, list[str]]
         [(["change_id"], "changes", ["change_id"]), (["series_id"], "series", ["series_id"])],
     ),
     "group_changes.csv": (
-        "A pair of groups that items moved between.",
+        "A pair of groups that items went on between, with how compatible they are.",
+        ["change_id"],
+        [(["from_group"], "groups", ["group_id"]), (["to_group"], "groups", ["group_id"])],
+    ),
+    "group_header_changes.csv": (
+        "A change in a group's header: the same group header under a new label or code.",
         ["change_id"],
         [(["from_group"], "groups", ["group_id"]), (["to_group"], "groups", ["group_id"])],
     ),

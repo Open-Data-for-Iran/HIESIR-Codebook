@@ -49,7 +49,16 @@ export function events(M) {
     const next = M.YEARS[M.YEARS.indexOf(last) + 1];
     if (next && !c.outs.some(r => r.year === next)) EV.push({ kind: "dropped", y: next, sec: c.secAt(last), n: 1, c });
   }
-  for (const g of M.DATA.groupChanges || []) EV.push({ kind: "groups", y: g[3], sec: M.G[g[1]][3], n: 1, g });
+  // between headings: the header changes, each with the content change of
+  // the same two groups, and the other content changes that cross from one
+  // heading's page to another
+  const key = l => `${l[0]}|${l[1]}|${l[3]}`, content = new Map((M.DATA.groupChanges || []).map(g => [key(g), g]));
+  for (const h of M.DATA.headerChanges || []) {
+    const g = content.get(key(h));
+    content.delete(key(h));
+    EV.push({ kind: "groups", y: h[3], sec: M.G[h[1]][3], n: 1, h, g });
+  }
+  for (const g of content.values()) if (M.nodeOfG[g[0]] !== M.nodeOfG[g[1]]) EV.push({ kind: "groups", y: g[3], sec: M.G[g[1]][3], n: 1, g });
   for (const k of M.DATA.corrections) EV.push({ kind: "corr", y: +k.year, sec: corrSec(M, k), n: 1, k });
   return EV;
 }

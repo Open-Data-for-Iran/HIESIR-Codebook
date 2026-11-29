@@ -38,7 +38,7 @@ from .correction.misreads import Misread, read_misreads
 from .correction.wordings import read_wordings
 from .linking.changes import MANY, ONE_TO_ONE, code_reuse
 from .linking.compare import YEARS
-from .linking.groups import GROUP_TYPES
+from .linking.groups import CONTENT_TYPES, HEADER_TYPES
 from .linking.series import read_series
 
 OUT = OUTPUT / "metrics.json"
@@ -60,17 +60,17 @@ def _key(r: dict[str, str], sides: tuple[str, str]) -> tuple[frozenset[str], fro
 
 
 def _decisions(
-    folder: Path, decisions: Path, sides: tuple[str, str], kinds: tuple[str, ...]
+    folder: Path, decisions: Path, sides: tuple[str, str], kinds: tuple[str, ...], name: str = "changes.csv"
 ) -> dict[str, int]:
     """For the changes of the types ``kinds``: how many the code suggested
-    (``folder/suggested/changes.csv``, by the type it found), how each was
+    (``folder/suggested/<name>``, by the type it found), how each was
     settled (``confirm``, ``amend`` as the results say; ``unrelated`` by a
     row of ``decisions``; ``replaced`` when one kept change of the same year
     holds all its ids; ``add``: by the type added), how many are still
-    undecided, how many are kept (``folder/changes.csv``) and how many of
-    each type."""
-    suggested = [r for r in _read(folder / "suggested" / "changes.csv") if r["type"] in kinds]
-    kept = _read(folder / "changes.csv")
+    undecided, how many are kept (``folder/<name>``) and how many of each
+    type."""
+    suggested = [r for r in _read(folder / "suggested" / name) if r["type"] in kinds]
+    kept = _read(folder / name)
     final = [r for r in kept if r["type"] in kinds]
     settled = {_key(r, sides): r["decision"] for r in kept}
     settled |= {_key(r, sides): "unrelated" for r in _read(decisions) if r["type"] == "unrelated"}
@@ -92,6 +92,21 @@ def _decisions(
     out["undecided"] = how[""]
     types = Counter(r["type"] for r in final)
     return out | {k: types[k] for k in kinds}
+
+
+def _content(rows: list[dict[str, str]]) -> dict[str, int]:
+    """The content changes between groups: how many, of each type, and by
+    score (1: every series carried; at least 0.95; at least 0.5; below)."""
+    scores = [float(r["score"]) for r in rows]
+    types = Counter(r["type"] for r in rows)
+    return {
+        "total": len(rows),
+        **{k: types[k] for k in CONTENT_TYPES},
+        "score_1": sum(s == 1 for s in scores),
+        "score_95": sum(0.95 <= s < 1 for s in scores),
+        "score_50": sum(0.5 <= s < 0.95 for s in scores),
+        "score_low": sum(s < 0.5 for s in scores),
+    }
 
 
 def _labels(extracted: Path, corrections: Path, fixes: Fixes, rows: list[LabelFix]) -> dict[str, int]:
@@ -137,7 +152,7 @@ def compute(
     items: Path = ITEMS,
     groups: Path = GROUPS,
     item_decisions: Path = CURATED_ITEMS / "changes.csv",
-    group_decisions: Path = CURATED_GROUPS / "changes.csv",
+    group_decisions: Path = CURATED_GROUPS / "header_changes.csv",
 ) -> dict:
     """Every figure, as plain JSON-able data."""
     corrections = curated / "corrections.csv"
@@ -203,7 +218,6 @@ def compute(
         "series": {
             "total": len(series),
             "asked_last_year": sum(s.years[-1] == YEARS[-1] for s in series),
-            "folded": len(_read(items / "folded.csv")),
         },
         "changes": {
             "one_to_one": _decisions(items, item_decisions, SERIES_SIDES, ONE_TO_ONE),
@@ -212,7 +226,10 @@ def compute(
         "code_reuse": len(reused),
         "groups": {
             "total": len(_read(groups / "groups.csv")),
-            "changes": _decisions(groups, group_decisions, ("from_group", "to_group"), GROUP_TYPES),
+            "changes": _content(_read(groups / "changes.csv")),
+            "header_changes": _decisions(
+                groups, group_decisions, ("from_group", "to_group"), HEADER_TYPES, "header_changes.csv"
+            ),
         },
     }
 

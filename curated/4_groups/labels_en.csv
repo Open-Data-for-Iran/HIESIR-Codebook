@@ -1,310 +1,323 @@
-﻿group_id,label_en,note,source,checked
-G-011-1383,Food,,,false
-G-0111-1383,"Cereals, bread, flour, noodles and their products",,,false
-G-01111+01112-1383,Cereals,,,false
-G-01114+01115-1383,Bread,,,false
-G-01116-1383,"Flour, noodles and their products",,,false
-G-01117-1383,Biscuits and cakes,,,false
-G-0112+0113-1383,Meat,,,false
-G-01121+01122-1383,Livestock meat,,,false
-G-01123-1383,Poultry meat,,,false
-G-01124-1383,Ready-to-cook meat,,,false
-G-0113-1383,"Fish, shrimp and their products",,,false
-G-0114-1383,Milk and milk products (except butter) and eggs,,,false
-G-01141-1383,Milk,,,false
-G-01142+01143-1383,Milk products (except butter),,,false
-G-01144-1383,Eggs,,,false
-G-0115-1383,"Oils, fats and butter",,,false
-G-01151-1383,Animal oils and fats (except butter),,,false
-G-01152-1383,Butter,,,false
-G-01153-1383,Vegetable oils,,,false
-G-0116-1383,Fruit and dried fruit and nuts,,,false
-G-01161+01162+01163-1383,Tree fruit,,,false
-G-01164-1383,Melons,,,false
-G-01165+01166-1383,Dried fruit and nuts,,,false
-G-0117-1383,"Vegetables, fresh and dried, and pulses",,,false
-G-01171-1383,Leafy vegetables,,,false
-G-01172-1383,Fruit-bearing vegetables,,,false
-G-01173-1383,Root vegetables,,,false
-G-01174-1383,Other vegetables,,,false
-G-01175-1383,Packaged ready-to-use vegetables,,,false
-G-01176-1383,Pulses,,,false
-G-0118-1383,"Sugar, jams and confectionery",,,false
-G-01181-1383,Sugar,,,false
-G-01182+01183+01184-1383,Jams and confectionery,,,false
-G-0119-1383,"Spices, condiments and other food preparations",,,false
-G-01191-1383,Spices,,,false
-G-01192-1383,Condiments and other food preparations,,,false
-G-012-1383,"Tea, coffee, cocoa and soft drinks",,,false
-G-0121-1383,"Tea, coffee, cocoa (dry)",,,false
-G-0122-1383,Soft drinks,,,false
-G-021-1383,Beverages not classified elsewhere,,,false
-G-0211-1383,Beverages not classified elsewhere,,,false
-G-022-1383,Tobacco,,,false
-G-0221-1383,Tobacco,,,false
-G-023-1383,Other tobacco products not mentioned above,,,false
-G-0231-1383,Other tobacco products not mentioned above,,,false
-G-031-1383,Clothing,,,false
-G-0311-1383,Clothing materials (semi-durable),,,false
-G-03111+03112-1383,Fabrics,,,false
-G-0312-1383,Garments (semi-durable),,,false
-G-03121+03122-1383,Men's clothing,,,false
-G-03123+03124-1383,Women's clothing,,,false
-G-03125+03126-1383,Children's clothing (ages 3 to 13),,,false
-G-03127-1383,Infants' clothing (up to age 2),,,false
-G-0313-1383,Other clothing and clothing accessories (semi-durable),,,false
-G-0314-1383,"Cleaning, tailoring, repair and hire of clothing (services)",,,false
-G-032-1383,Footwear,,,false
-G-0321-1383,Shoes,,,false
-G-03211-1383,Men's shoes,,,false
-G-03212-1383,Women's shoes,,,false
-G-03213-1383,Children's shoes (ages 3-13),,,false
-G-03214-1383,Infants' shoes (up to age 2),,,false
-G-0322-1383,Footwear repair and accessories,,,false
-G-03221-1383,Footwear repair,,,false
-G-03222-1383,Footwear accessories,,,false
-G-041-1383,Actual rentals for housing,,,false
-G-0411-1383,Rent of dwelling (main residence),,,false
-G-0412-1383,Rent of dwelling (secondary residences),,,false
-G-042-1383,Imputed rentals for housing,,,false
-G-0421-1383,Imputed rent of owner-occupied main residence,,,false
-G-0422-1383,Other imputed rentals,,,false
-G-044M-1383,"Water, sewerage and other services relating to the dwelling",,,false
-G-0441-1383,Water supply,,,false
-G-0442-1383,Refuse collection,,,false
-G-0443-1383,Sewage collection,,,false
-G-0444M-1383,Other services relating to the dwelling,,,false
-G-045-1383,"Electricity, gas and other fuels",,,false
-G-0451-1383,Electricity,,,false
-G-0452-1383,Gas,,,false
-G-0453-1383,Liquid fuels,,,false
-G-0454-1383,Solid fuels,,,false
-G-052-1383,Household textiles (semi-durable),,,false
-G-0521-1383,Household textiles,,,false
-G-054M-1383,"Glassware, tableware and household utensils",,,false
-G-0540M-1383,"Glassware, tableware and household utensils",,,false
-G-055M-1383,Tools and equipment for house and garden,,,false
-G-0552-1383,Semi-durable tools and equipment for house and garden,,,false
-G-056M-1383,Goods and services for the household,,,false
-G-0561-1383,Non-durable household goods,,,false
-G-0562M-1383,Domestic services and household services,,,false
-G-061-1383,"Medical products, appliances and equipment",,,false
-G-0611-1383,Pharmaceutical products,,,false
-G-0612-1383,Medical products,,,false
-G-0613-1383,Therapeutic appliances and equipment,,,false
-G-062-1383,Outpatient services,,,false
-G-0621-1383,Medical services,,,false
-G-0622-1383,Dental services,,,false
-G-0623-1383,Paramedical services,,,false
-G-063-1383,Hospital services,,,false
-G-0631-1383,Medical services,,,false
-G-06311-1383,Medical services of general hospitals,,,false
-G-06312-1383,Services of specialized hospitals,,,false
-G-0633-1383,Paramedical services,,,false
-G-0634-1383,Core hospital services,,,false
-G-06341-1383,Core services of general hospitals,,,false
-G-06342-1383,Core services of specialized hospitals,,,false
-G-06343-1383,Core services of psychiatric hospitals,,,false
-G-06344-1383,Core services of rehabilitation hospitals,,,false
-G-072M-1383,Personal transport equipment,,,false
-G-0722-1383,Fuels and lubricants for personal transport equipment,,,false
-G-0723M-1383,Maintenance and repair of personal vehicles,,,false
-G-0724M-1383,Other services relating to personal transport equipment,,,false
-G-073-1383,Transport services,,,false
-G-0731-1383,Rail transport services,,,false
-G-0732-1383,Road transport services,,,false
-G-0733-1383,Air transport services,,,false
-G-0734-1383,Sea and inland waterway transport services,,,false
-G-0735-1383,Combined transport services,,,false
-G-0736-1383,Other purchased transport services,,,false
-G-081-1383,Postal services,,,false
-G-0811-1383,Postal services,,,false
-G-082M-1383,Telephone and telefax equipment,,,false
-G-0821M-1383,Telephone and telefax equipment,,,false
-G-083-1383,Telephone and fax services,,,false
-G-0831-1383,Telephone and fax services,,,false
-G-091M-1383,"Audio-visual, photographic and information processing equipment and accessories",,,false
-G-0912M-1383,"Photographic, video and lighting equipment",,,false
-G-0914-1383,Recording media (semi-durable),,,false
-G-093M-1383,"Other recreational items and equipment, gardens and pets",,,false
-G-0931M-1383,"Games, toys and hobbies",,,false
-G-0932M-1383,"Equipment for sport, camping and open-air recreation",,,false
-G-0933M-1383,"Gardens, plants and flowers",,,false
-G-0935-1383,Veterinary and other services for pets (services),,,false
-G-094-1383,Recreational and cultural services,,,false
-G-0941-1383,Recreational services,,,false
-G-0942-1383,Cultural services,,,false
-G-0943-1383,All games of chance,,,false
-G-095M-1383,"Newspapers, books and stationery",,,false
-G-0951M-1383,Books,,,false
-G-09511M-1383,Textbooks,,,false
-G-09512M-1383,Non-textbooks,,,false
-G-0952-1383,"Newspapers, magazines and other periodicals",,,false
-G-0953-1383,Miscellaneous printed matter,,,false
-G-0954-1383,"Stationery, drawing, painting and art supplies",,,false
-G-105M-1383,Education not definable by level,,,false
-G-1051M-1383,Education not definable by level,,,false
-G-111-1383,Catering services,,,false
-G-1111-1383,"Food in restaurants, cafés and the like",,,false
-G-1112-1383,Canteens and self-service eateries,,,false
-G-112-1383,"Accommodation services (guesthouses, hotels, inns and the like)",,,false
-G-1120-1383,"Accommodation services (guesthouses, hotels, inns and the like)",,,false
-G-121-1383,Personal care,,,false
-G-1211-1383,Hairdressing and personal grooming services,,,false
-G-1212-1383,Electric appliances for personal care (semi-durable),,,false
-G-1213-1383,Other articles and products for personal care (non-durable),,,false
-G-123M-1383,Personal effects not classified elsewhere,,,false
-G-1232M-1383,Other personal effects,,,false
-G-124-1383,Social protection and counselling services,,,false
-G-1241-1383,Social protection,,,false
-G-125M-1383,Insurance,,,false
-G-1251M-1383,Life insurance (services),,,false
-G-1253-1383,Insurance connected with health (services),,,false
-G-1254-1383,Insurance connected with transport,,,false
-G-1255M-1383,Other insurance (services),,,false
-G-043-1383,Maintenance and repair of the dwelling (main and secondary residences),,,false
-G-0431-1383,Materials for the maintenance and repair of the dwelling,,,false
-G-0432-1383,Services for the maintenance and repair of the dwelling,,,false
-G-044A-1383,"Water, sewerage and other services relating to the dwelling",,,false
-G-0444A-1383,Other services relating to the dwelling,,,false
-G-051-1383,"Furniture and furnishings, carpets and other floor coverings",,,false
-G-0511-1383,Furniture and furnishings,,,false
-G-05111-1383,Wooden furniture and furnishings,,,false
-G-05112-1383,Metal furniture and furnishings,,,false
-G-05113-1383,Plastic (fibreglass) furniture and furnishings,,,false
-G-05114-1383,Other furnishings,,,false
-G-0512-1383,Carpets and other floor coverings,,,false
-G-0513-1383,"Repair of furniture, furnishings and floor coverings",,,false
-G-053-1383,Household appliances,,,false
-G-0531-1383,"Major household appliances, electric or not (durable)",,,false
-G-0532-1383,Small electric appliances (semi-durable),,,false
-G-0533-1383,"Repair, installation and hire of major household appliances",,,false
-G-054A-1383,"Glassware, tableware and household utensils",,,false
-G-0540A-1383,"Glassware, tableware and household utensils",,,false
-G-055A-1383,Tools and equipment for house and garden,,,false
-G-0551-1383,Durable tools and equipment,,,false
-G-056A-1383,Goods and services for the household,,,false
-G-0562A-1383,Domestic services and household services,,,false
-G-071-1383,Purchase of vehicles,,,false
-G-0711-1383,Purchase of motor cars,,,false
-G-0712-1383,Motorcycles,,,false
-G-0713-1383,Bicycles,,,false
-G-0714-1383,Animal-drawn vehicles,,,false
-G-072A-1383,Personal transport equipment,,,false
-G-0721-1383,Accessories and spare parts,,,false
-G-0723A-1383,Maintenance and repair of personal vehicles,,,false
-G-0724A-1383,Other services relating to personal transport equipment,,,false
-G-082A-1383,Telephone and telefax equipment,,,false
-G-0821A-1383,Telephone and telefax equipment,,,false
-G-091A-1383,"Audio-visual, photographic and information processing equipment and accessories",,,false
-G-0911-1383,"Equipment for the reception, recording and reproduction of sound and pictures",,,false
-G-09111-1383,Televisions,,,false
-G-0912A-1383,"Photographic, video and lighting equipment",,,false
-G-0913-1383,Computer equipment,,,false
-G-0915-1383,"Repair of audio-visual, photographic and computer equipment and accessories",,,false
-G-092-1383,Other major durables for recreation and culture,,,false
-G-0921-1383,Other major durables for recreation and culture,,,false
-G-0922-1383,Musical instruments and major durables for recreation and culture,,,false
-G-0923-1383,Maintenance and repair of major durables for recreation and culture,,,false
-G-093A-1383,"Other recreational items and equipment, gardens and pets",,,false
-G-0931A-1383,"Games, toys and hobbies",,,false
-G-0932A-1383,"Equipment for sport, camping and open-air recreation",,,false
-G-0933A-1383,"Gardens, plants and flowers",,,false
-G-0934-1383,Pets and related products,,,false
-G-095A-1383,"Newspapers, books and stationery",,,false
-G-0951A-1383,Books,,,false
-G-09511A-1383,Textbooks,,,false
-G-09512A-1383,Non-textbooks,,,false
-G-096-1383,Package holidays (group tours),,,false
-G-101+102+103+104-1383,Education,,,false
-G-1011+1021+1031+1041-1383,Education,,,false
-G-105A-1383,Education not definable by level,,,false
-G-1051A-1383,Education not definable by level,,,false
-G-123A-1383,Personal effects not classified elsewhere,,,false
-G-1231-1383,"Jewellery, clocks and watches (durable)",,,false
-G-1232A-1383,Other personal effects,,,false
-G-125A-1383,Insurance,,,false
-G-1251A-1383,Life insurance (services),,,false
-G-1252-1383,Insurance connected with the dwelling (services),,,false
-G-1255A-1383,Other insurance (services),,,false
-G-126-1383,Financial services not classified elsewhere,,,false
-G-1261-1383,Financial intermediation services indirectly measured (FISIM),,,false
-G-1262-1383,Other financial services not classified elsewhere,,,false
-G-127-1383,Other services not classified elsewhere,,,false
-G-1271-1383,Other services not classified elsewhere,,,false
-G-139-1383,Transfers,,,false
-G-1391-1383,Religious expenditures,,,false
-G-1392-1383,Compensation and blood money (diyeh),,,false
-G-33-1383,Household investment in buildings,,,false
-G-331+332-1383,Household investment in buildings for own residence (main and second residence),,,false
-G-333+334-1383,Household investment in buildings for earning income,,,false
-G-34-1383,Household investment in agriculture and development projects,,,false
-G-341+342-1383,Household investment in agriculture and development projects,,,false
-G-01131+01132-1384,"Fish, shrimp and their products",,,false
-G-01192+01193-1384,Condiments and other food preparations,,,false
-G-0444-1384,Other services relating to the dwelling,,,false
-G-064-1384,Addiction treatment,,,false
-G-0641-1384,Addiction treatment,,,false
-G-124M-1384,Social protection and counselling services,,,false
-G-1241M-1384,Social protection,,,false
-G-101-1384,Primary and pre-primary education,,,false
-G-1011-1384,Primary and pre-primary education,,,false
-G-102-1384,Middle and high school / lower and upper secondary education,,,false
-G-1021-1384,Middle and high school education,,,false
-G-103-1384,Pre-university and tutoring education,,,false
-G-1031-1384,Pre-university and tutoring education,,,false
-G-104-1384,Higher education,,,false
-G-1041-1384,Higher education,,,false
-G-105-1384,Education not definable by level,,,false
-G-1051-1384,Education not definable by level,,,false
-G-124A-1384,Social protection,,,false
-G-1241A-1384,Social protection,,,false
-G-125-1384,Insurance,,,false
-G-1251-1384,Non-health insurance (pension and the like),,,false
-G-1253-1384,Insurance connected with health,,,false
-G-1254-1384,Insurance connected with transport,,,false
-G-1255-1384,Other insurance (services),,,false
-G-044-1385,"Water, sewerage and other services relating to the dwelling",,,false
-G-05117-1386,Furniture and furnishings,,,false
-G-1021+1022-1387,Middle and high school / lower and upper secondary education,,,false
-G-031M-1389,Clothing,,,false
-G-0312M-1389,Garments (semi-durable),,,false
-G-03123M+03124M-1389,Women's clothing,,,false
-G-0313M-1389,Other clothing and clothing accessories (semi-durable),,,false
-G-0314M-1389,"Cleaning, tailoring, repair and hire of clothing (services)",,,false
-G-061M-1389,"Medical auxiliary products, appliances and equipment",,,false
-G-0612M-1389,Medical products,,,false
-G-031A-1389,Clothing,,,false
-G-0312A-1389,Garments (semi-durable),,,false
-G-03123A+03124A-1389,Women's clothing,,,false
-G-0313A-1389,Other clothing and clothing accessories (semi-durable),,,false
-G-0314A-1389,"Cleaning, tailoring, repair and hire of clothing (services)",,,false
-G-061A-1389,"Medical products, appliances and equipment",,,false
-G-0612A-1389,Medical products,,,false
-G-063M-1390,Hospital services,,,false
-G-0631M-1390,Medical services,,,false
-G-06311M-1390,Medical services of general hospitals,,,false
-G-06312M-1390,Services of specialized hospitals,,,false
-G-063A-1390,Hospital services,,,false
-G-0631A-1390,Hospital services,,,false
-G-06311A-1390,Medical services of general hospitals,,,false
-G-06312A-1390,Services of specialized hospitals,,,false
-G-0634-1390,Core hospital services,,,false
-G-06341-1390,Core services of general hospitals,,,false
-G-06342-1390,Core services of specialized hospitals,,,false
-G-06343-1390,Core services of psychiatric hospitals,,,false
-G-06344-1390,Core services of rehabilitation hospitals,,,false
-G-01192+01193+01194-1391,Condiments and other food preparations,,,false
-G-06312+06313M-1391,Services of specialized hospitals,,,false
-G-05114+05115+05116-1391,Other furnishings,,,false
-G-06313A-1391,Services of specialized hospitals,,,false
-G-06312+06313A-1394,Services of specialized hospitals,,,false
-G-062M-1395,Outpatient services,,,false
-G-0621M-1395,Medical services,,,false
-G-062A-1395,Outpatient services,,,false
-G-0621A-1395,Medical services,,,false
-G-063-1396,Hospital services,,,false
-G-0631-1396,Hospital services,,,false
-G-112M-1397,"Accommodation services (guesthouses, hotels, inns and the like)",,,false
-G-1120M-1397,"Accommodation services (guesthouses, hotels, inns and the like)",,,false
-G-0961-1399,Package holidays (group tours),,,false
+﻿section,code,label_fa,label_en,note,source,checked
+1,011,مواد خوراکی,Food,,,false
+1,0111,غلات، نان، آرد، رشته و فراورده‌های آن,"Cereals, bread, flour, noodles and their products",,,false
+1,"01111, 01112",غلات,Cereals,,,false
+1,"01114, 01115",انواع نان,Bread,,,false
+1,01116,آرد، رشته و فراورده‌های آن,"Flour, noodles and their products",,,false
+1,01117,بیسکویت و کیک,Biscuits and cakes,,,false
+1,"0112, 0113",گوشت,Meat,,,false
+1,"01121, 01122",گوشت دام,Livestock meat,,,false
+1,01123,گوشت پرندگان,Poultry meat,,,false
+1,01124,گوشت‌های آماده برای طبخ,Ready-to-cook meat,,,false
+1,0113,ماهی و میگو و فراورده‌های آن,"Fish, shrimp and their products",,,false
+1,"01131, 01132",ماهی و میگو و فراورده‌های آن,"Fish, shrimp and their products",,,false
+1,0114,شیر و فراورده‌های آن (به جز کره) و تخم پرندگان,Milk and milk products (except butter) and eggs,,,false
+1,01141,شیر,Milk,,,false
+1,"01142, 01143",فراورده‌های شیر (به جز کره),Milk products (except butter),,,false
+1,01144,تخم پرندگان,Eggs,,,false
+1,0115,روغن‌ها، چربی‌ها و کره,"Oils, fats and butter",,,false
+1,01151,روغن‌ها و چربی‌های حیوانی (به جز کره),Animal oils and fats (except butter),,,false
+1,01152,انواع کره,Butter,,,false
+1,01153,روغن‌های نباتی,Vegetable oils,,,false
+1,0116,میوه‌ها و خشکبار,Fruit and dried fruit and nuts,,,false
+1,"01161, 01162, 01163",میوه‌های درختی,Tree fruit,,,false
+1,01164,میوه‌های جالیزی,Melons,,,false
+1,"01165, 01166",خشکبار,Dried fruit and nuts,,,false
+1,0117,سبزی‌های تازه، خشک شده و حبوب,"Vegetables, fresh and dried, and pulses",,,false
+1,01171,سبزی‌های برگی,Leafy vegetables,,,false
+1,01172,سبزی‌های بوته‌ای,Fruit-bearing vegetables,,,false
+1,01173,سبزی‌های ریشه‌ای,Root vegetables,,,false
+1,01174,سایر انواع سبزی,Other vegetables,,,false
+1,01175,سبزی‌های آماده بسته‌بندی شده,Packaged ready-to-use vegetables,,,false
+1,01176,حبوب,Pulses,,,false
+1,0118,قند، شکر، مرباها و شیرینی‌ها,"Sugar, jams and confectionery",,,false
+1,01181,قند و شکر,Sugar,,,false
+1,"01182, 01183, 01184",مرباها و شیرینی‌ها,Jams and confectionery,,,false
+1,0119,ادویه‌ها، چاشنی‌ها و سایر ترکیب‌های خوراکی,"Spices, condiments and other food preparations",,,false
+1,01191,انواع ادویه,Spices,,,false
+1,01192,چاشنی‌ها و سایر ترکیب‌های خوراکی,Condiments and other food preparations,,,false
+1,"01192, 01193",چاشنی‌ها و سایر ترکیب‌های خوراکی,Condiments and other food preparations,,,false
+1,"01192, 01193, 01194",چاشنی‌ها و سایر ترکیب‌های خوراکی,Condiments and other food preparations,,,false
+1,012,چای، قهوه، کاکائو و نوشابه‌ها,"Tea, coffee, cocoa and soft drinks",,,false
+1,0121,چای، قهوه، کاکائو (خشک),"Tea, coffee, cocoa (dry)",,,false
+1,0122,نوشابه‌ها,Soft drinks,,,false
+2,021,نوشیدنی‌های طبقه‌بندی نشده,Beverages not classified elsewhere,,,false
+2,0211,نوشیدنی‌های طبقه‌بندی نشده,Beverages not classified elsewhere,,,false
+2,022,انواع دخانیات,Tobacco,,,false
+2,0221,انواع دخانیات,Tobacco,,,false
+2,023,سایر انواع مواد دخانی که در بالا اشاره نشده,Other tobacco products not mentioned above,,,false
+2,0231,سایر انواع مواد دخانی که در بالا اشاره نشده,Other tobacco products not mentioned above,,,false
+3,031,پوشاک,Clothing,,,false
+3,031 M,پوشاک,Clothing,,,false
+3,0311,مواد پوشاکی (کم دوام),Clothing materials (semi-durable),,,false
+3,"03111, 03112",انواع پارچه,Fabrics,,,false
+3,0312,پوشاک (کم دوام),Garments (semi-durable),,,false
+3,0312 M,پوشاک (کم دوام),Garments (semi-durable),,,false
+3,"03121, 03122",پوشاک مردانه,Men's clothing,,,false
+3,"03123 M, 03124 M",پوشاک زنانه,Women's clothing,,,false
+3,"03123, 03124",پوشاک زنانه,Women's clothing,,,false
+3,"03125, 03126",پوشاک بچه‌گانه (3 تا 13 ساله),Children's clothing (ages 3 to 13),,,false
+3,03127,پوشاک اطفال (تا 2 سال),Infants' clothing (up to age 2),,,false
+3,0313,سایر انواع پوشاک و لوازم پوشاکی (کم دوام),Other clothing and clothing accessories (semi-durable),,,false
+3,0313 M,سایر انواع پوشاک و لوازم پوشاکی (کم دوام),Other clothing and clothing accessories (semi-durable),,,false
+3,0314,هزینه شستشو، اجرت دوخت، تعمیر و کرایه پوشاک (خدمت),"Cleaning, tailoring, repair and hire of clothing (services)",,,false
+3,0314 M,هزینه شستشو، اجرت دوخت، تعمیر و کرایه پوشاک (خدمت),"Cleaning, tailoring, repair and hire of clothing (services)",,,false
+3,032,کفش,Footwear,,,false
+3,0321,انواع کفش,Shoes,,,false
+3,03211,کفش مردانه,Men's shoes,,,false
+3,03212,کفش زنانه,Women's shoes,,,false
+3,03213,کفش بچه‌گانه (3-13 ساله),Children's shoes (ages 3-13),,,false
+3,03214,کفش اطفال (تا دو ساله),Infants' shoes (up to age 2),,,false
+3,0322,تعمیرات و ملزومات کفش,Footwear repair and accessories,,,false
+3,03221,تعمیرات کفش,Footwear repair,,,false
+3,03222,ملزومات کفش,Footwear accessories,,,false
+4,041,اجاره‌بهای واقعی مسکن,Actual rentals for housing,,,false
+4,0411,اجاره‌بهای محل سکونت (اقامتگاه اصلی),Rent of dwelling (main residence),,,false
+4,0412,اجاره‌بهای محل سکونت (اقامتگاه‌های بعدی),Rent of dwelling (secondary residences),,,false
+4,042,اجاره‌بهای احتسابی مسکن,Imputed rentals for housing,,,false
+4,0421,برآورد اجاره‌بهای مسکن شخصی برای اقامتگاه اصلی,Imputed rent of owner-occupied main residence,,,false
+4,0422,سایر اجاره‌های احتسابی,Other imputed rentals,,,false
+4,044,هزینه آب و فاضلاب و سایر خدمات مربوط به واحد مسکونی,"Water, sewerage and other services relating to the dwelling",,,false
+4,044 M,هزینه آب و فاضلاب و سایر خدمات مربوط به واحد مسکونی,"Water, sewerage and other services relating to the dwelling",,,false
+4,0441,هزینه آب,Water supply,,,false
+4,0442,هزینه‌های دفع زباله,Refuse collection,,,false
+4,0443,هزینه‌های جمع‌آوری فاضلاب,Sewage collection,,,false
+4,0444,سایر خدمات مربوط به واحد مسکونی,Other services relating to the dwelling,,,false
+4,0444 M,سایر خدمات مربوط به واحد مسکونی,Other services relating to the dwelling,,,false
+4,045,روشنایی و سوخت,"Electricity, gas and other fuels",,,false
+4,0451,برق,Electricity,,,false
+4,0452,گاز,Gas,,,false
+4,0453,سوخت مایع,Liquid fuels,,,false
+4,0454,سوخت‌های جامد,Solid fuels,,,false
+5,052,لوازم پارچه‌ای خانگی (کم دوام),Household textiles (semi-durable),,,false
+5,0521,لوازم پارچه‌ای خانگی,Household textiles,,,false
+5,054 M,انواع ظروف غذاخوری و سایر لوازم خانگی,"Glassware, tableware and household utensils",,,false
+5,0540 M,انواع ظروف غذاخوری و سایر لوازم خانگی,"Glassware, tableware and household utensils",,,false
+5,055 M,ابزار و تجهیزات منزل و باغ,Tools and equipment for house and garden,,,false
+5,0552,ابزار و تجهیزات کم دوام منزل و باغ,Semi-durable tools and equipment for house and garden,,,false
+5,056 M,کالاها و خدمات برای امور جاری منزل,Goods and services for routine household maintenance,,,false
+5,056 M,کالاها و خدمات برای منزل,Goods and services for the household,,,false
+5,0561,کالاهای بی‌دوام خانگی,Non-durable household goods,,,false
+5,0562 M,خدمات خانگی و مراقبت از منزل,Domestic services and household services,,,false
+5,0562 M,خدمات خانگی و مراقبت از منزل (خدمت),Domestic services and household services (service),,,false
+6,061,محصولات، وسایل و لوازم پزشکی,"Medical products, appliances and equipment",,,false
+6,061 M,محصولات، وسایل و لوازم پزشکی,"Medical products, appliances and equipment",,,false
+6,061 M,محصولات، وسایل و لوازم کمک پزشکی,"Medical auxiliary products, appliances and equipment",,,false
+6,0611,محصولات دارویی و درمانی,Pharmaceutical products,,,false
+6,0612,محصولات پزشکی,Medical products,,,false
+6,0612 M,محصولات پزشکی,Medical products,,,false
+6,0613,وسایل و تجهیزات درمانی,Therapeutic appliances and equipment,,,false
+6,062,خدمات طبی سرپایی,Outpatient services,,,false
+6,062 M,خدمات طبی سرپایی,Outpatient services,,,false
+6,0621,خدمات پزشکی,Medical services,,,false
+6,0621 M,خدمات پزشکی,Medical services,,,false
+6,0622,خدمات دندان‌پزشکی,Dental services,,,false
+6,0623,خدمات پیراپزشکی,Paramedical services,,,false
+6,063,خدمات بیمارستانی,Hospital services,,,false
+6,063 M,خدمات بیمارستانی,Hospital services,,,false
+6,0631,خدمات پزشکی,Medical services,,,false
+6,0631 M,خدمات پزشکی,Medical services,,,false
+6,06311,خدمات پزشکی بیمارستان‌های عمومی,Medical services of general hospitals,,,false
+6,06311 M,خدمات پزشکی بیمارستان‌های عمومی,Medical services of general hospitals,,,false
+6,06312,خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
+6,06312 M,خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
+6,"06312, 06313 M",خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
+6,0633,خدمات پیراپزشکی,Paramedical services,,,false
+6,0634,خدمات اصلی,Core hospital services,,,false
+6,06341,خدمات اصلی بیمارستان‌های عمومی,Core services of general hospitals,,,false
+6,06342,خدمات اصلی بیمارستان‌های تخصصی,Core services of specialized hospitals,,,false
+6,06343,خدمات اصلی بیمارستان‌های روانی,Core services of psychiatric hospitals,,,false
+6,06344,خدمات اصلی بیمارستان‌های توانبخشی,Core services of rehabilitation hospitals,,,false
+6,064,هزینه ترک اعتیاد,Addiction treatment,,,false
+6,0641,هزینه ترک اعتیاد,Addiction treatment,,,false
+7,072 M,تجهیزات حمل و نقل شخصی,Personal transport equipment,,,false
+7,0722,انواع سوخت و روان‌ساز برای وسایل حمل و نقل شخصی,Fuels and lubricants for personal transport equipment,,,false
+7,0723 M,نگهداری و تعمیر وسایل نقلیه شخصی,Maintenance and repair of personal vehicles,,,false
+7,0724 M,سایر خدمات مربوط به وسایل و تجهیزات حمل و نقل شخصی,Other services relating to personal transport equipment,,,false
+7,073,خدمات حمل و نقل,Transport services,,,false
+7,0731,هزینه خدمات حمل و نقل ریلی,Rail transport services,,,false
+7,0732,هزینه خدمات حمل و نقل جاده‌ای,Road transport services,,,false
+7,0733,هزینه خدمات حمل و نقل هوایی,Air transport services,,,false
+7,0734,هزینه خدمات حمل و نقل دریایی و راه آبی داخلی,Sea and inland waterway transport services,,,false
+7,0735,هزینه خدمات حمل و نقل مختلط,Combined transport services,,,false
+7,0736,سایر خدمات خریداری شده حمل و نقل,Other purchased transport services,,,false
+8,081,خدمات پستی,Postal services,,,false
+8,0811,خدمات پستی,Postal services,,,false
+8,082 M,تجهیزات تلفن و تلفکس,Telephone and telefax equipment,,,false
+8,0821 M,تجهیزات تلفن و تلفکس,Telephone and telefax equipment,,,false
+8,083,خدمات تلفن و فکس,Telephone and fax services,,,false
+8,0831,خدمات تلفن و فکس,Telephone and fax services,,,false
+9,091 M,تجهیزات سمعی-بصری، عکاسی، داده‌پردازی و لوازم آن‌ها,"Audio-visual, photographic and information processing equipment and accessories",,,false
+9,0912 M,وسایل عکاسی، فیلم‌برداری و تجهیزات نور,"Photographic, video and lighting equipment",,,false
+9,0914,وسایل ضبط تصویر و صدا (کم دوام),Recording media (semi-durable),,,false
+9,093 M,سایر اقلام و وسایل تفریحی، باغ‌ها و حیوان‌های خانگی,"Other recreational items and equipment, gardens and pets",,,false
+9,0931 M,لوازم بازی، انواع اسباب‌بازی و وسایل سرگرمی,"Games, toys and hobbies",,,false
+9,0932 M,لوازم ورزشی و تفریحی در اردوگاه‌ها و فضاهای باز,"Equipment for sport, camping and open-air recreation",,,false
+9,0933 M,باغ گیاهان و گل‌ها,"Gardens, plants and flowers",,,false
+9,0935,دامپزشکی و سایر خدمات برای حیوان‌های خانگی (خدمت),Veterinary and other services for pets (services),,,false
+9,094,خدمات فرهنگی و تفریحی,Recreational and cultural services,,,false
+9,0941,خدمات تفریحی,Recreational services,,,false
+9,0941,خدمات فرهنگی و تفریحی (خدمت),Recreational and cultural services (service),,,false
+9,0942,خدمات فرهنگی,Cultural services,,,false
+9,0942,خدمات فرهنگی (خدمت),Cultural services (service),,,false
+9,0943,کلیه بازی‌های شانسی,All games of chance,,,false
+9,095 M,روزنامه، کتاب و لوازم‌التحریر,"Newspapers, books and stationery",,,false
+9,0951 M,کتاب,Books,,,false
+9,09511 M,کتاب‌های درسی,Textbooks,,,false
+9,09512 M,انواع کتاب‌های غیر درسی,Non-textbooks,,,false
+9,0952,روزنامه‌ها، مجلات و سایر نشریات ادواری,"Newspapers, magazines and other periodicals",,,false
+9,0953,موضوعات چاپ شده متفرقه,Miscellaneous printed matter,,,false
+9,0954,لوازم‌التحریر، لوازم رسم، نقاشی و لوازم هنری,"Stationery, drawing, painting and art supplies",,,false
+10,105 M,هزینه آموزش‌های سطح‌بندی نشده,Education not definable by level,,,false
+10,1051 M,هزینه آموزش‌های سطح‌بندی نشده,Education not definable by level,,,false
+11,111,خدمات تهیه و ارائه غذا,Catering services,,,false
+11,1111,هزینه غذا در رستوران‌ها، کافه‌ها و نظایر آن,"Food in restaurants, cafés and the like",,,false
+11,1112,غذا خوری‌ها و سلف‌سرویس,Canteens and self-service eateries,,,false
+11,112,خدمات تامین جا (مهمانسراها، هتل و مسافرخانه و نظایر آن),"Accommodation services (guesthouses, hotels, inns and the like)",,,false
+11,112 M,خدمات تامین جا (مهمانسراها، هتل و مسافرخانه و نظایر آن),"Accommodation services (guesthouses, hotels, inns and the like)",,,false
+11,1120,خدمات تامین جا (مهمانسراها، هتل و مسافرخانه و نظایر آن),"Accommodation services (guesthouses, hotels, inns and the like)",,,false
+11,1120 M,خدمات تامین جا (مهمانسراها، هتل و مسافرخانه و نظایر آن),"Accommodation services (guesthouses, hotels, inns and the like)",,,false
+12,121,خدمات شخصی,Personal care,,,false
+12,1211,خدمات آرایش و پیرایش شخصی,Hairdressing and personal grooming services,,,false
+12,1212,لوازم برقی برای خدمات شخصی (کم دوام),Electric appliances for personal care (semi-durable),,,false
+12,1213,لوازم و کالاهای شخصی بی‌دوام,Other articles and products for personal care (non-durable),,,false
+12,123 M,لوازم شخصی طبقه‌بندی نشده در جای دیگر,Personal effects not classified elsewhere,,,false
+12,1232 M,سایر لوازم شخصی,Other personal effects,,,false
+12,1232 M,سایر لوازم شخصی (کم دوام),Other personal effects (semi-durable),,,false
+12,124,حمایت اجتماعی و خدمات مشاوره‌ای,Social protection and counselling services,,,false
+12,124 M,حمایت اجتماعی و خدمات مشاوره‌ای,Social protection and counselling services,,,false
+12,1241,حمایت اجتماعی,Social protection,,,false
+12,1241 M,حمایت اجتماعی,Social protection,,,false
+12,125 M,بیمه,Insurance,,,false
+12,1251 M,بیمه عمر (خدمت),Life insurance (services),,,false
+12,1253,بیمه‌های مربوط به بهداشت و درمان (خدمت),Insurance connected with health (services),,,false
+12,1254,بیمه مرتبط با حمل و نقل,Insurance connected with transport,,,false
+12,1255 M,سایر انواع بیمه (خدمت),Other insurance (services),,,false
+13,031 A,پوشاک,Clothing,,,false
+13,0312 A,پوشاک (کم دوام),Garments (semi-durable),,,false
+13,"03123 A, 03124 A",پوشاک زنانه,Women's clothing,,,false
+13,0313 A,سایر انواع پوشاک و لوازم پوشاکی (کم دوام),Other clothing and clothing accessories (semi-durable),,,false
+13,0314 A,هزینه شستشو، اجرت دوخت، تعمیر و کرایه پوشاک (خدمت),"Cleaning, tailoring, repair and hire of clothing (services)",,,false
+13,043,نگهداری و تعمیر واحد مسکونی (اقامتگاه اول و بعدی),Maintenance and repair of the dwelling (main and secondary residences),,,false
+13,0431,مواد و مصالح برای نگهداری و تعمیر واحد مسکونی,Materials for the maintenance and repair of the dwelling,,,false
+13,0432,خدمات نگهداری و تعمیر واحد مسکونی,Services for the maintenance and repair of the dwelling,,,false
+13,044 A,هزینه آب و فاضلاب و سایر خدمات مربوط به واحد مسکونی,"Water, sewerage and other services relating to the dwelling",,,false
+13,0444 A,سایر خدمات مربوط به واحد مسکونی,Other services relating to the dwelling,,,false
+13,051,مبلمان و اثاث، فرش و سایر کفپوش‌ها,"Furniture and furnishings, carpets and other floor coverings",,,false
+13,0511,مبلمان و اثاث,Furniture and furnishings,,,false
+13,05111,مبلمان و اثاث چوبی,Wooden furniture and furnishings,,,false
+13,05112,مبلمان و اثاث فلزی,Metal furniture and furnishings,,,false
+13,05113,مبلمان و اثاث پلاستیکی (فایبر گلاس),Plastic (fibreglass) furniture and furnishings,,,false
+13,05114,سایر اثاث,Other furnishings,,,false
+13,"05114, 05115, 05116",سایر اثاث,Other furnishings,,,false
+13,05117,مبلمان و اثاث,Furniture and furnishings,,,false
+13,0512,فرش و سایر کفپوش‌ها,Carpets and other floor coverings,,,false
+13,0513,تعمیر مبلمان، اثاث و کفپوش‌ها,"Repair of furniture, furnishings and floor coverings",,,false
+13,053,وسایل خانگی,Household appliances,,,false
+13,0531,وسایل اصلی برقی و غیر برقی (بادوام),"Major household appliances, electric or not (durable)",,,false
+13,0532,وسایل کوچک برقی (کم دوام),Small electric appliances (semi-durable),,,false
+13,0533,هزینه تعمیر، نصب و اجاره وسایل اصلی برقی و غیر برقی,"Repair, installation and hire of major household appliances",,,false
+13,054 A,انواع ظروف غذاخوری و سایر لوازم خانگی,"Glassware, tableware and household utensils",,,false
+13,0540 A,انواع ظروف غذاخوری و سایر لوازم خانگی,"Glassware, tableware and household utensils",,,false
+13,055 A,ابزار و تجهیزات منزل و باغ,Tools and equipment for house and garden,,,false
+13,0551,ابزار و تجهیزات بادوام,Durable tools and equipment,,,false
+13,056 A,خدمات خانگی و مراقبت از منزل,Domestic services and household services,,,false
+13,056 A,کالاها و خدمات برای منزل,Goods and services for the household,,,false
+13,0562 A,خدمات خانگی و مراقبت از منزل,Domestic services and household services,,,false
+13,061 A,محصولات، وسایل و لوازم پزشکی,"Medical products, appliances and equipment",,,false
+13,0612 A,محصولات پزشکی,Medical products,,,false
+13,062 A,خدمات طبی سرپایی,Outpatient services,,,false
+13,0621 A,خدمات پزشکی,Medical services,,,false
+13,063,خدمات بیمارستانی,Hospital services,,,false
+13,063 A,خدمات بیمارستانی,Hospital services,,,false
+13,0631,خدمات بیمارستانی,Hospital services,,,false
+13,0631 A,خدمات بیمارستانی,Hospital services,,,false
+13,0631 A,خدمات پزشکی,Medical services,,,false
+13,06311 A,خدمات پزشکی بیمارستان‌های عمومی,Medical services of general hospitals,,,false
+13,06312 A,خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
+13,"06312, 06313 A",خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
+13,06313 A,خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
+13,0634,خدمات اصلی,Core hospital services,,,false
+13,06341,خدمات اصلی بیمارستان‌های عمومی,Core services of general hospitals,,,false
+13,06342,خدمات اصلی بیمارستان‌های تخصصی,Core services of specialized hospitals,,,false
+13,06343,خدمات اصلی بیمارستان‌های روانی,Core services of psychiatric hospitals,,,false
+13,06344,خدمات اصلی بیمارستان‌های توانبخشی,Core services of rehabilitation hospitals,,,false
+13,071,خرید وسایل نقلیه,Purchase of vehicles,,,false
+13,0711,خرید انواع خودرو,Purchase of motor cars,,,false
+13,0712,انواع موتور,Motorcycles,,,false
+13,0713,انواع دوچرخه,Bicycles,,,false
+13,0714,وسایل نقلیه که توسط چهارپایان کشیده می‌شود,Animal-drawn vehicles,,,false
+13,072 A,تجهیزات حمل و نقل شخصی,Personal transport equipment,,,false
+13,0721,لوازم و قطعات یدکی,Accessories and spare parts,,,false
+13,0723 A,نگهداری و تعمیر وسایل نقلیه شخصی,Maintenance and repair of personal vehicles,,,false
+13,0724 A,سایر خدمات مربوط به تجهیزات حمل و نقل شخصی,Other services relating to personal transport equipment,,,false
+13,0724 A,سایر خدمات مربوط به وسایل حمل و نقل تجهیزات شخصی,Other services relating to personal transport equipment,,,false
+13,082 A,تجهیزات تلفن و تلفکس,Telephone and telefax equipment,,,false
+13,0821 A,تجهیزات تلفن و تلفکس,Telephone and telefax equipment,,,false
+13,091 A,تجهیزات سمعی-بصری، عکاسی، داده‌پردازی و لوازم آن‌ها,"Audio-visual, photographic and information processing equipment and accessories",,,false
+13,0911,تجهیزات ویژه دریافت، ضبط و تکثیر صدا و تصویر,"Equipment for the reception, recording and reproduction of sound and pictures",,,false
+13,09111,انواع تلویزیون,Televisions,,,false
+13,0912 A,وسایل عکاسی، فیلم‌برداری و تجهیزات نور,"Photographic, video and lighting equipment",,,false
+13,0913,تجهیزات رایانه,Computer equipment,,,false
+13,0915,اجرت تعمیر تجهیزات صوتی و تصویری، عکاسی، رایانه‌ای و لوازم آن,"Repair of audio-visual, photographic and computer equipment and accessories",,,false
+13,092,سایر وسایل عمده بادوام برای تفریح و فرهنگ,Other major durables for recreation and culture,,,false
+13,0921,سایر وسایل عمده بادوام برای تفریح و فرهنگ,Other major durables for recreation and culture,,,false
+13,0922,آلات موسیقی و لوازم عمده بادوام برای تفریح و فرهنگ,Musical instruments and major durables for recreation and culture,,,false
+13,0923,تعمیر و نگهداری وسایل عمده بادوام تفریح و فرهنگ,Maintenance and repair of major durables for recreation and culture,,,false
+13,093 A,سایر اقلام و وسایل تفریحی، باغ‌ها و حیوان‌های خانگی,"Other recreational items and equipment, gardens and pets",,,false
+13,0931 A,لوازم بازی، انواع اسباب‌بازی و وسایل سرگرمی,"Games, toys and hobbies",,,false
+13,0932 A,لوازم ورزشی و تفریحی در اردوگاه‌ها و فضاهای باز,"Equipment for sport, camping and open-air recreation",,,false
+13,0933 A,باغ گیاهان و گل‌ها,"Gardens, plants and flowers",,,false
+13,0934,حیوان‌های خانگی و لوازم مربوط,Pets and related products,,,false
+13,095 A,روزنامه، کتاب و لوازم‌التحریر,"Newspapers, books and stationery",,,false
+13,0951 A,کتاب,Books,,,false
+13,09511 A,کتاب‌های درسی,Textbooks,,,false
+13,09512 A,انواع کتاب‌های غیر درسی,Non-textbooks,,,false
+13,096,هزینه مسافرت‌های دستجمعی (همراه تور),Package holidays (group tours),,,false
+13,0961,هزینه مسافرت‌های دستجمعی (همراه تور),Package holidays (group tours),,,false
+13,101,هزینه آموزش ابتدایی و پیش‌دبستانی,Primary and pre-primary education,,,false
+13,"101, 102, 103, 104",هزینه آموزش,Education,,,false
+13,1011,هزینه آموزش ابتدایی و پیش‌دبستانی,Primary and pre-primary education,,,false
+13,"1011, 1021, 1031, 1041",هزینه آموزش,Education,,,false
+13,102,هزینه آموزش راهنمایی و دبیرستان,Middle and high school education,,,false
+13,102,هزینه آموزش راهنمایی و دبیرستان / متوسطه 1 و 2,Middle and high school / lower and upper secondary education,,,false
+13,1021,هزینه آموزش راهنمایی و دبیرستان,Middle and high school education,,,false
+13,"1021, 1022",هزینه آموزش راهنمایی و دبیرستان,Middle and high school education,,,false
+13,"1021, 1022",هزینه آموزش راهنمایی و دبیرستان / متوسطه 1 و 2,Middle and high school / lower and upper secondary education,,,false
+13,103,هزینه آموزش پیش‌دانشگاهی و تقویتی,Pre-university and tutoring education,,,false
+13,1031,هزینه آموزش پیش‌دانشگاهی و تقویتی,Pre-university and tutoring education,,,false
+13,104,هزینه آموزش تحصیلات عالی,Higher education,,,false
+13,1041,هزینه آموزش تحصیلات عالی,Higher education,,,false
+13,105,هزینه آموزش‌های سطح‌بندی نشده,Education not definable by level,,,false
+13,105 A,هزینه آموزش‌های سطح‌بندی نشده,Education not definable by level,,,false
+13,1051,هزینه آموزش‌های سطح‌بندی نشده,Education not definable by level,,,false
+13,1051 A,هزینه آموزش‌های سطح‌بندی نشده,Education not definable by level,,,false
+13,123 A,لوازم شخصی طبقه‌بندی نشده در جای دیگر,Personal effects not classified elsewhere,,,false
+13,1231,جواهرات، ساعت‌های دیواری و مچی بادوام,"Jewellery, clocks and watches (durable)",,,false
+13,1232 A,سایر لوازم شخصی,Other personal effects,,,false
+13,1232 A,سایر لوازم شخصی (کم دوام),Other personal effects (semi-durable),,,false
+13,124 A,حمایت اجتماعی,Social protection,,,false
+13,1241 A,حمایت اجتماعی,Social protection,,,false
+13,125,بیمه,Insurance,,,false
+13,125 A,بیمه,Insurance,,,false
+13,1251,بیمه غیر درمانی (بازنشستگی و نظایر آن),Non-health insurance (pension and the like),,,false
+13,1251 A,بیمه عمر (خدمت),Life insurance (services),,,false
+13,1252,بیمه‌های مربوط به مسکن (خدمت),Insurance connected with the dwelling (services),,,false
+13,1253,بیمه‌های مربوط به بهداشت و درمان,Insurance connected with health,,,false
+13,1253,بیمه‌های مربوط به بهداشت و درمان (خدمت),Insurance connected with health (service),,,false
+13,1254,بیمه مرتبط با حمل و نقل,Insurance connected with transport,,,false
+13,1255,سایر انواع بیمه (خدمت),Other insurance (services),,,false
+13,1255 A,سایر انواع بیمه (خدمت),Other insurance (services),,,false
+13,126,خدمات مالی طبقه‌بندی نشده در جای دیگر,Financial services not classified elsewhere,,,false
+13,1261,خدمات واسطه‌گری‌های مالی که غیر مستقیم اندازه‌گیری می‌شوند (خدمت),Financial intermediation services indirectly measured (FISIM),,,false
+13,1262,سایر خدمات مالی طبقه‌بندی نشده در جای دیگر,Other financial services not classified elsewhere,,,false
+13,127,سایر خدمات طبقه‌بندی نشده در جای دیگر,Other services not classified elsewhere,,,false
+13,1271,سایر خدمات طبقه‌بندی نشده در جای دیگر,Other services not classified elsewhere,,,false
+13,139,انتقالات,Transfers,,,false
+13,1391,هزینه‌های مذهبی,Religious expenditures,,,false
+13,1392,خسارت و دیه,Compensation and blood money (diyeh),,,false
+14,33,سرمایه‌گذاری خانوار در ساختمان,Household investment in buildings,,,false
+14,"331, 332",سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),Household investment in buildings for own residence (main and second residence),,,false
+14,"333, 334",سرمایه‌گذاری خانوار در ساختمان به منظور کسب درامد,Household investment in buildings for earning income,,,false
+14,34,سرمایه‌گذاری خانوار در بخش کشاورزی و طرح‌های آبادانی و عمرانی,Household investment in agriculture and development projects,,,false
+14,"341, 342",سرمایه‌گذاری خانوار در بخش کشاورزی و طرح‌های آبادانی و عمرانی,Household investment in agriculture and development projects,,,false

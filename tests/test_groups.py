@@ -4,12 +4,15 @@ import pytest
 
 from hiesir_codebook.linking.groups import (
     Decision,
-    build_changes,
     build_groups,
+    build_header_changes,
+    find_changes,
     item_steps,
     load_decisions,
 )
 from hiesir_codebook.linking.series import Series
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _q(*rows):
@@ -34,55 +37,46 @@ def _q(*rows):
 
 
 def _series(code, *years):
-    return Series(f"{code}-{years[0]}", 1, code, code, list(years))
+    return Series(f"S-{code}-{years[0]}", 1, code, code, list(years))
 
 
-def test_a_reused_header_starts_a_new_group():
-    """The same header printed for something else: its label changes and
-    none of its items goes on under it."""
+def _sid(code, year):
+    return f"S-{code}-{year}"
+
+
+def test_a_group_is_its_header_and_its_series():
+    """A group ends where its label changes or any of its series does; the
+    same label and series over the years are one group."""
     rows = {
-        1: _q(("s", 6, "x"), ("h", 6, 3, "0631 A", "خدمات پزشکی"), ("i", 6, "063117")),
-        2: _q(("s", 6, "x"), ("h", 6, 3, "0631 A", "خدمات بیمارستانی"), ("i", 6, "063141")),
+        1: _q(("s", 1, "x"), ("h", 1, 3, "0111", "غلات"), ("i", 1, "011111")),
+        2: _q(("s", 1, "x"), ("h", 1, 3, "0111", "غلات"), ("i", 1, "011111")),
+        3: _q(("s", 1, "x"), ("h", 1, 3, "0111", "غلات و نان"), ("i", 1, "011111")),
+        4: _q(("s", 1, "x"), ("h", 1, 3, "0111", "غلات و نان"), ("i", 1, "011111"), ("i", 1, "011112")),
     }
-    groups, _ = build_groups(rows)
-    assert [g.id for g in groups] == ["G-0631A-1", "G-0631A-2"]
-    # an item that goes on under it, here through a change, keeps one group
-    steps = item_steps([_series("063117", 1), _series("063141", 2)], [(["063117-1"], ["063141-2"], 2)])
-    groups, _ = build_groups(rows, steps=steps)
-    assert [g.id for g in groups] == ["G-0631A-1"]
-    # and so does a label that changes while the items stay
-    rows[2] = _q(("s", 6, "x"), ("h", 6, 3, "0631 A", "خدمات بیمارستانی"), ("i", 6, "063117"))
-    groups, _ = build_groups(rows)
-    assert [g.id for g in groups] == ["G-0631A-1"]
+    series = [_series("011111", 1, 2, 3, 4), _series("011112", 4)]
+    groups, placement = build_groups(rows, series)
+    assert [(g.id, g.years) for g in groups] == [
+        ("G-0111-1", [1, 2]),
+        ("G-0111-3", [3]),  # a new label
+        ("G-0111-4", [4]),  # a new series
+    ]
+    assert placement[(4, "011112")] == {3: "G-0111-4"}
 
 
-def test_groups_and_members():
+def test_parents_and_placement():
     rows = {
         1: _q(
-            ("s", 1, "خوراکی"),
-            ("h", 1, 2, "011", "مواد خوراکی"),
-            ("h", 1, 3, "0111", "غلات"),
-            ("i", 1, "011111"),
-        ),
-        2: _q(
-            ("s", 1, "خوراکی"),
-            ("h", 1, 2, "011", "مواد خوراکی"),
-            ("h", 1, 3, "0111", "غلات و نان"),
-            ("i", 1, "011111"),
+            ("s", 1, "x"), ("h", 1, 2, "011", "مواد خوراکی"), ("h", 1, 3, "0111", "غلات"), ("i", 1, "011111")
         ),
     }
-    groups, placement = build_groups(rows)
-    assert [(g.id, g.years, g.label) for g in groups] == [
-        ("G-011-1", [1, 2], "مواد خوراکی"),
-        ("G-0111-1", [1, 2], "غلات و نان"),  # a new label keeps the group; the latest is shown
-    ]
-    assert groups[1].parents == {1: "G-011-1", 2: "G-011-1"}
-    assert placement[(2, "011111")] == {2: "G-011-1", 3: "G-0111-1"}
+    groups, placement = build_groups(rows, [_series("011111", 1)])
+    assert [g.id for g in groups] == ["G-011-1", "G-0111-1"]
+    assert groups[1].parents == {1: "G-011-1"}
+    assert placement[(1, "011111")] == {2: "G-011-1", 3: "G-0111-1"}
 
 
-def test_group_changes_from_item_flows():
-    # year 2: 0313 becomes 0313 M (same items) and 0314 is split into 0314 M and 0314 A;
-    # item 031411 also moves between two groups printed in both years
+def _clothing():
+    # year 2: 0313 becomes 0313 M (same item) and 0314 is split into 0314 M and 0314 A
     rows = {
         1: _q(
             ("s", 3, "پوشاک"),
@@ -91,9 +85,6 @@ def test_group_changes_from_item_flows():
             ("h", 3, 3, "0314", "خدمات پوشاک"),
             ("i", 3, "031421"),
             ("i", 3, "031422"),
-            ("h", 3, 3, "0315", "کفش"),
-            ("i", 3, "031511"),
-            ("h", 3, 3, "0316", "تعمیر کفش"),
         ),
         2: _q(
             ("s", 3, "پوشاک"),
@@ -101,89 +92,127 @@ def test_group_changes_from_item_flows():
             ("i", 3, "031311"),
             ("h", 3, 3, "0314 M", "خدمات پوشاک"),
             ("i", 3, "031421"),
-            ("h", 3, 3, "0315", "کفش"),
-            ("h", 3, 3, "0316", "تعمیر کفش"),
-            ("i", 3, "031511"),
             ("s", 13, "دوام"),
             ("h", 13, 3, "0314 A", "خدمات پوشاک"),
             ("i", 13, "031422"),
         ),
     }
-    groups, placement = build_groups(rows)
-    series = [_series(c, 1, 2) for c in ("031311", "031421", "031422", "031511")]
-    changes, stale = build_changes(groups, placement, item_steps(series), [])
-    assert not stale
-    got = {(ch.source.id, ch.target.id): ch.type for ch in changes}
+    series = [_series(c, 1, 2) for c in ("031311", "031421", "031422")]
+    groups, placement = build_groups(rows, series)
+    return groups, placement, series
+
+
+def test_content_changes_are_found_and_scored():
+    groups, placement, series = _clothing()
+    share = {1: {31421: 3.0, 31422: 1.0}, 2: {31421: 3.0, 31422: 1.0}}  # year -> code -> share
+    changes = find_changes(groups, placement, item_steps(series), [], share)
+    got = {(ch.source.id, ch.target.id): (ch.type, ch.score) for ch in changes}
     assert got == {
-        ("G-0313-1", "G-0313M-2"): "continued",
-        ("G-0314-1", "G-0314M-2"): "split",
-        ("G-0314-1", "G-0314A-2"): "split",
-        ("G-0315-1", "G-0316-1"): "moved",
+        ("G-0313-1", "G-0313M-2"): ("continued", 1.0),
+        # 0314 M keeps the share 3 of 4 in year 1 and all of its own 3 in year 2
+        ("G-0314-1", "G-0314M-2"): ("split", round(6 / 7, 3)),
+        ("G-0314-1", "G-0314A-2"): ("split", round(2 / 5, 3)),
     }
-    # the code decides none: every one waits for a row in curated/, and only
-    # the decided ones get an id
-    assert all(not ch.decision and not ch.final and not ch.id for ch in changes)
-    keep = [
-        Decision("G-0313-1", "G-0313M-2", "continued", "x"),
-        Decision("G-0315-1", "G-0316-1", "moved", "x"),
-    ]
-    changes, _ = build_changes(groups, placement, item_steps(series), keep)
-    assert [(ch.key, ch.id) for ch in changes if ch.final] == [
-        (("G-0313-1", "G-0313M-2"), "GL0001"),
-        (("G-0315-1", "G-0316-1"), "GL0002"),
-    ]
+    # every content change gets an id; none waits for a row in curated/
+    assert [ch.id for ch in changes] == ["GC0001", "GC0002", "GC0003"]
 
 
-def test_item_changes_carry_items_across_codes():
+def test_a_score_below_one_never_rounds_to_one():
+    groups, placement, series = _clothing()
+    share = {1: {31421: 1e6, 31422: 1.0}, 2: {31421: 1e6}}
+    changes = find_changes(groups, placement, item_steps(series), [], share)
+    (m,) = [ch for ch in changes if ch.target.id == "G-0314M-2"]
+    assert m.score == 0.999
+
+
+def test_an_item_change_carries_its_items():
+    """A 1->1 item change across codes counts as carried: the groups stay
+    wholly compatible."""
     rows = {
         1: _q(("s", 5, "x"), ("h", 5, 3, "0562 M", "خدمات خانگی"), ("i", 5, "056211")),
         2: _q(("s", 5, "x"), ("h", 5, 3, "0563 M", "خدمات خانگی"), ("i", 5, "056311")),
     }
-    groups, placement = build_groups(rows)
     series = [_series("056211", 1), _series("056311", 2)]
-    steps = item_steps(series, [(["056211-1"], ["056311-2"])])
-    changes, _ = build_changes(groups, placement, steps, [])
-    (ch,) = changes
-    assert (ch.key, ch.type, ch.decision) == (("G-0562M-1", "G-0563M-2"), "continued", "")
-    changes, stale = build_changes(
-        groups, placement, steps, [Decision("G-0562M-1", "G-0563M-2", "continued", "same services")]
-    )
-    assert not stale and (changes[0].decision, changes[0].final) == ("confirm", True)
+    item_changes = [([_sid("056211", 1)], [_sid("056311", 2)], 2)]
+    groups, placement = build_groups(rows, series)
+    (ch,) = find_changes(groups, placement, item_steps(series, item_changes), item_changes, {})
+    assert (ch.key, ch.type, ch.score) == (("G-0562M-1", "G-0563M-2"), "continued", 1.0)
+    # and the header change is suggested as recoded, the label the same
+    hs, stale = build_header_changes(groups, [ch], [])
+    assert not stale
+    assert [(h.key, h.type, h.detail, h.decision) for h in hs] == [
+        (("G-0562M-1", "G-0563M-2"), "recoded", "", "")
+    ]
 
 
-def test_curated_decides_every_group_change():
-    """Every group change the code suggests has a row in curated/4_groups/."""
+def test_a_series_on_both_sides_flows_only_to_itself():
+    """071312 goes on through a merge that also takes 093115: it gives none
+    of its own items to the other target."""
+    a, b, c = _series("071312", 1, 2), _series("093115", 1), _series("123215", 2)
+    steps = item_steps([a, b, c], [([a.id, b.id], [a.id, c.id], 2)])
+    assert (a.id, (1, "071312"), (2, "123215")) not in steps
+    assert (b.id, (1, "093115"), (2, "071312")) in steps
+    assert (b.id, (1, "093115"), (2, "123215")) in steps
+
+
+def test_header_changes_are_decided_in_curated():
+    rows = {
+        1: _q(("s", 6, "x"), ("h", 6, 3, "0942", "خدمات فرهنگی (خدمت)"), ("i", 6, "094211")),
+        2: _q(("s", 6, "x"), ("h", 6, 3, "0942", "خدمات فرهنگی"), ("i", 6, "094211")),
+    }
+    series = [_series("094211", 1, 2)]
+    groups, placement = build_groups(rows, series)
+    content = find_changes(groups, placement, item_steps(series), [], {})
+    hs, _ = build_header_changes(groups, content, [])
+    (h,) = hs
+    assert (h.key, h.type, h.final, h.id) == (("G-0942-1", "G-0942-2"), "relabeled", False, "")
+    keep = [Decision("G-0942-1", "G-0942-2", "relabeled", "label_reworded", "the marker is gone")]
+    (h,), stale = build_header_changes(groups, content, keep)
+    assert not stale and h.final and h.id == "GH0001" and h.decision in ("confirm", "amend")
+    (h,), _ = build_header_changes(groups, content, [Decision("G-0942-1", "G-0942-2", "unrelated", "", "no")])
+    assert h.rejected and not h.id
+
+
+def test_curated_decides_every_header_change():
+    """Every header change the code suggests has a row in curated/4_groups/."""
     from hiesir_codebook import csv_io
 
-    root = Path(__file__).resolve().parents[1]
     decided = {
-        (r["from_group"], r["to_group"]) for r in csv_io.read(root / "curated" / "4_groups" / "changes.csv")
+        (r["from_group"], r["to_group"])
+        for r in csv_io.read(ROOT / "curated" / "4_groups" / "header_changes.csv")
     }
-    suggested = csv_io.read(root / "output" / "4_groups" / "suggested" / "changes.csv")
+    suggested = csv_io.read(ROOT / "output" / "4_groups" / "suggested" / "header_changes.csv")
     assert [
         (r["from_group"], r["to_group"]) for r in suggested if (r["from_group"], r["to_group"]) not in decided
     ] == []
 
 
 def test_decisions_need_a_note(tmp_path):
-    path = tmp_path / "groups.csv"
-    path.write_text("from_group,to_group,type,note\na-1,b-2,continued,\n", encoding="utf-8")
+    path = tmp_path / "header_changes.csv"
+    path.write_text("from_group,to_group,type,detail,note\na-1,b-2,recoded,,\n", encoding="utf-8")
     with pytest.raises(ValueError, match="note"):
         load_decisions(path)
 
 
+def test_decisions_take_header_types_only(tmp_path):
+    path = tmp_path / "header_changes.csv"
+    path.write_text("from_group,to_group,type,detail,note\na-1,b-2,split,,x\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="type"):
+        load_decisions(path)
+
+
 def test_groups_are_up_to_date(tmp_path):
-    """output/4_groups/groups.csv, members.csv and changes.csv must
-    match output/2_corrected/ and the item changes; if this fails, run
+    """output/4_groups/ must match output/2_corrected/, the item series and
+    changes and curated/4_groups/; if this fails, run
     `uv run hiesir-codebook build --no-extract`."""
     from hiesir_codebook.linking import groups
 
-    root = Path(__file__).resolve().parents[1]
     groups.main(
-        source=root / "output" / "2_corrected",
-        items=root / "output" / "3_items",
+        source=ROOT / "output" / "2_corrected",
+        items=ROOT / "output" / "3_items",
         out=tmp_path,
-        decisions=root / "curated" / "4_groups" / "changes.csv",
+        decisions=ROOT / "curated" / "4_groups" / "header_changes.csv",
     )
-    for name in ("groups.csv", "members.csv", "changes.csv", "suggested/changes.csv"):
-        assert (tmp_path / name).read_bytes() == (root / "output" / "4_groups" / name).read_bytes(), name
+    names = ("groups.csv", "members.csv", "changes.csv", "header_changes.csv", "suggested/header_changes.csv")
+    for name in names:
+        assert (tmp_path / name).read_bytes() == (ROOT / "output" / "4_groups" / name).read_bytes(), name

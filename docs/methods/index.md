@@ -54,10 +54,11 @@ before it:
 |---|---|
 | **item** | one row of one year's questionnaire: an expenditure code and its label, e.g. `011241` «همبرگر آماده برای طبخ» in 1383; identified by year and code |
 | **section** | a numbered part of the questionnaire, e.g. section 1, food bought in the past month; section 13, purchases in the past 12 months |
-| **group** | a header printed above items (levels 2–4), followed across years while its code is printed, skipping at most two questionnaires; unlike a series, a reworded label keeps the group, and only a header reused for something else starts a new one; its id is `G-`, its code and first year, e.g. `G-01124-1383` |
-| **series** | an item followed across years while its code and label stay the same (differences only in spacing, ZWNJ, punctuation, hamza or digits do not count; any other change, or a gap of more than two questionnaires, starts a new series); its id is `I-`, its code and first year, e.g. `I-011241-1384` |
+| **group** | a header printed above items (levels 2–4), with its code and label, while the series under it stay the same; like a series, any change starts a new group; its id is `G-`, its code and first year, e.g. `G-01124-1383` |
+| **series** | an item followed across years while its code and label stay the same (differences only in spacing, ZWNJ, punctuation, hamza or digits do not count; any other change, or a gap of more than two questionnaires, starts a new series); its id is `S-`, its code and first year, e.g. `S-011241-1384` |
 | **change** | what happened to an item between two years; its `type` says what: `relabeled` (the same code, a new label), `recoded` (a new code) and `recall_changed` (the same item asked over another recall period) join one series to one, `merged`, `split` and `regrouped` sets of series; every change ends the series before it and starts those after it, so a long time series follows its changes |
-| **group change** | how two groups relate, read from where their items went (`continued`, `moved`, `merged`, `split`, `regrouped`) |
+| **content change** | how two groups relate, read from where their items went (`continued`, `merged`, `split`, `regrouped`), with a score of how compatible they are; found by the code, decided by no one |
+| **header change** | a group header under a new label (`relabeled`) or code (`recoded`); stated in `curated/`, as item changes are |
 | **decision** | a row in `curated/` that states a change that happened, or (`unrelated`) that a suggestion is none; the results say how each stated change relates to the code's suggestions (`confirm`, `amend`, `add`), and a suggestion a stated change covers is replaced; every suggestion is settled, the code decides none |
 
 Every item belongs to exactly one series, and every item sits under one group at each level.

@@ -37,7 +37,7 @@ def test_set_checked_changes_only_that_cell(tmp_path):
     assert set_checked("items", keys, False, tmp_path) == 2
     assert path.read_bytes() == before  # taken back: the file as it was
     with pytest.raises(ValueError, match="no decision"):
-        set_checked("items", ["I-1-1383 -> I-2-1384"], True, tmp_path)
+        set_checked("items", ["S-1-1383 -> S-2-1384"], True, tmp_path)
 
 
 def test_marked_words_ignore_spacing_and_mark_what_changed():
@@ -71,7 +71,7 @@ def test_detail_of_a_merge():
     from hiesir_codebook.linking.compare import YEARS
     from hiesir_codebook.review import Context
 
-    key = "I-011241-1384 I-011242-1383 I-011243-1383 -> I-011241-1389"
+    key = "S-011241-1384 S-011242-1383 S-011243-1383 -> S-011241-1389"
     rows = review_rows("items", ROOT)
     row = rows.filter(rows["key"] == key).to_dicts()[0]
     d = Context(ROOT).detail("items", row)

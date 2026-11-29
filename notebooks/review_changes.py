@@ -46,7 +46,7 @@ def _(mo):
     the usage of each side year by year, the items around them before and
     after the change, and the rows as printed. Approve the ones you agree
     with: their `checked` becomes `true` in `curated/3_items/changes.csv` or
-    `curated/4_groups/changes.csv`, and nothing else in the file changes.
+    `curated/4_groups/header_changes.csv`, and nothing else in the file changes.
     *Take back* sets it to `false` again. A decision you disagree with stays
     unapproved; change it in the curated file (or ask Claude) and rebuild.
     """)
@@ -64,7 +64,7 @@ def _(mo):
 @app.cell
 def _(mo):
     kind = mo.ui.radio(
-        options={"Item changes": "items", "Group changes": "groups"},
+        options={"Item changes": "items", "Group header changes": "groups"},
         value="Item changes",
         inline=True,
         label="Decisions on",

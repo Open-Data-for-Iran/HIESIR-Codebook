@@ -25,7 +25,7 @@ def test_every_series_and_kept_change_is_embedded():
         assert set(r["from"]) | set(r["to"]) <= ids, r["id"]
         assert r["decision"] in ("confirm", "amend", "add")
     # the group headers of an item as printed in its last year, outermost first
-    rice = next(c for c in data["series"] if c["id"] == "I-011111-1383")
+    rice = next(c for c in data["series"] if c["id"] == "S-011111-1383")
     assert [p[0] for p in rice["path"]] == ["011", "0111", "01111, 01112"]
     assert set(data["sections"]) == set(range(1, 15))
     # and its groups in each year (indexes into data["groups"])
@@ -34,12 +34,13 @@ def test_every_series_and_kept_change_is_embedded():
     assert [data["groupIds"][i] for i in path] == ["G-011-1383", "G-0111-1383", "G-01111+01112-1383"]
     for c in data["series"]:
         assert [y for y, _ in c["gp"]] == sorted({y for y, _ in c["gp"]}), c["id"]
-    # a group's wording by year, for the list under a picked year, the latest last
-    # (a fifth entry, only for a group whose label changed)
-    reworded = next(g for g in data["groups"] if len(g) > 4)
-    assert len(reworded[4]) > 1
-    assert [y for y, _ in reworded[4]] == sorted({y for y, _ in reworded[4]})
-    assert reworded[4][-1][1] == reworded[1]
+    # a group's wording by year, the latest last (a fifth entry, only for a
+    # group printed in more than one way; a new label mostly starts a new group)
+    for g in data["groups"]:
+        if len(g) > 4:
+            assert len(g[4]) > 1
+            assert [y for y, _ in g[4]] == sorted({y for y, _ in g[4]})
+            assert g[4][-1][1] == g[1]
     # 0111 is printed فرآورده‌های until 1385 and فراورده‌های from 1386: one word
     # written two ways, which the corrected labels write one way
     cereals = next(g for g in data["groups"] if g[0] == "0111")
@@ -118,11 +119,11 @@ import { makeFormat } from "SRC/i18n/format.js";
 
 const M = model(JSON.parse(readFileSync(process.argv[2], "utf8")));
 const fa = makeFormat("fa", M.YEARS);
-const v = { item: "I-011111-1383", ref: 1390, q: "برنج", sec: "1", partial: true };
+const v = { item: "S-011111-1383", ref: 1390, q: "برنج", sec: "1", partial: true };
 const item = parseHash(M, itemsHash(M, v));
 const ch = parseHash(M, changesHash({ y: 1386, sec: 2, kinds: new Set(["merged", "split"]) }));
 const ids = res => res.map(([s, rank]) => [s.id, rank]);
-const rice = M.CH.get("I-011111-1383");
+const rice = M.CH.get("S-011111-1383");
 const st = cmp => Object.fromEntries([...cmp].map(([y, e]) => [y, e.st]));
 console.log(JSON.stringify({
   norm: norm("كتاب‌ها ۱۲"),
@@ -157,7 +158,7 @@ def test_core_runs_on_its_own(tmp_path):
     assert r.returncode == 0, r.stderr
     out = json.loads(r.stdout)
     assert out["norm"] == "کتابها12"  # Arabic letter forms, ZWNJ, Persian digits
-    assert out["code"] == [["I-011111-1383", 0]]
+    assert out["code"] == [["S-011111-1383", 0]]
     assert "011114" in out["short"]  # the raw data's 5-digit code finds the 6-digit one
     assert out["text"] > 0
     assert out["rice"]["1403"] == "ref" and set(out["rice"].values()) == {"ref", 0}
@@ -170,7 +171,7 @@ def test_core_runs_on_its_own(tmp_path):
         "    1383: [11111],",
     ]
     # the URL scheme (app/state.js) reads back what it writes
-    assert out["item"] == ["items", "I-011111-1383", 1390, "برنج", "1", True]
+    assert out["item"] == ["items", "S-011111-1383", 1390, "برنج", "1", True]
     assert out["changes"] == ["years", 1386, 2, ["merged", "split"]]
     assert out["oldGroup"] is None
     assert out["ranges"] == "۱۳۸۳–۱۳۸۵، ۱۳۹۰"  # i18n/format.js, in Persian digits

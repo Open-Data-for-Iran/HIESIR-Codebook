@@ -24,19 +24,15 @@ as the same. Any other label change, a new code, another recall period, or
 the code disappearing for more than two questionnaires starts a new series.
 A section printed with no recall period (section 10 from 1384) never breaks
 one. So every series has one code, one text and one recall period, and every item of every year belongs to exactly one
-series. `series.csv` has one row per series: `series_id` (`I-`, code and
-first year, e.g. `I-011114-1387`), `section`, `expenditure_code`,
+series. `series.csv` has one row per series: `series_id` (`S-`, code and
+first year, e.g. `S-011114-1387`), `section`, `expenditure_code`,
 `first_year`, `last_year`, `missing_years`, `recall_period` (`month`,
 `12_months`, or empty), `text`.
 
-Since normalization decides what counts as the same label, the stage lists
-the labels it folds together: `folded.csv` has every place where a series
-goes on from one year to the next although its label as intended, before
-normalization, gained, lost or reworded a word ({{ series.folded }} places,
-for example `آب لوله‌کشی و قبض آب` → `آب لوله‌کشی` in 1389). A respelled
-word or a change of punctuation is not listed. A fold that joins two
-different things is corrected in `curated/2_corrected/`, and the series
-breaks there.
+Normalization decides what counts as the same label: a fold that is more than
+how a word is written is a row of `curated/2_corrected/wordings.csv` or
+`writing.csv`, and a fold that would join two different things is corrected
+there, so the series breaks.
 
 ## Stage 2: changes
 
@@ -65,7 +61,7 @@ it is which series belong on each side. A series that goes on with its
 label unchanged can appear on both sides of a merge or split, and goes on
 through it.
 
-All changes are in one table, `changes.csv`: `change_id` (`L0001`…),
+All changes are in one table, `changes.csv`: `change_id` (`C0001`…),
 `from_series` and `to_series` (series ids separated by spaces; one each for
 `relabeled`, `recoded` and `recall_changed`), `type`, `detail` (for
 `relabeled` and `recoded`: `minor`, `label_broadened`, `label_narrowed`,
@@ -121,11 +117,13 @@ begins out of a merge is not taken for a new item.
 
 The code only suggests; `curated/` states what happened.
 `output/3_items/suggested/changes.csv` and
-`output/4_groups/suggested/changes.csv` list everything the code found, as it
-found it, and nothing else: no id, no decision, no note. A suggestion is
+`output/4_groups/suggested/header_changes.csv` list everything the code found,
+as it found it, and nothing else: no id, no decision, no note. A suggestion is
 named by its two sides, as a curated row is. `output/3_items/changes.csv` and
-`output/4_groups/changes.csv` hold the results: only the changes a row of
-`curated/` states, numbered in order (`L0001`, `GL0001`), with the `note`.
+`output/4_groups/header_changes.csv` hold the results: only the changes a row
+of `curated/` states, numbered in order (`C0001`, `GH0001`), with the `note`.
+(What groups hold is not decided: the code finds those changes, with a score;
+see [Groups](groups.md).)
 
 A row of `curated/3_items/changes.csv` is a statement, read and approved on
 its own: "these series were regrouped in 1399", never "reject this
@@ -142,8 +140,8 @@ the results says which:
 
 Replaced and unrelated suggestions are not in the results. The code decides
 none on its own: a suggestion that nothing settles is reported by the build
-as undecided, and the tests fail on it. A group change is a pair of groups,
-so none replaces another: every wrong group suggestion has its `unrelated`
+as undecided, and the tests fail on it. A header change is a pair of groups,
+so none replaces another: every wrong header suggestion has its `unrelated`
 row.
 
 A 1 → 1 change whose labels carry the same content words, so only
@@ -290,7 +288,7 @@ cause open: 053312 halving in 1390, the 1386 public surgery fees halving, and
 dialysis and chemotherapy rising from 36 to 207 households in 1395.
 
 The rows follow the series ids, so the rows of one item are together
-(`curated/4_groups/changes.csv` is kept the same way, by group ids, and a
+(`curated/4_groups/header_changes.csv` is kept the same way, by group ids, and a
 test checks both). A `relabeled`, `recoded` or `recall_changed` row joins
 one series to one; any other is an error. To correct the series of a change,
 state the right one: the suggestion it covers is replaced (the "outside the

@@ -8,9 +8,12 @@ user of the codebook wants, without having to know the stages:
   household data;
 - ``series.csv``, ``groups.csv``: one row each, with the Persian label and
   the English one; a series also names the changes that started and ended it;
-- ``changes.csv`` and ``group_changes.csv``: the changes between series and
-  between groups; ``change_series.csv`` is ``from_series`` / ``to_series``
-  in long form, one row per series on each side of a change;
+- ``changes.csv``: the changes between series; ``change_series.csv`` is
+  ``from_series`` / ``to_series`` in long form, one row per series on each
+  side of a change;
+- ``group_changes.csv`` and ``group_header_changes.csv``: the changes between
+  groups, in what they hold (found by the code, with a score) and in their
+  header (stated in ``curated/``);
 - ``years.csv``: every year from the first questionnaire PDF to the last,
   and whether the codebook covers it; ``pdfs.csv``: the PDFs, with where to
   download them;
@@ -23,7 +26,8 @@ user of the codebook wants, without having to know the stages:
 
 The English labels are hand-kept: ``curated/2_corrected/labels_en.csv``
 (per section wording), ``curated/3_items/labels_en.csv`` (per series) and
-``curated/4_groups/labels_en.csv`` (per group).  Every text column is
+``curated/4_groups/labels_en.csv`` (per wording of a group header: section,
+code and Persian label).  Every text column is
 ``label_fa`` or ``label_en``.
 
 Nothing here is decided anew: the stage only joins.  It checks that every
@@ -126,15 +130,28 @@ GROUP_CHANGE_COLUMNS = [
     "to_group",
     "type",
     "year",
+    "score",
     "items",
     "from_items",
     "to_items",
-    "decision",
-    "confidence",
-    "note",
     "from_label_fa",
     "to_label_fa",
     "item_series",
+]
+GROUP_HEADER_CHANGE_COLUMNS = [
+    "change_id",
+    "from_group",
+    "to_group",
+    "type",
+    "detail",
+    "year",
+    "decision",
+    "confidence",
+    "note",
+    "from_code",
+    "to_code",
+    "from_label_fa",
+    "to_label_fa",
 ]
 YEAR_COLUMNS = ["year", "status", "pdfs", "items", "note_en", "note_fa"]
 PDF_COLUMNS = ["year", "area", "name", "kind", "bytes", "sha256", "url"]
@@ -251,7 +268,11 @@ def build(
     series_rows = csv_io.read(items / "series.csv")
     group_rows = csv_io.read(groups / "groups.csv")
     en_series = read_labels(series_labels, "series_id", [r["series_id"] for r in series_rows])
-    en_group = read_labels(group_labels, "group_id", [r["group_id"] for r in group_rows])
+    wording = {r["group_id"]: (r["section"], r["code"], r["label"]) for r in group_rows}
+    en_wording = read_labels(
+        group_labels, ("section", "code", "label_fa"), list(dict.fromkeys(wording.values()))
+    )
+    en_group = {gid: en_wording[w] for gid, w in wording.items()}
 
     # (year, code) -> series
     series_of: dict[tuple[int, str], str] = {}
@@ -377,12 +398,20 @@ def build(
     ]
     out_group_changes = [
         {
-            **{k: c[k] for k in GROUP_CHANGE_COLUMNS[:11]},
+            **{k: c[k] for k in GROUP_CHANGE_COLUMNS[:9]},
             "from_label_fa": c["from_label"],
             "to_label_fa": c["to_label"],
             "item_series": c["item_series"],
         }
         for c in csv_io.read(groups / "changes.csv")
+    ]
+    out_group_header_changes = [
+        {
+            **{k: c[k] for k in GROUP_HEADER_CHANGE_COLUMNS[:11]},
+            "from_label_fa": c["from_label"],
+            "to_label_fa": c["to_label"],
+        }
+        for c in csv_io.read(groups / "header_changes.csv")
     ]
     items_of: dict[int, int] = {}
     for r in item_rows:
@@ -446,6 +475,7 @@ def build(
         "changes.csv": (CHANGE_COLUMNS, out_changes),
         "change_series.csv": (CHANGE_SERIES_COLUMNS, out_change_series),
         "group_changes.csv": (GROUP_CHANGE_COLUMNS, out_group_changes),
+        "group_header_changes.csv": (GROUP_HEADER_CHANGE_COLUMNS, out_group_header_changes),
         "code_corrections.csv": (CODE_CORRECTION_COLUMNS, out_code_corrections),
         "code_usage.csv": (CODE_USAGE_COLUMNS, out_code_usage),
     }

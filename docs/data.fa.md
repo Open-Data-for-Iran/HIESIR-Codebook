@@ -28,8 +28,8 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 
 همین فایل‌ها را می‌توانید از این سایت دریافت کنید:
 [2_corrected/questionnaire_1403.csv](2_corrected/questionnaire_1403.csv) (هر سال دیگری را به جای ۱۴۰۳ بگذارید)،
-[3_items/series.csv](3_items/series.csv)، [3_items/changes.csv](3_items/changes.csv)، [3_items/folded.csv](3_items/folded.csv)،
-[4_groups/groups.csv](4_groups/groups.csv)، [4_groups/members.csv](4_groups/members.csv) و [4_groups/changes.csv](4_groups/changes.csv)؛ نتیجه‌ها: [5_results/years.csv](5_results/years.csv)، [5_results/pdfs.csv](5_results/pdfs.csv)، [5_results/sections.csv](5_results/sections.csv)، [5_results/headers.csv](5_results/headers.csv)، [5_results/items.csv](5_results/items.csv)، [5_results/series.csv](5_results/series.csv)، [5_results/groups.csv](5_results/groups.csv)، [5_results/changes.csv](5_results/changes.csv)، [5_results/change_series.csv](5_results/change_series.csv)، [5_results/group_changes.csv](5_results/group_changes.csv)، [5_results/code_corrections.csv](5_results/code_corrections.csv) و [5_results/code_usage.csv](5_results/code_usage.csv).
+[3_items/series.csv](3_items/series.csv)، [3_items/changes.csv](3_items/changes.csv)،
+[4_groups/groups.csv](4_groups/groups.csv)، [4_groups/members.csv](4_groups/members.csv)، [4_groups/changes.csv](4_groups/changes.csv) و [4_groups/header_changes.csv](4_groups/header_changes.csv)؛ نتیجه‌ها: [5_results/years.csv](5_results/years.csv)، [5_results/pdfs.csv](5_results/pdfs.csv)، [5_results/sections.csv](5_results/sections.csv)، [5_results/headers.csv](5_results/headers.csv)، [5_results/items.csv](5_results/items.csv)، [5_results/series.csv](5_results/series.csv)، [5_results/groups.csv](5_results/groups.csv)، [5_results/changes.csv](5_results/changes.csv)، [5_results/change_series.csv](5_results/change_series.csv)، [5_results/group_changes.csv](5_results/group_changes.csv)، [5_results/group_header_changes.csv](5_results/group_header_changes.csv)، [5_results/code_corrections.csv](5_results/code_corrections.csv) و [5_results/code_usage.csv](5_results/code_usage.csv).
 
 | فایل | هر سطر یعنی | جزئیات |
 |---|---|---|
@@ -37,16 +37,16 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | `2_corrected/autocorrect/canonical.csv` | عبارتی که به چند شکل چاپ شده، با نوشتاری که گروهش می‌گیرد و دلیل آن | [اصلاحات](methods/corrections.md) |
 | `2_corrected/autocorrect/words.csv` | واژه‌ای که به‌طور خودکار اصلاح شده: آموخته از گروه‌های عبارت‌ها، یکی‌شده (ی، ک، همزه)، یک شکل برای واژه‌ای که یک قلم به دو شکل چاپ کرده، یا یافته با فهرست واژه‌های hazm، با نوع، شمار کاربرد و شاهد آن | [اصلاحات](methods/corrections.md) |
 | `3_items/series.csv` | یک سری: یک کد با یک عبارت و یک دوره یادآوری (`recall_period`)، تا زمانی که هر سه ثابت بمانند | [مرحله ۱](methods/items.md#stage-1-series) |
-| `3_items/folded.csv` | جایی که سری ادامه می‌یابد با این‌که عبارت مقصودش واژه‌ای به دست آورده، از دست داده یا دگرگون کرده: آن‌چه یکدست‌سازی یکی کرده | [مرحله ۱](methods/items.md#stage-1-series) |
 | `3_items/changes.csv` | یک تغییر میان سری‌ها: تغییر عبارت، تغییر کد یا تغییر دوره یادآوری (۱ ← ۱)، یا ادغام، تفکیک یا بازگروه‌بندی میان مجموعه‌هایی از سری‌ها؛ هر تغییر سری‌های پیش از خود را پایان می‌دهد و سری‌های پس از خود را آغاز می‌کند | [مرحله ۲](methods/items.md#stage-2-changes) |
 | `3_items/suggested/changes.csv` | تغییری که برنامه پیدا کرده، همان‌گونه که پیدا کرده: بی شناسه، تصمیم یا یادداشت | [پیشنهادها و تصمیم‌ها](methods/items.md#who-decides) |
-| `4_groups/groups.csv` | یک سرگروه: یک کد چاپی، تا زمانی که چاپ می‌شود | [سرگروه‌ها](methods/groups.md) |
+| `4_groups/groups.csv` | یک گروه: یک سرگروه چاپی با کد و عنوانش، تا زمانی که سری‌های زیر آن همان بمانند | [سرگروه‌ها](methods/groups.md) |
 | `4_groups/members.csv` | یک قلم در یک سال: گروه آن در سطح ۲، ۳ و ۴ | [سرگروه‌ها](methods/groups.md) |
-| `4_groups/changes.csv` | دو گروهی که اقلامی میانشان جابه‌جا شده: ادامه، تفکیک، ادغام، بازگروه‌بندی، جابه‌جایی | [سرگروه‌ها](methods/groups.md) |
-| `4_groups/suggested/changes.csv` | تغییر گروهی که برنامه پیدا کرده، همان‌گونه که پیدا کرده: بی شناسه، تصمیم یا یادداشت | [سرگروه‌ها](methods/groups.md) |
+| `4_groups/changes.csv` | یک تغییر محتوا: دو گروهی که اقلامی میانشان ادامه یافته (ادامه، تفکیک، ادغام، بازگروه‌بندی)، با `score` که می‌گوید چه‌قدر سازگارند؛ برنامه پیدایش می‌کند | [تغییر محتوا](methods/groups.md#content-changes) |
+| `4_groups/header_changes.csv` | یک تغییر سرگروه که curated/ بیان می‌کند: تغییر عنوان یا تغییر کد | [تغییر سرگروه](methods/groups.md#header-changes) |
+| `4_groups/suggested/header_changes.csv` | تغییر سرگروهی که برنامه پیدا کرده، همان‌گونه که پیدا کرده: بی شناسه، تصمیم یا یادداشت | [تغییر سرگروه](methods/groups.md#header-changes) |
 | `5_results/items.csv` | یک قلم در یک سال: عبارت فارسی و انگلیسی، سری، گروه در سطح ۲، ۳ و ۴، و جای چاپ آن: جدول پیوند با داده‌های خانوار | [نتیجه‌ها](#results) |
 | `5_results/series.csv`، `groups.csv` | یک سری یا گروه، با `label_fa` و `label_en`؛ سری همراه با تغییرهایی که آغازش کرده و پایانش داده‌اند (`starts`، `ends`) | [نتیجه‌ها](#results) |
-| `5_results/changes.csv`، `group_changes.csv` | یک تغییر میان سری‌ها یا میان گروه‌ها، مانند `3_items/` و `4_groups/`، با ستون‌های متنی `from_label_fa` / `to_label_fa` | [نتیجه‌ها](#results) |
+| `5_results/changes.csv`، `group_changes.csv`، `group_header_changes.csv` | یک تغییر میان سری‌ها، در محتوای گروه‌ها یا در سرگروه، مانند `3_items/` و `4_groups/`، با ستون‌های متنی `from_label_fa` / `to_label_fa` | [نتیجه‌ها](#results) |
 | `5_results/change_series.csv` | سری‌ای در یک سوی یک تغییر: `from_series` / `to_series` به شکل بلند | [نتیجه‌ها](#results) |
 | `5_results/years.csv` | یک سال از ۱۳۶۳ تا ۱۴۰۳: `covered`، `old_code_scheme` (۱۳۸۲)، `scan_only` یا `no_pdf`، با شمار PDFها و اقلامش، و یادداشتی درباره وضعیتش به انگلیسی و فارسی (`note_en`، `note_fa`) | [نتیجه‌ها](#results) |
 | `5_results/pdfs.csv` | یک PDF پرسشنامه: `data/pdfs.csv` با نشانی دریافت آن (`url`) | [نتیجه‌ها](#results) |
@@ -64,7 +64,7 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 نمی‌شود: `2_corrected/`، `3_items/` و `4_groups/` را با برچسب‌های انگلیسی
 پیوند می‌دهد که دستی نگه داشته می‌شوند: `curated/2_corrected/labels_en.csv` (یکی برای هر عبارت بخش)،
 `curated/3_items/labels_en.csv` (یکی
-برای هر سری) و `curated/4_groups/labels_en.csv` (یکی برای هر گروه). هر
+برای هر سری) و `curated/4_groups/labels_en.csv` (یکی برای هر عبارت سرگروه). هر
 ستون متنی `label_fa` یا `label_en` است.
 
 برچسب‌های انگلیسی هرجا که با فارسی جور باشند واژه‌هایشان را از عنوان‌های

@@ -1,6 +1,6 @@
 """Supervising the decisions on changes: the data of ``notebooks/review_changes.py``.
 
-Every row of ``curated/3_items/changes.csv`` and ``curated/4_groups/changes.csv``
+Every row of ``curated/3_items/changes.csv`` and ``curated/4_groups/header_changes.csv``
 is a decision, most of them made by an AI model (``agent``): a change that
 happened, or (``unrelated``) a suggestion that is none.  ``checked`` says
 whether a person has looked at it: ``false`` until then.  A suggestion that
@@ -53,10 +53,11 @@ _CONNECTIVE_KEYS = frozenset(loose_key(w) for w in CONNECTIVES)
 # they join items of a list: one stays when an item goes, so never marked
 _CONJUNCTION_KEYS = frozenset(loose_key(w) for w in ("و", "یا"))
 
-# kind -> (curated file, output folder, the two key columns)
+# kind -> (curated file, output folder, the two key columns); the build's
+# results and suggestions have the curated file's name
 KINDS = {
     "items": (CURATED_ITEMS / "changes.csv", ITEMS, ("from_series", "to_series")),
-    "groups": (CURATED_GROUPS / "changes.csv", GROUPS, ("from_group", "to_group")),
+    "groups": (CURATED_GROUPS / "header_changes.csv", GROUPS, ("from_group", "to_group")),
 }
 COLUMNS = [
     "key",
@@ -136,11 +137,11 @@ def _stamp(kind: str, root: Path, rows: list[dict[str, str]]) -> tuple:
     """What the build-derived part of :func:`review_rows` depends on: the
     files the build writes and the decisions, all but ``checked``.  An
     approval changes none of it; a rebuild or an edited decision does."""
-    _, folder, _ = KINDS[kind]
+    path, folder, _ = KINDS[kind]
     files = [
         root / (ITEMS / "series.csv" if kind == "items" else GROUPS / "groups.csv"),
-        root / folder / "changes.csv",
-        root / folder / "suggested" / "changes.csv",
+        root / folder / path.name,
+        root / folder / "suggested" / path.name,
         root / DATA_DIR / "code_usage.csv",
     ]
     times = tuple(f.stat().st_mtime_ns if f.exists() else 0 for f in files)
@@ -159,8 +160,9 @@ def _built(kind: str, root: Path, stamp: tuple) -> tuple[dict, dict, dict, dict]
     verdicts, replaces = _verdicts(root) if kind == "items" else ({}, {})
     # what each change is: the results first, then the suggestions (unrelated ones)
     found: dict[str, dict[str, str]] = {}
-    for name in ("changes.csv", "suggested/changes.csv"):
-        for r in csv_io.read(root / KINDS[kind][1] / name):
+    path, folder, _ = KINDS[kind]
+    for name in (path.name, f"suggested/{path.name}"):
+        for r in csv_io.read(root / folder / name):
             found.setdefault(key_of(r, kind), r)
     return sides, verdicts, replaces, found
 

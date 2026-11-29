@@ -1,7 +1,7 @@
 /* Changes by year: the kinds as filter chips, the table of sections by
  * year, and the changes in the cell, row or column picked. */
 import { KINDS, corrSeries, events } from "../core/changes.js";
-import { seriesLink, code, esc, fat, gLink } from "./html.js";
+import { seriesLink, code, esc, fat, gLink, scorePct } from "./html.js";
 
 export function createChangesView(ctx) {
   const { M, t, pdfBase, pdfUrl } = ctx;
@@ -84,7 +84,13 @@ export function createChangesView(ctx) {
     const row = e => {
       if (e.r) return `<div class="yi">${side(e.r.from)}<span class="arrow">${ARROW}</span>${side(e.r.to)}<div class="reason">${tag(e)}${relPills(e.r)}</div></div>`;
       if (e.c) return `<div class="yi single">${seriesLink(e.c)}<div>${fat(e.c.text)}</div><div class="reason">${tag(e)}<span class="pill">${ylabel(e.c)}</span></div></div>`;
-      if (e.g) return `<div class="yi">${gside(e.g[0], prevOf(e.y))}<span class="arrow">${ARROW}</span>${gside(e.g[1], e.y)}<div class="reason">${tag(e)}<span class="pill info">${t.ch.grel[e.g[2]] || e.g[2]}</span> ${t.ch.moved(num(e.g[4]))}</div></div>`;
+      if (e.g || e.h) {
+        // a header change, a content change, or both for the same two groups
+        const l = e.h || e.g;
+        const head = e.h ? `<span class="pill">${t.ch.hrel[e.h[2]] || e.h[2]}</span>${e.h[4] ? ` <span class="muted">${t.ch.detail[e.h[4]] || e.h[4]}</span>` : ""} ` : "";
+        const body = e.g ? `<span class="pill ${e.g[5] >= 0.95 ? "info" : "bad"}">${t.ch.grel[e.g[2]] || e.g[2]}</span> <span class="muted">${t.ch.moved(num(e.g[4]))} · ${t.ch.score(num(scorePct(e.g[5])))}</span>` : "";
+        return `<div class="yi">${gside(l[0], prevOf(e.y))}<span class="arrow">${ARROW}</span>${gside(l[1], e.y)}<div class="reason">${tag(e)}${head}${body}</div></div>`;
+      }
       const k = e.k, c = corrSeries(M, k), y = +k.year, pg = c && c.page.get(y);
       return `<div class="yi single">${code(k.expenditure_code || "—")}<div><span class="pill warn">${esc(k.action)}</span> ${fat(k.description)}` +
         `${k.value ? ` ${ARROW} ${/^\d+$/.test(k.value) ? code(k.value) : fat(k.value)}` : ""}` +

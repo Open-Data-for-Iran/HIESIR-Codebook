@@ -21,17 +21,12 @@ needs each code printed once a year, which the structure check of
 How series relate to each other (a broadened label, a new code, a merge) is
 the job of the next stage, :mod:`hiesir_codebook.linking.changes`.
 
-Since normalization decides what counts as the same label, the labels it
-folds together are listed: ``folded.csv`` has every place where a series
-goes on from one year to the next although its label as intended (before
-normalization) gained, lost or reworded a word (``broadened``, ``narrowed``,
-``reworded`` in :func:`hiesir_codebook.linking.compare.compare`); a respelled
-word or a change of punctuation is not listed.  A fold that joins two
-different things belongs in ``curated/2_corrected/``.
+Normalization decides what counts as the same label; every fold that is not
+a matter of writing is an explicit row of ``curated/2_corrected/``
+(``wordings.csv``, ``writing.csv``).
 
-Output (``output/3_items/``): ``series.csv``, one row per series, and
-``folded.csv``.  A series' id is ``I-``, its code and its first year:
-``I-011111-1383``.
+Output (``output/3_items/``): ``series.csv``, one row per series.  A
+series' id is ``S-``, its code and its first year: ``S-011111-1383``.
 """
 
 from __future__ import annotations
@@ -40,7 +35,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .. import CORRECTED, ITEMS, csv_io
-from .compare import MAX_GAP, YEARS, Item, compare, load_year, relate
+from .compare import MAX_GAP, YEARS, Item, load_year, relate
 
 
 @dataclass
@@ -50,7 +45,6 @@ class Series:
     code: str
     text: str
     years: list[int] = field(default_factory=list)
-    intended: dict[int, str] = field(default_factory=dict)  # the label before normalization, by year
     recall: str = ""  # month, 12_months, or "" (its sections print none)
 
 
@@ -81,24 +75,10 @@ def build_series(items_by_year: dict[int, list[Item]], max_gap: int = MAX_GAP) -
                 s.recall = s.recall or it.recall
             else:
                 s = current[it.code] = Series(
-                    f"I-{it.code}-{year}", it.section, it.code, it.text, [year], recall=it.recall
+                    f"S-{it.code}-{year}", it.section, it.code, it.text, [year], recall=it.recall
                 )
                 series.append(s)
-            s.intended[year] = it.intended or it.text
     return series
-
-
-def folds(series: list[Series]) -> list[tuple[Series, int, int, str]]:
-    """(series, year, next year, how the label as intended changed) where the
-    series goes on although a word was added, dropped or reworded: the labels
-    normalization folded together."""
-    out = []
-    for s in series:
-        for a, b in zip(s.years, s.years[1:], strict=False):
-            kind = compare(s.intended[a], s.intended[b]).kind
-            if kind not in ("same", "minor"):
-                out.append((s, a, b, kind))
-    return out
 
 
 def missing_years(s: Series, years: list[int]) -> list[int]:
@@ -120,13 +100,6 @@ def write_series(series: list[Series], path: Path, years: list[int]) -> None:
         for s in sorted(series, key=lambda s: (s.section, s.code, s.years[0])):
             missing = " ".join(map(str, missing_years(s, years)))
             w.writerow([s.id, s.section, s.code, s.years[0], s.years[-1], missing, s.recall, s.text])
-
-
-def write_folds(series: list[Series], path: Path) -> None:
-    header = ["series_id", "year", "next_year", "how", "intended", "next_intended", "text"]
-    with csv_io.writer(path, header) as w:
-        for s, a, b, how in sorted(folds(series), key=lambda f: (f[0].section, f[0].code, f[1])):
-            w.writerow([s.id, a, b, how, s.intended[a], s.intended[b], s.text])
 
 
 def read_series(path: Path, years: list[int] = YEARS) -> list[Series]:
@@ -158,14 +131,13 @@ def main(*, source: Path = CORRECTED, out: Path = ITEMS, max_gap: int = MAX_GAP)
     source
         The yearly CSVs.
     out
-        Where series.csv and folded.csv go.
+        Where series.csv goes.
     max_gap
         Questionnaires a series may skip.
     """
     series = build_series({y: load_year(y, source) for y in YEARS}, max_gap)
     write_series(series, out / "series.csv", YEARS)
-    write_folds(series, out / "folded.csv")
     print(
-        f"{len(series)} series, {sum(s.years[-1] == YEARS[-1] for s in series)} still asked in {YEARS[-1]}; "
-        f"{len(folds(series))} labels folded by normalization -> {(out / 'folded.csv').as_posix()}"
+        f"{len(series)} series, {sum(s.years[-1] == YEARS[-1] for s in series)} still asked in {YEARS[-1]} "
+        f"-> {(out / 'series.csv').as_posix()}"
     )

@@ -26,7 +26,7 @@ Suggestions and results are kept apart.  ``output/3_items/suggested/changes.csv`
 holds every change the code found, as it found it, and nothing else: no
 decision, no note and no id; a suggestion is named by its series, as a
 curated row is.  ``output/3_items/changes.csv`` holds the results: only the
-changes ``curated/3_items/changes.csv`` states, numbered ``L0001``... in
+changes ``curated/3_items/changes.csv`` states, numbered ``C0001``... in
 order.  The code decides none on its own: a suggestion that no curated row
 settles is reported as undecided (a test fails on it).
 
@@ -640,7 +640,7 @@ def build_changes(
         r.targets.sort(key=lambda c: (c.code, c.years[0]))
     changes.sort(key=lambda r: (r.section, r.sources[0].code, r.sources[0].years[0], r.year))
     for i, r in enumerate([r for r in changes if r.final], 1):
-        r.id = f"L{i:04d}"
+        r.id = f"C{i:04d}"
     return changes, stale
 
 

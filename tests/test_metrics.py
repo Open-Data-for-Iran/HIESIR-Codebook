@@ -15,7 +15,7 @@ def _compute():
         items=ROOT / "output" / "3_items",
         groups=ROOT / "output" / "4_groups",
         item_decisions=ROOT / "curated" / "3_items" / "changes.csv",
-        group_decisions=ROOT / "curated" / "4_groups" / "changes.csv",
+        group_decisions=ROOT / "curated" / "4_groups" / "header_changes.csv",
     )
 
 
@@ -28,7 +28,7 @@ def test_metrics_are_up_to_date():
 def test_metrics_add_up():
     m = _compute()
     changes = m["changes"]
-    for d in (changes["one_to_one"], changes["many"], m["groups"]["changes"]):
+    for d in (changes["one_to_one"], changes["many"], m["groups"]["header_changes"]):
         # every suggestion is settled: stated as found or amended, replaced by
         # a stated change, or unrelated; and what is kept is what is stated
         assert d["undecided"] == 0

@@ -14,10 +14,10 @@ holds the decisions applied to the `output/` folder of the same name.
 | `2_corrected/words.csv` | correct words that hazm's word list lacks (`word`, `reason`), so the automatic fixes leave them alone (`والک`, a plant, is not و + الک) | `autocorrect` |
 | `2_corrected/header_exceptions.csv` | items printed under a header whose code does not cover them, accepted as printed | `check-structure` (a check, it changes nothing) |
 | `3_items/changes.csv` | the changes between series that happened, one row each (`from_series` → `to_series`, `type`: relabeled, recoded, recall_changed, merged, split, regrouped), or `unrelated` for a suggestion that is none; a suggestion a stated change covers needs no row; in series-id order | `changes` |
-| `4_groups/changes.csv` | the changes between group headers that happened, one row each (`from_group` → `to_group`, `type`: continued, split, merged, regrouped, moved), or `unrelated` for a suggestion that is none; in group-id order | `groups` |
+| `4_groups/header_changes.csv` | the header changes between groups that happened, one row each (`from_group` → `to_group`, `type`: relabeled, recoded; `detail` as for items), or `unrelated` for a suggestion that is none; in group-id order. Content changes need no row: the code finds them from the items and scores them | `groups` |
 | `2_corrected/labels_en.csv` | the English label of each section wording (`section`, `label_fa` as printed, `label_en`, `note`, `source`, `checked`) | `results` |
 | `3_items/labels_en.csv` | the English label of each series (`series_id`, `label_en`, `note`: what was looked up, `source`, `checked`) | `results` |
-| `4_groups/labels_en.csv` | the English label of each group (`group_id`, `label_en`, `note`, `source`, `checked`) | `results` |
+| `4_groups/labels_en.csv` | the English label of each wording of a group header (`section`, `code`, `label_fa`, `label_en`, `note`, `source`, `checked`) | `results` |
 | `5_results/section_notes.csv` | what to know about a section in some years, in English and Persian (`years`: one year or a range like `1384-1403`, `section`, `note_en`, `note_fa`): section 10 emptied into section 13 from 1384, the blank page of 1383 section 2 | `results` |
 | `data/code_corrections.csv` | wrong codes in the raw data (`data/code_usage.csv`): `year`, `data_code` as the data stores it, the `expenditure_code` it stands for in the codebook (empty: noise, no item), `reason` | the household checks of `correct` (`correct --check`); nothing else yet |
 
@@ -30,7 +30,7 @@ open the notebook `uv run marimo run notebooks/review_changes.py`: it shows
 each decision with its two sides (the words a label gained or lost marked),
 its usage by year, its neighbours, its rows as printed and its note, and its
 *Approve selected* button sets `checked` to `true` in
-`3_items/changes.csv` or `4_groups/changes.csv`, changing nothing else.
+`3_items/changes.csv` or `4_groups/header_changes.csv`, changing nothing else.
 
 After editing, run `uv run hiesir-codebook build --no-extract` and review
 the diff in `output/`. The columns are described in `docs/methods/`.

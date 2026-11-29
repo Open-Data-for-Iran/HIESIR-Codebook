@@ -32,6 +32,7 @@ export const en = {
     useNote: y => `Add up a year's items under the heading, with the additions and removals listed, to rebuild the heading as printed in ${y}. This is exact for expenditure amounts; household counts can't be added up.`,
     sub: "Subgroups", members: (y, n) => `Items under it in ${y} (${n})`,
     links: "Changes with other headings", nItems: n => `${n} item${n === "1" ? "" : "s"}`,
+    compat: "Compatible with the year before (by expenditure share), where not wholly",
     pyHead: (id, y) => `# HIESIR Codebook, heading ${id}: as printed in ${y}`,
   },
   pick: "Pick an item to see its history",
@@ -87,8 +88,11 @@ export const en = {
     allSections: "all sections", allYears: "all years",
     count: (n, e) => `${n} items, ${e} changes`,
     droppedAny: "Dropped: not asked again",
-    grel: { continued: "continued", split: "split", merged: "merged", regrouped: "regrouped", moved: "moved" },
-    moved: n => `${n} items`, groupsTitle: "Group headings: changes between the headers printed above the items",
+    grel: { continued: "continued", split: "split", merged: "merged", regrouped: "regrouped" },
+    hrel: { relabeled: "heading reworded", recoded: "heading recoded" },
+    detail: { minor: "minor", label_broadened: "broadened", label_narrowed: "narrowed", label_reworded: "reworded" },
+    moved: n => `${n} items`, score: p => `${p}% compatible`,
+    groupsTitle: "Group headings: changes between the headers printed above the items",
   },
   groups: { recoded: "Recoded: same item, new code", recall: "Recall period changed: the last month / the last 12 months", merged: "Merged", split: "Split", regrouped: "Regrouped", scope: "Wording or scope changed, same code", added: "New items", dropped: y => `Dropped: last asked in ${y}`, corr: "Corrections to the printed questionnaire" },
   about: (root, docs) => `
@@ -96,7 +100,7 @@ export const en = {
     <p>Every expenditure item of the HIES questionnaires 1383–1403, after the corrections, and how each item changed through the years.${docs ? ` The full method is in <a href="${docs}">Methods</a>.` : ""}</p>
     <h4>Terms</h4>
     <dl>
-      <dt>Item (series)</dt><dd>One expenditure code with one label, followed while both stay the same. Its id is the code and first year, e.g. <span class="code">I-011114-1387</span>. Spacing, ZWNJ, punctuation and digit style do not count as a change; any other change of the label or the code starts a new series.</dd>
+      <dt>Item (series)</dt><dd>One expenditure code with one label, followed while both stay the same. Its id is the code and first year, e.g. <span class="code">S-011114-1387</span>. Spacing, ZWNJ, punctuation and digit style do not count as a change; any other change of the label or the code starts a new series.</dd>
       <dt>Changes</dt><dd>What happened between series: <span class="pill info">relabeled</span> (the same code, a new label), <span class="pill info">recoded</span> (a new code), or merged, split and regrouped (several items became one, one became several, or a group was reorganised). The timeline follows the changes, so a series can be compared with the years before and after it: a <span class="pill warn">narrowed</span> or <span class="pill warn">broadened</span> label means the scope changed, so check the evidence first; after a merge or split, sum the parts.</dd>
       <dt>Groups</dt><dd>The list follows the group headers printed above the items (levels 2 to 4), as printed in the year picked in the Year field. Some headers are printed twice: <span class="code">M</span> in the sections about the last month, <span class="code">A</span> in section 13, about the last 12 months. An item that moved between them is listed where it was printed that year.</dd>
       <dt>Decisions</dt><dd>Every change is an explicit decision in <span class="code">curated/3_items/changes.csv</span>: the code only suggests. A change is <span class="pill ok">confirmed</span> as the code found it, <span class="pill info">amended</span> (found, with another type or detail) or <span class="pill info">added</span> (missed by the code), mostly by checking how many households reported each code.</dd>

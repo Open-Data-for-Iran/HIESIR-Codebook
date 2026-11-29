@@ -11,7 +11,7 @@
 export type Year = number;
 /** "011111": a six-digit expenditure code, kept as text (leading zero). */
 export type Code = string;
-/** "I-011111-1383": an expenditure code and the first year it is asked with its label. */
+/** "S-011111-1383": an expenditure code and the first year it is asked with its label. */
 export type SeriesId = string;
 
 export interface HxData {
@@ -21,10 +21,12 @@ export interface HxData {
   sections: Record<string, string>;
   /** the sections whose title changed: number -> [[first year, title], ...] */
   sectionYears: Record<string, [Year, string][]>;
-  /** the printed group headers across years; DATA.groups[i] is group i */
+  /** the groups: a printed group header while its label and items stay the same; DATA.groups[i] is group i */
   groups: Group[];
   /** changes between groups, except the rejected ones */
   groupChanges: GroupChange[];
+  /** the changes of a group's header: the same heading under a new label or code */
+  headerChanges: HeaderChange[];
   /** groupIds[i]: the id of group i ("G-0111-1383": code and first year, as in output/4_groups/) */
   groupIds: string[];
   series: Series[];
@@ -43,8 +45,11 @@ export type Group =
   | [code: string, label: string, level: number, section: number]
   | [code: string, label: string, level: number, section: number, wordings: [Year, string][]];
 
-/** [from group, to group, type, year, number of items it moved]: group indexes into groups */
-export type GroupChange = [from: number, to: number, rel: "continued" | "moved" | "merged" | "split" | "regrouped", year: Year, items: number];
+/** [from group, to group, type, year, items that went on, score]: group indexes into groups; the
+    score (0 to 1) is how compatible the two groups are, by expenditure share; 1: every series carried */
+export type GroupChange = [from: number, to: number, rel: "continued" | "merged" | "split" | "regrouped", year: Year, items: number, score: number];
+/** [from group, to group, type, year, detail]: group indexes into groups */
+export type HeaderChange = [from: number, to: number, rel: "relabeled" | "recoded", year: Year, detail: string];
 
 export interface Series {
   id: SeriesId;

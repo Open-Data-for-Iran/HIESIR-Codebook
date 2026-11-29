@@ -43,3 +43,8 @@
 تعمیر و نصب لوازم فوق,تعمیر و نصب وسایل فوق,word,,"the same word written two ways in one item; وسایل, as 1387 onwards print it (053139, 053311)"
 براورد,برآورد,word,,"one form in every label, hazm's (برآورد); the automatic variants fix found it only while 051311 printed both"
 کم‌دوام,کم دوام,word,,"one form in every label (کم دوام, as most labels print it); the automatic variants fix found it only while 054042 printed both"
+حبوبات,حبوب,word,,"two correct plurals of one word; the labels print حبوب from 1387 (header 0117 and 01176 switch back and forth in 1384-1386), so every label takes it"
+ترکیبات خوراکی,ترکیب‌های خوراکی,word,,"two correct plurals of one word; headers 0119 and 01192 print ترکیب‌های خوراکی from 1384"
+بیمارستان تخصصی,بیمارستان‌های تخصصی,word,,"the same specialised hospitals, singular in 1383-1384 and plural from 1385 (header 06312)"
+اثاثه,اثاث,word,,"two forms of one word (furniture); the labels print اثاث from 1384 (headers 051, 0511, 05111-05114)"
+مربوطه,مربوط,word,,"two forms of one word (related); header 0934 prints لوازم مربوط from 1387"

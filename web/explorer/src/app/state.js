@@ -1,7 +1,7 @@
 /* The URL scheme: what the page shows lives in the location hash, so a link,
  * a reload or the language menu opens the same view. No DOM.
  *
- *   #item=I-011111-1383&ref=1390&q=برنج&sec=1&partial=1   an item (a series)
+ *   #item=S-011111-1383&ref=1390&q=برنج&sec=1&partial=1   an item (a series)
  *   #group=G-0111-1383 / #group=s1                        a heading's page (a group, a section)
  *   #changes&year=1386&section=1&kinds=merged,split        changes by year
  *   #about

@@ -45,7 +45,7 @@ def test_check_finds_a_bom_a_bad_value_and_a_broken_key(folder, tmp_path):
     text = (bad / "change_series.csv").read_text(encoding="utf-8")
     first = text.splitlines()[1]
     (bad / "change_series.csv").write_text(
-        text.replace(first, first.replace("I-", "X-", 1), 1), encoding="utf-8"
+        text.replace(first, first.replace("S-", "X-", 1), 1), encoding="utf-8"
     )
     with pytest.raises(ValueError) as e:
         bundle.check(bad)
