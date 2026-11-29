@@ -31,7 +31,6 @@ C-011155-1389,Milling fee for wheat and other cereals,,,false
 C-011156-1383,Fee for baking bread at home,,,false
 C-011161-1383,Wheat flour,,,false
 C-011162-1383,"Rice flour, barley flour, roasted chickpea flour and other flour",,,false
-C-011162-1386,"Rice flour, barley flour, roasted chickpea flour and other flour",,,false
 C-011163-1383,Starch,,,false
 C-011164-1383,Macaroni and vermicelli,,,false
 C-011164-1384,"Macaroni, vermicelli, lasagna and pizza dough",,,false
@@ -53,7 +52,6 @@ C-011217-1389,"Cattle, calves and camels (live)",,,false
 C-011218-1383,Marrow bones (beef and mutton),,,false
 C-011219-1383,Game meat,,,false
 C-011221-1383,"Ghormeh meat (fried and preserved in its fat), salted meat and the like, and other livestock meat not mentioned above",ghormeh meat: confirmed: meat fried and preserved in its own fat (qavurma),https://en.wikipedia.org/wiki/Kavurma,false
-C-011221-1384,"Ghormeh meat (fried and preserved in its fat), salted meat and the like, and other livestock meat not mentioned",ghormeh meat: confirmed: meat fried and preserved in its own fat (qavurma),https://en.wikipedia.org/wiki/Kavurma,false
 C-011221-1386,"Ghormeh meat (fried and preserved in its fat), game, salted meat and other livestock meat not mentioned above",ghormeh meat: confirmed: meat fried and preserved in its own fat (qavurma),https://en.wikipedia.org/wiki/Kavurma,false
 C-011222-1383,Kalbas,"kalbas: not found online; from Russian kolbasa, a sliced sausage cold cut",,false
 C-011223-1383,Sausages,,,false
@@ -96,7 +94,6 @@ C-011321-1395,Other fish and ready-to-cook fish,,,false
 C-011322-1383,Caviar (from sturgeon),,,false
 C-011323-1383,Fish roe,,,false
 C-011411-1383,Pasteurized milk,,,false
-C-011411-1384,Pasteurized milk,,,false
 C-011412-1383,Raw (unpasteurized) milk and colostrum,,,false
 C-011413-1383,Powdered milk,,,false
 C-011414-1384,Other milk,,,false
@@ -112,8 +109,6 @@ C-011427-1383,"Doogh (yogurt drink), ordinary",doogh: confirmed,https://en.wikip
 C-011428-1383,Pasteurized cheese (incl. cream cheese),,,false
 C-011429-1383,Unpasteurized cheese,,,false
 C-011431-1383,"Mixed cheese (with walnuts, with herbs and the like)",,,false
-C-011431-1387,"Mixed cheese (walnut cheese, cheese with herbs and the like)",,,false
-C-011431-1389,"Mixed cheese (cheese with walnuts, cheese with herbs and the like)",,,false
 C-011432-1383,Pizza cheese,,,false
 C-011433-1383,Kashk (dried whey) and concentrated doogh,kashk: confirmed | doogh: confirmed,https://en.wikipedia.org/wiki/Kashk | https://en.wikipedia.org/wiki/Doogh,false
 C-011434-1383,Qara qurut (black kashk) and other dairy products not mentioned above,qara qurut: confirmed: dark acidic paste from the whey left after making kashk | kashk: confirmed,https://en.wikipedia.org/wiki/Qaraqorut | https://en.wikipedia.org/wiki/Kashk,false
@@ -157,11 +152,9 @@ C-011653-1383,Dried dates,,,false
 C-011654-1383,Prunes and dried plums,,,false
 C-011655-1383,Jowzghand and fruit leather (lavashak),lavash: confirmed | lavashak: confirmed: fruit leather | jowzghand: not found online; left transliterated,https://en.wikipedia.org/wiki/Lavash | https://en.wikipedia.org/wiki/Lavashak,false
 C-011656-1383,Walnuts and walnut kernels,,,false
-C-011656-1387,Walnuts and their kernels,,,false
 C-011657-1383,Hazelnuts and their kernels,,,false
 C-011658-1383,Pistachios and their kernels,,,false
 C-011659-1383,Almonds and almond kernels,,,false
-C-011659-1387,Almonds and their kernels,,,false
 C-011661-1383,"Seeds (pumpkin, watermelon, sunflower and Japanese seeds)",,,false
 C-011662-1383,Mixed nuts (ajil),,,false
 C-011663-1383,Roasted chickpeas and roasted chickpeas with raisins,,,false
@@ -169,7 +162,6 @@ C-011664-1383,"Roasted wheat, hemp seed, puffed rice, sesame, popcorn, oleaster 
 C-011665-1383,Cheese puffs and chips,,,false
 C-011666-1383,Dried coconut and dried apricots (gheysi),gheysi: confirmed: Iranian dried apricot,https://en.wikipedia.org/wiki/Gheysi,false
 C-011667-1383,"Cashews, apricot kernels and other dried fruit and nuts",,,false
-C-011667-1387,"Cashews, apricot kernels and other dried fruit and nuts",,,false
 C-011668-1383,Dried figs and dried mulberries,,,false
 C-011669-1383,Dried sour plums and dried sour cherries,,,false
 C-011711-1383,Lettuce,,,false
@@ -209,7 +201,6 @@ C-011766-1383,Soybeans,,,false
 C-011767-1383,Mixed chickpeas and beans,,,false
 C-011768-1383,Lentils,,,false
 C-011769-1383,"Mung beans and other pulses, dried broad beans and split broad beans",,,false
-C-011769-1384,"Mung beans and other pulses, dried broad beans and split broad beans",,,false
 C-011769-1387,"Mung beans, dried broad beans, split broad beans and other pulses",,,false
 C-011769-1389,"Mung beans, dried broad beans, split broad beans, sprouts of pulses and other pulses",,,false
 C-011811-1383,"Sugar cubes and lumps (incl. artificial or diet, powdered sugar and sugar dust)",,,false
@@ -247,10 +238,8 @@ C-011918-1383,"Barberries, cumin",,,false
 C-011919-1383,"Citric acid, unripe-grape powder, garlic powder and onion powder",,,false
 C-011921-1383,Tomato paste,,,false
 C-011922-1383,Ketchup,,,false
-C-011922-1384,Ketchup and tomato sauces,,,false
 C-011923-1383,Lemon juice,,,false
 C-011924-1383,"Sauces (mayonnaise, salad dressing, other than tomato)",,,false
-C-011924-1384,"Mayonnaise, salad dressing and the like (other than tomato)",,,false
 C-011925-1383,Vinegar,,,false
 C-011926-1383,Verjuice and sour orange juice,,,false
 C-011927-1383,Unripe grapes (ghooreh),,,false
@@ -282,7 +271,6 @@ C-012215-1383,"Mineral water, bottled water and gallon water",,,false
 C-012216-1383,Syrups and concentrates for making drinks (Sunich and the like),Sunich: confirmed: Iranian juice and drinks brand,https://www.sunich.org/en/,false
 C-012217-1383,Vegetable juice or extract,,,false
 C-012218-1383,Other drinks and ice,,,false
-C-012218-1386,Other drinks and ice,,,false
 C-012218-1390,Ice,,,false
 C-021111-1383,Other beverages not mentioned elsewhere,,,false
 C-022111-1383,"Iranian cigarettes except Bahman (e.g. 57, Oshnu, Homa and the like)",,,false
@@ -391,7 +379,6 @@ C-032134-1383,Giveh (handwoven cotton shoes) and other footwear,giveh: confirmed
 C-032141-1383,Infants' shoes,,,false
 C-032211-1383,Shoe polishing fee,,,false
 C-032212-1383,All repairs of shoes and footwear and similar expenses,,,false
-C-032212-1386,All repairs of shoes and footwear and similar expenses,,,false
 C-032221-1383,"Shoelaces, insoles, shoe soles and the like",,,false
 C-041111-1383,Rent of dwelling (unfurnished),,,false
 C-041112-1383,Rent of dwelling (furnished),,,false
@@ -404,10 +391,8 @@ C-042211-1383,Imputed rent of owned secondary residences,,,false
 C-042212-1383,Imputed rental value of dwelling (rahn deposit),,,false
 C-042213-1383,Imputed rent of dwelling provided in exchange for service,,,false
 C-042214-1383,Imputed rent of free dwelling,,,false
-C-042214-1387,Imputed rent of free dwelling,,,false
 C-042215-1384,Other imputed rents,,,false
 C-044111-1383,Piped water and water bill,,,false
-C-044111-1390,Piped water,,,false
 C-044112-1383,Penalty charges,,,false
 C-044112-1386,Penalty and water reconnection charges,,,false
 C-044113-1383,Water reconnection charges,,,false
@@ -423,7 +408,6 @@ C-044416-1383,Mirab (water distributor),,,false
 C-044417-1383,Snow clearing,,,false
 C-044418-1384,Street sweeper,,,false
 C-045111-1383,Electricity charges,,,false
-C-045111-1390,Electricity,,,false
 C-045112-1383,Lighting supply charges,,,false
 C-045113-1383,Penalty charges,,,false
 C-045113-1386,Penalty and electricity reconnection charges,,,false
@@ -465,7 +449,6 @@ C-054013-1383,"Steel, aluminium, copper and zinc ware (bowls, plates, trays, pla
 C-054013-1384,"Steel, aluminium, copper and zinc ware (bowls, plates, trays, platters, kettles, teapots, salt shakers, sugar bowls and the like)",,,false
 C-054014-1383,Silver-plated tableware and fruit dishes,,,false
 C-054015-1383,"Cutlery: spoons, forks and knives for dining, jam, tea and fruit (metal)",,,false
-C-054015-1384,"Dining, jam and tea spoons, fruit and dining forks and knives (metal)",,,false
 C-054016-1383,Fruit and nut bowls (wooden or wicker),,,false
 C-054017-1383,Plastic and melamine tableware and fruit dishes,,,false
 C-054018-1383,"Ceramic and porcelain bathroom accessories (e.g. soap dishes, toothbrush holders and the like)",,,false
@@ -491,7 +474,6 @@ C-054038-1383,Porcelain vases,,,false
 C-054039-1383,Glass and crystal vases,,,false
 C-054041-1383,Clothes brushes and shoe-polish brushes,,,false
 C-054042-1383,"Plating, copper tinning, dyeing of household articles and other repair and maintenance of non-durable household furnishings",,,false
-C-054042-1386,"Plating, copper tinning, dyeing of household articles and other repair and maintenance of non-durable household furnishings",,,false
 C-054043-1384,Other dishes and utensils,,,false
 C-055211-1383,Measuring tapes,,,false
 C-055212-1383,"Non-electric garden tools: spades, picks, sickles, wheelbarrows, rakes, forks, pruning shears, sprayers and estanbuli shovels",,,false
@@ -535,8 +517,6 @@ C-056127-1383,"Disinfectants, drain cleaners, fungicides, distilled water",,,fal
 C-056128-1383,Industrial alcohol,,,false
 C-056129-1383,Polishing wax,,,false
 C-056131-1383,"Brooms, floor scrubbing brushes, dusting sticks, dusting brushes, dusters",,,false
-C-056131-1384,"Brooms, floor scrubbing brushes, dusting sticks, dusting brushes, dusters",,,false
-C-056131-1385,"Brooms, floor scrubbing brushes, dusting sticks, dusting brushes, dusters",,,false
 C-056132-1383,Cloths and floor rags,,,false
 C-056133-1383,"Sponges, steel wool and clothes brushes",,,false
 C-056133-1387,Sponges and steel wool,,,false
@@ -625,8 +605,6 @@ C-061331-1386,"Repair of glasses, hearing aids, artificial body parts, medical m
 C-061332-1383,Repair of hearing aids,,,false
 C-061333-1383,"Repair of artificial body parts, medical massage devices and the like",,,false
 C-061334-1383,Repair of motorized and non-motorized wheeled devices for the disabled,,,false
-C-061334-1384,Repair of motorized and non-motorized wheeled devices for the disabled,,,false
-C-061334-1385,Repair of motorized and non-motorized wheeled devices for the disabled,,,false
 C-061335-1384,Other therapeutic appliances and equipment,,,false
 C-061336-1395,"Blood pressure monitors, medical test or measurement kits and other appliances for general and orthopaedic care at home, and their repair",,,false
 C-061337-1395,"Artificial body parts (hands, legs, eyes, dentures and the like), orthopaedic devices and hearing aids, and their repair",,,false
@@ -668,7 +646,6 @@ C-062311-1383,"Midwife, audiologist, optometrist visits and the like",,,false
 C-062312-1383,Orthopaedic technician charges,,,false
 C-062313-1383,"Radiology, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy and the like",,,false
 C-062313-1384,"Radiology, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy, ECG, EEG and the like",,,false
-C-062313-1386,"Radiology, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy, ECG, EEG and the like",,,false
 C-062314-1383,Physiotherapy (at home),,,false
 C-062314-1386,Physiotherapy,,,false
 C-062315-1383,"Physiotherapy (outside the home, non-hospital)",,,false
@@ -694,7 +671,6 @@ C-062329-1386,Paramedical clinic charges,,,false
 C-062331-1383,Mental health clinic charges,,,false
 C-062332-1383,Ambulance services,,,false
 C-062333-1384,Private nurse at home,,,false
-C-062333-1395,Private nurse at home,,,false
 C-062334-1395,"Radiology, dental radiography, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy, ECG, EEG and the like (public)",,,false
 C-062335-1395,"Radiology, dental radiography, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy, ECG, EEG and the like (non-public)",,,false
 C-062336-1395,"Traditional medicine (cupping, medical massage and the like), acupuncture and energy therapy (public)",,,false
@@ -819,7 +795,6 @@ C-073219-1383,"Road freight charges (pickup, truck and the like)",,,false
 C-073219-1396,"Freight charges (pickup, truck and the like)",,,false
 C-073221-1383,Motorcycle passenger fares,,,false
 C-073222-1383,Commuting costs to work or school paid as a lump sum,,,false
-C-073222-1386,Commuting costs to work or school paid as a lump sum,,,false
 C-073223-1384,Courier charges for delivering household goods and services,,,false
 C-073224-1385,Urban car fares (private passenger carriers),,,false
 C-073225-1385,Intercity taxi fares,,,false
@@ -833,21 +808,15 @@ C-073612-1383,Removal and storage services,,,false
 C-073613-1383,Porter services and passenger luggage storage and forwarding offices,,,false
 C-073614-1383,Travel agency commissions if separately priced,,,false
 C-081111-1383,"Postal items, incl. stamps and sending",,,false
-C-081111-1384,"Postal items, incl. stamps, sending and the like",,,false
 C-081112-1383,Envelopes,,,false
 C-081112-1389,Envelopes and packaging of postal items,,,false
 C-081113-1383,Packaging of postal products,,,false
-C-081113-1384,Packaging of postal items,,,false
 C-081114-1383,Stamped postcards,,,false
 C-082116-1383,Repair of all fixed and mobile telephone and telefax equipment,,,false
-C-082116-1386,Repair of all fixed and mobile telephone and telefax equipment,,,false
 C-083111-1383,Installation and subscription of personal telephone equipment,,,false
 C-083111-1384,Installation and subscription of telephone equipment,,,false
-C-083111-1385,Installation of telephone equipment and its subscription,,,false
 C-083112-1383,"Telephone calls from home, incl. local, intercity and international, purchase of international calling cards",,,false
-C-083112-1384,"Telephone calls from home, incl. local, intercity and international, and purchase of international calling cards",,,false
 C-083113-1383,"Telephone calls outside the home, incl. local, intercity and international, and purchase of phone cards",,,false
-C-083113-1384,"Telephone calls outside the home, incl. local, intercity and international, and purchase of calling cards",,,false
 C-083114-1383,Mobile phone calls,,,false
 C-083114-1385,Mobile phone calls and prepaid mobile top-up,,,false
 C-083115-1383,Internet subscription and internet cards (at home),,,false
@@ -866,18 +835,15 @@ C-083123-1383,Other household communication expenses,,,false
 C-091216-1383,Film developing and photo printing equipment (non-professional),,,false
 C-091411-1383,Video camera film,,,false
 C-091412-1383,Purchase of photographic film,,,false
-C-091412-1387,Photographic film,,,false
 C-091413-1383,Blank video tapes,,,false
 C-091413-1386,Blank and pre-recorded video tapes,,,false
 C-091414-1383,Pre-recorded video tapes,,,false
 C-091415-1383,Purchase of blank audio cassettes,,,false
 C-091415-1386,Purchase of blank and pre-recorded audio cassettes,,,false
-C-091415-1387,Blank and pre-recorded audio cassettes,,,false
 C-091416-1383,Purchase of pre-recorded audio cassettes,,,false
 C-091417-1383,Purchase of blank optical discs (blank CDs) and diskettes,,,false
 C-091417-1385,"Purchase of blank optical discs (blank CDs, DVDs and the like) and diskettes",,,false
 C-091417-1386,Purchase of blank and pre-recorded optical discs and diskettes (educational CDs and the like),,,false
-C-091417-1387,Blank and pre-recorded optical discs and diskettes (educational CDs and the like),,,false
 C-091418-1383,Purchase of pre-recorded optical discs and diskettes (educational CDs and the like),,,false
 C-091419-1383,"Rental and copying of video tapes, audio and video CDs and diskettes",,,false
 C-093111-1383,Playing cards,,,false
@@ -896,12 +862,10 @@ C-093313-1383,Chemical fertilizers and compost,,,false
 C-093314-1383,"Natural flowers, flower baskets and natural foliage",,,false
 C-093317-1383,Other flower delivery expenses,,,false
 C-093511-1383,"Veterinary visits, surgery and other charges for animals",,,false
-C-093511-1387,"Veterinary visits, surgery and other charges for animals",,,false
 C-094111-1383,Sports event tickets and sports club entrance,,,false
 C-094111-1385,"Sports event tickets, sports club and swimming pool entrance",,,false
 C-094112-1383,Sports club membership fees,,,false
 C-094113-1383,"Tickets for playgrounds, amusement parks and game clubs (computer games and the like)",,,false
-C-094113-1387,"Tickets for playgrounds, amusement parks and game clubs (computer games and the like)",,,false
 C-094114-1383,"Hire of special sports and recreation equipment (e.g. boats, ski equipment, sports shoes, horses, aircraft and the like)",,,false
 C-094115-1383,Music lessons,,,false
 C-094116-1383,Lessons for learning any sport,,,false
@@ -926,7 +890,6 @@ C-094221-1383,"Services of music groups (singers, musicians and the like)",,,fal
 C-094222-1384,Other cultural services,,,false
 C-094311-1383,All games of chance,,,false
 C-095116-1383,Book rental,,,false
-C-095116-1387,Book rental,,,false
 C-095122-1383,Fiction and entertainment books,,,false
 C-095122-1389,"Fiction and entertainment books, incl. literary, deluxe and poetry books and the like",,,false
 C-095122-1390,"Fiction, non-academic science and entertainment books, incl. literary, deluxe and poetry books and the like",,,false
@@ -961,7 +924,6 @@ C-095426-1383,Drawing books and pads,,,false
 C-095427-1383,"Sculpting and flower-making supplies, incl. wax paste and the like",,,false
 C-095428-1383,"Gobelin tapestry and embroidery supplies, incl. thread, gobelin canvas and the like",,,false
 C-095435-1384,Other stationery expenses,,,false
-C-095435-1387,Other stationery expenses,,,false
 C-105112-1383,"Technical and vocational classes (electronics, computers, lathe work and the like)",,,false
 C-105113-1383,Cooking classes and the like,,,false
 C-111111-1383,Chelow kabab barg and chenjeh (rice with fillet or chunk kebab),,,false
@@ -1006,9 +968,7 @@ C-112011-1383,Room rental in hotels and motels,,,false
 C-112012-1383,Room rental in guesthouses (mosaferkhaneh),,,false
 C-112013-1383,"Accommodation other than hotels, motels and guesthouses (rooms, tents, camping and the like)",,,false
 C-112014-1383,"Accommodation services for universities, boarding schools and other educational institutions",,,false
-C-112014-1384,"Accommodation services in universities, boarding schools and other educational institutions",,,false
 C-112015-1383,"Venue services for holding gatherings (hall, garden, mosque and the like)",,,false
-C-112015-1386,"Venue services for holding a gathering (hall, garden, mosque and the like)",,,false
 C-112016-1383,Tips and porter fees,,,false
 C-121111-1383,Women's facial grooming,,,false
 C-121112-1383,Women's haircut,,,false
@@ -1091,7 +1051,6 @@ C-123223-1388,"Prayer beads, prayer stones (mohr), suzani and prayer mats, Quran
 C-123227-1383,Lighter fuel,,,false
 C-123228-1383,Wall barometers,,,false
 C-123228-1386,Thermometers and barometers,,,false
-C-123228-1389,Thermometers and barometers (air pressure),,,false
 C-123229-1383,Thermometers,,,false
 C-123231-1388,Other personal effects and their repair,,,false
 C-124111-1383,Payments to nursing homes for the elderly and disabled (public),,,false
@@ -1204,21 +1163,17 @@ C-051173-1386,"Tables, chairs and benches",,,false
 C-051174-1386,Sofas and couches,,,false
 C-051175-1386,Materials bought by the household to repair the items above,,,false
 C-051211-1383,"Carpets, rugs, cushions (hand-woven)",,,false
-C-051211-1386,"Carpets, rugs, cushions and the like (hand-woven)",,,false
 C-051212-1383,"Carpets, rugs, cushions and the like (machine-made)",,,false
 C-051213-1383,Wall-to-wall carpet and other machine-made floor coverings,,,false
 C-051214-1383,"Zilu (cotton flatweave), kilims, felt and the like","zilu: confirmed: cotton flatweave rug (Meybod, Yazd)",https://en.icro.ir/Handicrafts/Zilu,false
 C-051215-1383,Installation of floor coverings,,,false
 C-051311-1383,"Estimated materials needed to repair furniture, furnishings and floor coverings",,,false
-C-051311-1386,"Estimated materials needed to repair furniture, furnishings and floor coverings",,,false
-C-051311-1387,"Materials needed to repair furniture, furnishings and floor coverings",,,false
 C-051312-1383,All repair and cleaning of the items above by non-household members,,,false
 C-051312-1386,All repair and cleaning of the items above by non-household members,,,false
 C-051312-1387,Repair and cleaning of the items above by non-household members,,,false
 C-053111-1383,Refrigerators,,,false
 C-053112-1383,Freezers and fridge-freezers,,,false
 C-053113-1383,Washing machines and dryers,,,false
-C-053113-1384,Washing machines and dryers,,,false
 C-053113-1386,"Washing machines, dryers and dishwashers",,,false
 C-053114-1383,Dishwashers,,,false
 C-053115-1383,Ironing presses,,,false
@@ -1248,15 +1203,12 @@ C-053133-1383,Electric sewing machines,,,false
 C-053134-1383,Knitting machines,,,false
 C-053135-1383,Safes,,,false
 C-053135-1386,"Safes, fire extinguishers, water purifiers and other similar items",,,false
-C-053135-1389,"Safes, fire extinguishers, water purifiers and other similar items",,,false
-C-053135-1395,"Safes, fire extinguishers, water purifiers and similar items",,,false
 C-053136-1383,Fire extinguishers,,,false
 C-053137-1383,Water purifiers,,,false
 C-053137-1385,"Water purifiers, water coolers and the like",,,false
 C-053138-1383,"Generators, transformers and similar equipment",,,false
 C-053138-1388,"Generators, transformers, refrigerator voltage protectors and similar equipment",,,false
 C-053139-1383,Parts for repairing and installing the appliances above,,,false
-C-053139-1387,Parts for repairing and installing the appliances above,,,false
 C-053141-1383,Repair and installation of the appliances above,,,false
 C-053211-1383,"Electric rice cookers, slow cookers, electric grills, fryers and steamers",,,false
 C-053212-1383,"Coffee makers, electric kettles, toasters",,,false
@@ -1273,7 +1225,6 @@ C-053219-1383,Multi-function kitchen appliances,,,false
 C-053225-1384,Other small electric appliances,,,false
 C-053225-1386,Other electric appliances,,,false
 C-053311-1383,Parts for repairing and installing the appliances above,,,false
-C-053311-1387,Parts for repairing and installing the appliances above,,,false
 C-053312-1383,Repair and installation of the appliances above,,,false
 C-053312-1386,"Repair, rental and installation of the appliances above",,,false
 C-053312-1390,"Conversion, repair, rental and installation of the appliances above",,,false
@@ -1302,9 +1253,7 @@ C-063142-1395,Dialysis and chemotherapy (non-public),,,false
 C-063143-1395,Hospital bill for inpatients (public),,,false
 C-063144-1395,Hospital bill for inpatients (non-public),,,false
 C-063145-1395,"Laboratory, drugs and equipment during the stay and before discharge (outside the bill) (public)",,,false
-C-063145-1397,"Laboratory, drugs and equipment during the stay and before discharge, outside the hospital bill (public)",,,false
 C-063146-1395,"Laboratory, drugs and equipment during the stay and before discharge (outside the bill) (non-public)",,,false
-C-063146-1397,"Laboratory, drugs and equipment during the stay and before discharge, outside the hospital bill (non-public)",,,false
 C-063147-1395,Fees for surgery and other items for inpatients outside the hospital bill (public),,,false
 C-063147-1397,Other payments for inpatients outside the hospital bill (public),,,false
 C-063148-1395,Fees for surgery and other items for inpatients outside the hospital bill (non-public),,,false
@@ -1395,15 +1344,10 @@ C-072421-1384,Licence plate replacement,,,false
 C-072422-1384,Traffic-zone entry permit,,,false
 C-072422-1399,Traffic-zone and low-emission-zone entry permit,,,false
 C-082111-1383,Purchase of fixed telephone handsets,,,false
-C-082111-1387,Fixed telephone handsets,,,false
-C-082111-1392,Fixed telephone handsets,,,false
 C-082112-1383,Purchase of fax and telefax machines,,,false
 C-082112-1386,"Purchase of fax and telefax machines, pagers, answering machines and other similar equipment",,,false
-C-082112-1387,"Fax and telefax machines, pagers, answering machines and other similar equipment",,,false
 C-082112-1399,"Fax and telefax machines, modems, pagers, answering machines and other similar equipment",,,false
 C-082113-1383,Purchase of mobile phones,,,false
-C-082113-1387,Mobile phones,,,false
-C-082113-1392,Mobile phones,,,false
 C-082114-1383,Purchase of pagers,,,false
 C-082115-1383,Purchase of answering machines and other similar equipment,,,false
 C-082117-1384,Other telephone and telefax equipment,,,false
@@ -1430,7 +1374,6 @@ C-091125-1386,"Microphones and headphones, Walkmans and similar devices",,,false
 C-091125-1388,"Microphones and headphones, Walkmans, MP3 and MP4 players and similar devices",,,false
 C-091125-1397,"Microphones and headphones, Walkmans, MP3 and MP4 players and similar devices",,,false
 C-091126-1383,Parts bought by the household to repair the equipment above,,,false
-C-091126-1400,Parts bought to repair the equipment above,,,false
 C-091127-1384,Other audio and video equipment,,,false
 C-091128-1390,Domestic colour televisions,,,false
 C-091129-1390,Imported colour televisions,,,false
@@ -1449,7 +1392,6 @@ C-091222-1383,Purchase of binoculars and microscopes,,,false
 C-091223-1383,Compasses,,,false
 C-091224-1383,Parts bought by the household to repair the equipment above,,,false
 C-091224-1386,"Parts bought to repair photographic, video and lighting equipment",,,false
-C-091224-1387,"Parts for repairing photographic, video and lighting equipment",,,false
 C-091225-1384,"Other photographic, video and lighting equipment",,,false
 C-091311-1383,Personal computers (PC),,,false
 C-091311-1394,Personal computers (PC) and tablets,,,false
@@ -1464,14 +1406,11 @@ C-091317-1383,Calculators and word processors,,,false
 C-091317-1386,"Calculators, word processors and typewriters",,,false
 C-091318-1383,Typewriters,,,false
 C-091319-1383,Parts bought by the household to repair the equipment above,,,false
-C-091319-1387,Parts bought by the household to repair the equipment above,,,false
-C-091319-1400,Parts for repairing the equipment above,,,false
 C-091325-1384,Other computer equipment,,,false
 C-091325-1388,Other computer equipment such as external storage (flash memory),,,false
 C-091325-1390,Other computer equipment such as external storage and the like,,,false
 C-091511-1383,Repair and servicing of televisions,,,false
 C-091511-1386,"Repair and servicing of televisions, radio-cassette players and other audio-visual, photographic and video equipment",,,false
-C-091511-1387,"Repair and servicing of televisions, radio-cassette players, photographic and video equipment and other audio-visual equipment",,,false
 C-091512-1383,Repair and servicing of radio-cassette players,,,false
 C-091513-1383,Repair and servicing of other audio-visual equipment,,,false
 C-091514-1383,Repair and servicing of photographic and video equipment,,,false
@@ -1494,12 +1433,10 @@ C-092213-1383,Table football and other non-computer game machines,,,false
 C-092213-1386,"Billiard and table-tennis tables, table football and other non-computer game machines",,,false
 C-092214-1383,Materials and parts bought by the household itself for maintenance and repair of the items above,,,false
 C-092214-1386,Materials and parts bought by the household for maintenance and repair of the items above,,,false
-C-092214-1387,Materials and parts for maintenance and repair of the items above by the household,,,false
 C-092311-1383,Maintenance and repair of major durables for recreation and culture,,,false
 C-092312-1383,Marina services (for recreation),,,false
 C-092313-1383,"Veterinary visits, drugs, surgery and other payments for racing horses (for recreation)",,,false
 C-092314-1383,"Other services (stabling, feeding, shoeing and the like) for racing horses (for recreation)",,,false
-C-092314-1384,"Stabling, feeding, shoeing and the like for racing horses (for recreation)",,,false
 C-093115-1383,Recreational bicycles and tricycles and baby walkers,,,false
 C-093118-1383,Electronic games and entertainment devices,,,false
 C-093119-1383,Repair of the items above,,,false
@@ -1531,7 +1468,6 @@ C-093223-1383,"Camping stoves, barbecues and the like",,,false
 C-093224-1383,"Sports shoes (ski, skating, football and the like)",,,false
 C-093225-1383,"Polo equipment, golf clubs",,,false
 C-093226-1383,"Fencing swords, weights, discuses, javelins, dumbbells and other bodybuilding equipment",,,false
-C-093226-1386,"Fencing swords, weights, javelins, discuses, dumbbells and other bodybuilding equipment",,,false
 C-093227-1383,Parachutes and other skydiving equipment,,,false
 C-093228-1383,"Fishing equipment (rods, hooks and nets)",,,false
 C-093229-1383,Air pumps,,,false
@@ -1544,18 +1480,14 @@ C-093235-1383,Repair of the items above,,,false
 C-093315-1383,"Artificial flowers, flower baskets and artificial foliage",,,false
 C-093316-1383,"Trees, shrubs, bushes and grass (artificial)",,,false
 C-093411-1383,"Birds, ornamental fish and pets",,,false
-C-093411-1387,"Birds, ornamental fish and pets",,,false
 C-093412-1383,Wooden animal cages,,,false
 C-093412-1386,"Wooden and metal animal cages, collars, leashes and neck rings",,,false
-C-093412-1387,"Wooden and metal animal cages, collars, leashes and neck rings",,,false
 C-093413-1383,Metal animal cages,,,false
 C-093414-1383,Aquariums,,,false
 C-093415-1383,"Collars, leashes and neck rings",,,false
 C-093416-1383,Pet food,,,false
-C-093416-1387,Pet food,,,false
 C-093416-1392,Food for pets and non-business livestock,,,false
 C-093417-1383,"Veterinary products and animal care tools (such as drugs, syringes and the like)",,,false
-C-093417-1387,"Veterinary products and animal care tools (such as drugs, syringes and the like)",,,false
 C-095111-1383,Primary and pre-primary school books,,,false
 C-095112-1383,Middle-school (rahnamaei) books,,,false
 C-095112-1401,Middle-school / lower secondary books,,,false
@@ -1564,7 +1496,6 @@ C-095113-1401,High-school and pre-university / upper secondary books,,,false
 C-095114-1383,University books,,,false
 C-095115-1383,Supplementary study books,,,false
 C-095121-1383,"Non-academic science books incl. encyclopedias, dictionaries and atlases",,,false
-C-095121-1384,"Non-academic science books incl. encyclopedias, dictionaries and atlases",,,false
 C-095121-1390,"Reference books incl. encyclopedias, dictionaries and atlases",,,false
 C-095125-1389,"Religious books incl. the Quran, Nahj al-Balagha, Mafatih al-Jinan and the like",,,false
 C-096111-1383,"Domestic group religious trips (incl. accommodation, food, transport and guide)",,,false
@@ -1622,7 +1553,6 @@ C-123134-1384,Gold coins as gifts,,,false
 C-123134-1391,"Quarter, half and gram gold coins and the like as gifts",,,false
 C-123224-1383,Funeral supplies,,,false
 C-123225-1383,Purchase of a grave,,,false
-C-123225-1384,Grave charges,,,false
 C-125113-1383,Non-medical social security contributions (employee share),,,false
 C-125114-1383,Non-medical social security contributions (employer share),,,false
 C-125115-1383,Pension contributions of employees covered by medical services (employee share),,,false
@@ -1634,9 +1564,7 @@ C-125121-1390,"Pension contributions to other bodies such as banks, the oil comp
 C-125211-1383,"Insurance premiums for personal homes (theft, fire and the like)",,,false
 C-125211-1388,Insurance premiums for personal homes (fire and the like),,,false
 C-125212-1383,Insurance premiums for household contents,,,false
-C-125212-1386,Insurance premiums for household contents,,,false
 C-125212-1388,"Insurance premiums for household contents (theft, fire and the like)",,,false
-C-125311-1386,Sickness and health insurance premiums for medical services paid directly by the household or deducted from members' wages,,,false
 C-125316-1384,Health insurance premiums paid by public organizations and institutions for individuals,,,false
 C-125317-1385,Rural insurance premiums (government share),,,false
 C-125317-1386,Rural and nomad insurance premiums (government share),,,false
@@ -1644,10 +1572,8 @@ C-125317-1394,"Iran Health, rural and nomad insurance premiums (government share
 C-125413-1389,Third-party liability insurance for personal vehicles,,,false
 C-125512-1383,Other insurance premiums paid by the household not classified elsewhere,,,false
 C-126111-1383,Fees paid on loans received by the household (housing),,,false
-C-126111-1387,Fees paid on loans received (housing),,,false
 C-126111-1392,Fees paid on loans received and securities (housing),,,false
 C-126112-1383,Fees paid on loans received by the household (non-housing),,,false
-C-126112-1387,Fees paid on loans received (non-housing),,,false
 C-126211-1383,"Actual charges for financial services of banks, post offices, savings banks, exchange offices and similar financial institutions",,,false
 C-126211-1384,"Actual charges for financial services of banks, post offices, savings banks, exchange offices and similar financial institutions",,,false
 C-126212-1383,"Brokerage, investment advice, tax adviser and similar financial institution services",,,false
@@ -1662,7 +1588,6 @@ C-127117-1383,Brokerage and notary fees for buying and selling cars,,,false
 C-127117-1384,Brokerage and notary fees for buying and selling cars and motorcycles,,,false
 C-127118-1383,Municipal and renovation levies and similar charges,,,false
 C-127119-1383,"Obtaining birth certificates, national ID cards, educational credential evaluation, death certificates, ration coupons",,,false
-C-127119-1387,"Obtaining birth certificates, national ID cards, educational credential evaluation, ration coupons and death certificates",,,false
 C-127121-1383,"Obtaining military service cards, passports",,,false
 C-127121-1389,"Obtaining military service cards, passports and work permits for foreign nationals",,,false
 C-127122-1383,Obtaining insurance booklets,,,false

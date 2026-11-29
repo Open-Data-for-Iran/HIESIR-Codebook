@@ -158,7 +158,7 @@ def test_find_fixes_proposes_each_fix_once():
 
 
 def test_protected_stretch_is_left_to_its_row():
-    """Where a word row of typos.csv or spacing.csv matches, the rules leave it alone."""
+    """Where a word row of typos.csv or writing.csv matches, the rules leave it alone."""
     df = find_fixes(_labels((1383, "ماهی ویخ زده")), LEX, FixList([Fix("ویخ زده", "یخ‌زده")]))
     assert df.height == 0
 

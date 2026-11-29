@@ -123,7 +123,7 @@ def test_corrected_is_up_to_date(tmp_path):
         ROOT / "output" / "1_extracted",
         tmp_path,
         ROOT / "curated" / "2_corrected" / "corrections.csv",
-        (ROOT / "curated" / "2_corrected" / "typos.csv", ROOT / "curated" / "2_corrected" / "spacing.csv"),
+        (ROOT / "curated" / "2_corrected" / "typos.csv", ROOT / "curated" / "2_corrected" / "writing.csv"),
     )
     for year in SUPPORTED_YEARS:
         name = f"questionnaire_{year}.csv"
@@ -162,7 +162,7 @@ def test_build_applies_the_canonical_word_fixes(tmp_path):
     assert csv_io.read(out / "questionnaire_1383.csv")[0]["description"] == "سایر وسایل"
 
 
-# --- the hand fixes: typos.csv, spacing.csv ---------------------------------------
+# --- the hand fixes: typos.csv, writing.csv ---------------------------------------
 
 
 def _fix(find, replace, match="word", years=""):
@@ -232,27 +232,24 @@ def test_spelling_rows_need_a_reason_and_a_known_match(tmp_path):
     assert (fx.match, fx.years, fx.kind) == ("word", frozenset({1390}), "x")
 
 
-def test_hand_fixes_read_typos_then_spacing(tmp_path):
+def test_hand_fixes_read_typos_then_writing(tmp_path):
     columns = ["find", "replace", "match", "years", "reason"]
     csv_io.write(tmp_path / "typos.csv", columns, [{"find": "a", "replace": "b", "reason": "typo"}])
-    csv_io.write(tmp_path / "spacing.csv", columns, [{"find": "c", "replace": "d", "reason": "glued"}])
-    fixes = read_hand((tmp_path / "typos.csv", tmp_path / "spacing.csv"))
+    csv_io.write(tmp_path / "writing.csv", columns, [{"find": "c", "replace": "d", "reason": "glued"}])
+    fixes = read_hand((tmp_path / "typos.csv", tmp_path / "writing.csv"))
     assert [fx.find for fx in fixes] == ["a", "c"]
 
 
-def test_typos_change_what_a_label_reads_and_spacing_does_not():
-    """A row of spacing.csv leaves the loose key of what it finds unchanged
-    (only spaces and ZWNJs differ), a row of typos.csv changes it.  A row
-    around the "and so on" wording is left out: the key folds that wording,
-    so it cannot tell."""
+def test_typos_change_what_a_label_reads():
+    """A row of typos.csv changes the loose key of what it finds (spaces,
+    ZWNJs and letter forms aside, the label reads otherwise); a fix of how a
+    word is written belongs in writing.csv.  A row around the "and so on"
+    wording is left out: the key folds that wording, so it cannot tell."""
     from hiesir_codebook.correction.text import label_key
 
-    folder = ROOT / "curated" / "2_corrected"
-    for name, same in (("typos.csv", False), ("spacing.csv", True)):
-        for fx in read_hand(folder / name):
-            if "نظایر" in fx.find:
-                continue
-            assert (label_key(fx.find) == label_key(fx.replace)) == same, f"{name}: {fx.find}"
+    for fx in read_hand(ROOT / "curated" / "2_corrected" / "typos.csv"):
+        if "نظایر" not in fx.find:
+            assert label_key(fx.find) != label_key(fx.replace), fx.find
 
 
 def test_corrected_codes_agree_with_the_raw_data(capsys):

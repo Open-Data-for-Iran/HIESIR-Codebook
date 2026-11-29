@@ -111,7 +111,7 @@ and Literature that need no word list (`rules.standard_spelling`):
 A rule replaces a list of words: the first made 15 rows of the hand fixes
 unnecessary.
 
-## Typos and spacing
+## Typos and writing
 
 Two hand-kept files fix what no other step settles, each applied to every
 description in file order:
@@ -123,18 +123,18 @@ description in file order:
   stray mark (`تحصیلی و،` → `تحصیلی و`), a wrong word (`کارت کدملی` →
   `کارت ملی`); a row that also parts glued words belongs here when it changes
   a letter (`ویازم` → `و یا زمین`);
-- `curated/2_corrected/spacing.csv`, with the steps that normalize: where only
-  spaces and ZWNJs are wrong, so the label reads the same once fixed: glued words (`برگمو` → `برگ مو`), a
-  glued و (`کباب پزو` → `کباب پز و`), a suffix or compound set apart
-  (`صرافی ها` → `صرافی‌ها`).
+- `curated/2_corrected/writing.csv`, with the steps that normalize: how a word
+  is written, where the label reads the same once fixed: spaces and ZWNJs
+  (glued words: `برگمو` → `برگ مو`; a glued و: `کباب پزو` → `کباب پز و`; a
+  suffix or compound set apart: `صرافی ها` → `صرافی‌ها`), or one of two correct
+  forms of a word, for one form in every label (`حیوانات` → `حیوان‌ها`).
 
-A test keeps them apart: a row of `spacing.csv` leaves the loose key of what
-it finds unchanged, a row of `typos.csv` changes it. Both have the same
-columns:
+A test checks `typos.csv`: each of its rows changes the loose key of what it
+finds (the label reads otherwise). Both files have the same columns:
 
 | Column | Meaning |
 |---|---|
-| `find` | the wrong form (may be several words): in `typos.csv` as printed, in `spacing.csv` as it reads after the punctuation rules; ZWNJs are ignored, so `شدهباشد` also finds `شده‌باشد` |
+| `find` | the wrong form (may be several words): in `typos.csv` as printed, in `writing.csv` as it reads after the punctuation rules; ZWNJs are ignored, so `شدهباشد` also finds `شده‌باشد` |
 | `replace` | the right form |
 | `match` | `word`: whole words only (`بجز` does not touch `بجزروانی`); `text`: anywhere in the label |
 | `years` | empty for all years, or years and ranges: `1386`, `1383-1385 1390` |
@@ -143,14 +143,15 @@ columns:
 The label after `typos.csv` is the `intended` column of the corrected
 questionnaires: the form's own wording, with what it got wrong put right; the
 steps after it only normalize how it is written. The word rows of
-`spacing.csv` run after the automatic fixes (below). Both files hold only the
+`writing.csv` run after the automatic fixes (below). Both files hold only the
 errors no rule settles: a row goes as soon as a rule or a finder does its
 work, and the files are kept small by checking that the output stays the same
 without each row. Where the questionnaires print a word in two acceptable
-ways, the rules decide (one form per word, below), not a row of these files;
-where no rule decides, the label keeps the form it is printed with. The
-{{ typos.total }} typos change {{ labels.typos }} descriptions, and the
-{{ spacing.total }} spacing rows {{ labels.spacing }}. Text the PDF reader got wrong is not
+ways, the rules decide (one form per word, below); a row of `writing.csv`
+decides only what no rule sees, such as two plurals of one word
+(`حیوانات` / `حیوان‌ها`); where nothing decides, the label keeps the form it
+is printed with. The {{ typos.total }} typos change {{ labels.typos }}
+descriptions, and the {{ writing.total }} writing rows {{ labels.writing }}. Text the PDF reader got wrong is not
 here: `misreads.csv` puts it right before `printed` is kept.
 
 `correct --check` lists how many descriptions each row changed, and every
@@ -279,7 +280,7 @@ fixed), so the difference shows at a glance: `طالبی گرمک` → `طالب
 | `reason` | why |
 
 A row whose stretch no longer occurs in one of its years stops the build. A
-change only of spaces or ZWNJs is no decision: `spacing.csv` or the rules
+change only of how a word is written is no decision: `writing.csv` or the rules
 make it.
 
 After the label steps no two descriptions differ only in how they are written
@@ -291,6 +292,30 @@ Nothing is lost by it: each corrected questionnaire keeps, next to the
 normalized `description`, the label as the PDF prints it in `printed` (empty
 in a section copied from another year) and as the form meant it in
 `intended`.
+
+
+## One wording for an item
+
+Some items are printed with labels that read differently but cover the same
+thing: a word that adds nothing (`خرید` on a purchase, `هزینه` on an expense,
+`توسط خانوار`), a generic word (`انواع`, `اقسام`), the same list in another
+order, a clarification (`(فشار هوا)`). No rule settles these, and the form did
+choose its words, so each is a decision: `curated/2_corrected/wordings.csv`
+gives such an item, in some years, the normalized label of another year,
+usually its latest wording. It runs last, after every other step
+({{ wordings.total }} items, {{ labels.wordings }} descriptions):
+
+| Column | Meaning |
+|---|---|
+| `code` | the item's expenditure code, or the header's code as in the CSV |
+| `years` | the years whose normalized label is replaced: `1383-1386` |
+| `like` | the year whose normalized label they take |
+| `reason` | why the two wordings say the same thing |
+
+The item must be printed once in each of the years and in the `like` year, or
+the build stops. A change in what an item covers is never a wording: the
+school levels renamed in 1401 (`راهنمایی / متوسطه 1`) stay recorded changes.
+`printed` and `intended` keep what each year's form says.
 
 ## Checks
 

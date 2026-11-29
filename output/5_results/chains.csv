@@ -30,8 +30,7 @@ C-011155-1383,I-011155-1383,1,011155,1383,1388,,اجرت آسیاب کردن گ�
 C-011155-1389,I-011155-1383,1,011155,1389,1403,,اجرت آسیاب کردن گندم و سایر غلات,Milling fee for wheat and other cereals
 C-011156-1383,I-011156-1383,1,011156,1383,1403,,اجرت پخت نان در منزل,Fee for baking bread at home
 C-011161-1383,I-011161-1383,1,011161,1383,1403,,آرد گندم,Wheat flour
-C-011162-1383,I-011162-1383,1,011162,1383,1385,,آرد برنج، آرد جو، آرد نخودچی و سایر انواع آرد,"Rice flour, barley flour, roasted chickpea flour and other flour"
-C-011162-1386,I-011162-1383,1,011162,1386,1403,,آرد برنج، آرد جو، نخودچی و سایر انواع آرد,"Rice flour, barley flour, roasted chickpea flour and other flour"
+C-011162-1383,I-011162-1383,1,011162,1383,1403,,آرد برنج، آرد جو، نخودچی و سایر انواع آرد,"Rice flour, barley flour, roasted chickpea flour and other flour"
 C-011163-1383,I-011163-1383,1,011163,1383,1403,,نشاسته,Starch
 C-011164-1383,I-011164-1383,1,011164,1383,1383,,ماکارونی و ورمیشل (رشته‌فرنگی),Macaroni and vermicelli
 C-011164-1384,I-011164-1383,1,011164,1384,1403,,ماکارونی، ورمیشل (رشته‌فرنگی)، لازانیا و خمیر پیتزا,"Macaroni, vermicelli, lasagna and pizza dough"
@@ -52,8 +51,7 @@ C-011217-1383,I-011217-1383,1,011217,1383,1388,,گاو و گوساله (به ص�
 C-011217-1389,I-011217-1383,1,011217,1389,1403,,گاو و گوساله، شتر (به صورت زنده),"Cattle, calves and camels (live)"
 C-011218-1383,I-011218-1383,1,011218,1383,1403,,استخوان قلم (گاو و گوسفند),Marrow bones (beef and mutton)
 C-011219-1383,I-011219-1383,1,011219,1383,1385,,گوشت شکار,Game meat
-C-011221-1383,I-011221-1383,1,011221,1383,1383,,گوشت قورمه، نمک سود و نظایر آن و سایر انواع گوشت دام که دربالا اشاره نشده است,"Ghormeh meat (fried and preserved in its fat), salted meat and the like, and other livestock meat not mentioned above"
-C-011221-1384,I-011221-1383,1,011221,1384,1385,,گوشت قورمه، نمک سود و نظایر آن و سایر انواع گوشت دام که اشاره نشده است,"Ghormeh meat (fried and preserved in its fat), salted meat and the like, and other livestock meat not mentioned"
+C-011221-1383,I-011221-1383,1,011221,1383,1385,,گوشت قورمه، نمک سود و نظایر آن و سایر انواع گوشت دام که اشاره نشده است,"Ghormeh meat (fried and preserved in its fat), salted meat and the like, and other livestock meat not mentioned above"
 C-011221-1386,I-011221-1386,1,011221,1386,1403,,گوشت قورمه، شکار، نمک‌سود و سایر انواع گوشت دام که در بالا اشاره نشده است,"Ghormeh meat (fried and preserved in its fat), game, salted meat and other livestock meat not mentioned above"
 C-011222-1383,I-011222-1383,1,011222,1383,1403,,کالباس,Kalbas
 C-011223-1383,I-011223-1383,1,011223,1383,1403,,سوسیس,Sausages
@@ -95,8 +93,7 @@ C-011321-1383,I-011321-1383,1,011321,1383,1394,,انواع ماهی آماده �
 C-011321-1395,I-011321-1383,1,011321,1395,1403,,سایر انواع ماهی و انواع ماهی آماده برای طبخ,Other fish and ready-to-cook fish
 C-011322-1383,I-011322-1383,1,011322,1383,1388,,خاویار (از ماهیان خاویاری),Caviar (from sturgeon)
 C-011323-1383,I-011323-1383,1,011323,1383,1388,,اشپیل (تخم ماهی),Fish roe
-C-011411-1383,I-011411-1383,1,011411,1383,1383,,شیر پاستوریزه,Pasteurized milk
-C-011411-1384,I-011411-1383,1,011411,1384,1403,,انواع شیر پاستوریزه,Pasteurized milk
+C-011411-1383,I-011411-1383,1,011411,1383,1403,,انواع شیر پاستوریزه,Pasteurized milk
 C-011412-1383,I-011412-1383,1,011412,1383,1403,,شیر معمولی (غیرپاستوریزه) و آغوز,Raw (unpasteurized) milk and colostrum
 C-011413-1383,I-011413-1383,1,011413,1383,1403,,انواع شیر خشک,Powdered milk
 C-011414-1384,I-011414-1384,1,011414,1384,1388,,سایر انواع شیر,Other milk
@@ -111,9 +108,7 @@ C-011426-1383,I-011426-1383,1,011426,1383,1403,,ماست مخلوط (ماست م
 C-011427-1383,I-011427-1383,1,011427,1383,1403,,دوغ معمولی,"Doogh (yogurt drink), ordinary"
 C-011428-1383,I-011428-1383,1,011428,1383,1403,,انواع پنیر پاستوریزه (شامل پنیر خامه‌ای),Pasteurized cheese (incl. cream cheese)
 C-011429-1383,I-011429-1383,1,011429,1383,1403,,انواع پنیر غیرپاستوریزه,Unpasteurized cheese
-C-011431-1383,I-011431-1383,1,011431,1383,1386,,پنیر مخلوط (پنیر گردو، با انواع سبزی و نظایر آن),"Mixed cheese (with walnuts, with herbs and the like)"
-C-011431-1387,I-011431-1383,1,011431,1387,1388,,انواع پنیر مخلوط (پنیر گردو، پنیر با انواع سبزی و نظایر آن),"Mixed cheese (walnut cheese, cheese with herbs and the like)"
-C-011431-1389,I-011431-1383,1,011431,1389,1403,,انواع پنیر مخلوط (پنیر با گردو، پنیر با انواع سبزی و نظایر آن),"Mixed cheese (cheese with walnuts, cheese with herbs and the like)"
+C-011431-1383,I-011431-1383,1,011431,1383,1403,,انواع پنیر مخلوط (پنیر با گردو، پنیر با انواع سبزی و نظایر آن),"Mixed cheese (with walnuts, with herbs and the like)"
 C-011432-1383,I-011432-1383,1,011432,1383,1403,,پنیر پیتزا,Pizza cheese
 C-011433-1383,I-011433-1383,1,011433,1383,1403,,انواع کشک و دوغ غلیظ شده,Kashk (dried whey) and concentrated doogh
 C-011434-1383,I-011434-1383,1,011434,1383,1403,,قره‌قروت و سایر انواع لبنیات که در بالا اشاره نشده,Qara qurut (black kashk) and other dairy products not mentioned above
@@ -156,20 +151,17 @@ C-011652-1383,I-011652-1383,1,011652,1383,1403,,کشمش و مویز,Raisins
 C-011653-1383,I-011653-1383,1,011653,1383,1403,,خرمای خشک,Dried dates
 C-011654-1383,I-011654-1383,1,011654,1383,1403,,انواع آلو,Prunes and dried plums
 C-011655-1383,I-011655-1383,1,011655,1383,1403,,جوزقند و لواشک,Jowzghand and fruit leather (lavashak)
-C-011656-1383,I-011656-1383,1,011656,1383,1386,,گردو و مغز گردو,Walnuts and walnut kernels
-C-011656-1387,I-011656-1383,1,011656,1387,1403,,گردو و مغز آن,Walnuts and their kernels
+C-011656-1383,I-011656-1383,1,011656,1383,1403,,گردو و مغز آن,Walnuts and walnut kernels
 C-011657-1383,I-011657-1383,1,011657,1383,1403,,فندق و مغز آن,Hazelnuts and their kernels
 C-011658-1383,I-011658-1383,1,011658,1383,1403,,پسته و مغز آن,Pistachios and their kernels
-C-011659-1383,I-011659-1383,1,011659,1383,1386,,بادام و مغز بادام,Almonds and almond kernels
-C-011659-1387,I-011659-1383,1,011659,1387,1403,,بادام و مغز آن,Almonds and their kernels
+C-011659-1383,I-011659-1383,1,011659,1383,1403,,بادام و مغز آن,Almonds and almond kernels
 C-011661-1383,I-011661-1383,1,011661,1383,1403,,انواع تخمه (کدو، هندوانه، آفتابگردان و ژاپنی),"Seeds (pumpkin, watermelon, sunflower and Japanese seeds)"
 C-011662-1383,I-011662-1383,1,011662,1383,1403,,انواع آجیل مخلوط,Mixed nuts (ajil)
 C-011663-1383,I-011663-1383,1,011663,1383,1403,,نخودچی و نخودچی کشمش,Roasted chickpeas and roasted chickpeas with raisins
 C-011664-1383,I-011664-1383,1,011664,1383,1403,,گندم، شاه‌دانه، برنج بوداده، کنجد، ذرت بوداده، سنجد و عناب,"Roasted wheat, hemp seed, puffed rice, sesame, popcorn, oleaster and jujube"
 C-011665-1383,I-011665-1383,1,011665,1383,1403,,پفک و چیپس,Cheese puffs and chips
 C-011666-1383,I-011666-1383,1,011666,1383,1403,,نارگیل (خشک) و قیسی,Dried coconut and dried apricots (gheysi)
-C-011667-1383,I-011667-1383,1,011667,1383,1386,,بادام هندی، مغز هسته زرد آلو و سایر اقسام خشکبار,"Cashews, apricot kernels and other dried fruit and nuts"
-C-011667-1387,I-011667-1383,1,011667,1387,1403,,بادام هندی، مغز هسته زرد آلو و سایر انواع خشکبار,"Cashews, apricot kernels and other dried fruit and nuts"
+C-011667-1383,I-011667-1383,1,011667,1383,1403,,بادام هندی، مغز هسته زرد آلو و سایر انواع خشکبار,"Cashews, apricot kernels and other dried fruit and nuts"
 C-011668-1383,I-011668-1383,1,011668,1383,1403,,انجیر خشک و توت خشک,Dried figs and dried mulberries
 C-011669-1383,I-011669-1383,1,011669,1383,1403,,آلوچه و آلبالو خشک,Dried sour plums and dried sour cherries
 C-011711-1383,I-011711-1383,1,011711,1383,1403,,کاهو,Lettuce
@@ -208,8 +200,7 @@ C-011765-1383,I-011765-1383,1,011765,1383,1403,,سایر انواع لوبیا (
 C-011766-1383,I-011766-1383,1,011766,1383,1403,,سویا,Soybeans
 C-011767-1383,I-011767-1383,1,011767,1383,1403,,نخود و لوبیا مخلوط,Mixed chickpeas and beans
 C-011768-1383,I-011768-1383,1,011768,1383,1403,,انواع عدس,Lentils
-C-011769-1383,I-011769-1383,1,011769,1383,1383,,ماش و سایر اقسام حبوبات، باقالا خشک و لپه باقالا,"Mung beans and other pulses, dried broad beans and split broad beans"
-C-011769-1384,I-011769-1383,1,011769,1384,1386,,ماش و سایر اقسام حبوب، باقالا خشک و لپه باقالا,"Mung beans and other pulses, dried broad beans and split broad beans"
+C-011769-1383,I-011769-1383,1,011769,1383,1386,,ماش و سایر اقسام حبوبات، باقالا خشک و لپه باقالا,"Mung beans and other pulses, dried broad beans and split broad beans"
 C-011769-1387,I-011769-1383,1,011769,1387,1388,,ماش، باقالا خشک، لپه باقالا و سایر انواع حبوب,"Mung beans, dried broad beans, split broad beans and other pulses"
 C-011769-1389,I-011769-1383,1,011769,1389,1403,,ماش، باقالا خشک، لپه‌باقالا، جوانه انواع حبوب و سایر حبوب,"Mung beans, dried broad beans, split broad beans, sprouts of pulses and other pulses"
 C-011811-1383,I-011811-1383,1,011811,1383,1403,,قند (حبه‌ای، کلوخه‌ای، مصنوعی یا رژیمی، پودر قند و خاک قند),"Sugar cubes and lumps (incl. artificial or diet, powdered sugar and sugar dust)"
@@ -246,11 +237,9 @@ C-011917-1383,I-011917-1383,1,011917,1383,1403,,لیموعمانی، سماق، 
 C-011918-1383,I-011918-1383,1,011918,1383,1403,,زرشک، زیره,"Barberries, cumin"
 C-011919-1383,I-011919-1383,1,011919,1383,1403,,جوهر لیمو، گردغوره، پودر سیر و پودر پیاز,"Citric acid, unripe-grape powder, garlic powder and onion powder"
 C-011921-1383,I-011921-1383,1,011921,1383,1403,,رب گوجه‌فرنگی,Tomato paste
-C-011922-1383,I-011922-1383,1,011922,1383,1383,,سس گوجه‌فرنگی,Ketchup
-C-011922-1384,I-011922-1383,1,011922,1384,1403,,انواع سس گوجه‌فرنگی,Ketchup and tomato sauces
+C-011922-1383,I-011922-1383,1,011922,1383,1403,,انواع سس گوجه‌فرنگی,Ketchup
 C-011923-1383,I-011923-1383,1,011923,1383,1403,,آب‌لیمو,Lemon juice
-C-011924-1383,I-011924-1383,1,011924,1383,1383,,انواع سس (مایونز، سالاد، غیر از گوجه‌فرنگی),"Sauces (mayonnaise, salad dressing, other than tomato)"
-C-011924-1384,I-011924-1383,1,011924,1384,1403,,انواع سس مایونز، سالاد و نظایر آن (غیر از گوجه‌فرنگی),"Mayonnaise, salad dressing and the like (other than tomato)"
+C-011924-1383,I-011924-1383,1,011924,1383,1403,,انواع سس مایونز، سالاد و نظایر آن (غیر از گوجه‌فرنگی),"Sauces (mayonnaise, salad dressing, other than tomato)"
 C-011925-1383,I-011925-1383,1,011925,1383,1403,,سرکه,Vinegar
 C-011926-1383,I-011926-1383,1,011926,1383,1403,,آب‌غوره و آب‌نارنج,Verjuice and sour orange juice
 C-011927-1383,I-011927-1383,1,011927,1383,1403,,غوره,Unripe grapes (ghooreh)
@@ -281,8 +270,7 @@ C-012214-1389,I-012214-1389,1,012214,1389,1403,,انواع آب‌میوه و س
 C-012215-1383,I-012215-1383,1,012215,1383,1403,,آب معدنی، آب بطری و آب گالنی,"Mineral water, bottled water and gallon water"
 C-012216-1383,I-012216-1383,1,012216,1383,1403,,انواع شربت و کنستانتره برای تهیه نوشابه‌ها (سن‌ایچ و نظایر آن),Syrups and concentrates for making drinks (Sunich and the like)
 C-012217-1383,I-012217-1383,1,012217,1383,1388,,افشره یا آب سبزی,Vegetable juice or extract
-C-012218-1383,I-012218-1383,1,012218,1383,1385,,سایر انواع نوشابه‌ها و یخ,Other drinks and ice
-C-012218-1386,I-012218-1383,1,012218,1386,1389,,سایر انواع نوشابه و یخ,Other drinks and ice
+C-012218-1383,I-012218-1383,1,012218,1383,1389,,سایر انواع نوشابه و یخ,Other drinks and ice
 C-012218-1390,I-012218-1390,1,012218,1390,1403,,یخ,Ice
 C-021111-1383,I-021111-1383,2,021111,1383,1403,,سایر نوشیدنی‌هایی که در جای دیگر ذکر نشده است,Other beverages not mentioned elsewhere
 C-022111-1383,I-022111-1383,2,022111,1383,1389,,انواع سیگار ایرانی بجز بهمن (مانند سیگار 57، سیگار اشنو، سیگار هما و نظایر آن),"Iranian cigarettes except Bahman (e.g. 57, Oshnu, Homa and the like)"
@@ -390,8 +378,7 @@ C-032133-1383,I-032133-1383,3,032133,1383,1403,,گالش، کفش، چکمه، �
 C-032134-1383,I-032134-1383,3,032134,1383,1403,,گیوه و سایر انواع کفش,Giveh (handwoven cotton shoes) and other footwear
 C-032141-1383,I-032141-1383,3,032141,1383,1403,,انواع کفش اطفال,Infants' shoes
 C-032211-1383,I-032211-1383,3,032211,1383,1403,,اجرت واکس زدن انواع کفش,Shoe polishing fee
-C-032212-1383,I-032212-1383,3,032212,1383,1385,,کلیه تعمیرات انواع کفش، پاپوش و سایر هزینه‌های مشابه,All repairs of shoes and footwear and similar expenses
-C-032212-1386,I-032212-1383,3,032212,1386,1403,,کلیه تعمیرات کفش، پاپوش و سایر هزینه‌های مشابه,All repairs of shoes and footwear and similar expenses
+C-032212-1383,I-032212-1383,3,032212,1383,1403,,کلیه تعمیرات کفش، پاپوش و سایر هزینه‌های مشابه,All repairs of shoes and footwear and similar expenses
 C-032221-1383,I-032221-1383,3,032221,1383,1403,,بند کفش، کفی کفش، تخت کفش و نظایر آن,"Shoelaces, insoles, shoe soles and the like"
 C-041111-1383,I-041111-1383,4,041111,1383,1403,,اجاره‌بهای محل سکونت (غیر مبله),Rent of dwelling (unfurnished)
 C-041112-1383,I-041112-1383,4,041112,1383,1403,,اجاره‌بهای محل سکونت (مبله),Rent of dwelling (furnished)
@@ -403,11 +390,9 @@ C-042111-1383,I-042111-1383,4,042111,1383,1403,,برآورد اجاره‌بها
 C-042211-1383,I-042211-1383,4,042211,1383,1403,,برآورد اجاره‌بهای مسکن شخصی اقامتگاه‌های بعدی,Imputed rent of owned secondary residences
 C-042212-1383,I-042212-1383,4,042212,1383,1403,,برآورد ارزش اجاری محل سکونت (رهنی),Imputed rental value of dwelling (rahn deposit)
 C-042213-1383,I-042213-1383,4,042213,1383,1403,,برآورد اجاره‌بهای مسکن در برابر خدمت,Imputed rent of dwelling provided in exchange for service
-C-042214-1383,I-042214-1383,4,042214,1383,1386,,برآورد اجاره‌بهای مسکن مجانی,Imputed rent of free dwelling
-C-042214-1387,I-042214-1383,4,042214,1387,1403,,برآورد اجاره‌بهای مسکن رایگان,Imputed rent of free dwelling
+C-042214-1383,I-042214-1383,4,042214,1383,1403,,برآورد اجاره‌بهای مسکن رایگان,Imputed rent of free dwelling
 C-042215-1384,I-042215-1384,4,042215,1384,1403,,برآورد سایر اجاره‌بهای احتسابی,Other imputed rents
-C-044111-1383,I-044111-1383,4,044111,1383,1389,,آب لوله‌کشی و قبض آب,Piped water and water bill
-C-044111-1390,I-044111-1383,4,044111,1390,1403,,آب لوله‌کشی,Piped water
+C-044111-1383,I-044111-1383,4,044111,1383,1403,,آب لوله‌کشی,Piped water and water bill
 C-044112-1383,I-044112-1383,4,044112,1383,1385,,هزینه‌های مربوط به جریمه,Penalty charges
 C-044112-1386,I-044112-1386,4,044112,1386,1403,,هزینه‌های مربوط به جریمه و وصل مجدد آب,Penalty and water reconnection charges
 C-044113-1383,I-044113-1383,4,044113,1383,1385,,هزینه‌های مربوط به وصل مجدد آب,Water reconnection charges
@@ -422,8 +407,7 @@ C-044415-1383,I-044415-1383,4,044415,1383,1385,,هزینه سرایداری,Care
 C-044416-1383,I-044416-1383,4,044416,1383,1385,,هزینه میراب,Mirab (water distributor)
 C-044417-1383,I-044417-1383,4,044417,1383,1385,,هزینه برف‌روب,Snow clearing
 C-044418-1384,I-056215-1383,4,044418,1384,1403,,رفتگر,Street sweeper
-C-045111-1383,I-045111-1383,4,045111,1383,1389,,هزینه برق,Electricity charges
-C-045111-1390,I-045111-1383,4,045111,1390,1403,,برق,Electricity
+C-045111-1383,I-045111-1383,4,045111,1383,1403,,برق,Electricity charges
 C-045112-1383,I-045112-1383,4,045112,1383,1383,,هزینه تامین روشنایی,Lighting supply charges
 C-045113-1383,I-045113-1383,4,045113,1383,1385,,هزینه‌های مربوط به جریمه,Penalty charges
 C-045113-1386,I-045113-1386,4,045113,1386,1403,,هزینه‌های مربوط به جریمه و وصل مجدد برق,Penalty and electricity reconnection charges
@@ -464,8 +448,7 @@ C-054012-1384,I-054012-1383,5,054012,1384,1403,,انواع ظروف چینی و 
 C-054013-1383,I-054013-1383,5,054013,1383,1383,,انواع ظروف استیل، آلومینیومی، مسی، رویی (کاسه، بشقاب، سینی، دیس، کتری، نمکدان، شکرپاش و نظایر آن),"Steel, aluminium, copper and zinc ware (bowls, plates, trays, platters, kettles, salt shakers, sugar bowls and the like)"
 C-054013-1384,I-054013-1383,5,054013,1384,1403,,انواع ظروف استیل، آلومینیومی، مسی و رویی (کاسه، بشقاب، سینی، دیس، کتری، قوری، نمکدان، شکرپاش و نظایر آن),"Steel, aluminium, copper and zinc ware (bowls, plates, trays, platters, kettles, teapots, salt shakers, sugar bowls and the like)"
 C-054014-1383,I-054014-1383,5,054014,1383,1403,,ظروف غذاخوری و میوه‌خوری نقره‌ای (سیلور),Silver-plated tableware and fruit dishes
-C-054015-1383,I-054015-1383,5,054015,1383,1383,,قاشق چنگال و کارد غذاخوری، مرباخوری، چای‌خوری و میوه‌خوری (فلزی),"Cutlery: spoons, forks and knives for dining, jam, tea and fruit (metal)"
-C-054015-1384,I-054015-1383,5,054015,1384,1403,,قاشق غذاخوری، مرباخوری و چای‌خوری، چنگال و کارد میوه‌خوری و غذاخوری (فلزی),"Dining, jam and tea spoons, fruit and dining forks and knives (metal)"
+C-054015-1383,I-054015-1383,5,054015,1383,1403,,قاشق غذاخوری، مرباخوری و چای‌خوری، چنگال و کارد میوه‌خوری و غذاخوری (فلزی),"Cutlery: spoons, forks and knives for dining, jam, tea and fruit (metal)"
 C-054016-1383,I-054016-1383,5,054016,1383,1403,,ظروف میوه و آجیل‌خوری (چوبی یا حصیری),Fruit and nut bowls (wooden or wicker)
 C-054017-1383,I-054017-1383,5,054017,1383,1403,,ظروف غذاخوری و میوه‌خوری پلاستیکی و ملامین,Plastic and melamine tableware and fruit dishes
 C-054018-1383,I-054018-1383,5,054018,1383,1403,,ملزومات سرامیک و چینی و سرویس بهداشتی (نظیر جاصابونی، جامسواکی و نظایر آن),"Ceramic and porcelain bathroom accessories (e.g. soap dishes, toothbrush holders and the like)"
@@ -490,8 +473,7 @@ C-054037-1386,I-054037-1386,5,054037,1386,1403,,انواع گلدان‌های �
 C-054038-1383,I-054038-1383,5,054038,1383,1385,,انواع گلدان‌های چینی,Porcelain vases
 C-054039-1383,I-054039-1383,5,054039,1383,1385,,انواع گلدان‌های بلوری و کریستال,Glass and crystal vases
 C-054041-1383,I-054041-1383,5,054041,1383,1403,,ماهوت‌پاک‌کن، فرچه و برس مخصوص واکس,Clothes brushes and shoe-polish brushes
-C-054042-1383,I-054042-1383,5,054042,1383,1385,,هزینه آبکاری، سفید کردن مس، رنگرزی کلیه لوازم منزل و سایر هزینه‌های تعمیر و نگهداری اثاثیه کم دوام منزل,"Plating, copper tinning, dyeing of household articles and other repair and maintenance of non-durable household furnishings"
-C-054042-1386,I-054042-1383,5,054042,1386,1403,,هزینه آبکاری، سفید کردن مس، رنگرزی کلیه لوازم منزل و سایر هزینه‌های تعمیر و نگهداری اثاثه کم دوام منزل,"Plating, copper tinning, dyeing of household articles and other repair and maintenance of non-durable household furnishings"
+C-054042-1383,I-054042-1383,5,054042,1383,1403,,هزینه آبکاری، سفید کردن مس، رنگرزی کلیه لوازم منزل و سایر هزینه‌های تعمیر و نگهداری اثاثیه کم دوام منزل,"Plating, copper tinning, dyeing of household articles and other repair and maintenance of non-durable household furnishings"
 C-054043-1384,I-054043-1384,5,054043,1384,1403,,سایر انواع ظروف,Other dishes and utensils
 C-055211-1383,I-055211-1383,5,055211,1383,1403,,متر,Measuring tapes
 C-055212-1383,I-055212-1383,5,055212,1383,1403,,لوازم غیر برقی باغبانی، بیل، کلنگ، داس، چرخ‌دستی، شن‌کش، چنگک، قیچی باغبانی، سمپاش و استانبولی,"Non-electric garden tools: spades, picks, sickles, wheelbarrows, rakes, forks, pruning shears, sprayers and estanbuli shovels"
@@ -534,9 +516,7 @@ C-056126-1383,I-056126-1383,5,056126,1383,1403,,انواع حشره‌کش,Insec
 C-056127-1383,I-056127-1383,5,056127,1383,1403,,انواع ضد عفونی‌کننده‌ها، لوله بازکن‌ها، قارچ کش‌ها، آب مقطر,"Disinfectants, drain cleaners, fungicides, distilled water"
 C-056128-1383,I-056128-1383,5,056128,1383,1403,,الکل صنعتی,Industrial alcohol
 C-056129-1383,I-056129-1383,5,056129,1383,1403,,انواع واکس براق‌کننده,Polishing wax
-C-056131-1383,I-056131-1383,5,056131,1383,1383,,جارو، برس‌های زمین شور، چوب گردگیری، برس گردگیری، گردگیرها,"Brooms, floor scrubbing brushes, dusting sticks, dusting brushes, dusters"
-C-056131-1384,I-056131-1383,5,056131,1384,1384,,جارو، برس‌های زمین شوی، چوب گردگیری، برس گردگیری، گردگیرها,"Brooms, floor scrubbing brushes, dusting sticks, dusting brushes, dusters"
-C-056131-1385,I-056131-1383,5,056131,1385,1403,,جارو، برس‌های زمین شور، چوب گردگیری، برس گردگیری، گردگیرها,"Brooms, floor scrubbing brushes, dusting sticks, dusting brushes, dusters"
+C-056131-1383,I-056131-1383,5,056131,1383,1403,,جارو، برس‌های زمین شور، چوب گردگیری، برس گردگیری، گردگیرها,"Brooms, floor scrubbing brushes, dusting sticks, dusting brushes, dusters"
 C-056132-1383,I-056132-1383,5,056132,1383,1403,,دستمال و کهنه زمین پاک‌کن,Cloths and floor rags
 C-056133-1383,I-056133-1383,5,056133,1383,1386,,اسفنج، سیم ظرفشویی و ماهوت‌پاک‌کن,"Sponges, steel wool and clothes brushes"
 C-056133-1387,I-056133-1383,5,056133,1387,1403,,اسفنج و سیم ظرفشویی,Sponges and steel wool
@@ -624,9 +604,7 @@ C-061331-1383,I-061331-1383,6,061331,1383,1385,,هزینه تعمیر عینک,R
 C-061331-1386,I-061331-1386,6,061331,1386,1394,,هزینه تعمیر عینک، سمعک، اعضا مصنوعی بدن، وسایل ماساژ طبی و نظایر آن,"Repair of glasses, hearing aids, artificial body parts, medical massage devices and the like"
 C-061332-1383,I-061332-1383,6,061332,1383,1385,,هزینه تعمیر سمعک,Repair of hearing aids
 C-061333-1383,I-061333-1383,6,061333,1383,1385,,هزینه تعمیر اعضا مصنوعی بدن و وسایل ماساژ طبی و نظایر آن,"Repair of artificial body parts, medical massage devices and the like"
-C-061334-1383,I-061334-1383,6,061334,1383,1383,,هزینه تعمیر وسایل چرخدار موتوری و غیر موتوری جهت معلولین,Repair of motorized and non-motorized wheeled devices for the disabled
-C-061334-1384,I-061334-1383,6,061334,1384,1384,,هزینه تعمیر وسایل چرخدار موتوری و غیر موتوری برای معلولین,Repair of motorized and non-motorized wheeled devices for the disabled
-C-061334-1385,I-061334-1383,6,061334,1385,1394,,هزینه تعمیر وسایل چرخدار موتوری و غیر موتوری جهت معلولین,Repair of motorized and non-motorized wheeled devices for the disabled
+C-061334-1383,I-061334-1383,6,061334,1383,1394,,هزینه تعمیر وسایل چرخدار موتوری و غیر موتوری برای معلولین,Repair of motorized and non-motorized wheeled devices for the disabled
 C-061335-1384,I-061335-1384,6,061335,1384,1394,,سایر وسایل و تجهیزات درمانی,Other therapeutic appliances and equipment
 C-061336-1395,I-061311-1383,6,061336,1395,1403,,دستگاه سنجش فشار خون، لوازم تست یا سنجش طبی و سایر لوازم برای درمان عمومی و ارتوپدی در منزل و تعمیرات آن‌ها,"Blood pressure monitors, medical test or measurement kits and other appliances for general and orthopaedic care at home, and their repair"
 C-061337-1395,I-061337-1395,6,061337,1395,1403,,اعضا مصنوعی بدن (دست، پا، چشم، دندان مصنوعی و نظایر آن)، وسایل ارتوپدی و سمعک و تعمیرات این وسایل,"Artificial body parts (hands, legs, eyes, dentures and the like), orthopaedic devices and hearing aids, and their repair"
@@ -667,8 +645,7 @@ C-062226-1395,I-062226-1395,6,062226,1395,1403,,جراحی لثه، کاشت و 
 C-062311-1383,I-062311-1383,6,062311,1383,1394,,ویزیت ماما، شنوایی سنج، بینایی سنج و نظایر آن,"Midwife, audiologist, optometrist visits and the like"
 C-062312-1383,I-062312-1383,6,062312,1383,1394,,هزینه ارتوپد,Orthopaedic technician charges
 C-062313-1383,I-062313-1383,6,062313,1383,1383,,رادیولوژی، سونوگرافی، رادیوتراپی، انواع اسکن، اکو، MRI، تست ورزش، اندوسکوپی و نظایر آن,"Radiology, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy and the like"
-C-062313-1384,I-062313-1383,6,062313,1384,1385,,رادیولوژی، سونوگرافی، رادیوتراپی، انواع اسکن، اکو، MRI، تست ورزش، اندوسکوپی، نوار قلب، نوار مغز و نظایر آن,"Radiology, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy, ECG, EEG and the like"
-C-062313-1386,I-062313-1383,6,062313,1386,1394,,رادیولوژی، سونوگرافی، رادیوتراپی، اسکن، اکو، MRI، تست ورزش، اندوسکوپی، نوار قلب، نوار مغز و نظایر آن,"Radiology, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy, ECG, EEG and the like"
+C-062313-1384,I-062313-1383,6,062313,1384,1394,,رادیولوژی، سونوگرافی، رادیوتراپی، اسکن، اکو، MRI، تست ورزش، اندوسکوپی، نوار قلب، نوار مغز و نظایر آن,"Radiology, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy, ECG, EEG and the like"
 C-062314-1383,I-062314-1383,6,062314,1383,1385,,فیزیوتراپی (در منزل),Physiotherapy (at home)
 C-062314-1386,I-062314-1386,6,062314,1386,1394,,فیزیوتراپی,Physiotherapy
 C-062315-1383,I-062315-1383,6,062315,1383,1385,,فیزیوتراپی (در خارج از منزل غیر بیمارستان),"Physiotherapy (outside the home, non-hospital)"
@@ -693,8 +670,7 @@ C-062329-1383,I-062329-1383,6,062329,1383,1385,,هزینه‌های کلینیک
 C-062329-1386,I-062329-1386,6,062329,1386,1394,,هزینه‌های کلینیک پیراپزشکی,Paramedical clinic charges
 C-062331-1383,I-062331-1383,6,062331,1383,1385,,هزینه‌های کلینیک روانی,Mental health clinic charges
 C-062332-1383,I-062332-1383,6,062332,1383,1394,,خدمات آمبولانس,Ambulance services
-C-062333-1384,I-062333-1384,6,062333,1384,1394,,پرستار خصوصی در منزل,Private nurse at home
-C-062333-1395,I-062333-1384,6,062333,1395,1403,,هزینه پرستار خصوصی در منزل,Private nurse at home
+C-062333-1384,I-062333-1384,6,062333,1384,1403,,هزینه پرستار خصوصی در منزل,Private nurse at home
 C-062334-1395,I-062334-1395,6,062334,1395,1403,,خدمات رادیولوژی، رادیوگرافی دندان، سونوگرافی، رادیوتراپی، اسکن، اکو، MRI، تست ورزش، اندوسکوپی، نوار قلب، نوار مغز و نظایر آن G,"Radiology, dental radiography, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy, ECG, EEG and the like (public)"
 C-062335-1395,I-062335-1395,6,062335,1395,1403,,خدمات رادیولوژی، رادیوگرافی دندان، سونوگرافی، رادیوتراپی، اسکن، اکو، MRI، تست ورزش، اندوسکوپی، نوار قلب، نوار مغز و نظایر آن NG,"Radiology, dental radiography, ultrasound, radiotherapy, scans, echo, MRI, exercise test, endoscopy, ECG, EEG and the like (non-public)"
 C-062336-1395,I-062336-1395,6,062336,1395,1403,,هزینه‌های طب سنتی (حجامت و ماساژ طبی و نظایر آن)، سوزنی و انرژی‌درمانی G,"Traditional medicine (cupping, medical massage and the like), acupuncture and energy therapy (public)"
@@ -818,8 +794,7 @@ C-073218-1383,I-073218-1383,7,073218,1383,1403,,کرایه وانت جهت حم�
 C-073219-1383,I-073219-1383,7,073219,1383,1395,,کرایه حمل بار جاده‌ای (وانت، کامیون و نظایر آن),"Road freight charges (pickup, truck and the like)"
 C-073219-1396,I-073219-1383,7,073219,1396,1403,,کرایه حمل بار (وانت، کامیون و نظایر آن),"Freight charges (pickup, truck and the like)"
 C-073221-1383,I-073221-1383,7,073221,1383,1403,,کرایه حمل مسافر توسط موتورسیکلت,Motorcycle passenger fares
-C-073222-1383,I-073222-1383,7,073222,1383,1385,,هزینه ایاب و ذهاب به محل کار یا تحصیل که یکجا پرداخت می‌شود,Commuting costs to work or school paid as a lump sum
-C-073222-1386,I-073222-1383,7,073222,1386,1403,,هزینه ایاب و ذهاب به محل کار یا محل تحصیل که یکجا پرداخت می‌شود,Commuting costs to work or school paid as a lump sum
+C-073222-1383,I-073222-1383,7,073222,1383,1403,,هزینه ایاب و ذهاب به محل کار یا محل تحصیل که یکجا پرداخت می‌شود,Commuting costs to work or school paid as a lump sum
 C-073223-1384,I-073223-1384,7,073223,1384,1403,,هزینه پیک برای حمل و نقل انواع کالا و خدمات خانوار,Courier charges for delivering household goods and services
 C-073224-1385,I-073224-1385,7,073224,1385,1403,,کرایه سواری داخل شهری (مسافرکش شخصی),Urban car fares (private passenger carriers)
 C-073225-1385,I-073225-1385,7,073225,1385,1403,,کرایه تاکسی بین شهری,Intercity taxi fares
@@ -832,22 +807,16 @@ C-073611-1389,I-073611-1389,7,073611,1389,1403,,حمل و نقل با واگن�
 C-073612-1383,I-073612-1383,7,073612,1383,1388,,خدمات جا به جایی و انبارداری,Removal and storage services
 C-073613-1383,I-073613-1383,7,073613,1383,1388,,خدمات باربران و دفاتر نگهداری بار مسافران و ارسال آن,Porter services and passenger luggage storage and forwarding offices
 C-073614-1383,I-073614-1383,7,073614,1383,1388,,حق‌العمل نمایندگی‌های مسافرتی اگر جداگانه قیمت‌گذاری شده باشد,Travel agency commissions if separately priced
-C-081111-1383,I-081111-1383,8,081111,1383,1383,,هزینه محمولات پستی شامل تمبر و ارسال,"Postal items, incl. stamps and sending"
-C-081111-1384,I-081111-1383,8,081111,1384,1403,,هزینه مرسولات پستی شامل تمبر و ارسال و نظایر آن,"Postal items, incl. stamps, sending and the like"
+C-081111-1383,I-081111-1383,8,081111,1383,1403,,هزینه مرسولات پستی شامل تمبر و ارسال و نظایر آن,"Postal items, incl. stamps and sending"
 C-081112-1383,I-081112-1383,8,081112,1383,1388,,پاکت‌نامه,Envelopes
 C-081112-1389,I-081112-1389,8,081112,1389,1403,,پاکت‌نامه و هزینه بسته‌بندی مرسولات پستی,Envelopes and packaging of postal items
-C-081113-1383,I-081113-1383,8,081113,1383,1383,,هزینه بسته‌بندی محصولات پستی,Packaging of postal products
-C-081113-1384,I-081113-1383,8,081113,1384,1388,,هزینه بسته‌بندی مرسولات پستی,Packaging of postal items
+C-081113-1383,I-081113-1383,8,081113,1383,1388,,هزینه بسته‌بندی مرسولات پستی,Packaging of postal products
 C-081114-1383,I-081114-1383,8,081114,1383,1385,,کارت‌پستال تمبر شده,Stamped postcards
-C-082116-1383,I-082116-1383,8,082116,1383,1385,,تعمیر کلیه تجهیزات تلفن ثابت و همراه و تلفکس,Repair of all fixed and mobile telephone and telefax equipment
-C-082116-1386,I-082116-1383,8,082116,1386,1403,,تعمیر تمامی تجهیزات تلفن ثابت و همراه و تلفکس,Repair of all fixed and mobile telephone and telefax equipment
+C-082116-1383,I-082116-1383,8,082116,1383,1403,,تعمیر تمامی تجهیزات تلفن ثابت و همراه و تلفکس,Repair of all fixed and mobile telephone and telefax equipment
 C-083111-1383,I-083111-1383,8,083111,1383,1383,,هزینه نصب و حق اشتراک تجهیزات تلفن شخصی,Installation and subscription of personal telephone equipment
-C-083111-1384,I-083111-1383,8,083111,1384,1384,,هزینه نصب و حق اشتراک تجهیزات تلفن,Installation and subscription of telephone equipment
-C-083111-1385,I-083111-1383,8,083111,1385,1403,,هزینه نصب تجهیزات تلفن و حق اشتراک آن,Installation of telephone equipment and its subscription
-C-083112-1383,I-083112-1383,8,083112,1383,1383,,هزینه مکالمات تلفنی در داخل منزل شامل داخل شهری، بین شهری و خارج از کشور، خرید کارت تماس بین‌المللی,"Telephone calls from home, incl. local, intercity and international, purchase of international calling cards"
-C-083112-1384,I-083112-1383,8,083112,1384,1403,,هزینه مکالمات تلفنی در داخل منزل شامل داخل شهری، بین شهری و خارج از کشور و بهای خرید کارت تماس تلفن بین‌المللی,"Telephone calls from home, incl. local, intercity and international, and purchase of international calling cards"
-C-083113-1383,I-083113-1383,8,083113,1383,1383,,هزینه مکالمات تلفنی در خارج از منزل شامل داخل شهری، بین شهری و خارج از کشور و بهای خرید کارت تلفن,"Telephone calls outside the home, incl. local, intercity and international, and purchase of phone cards"
-C-083113-1384,I-083113-1383,8,083113,1384,1403,,هزینه مکالمات تلفنی در خارج از منزل شامل داخل شهری، بین شهری و خارج از کشور و بهای خرید کارت تماس تلفن,"Telephone calls outside the home, incl. local, intercity and international, and purchase of calling cards"
+C-083111-1384,I-083111-1383,8,083111,1384,1403,,هزینه نصب تجهیزات تلفن و حق اشتراک آن,Installation and subscription of telephone equipment
+C-083112-1383,I-083112-1383,8,083112,1383,1403,,هزینه مکالمات تلفنی در داخل منزل شامل داخل شهری، بین شهری و خارج از کشور و بهای خرید کارت تماس تلفن بین‌المللی,"Telephone calls from home, incl. local, intercity and international, purchase of international calling cards"
+C-083113-1383,I-083113-1383,8,083113,1383,1403,,هزینه مکالمات تلفنی در خارج از منزل شامل داخل شهری، بین شهری و خارج از کشور و بهای خرید کارت تماس تلفن,"Telephone calls outside the home, incl. local, intercity and international, and purchase of phone cards"
 C-083114-1383,I-083114-1383,8,083114,1383,1384,,هزینه مکالمه تلفن همراه,Mobile phone calls
 C-083114-1385,I-083114-1383,8,083114,1385,1403,,هزینه مکالمه تلفن همراه و شارژ تلفن همراه اعتباری,Mobile phone calls and prepaid mobile top-up
 C-083115-1383,I-083115-1383,8,083115,1383,1398,,هزینه حق اشتراک بابت استفاده از اینترنت و کارت اینترنت (داخل منزل),Internet subscription and internet cards (at home)
@@ -865,19 +834,16 @@ C-083122-1384,I-083122-1383,8,083122,1384,1388,,هزینه‌های وصل مج�
 C-083123-1383,I-083123-1383,8,083123,1383,1403,,سایر هزینه‌های مربوط به ارتباطات خانوار,Other household communication expenses
 C-091216-1383,I-091216-1383,9,091216,1383,1403,,تجهیزات ظهور فیلم و چاپ عکس (غیر شغلی),Film developing and photo printing equipment (non-professional)
 C-091411-1383,I-091411-1383,9,091411,1383,1403,,انواع فیلم دوربین فیلم‌برداری,Video camera film
-C-091412-1383,I-091412-1383,9,091412,1383,1386,,خرید انواع فیلم عکاسی,Purchase of photographic film
-C-091412-1387,I-091412-1383,9,091412,1387,1403,,انواع فیلم عکاسی,Photographic film
+C-091412-1383,I-091412-1383,9,091412,1383,1403,,انواع فیلم عکاسی,Purchase of photographic film
 C-091413-1383,I-091413-1383,9,091413,1383,1385,,انواع نوار خام ویدیو,Blank video tapes
 C-091413-1386,I-091413-1386,9,091413,1386,1403,,انواع نوار خام و ضبط شده ویدیو,Blank and pre-recorded video tapes
 C-091414-1383,I-091414-1383,9,091414,1383,1385,,انواع نوارضبط شده ویدیو,Pre-recorded video tapes
 C-091415-1383,I-091415-1383,9,091415,1383,1385,,خرید انواع نوار خام ضبط‌صوت,Purchase of blank audio cassettes
-C-091415-1386,I-091415-1386,9,091415,1386,1386,,خرید انواع نوار خام و ضبط شده ضبط‌صوت,Purchase of blank and pre-recorded audio cassettes
-C-091415-1387,I-091415-1386,9,091415,1387,1403,,انواع نوار خام و ضبط شده ضبط‌صوت,Blank and pre-recorded audio cassettes
+C-091415-1386,I-091415-1386,9,091415,1386,1403,,انواع نوار خام و ضبط شده ضبط‌صوت,Purchase of blank and pre-recorded audio cassettes
 C-091416-1383,I-091416-1383,9,091416,1383,1385,,خرید انواع نوارضبط شده ضبط‌صوت,Purchase of pre-recorded audio cassettes
 C-091417-1383,I-091417-1383,9,091417,1383,1384,,خرید انواع لوح فشرده نوری خام (CD خام) و دیسکت‌ها,Purchase of blank optical discs (blank CDs) and diskettes
 C-091417-1385,I-091417-1383,9,091417,1385,1385,,خرید انواع لوح فشرده نوری خام (CD خام وDVD و نظایر آن) و دیسکت‌ها,"Purchase of blank optical discs (blank CDs, DVDs and the like) and diskettes"
-C-091417-1386,I-091417-1386,9,091417,1386,1386,,خرید انواع لوح فشرده نوری و دیسکت‌های خام و ضبط شده (CD آموزشی و نظایر آن),Purchase of blank and pre-recorded optical discs and diskettes (educational CDs and the like)
-C-091417-1387,I-091417-1386,9,091417,1387,1403,,انواع لوح فشرده نوری و دیسکت‌های خام و ضبط شده (CD آموزشی و نظایر آن),Blank and pre-recorded optical discs and diskettes (educational CDs and the like)
+C-091417-1386,I-091417-1386,9,091417,1386,1403,,انواع لوح فشرده نوری و دیسکت‌های خام و ضبط شده (CD آموزشی و نظایر آن),Purchase of blank and pre-recorded optical discs and diskettes (educational CDs and the like)
 C-091418-1383,I-091418-1383,9,091418,1383,1385,,خرید انواع لوح فشرده نوری ودیسکتهای قبلاً ضبط شده (CD آموزشی و نظایر آن),Purchase of pre-recorded optical discs and diskettes (educational CDs and the like)
 C-091419-1383,I-091419-1383,9,091419,1383,1403,,کرایه و تکثیر نوار ویدیو و سی‌دی‌های صوتی و تصویری و دیسکت‌ها,"Rental and copying of video tapes, audio and video CDs and diskettes"
 C-093111-1383,I-093111-1383,9,093111,1383,1388,,وسایل ورق‌بازی,Playing cards
@@ -895,13 +861,11 @@ C-093312-1386,I-093312-1386,9,093312,1386,1403,,انواع کود,Fertilizers
 C-093313-1383,I-093313-1383,9,093313,1383,1385,,انواع کود شیمیایی و کمپوست,Chemical fertilizers and compost
 C-093314-1383,I-093314-1383,9,093314,1383,1403,,انواع گل طبیعی، سبد گل و شاخ و برگ طبیعی,"Natural flowers, flower baskets and natural foliage"
 C-093317-1383,I-093317-1383,9,093317,1383,1383,,سایر هزینه‌های مربوط به تحویل گل,Other flower delivery expenses
-C-093511-1383,I-093511-1383,9,093511,1383,1386,,ویزیت دامپزشک، عمل جراحی و سایر هزینه‌های پرداختی برای حیوانات,"Veterinary visits, surgery and other charges for animals"
-C-093511-1387,I-093511-1383,9,093511,1387,1403,,ویزیت دامپزشک، عمل جراحی و سایر هزینه‌های پرداختی برای حیوان‌ها,"Veterinary visits, surgery and other charges for animals"
+C-093511-1383,I-093511-1383,9,093511,1383,1403,,ویزیت دامپزشک، عمل جراحی و سایر هزینه‌های پرداختی برای حیوان‌ها,"Veterinary visits, surgery and other charges for animals"
 C-094111-1383,I-094111-1383,9,094111,1383,1384,,بلیط مسابقات ورزشی و ورودی باشگاه‌های ورزشی,Sports event tickets and sports club entrance
 C-094111-1385,I-094111-1383,9,094111,1385,1403,,بلیط مسابقات ورزشی، ورودی باشگاه‌های ورزشی و استخر,"Sports event tickets, sports club and swimming pool entrance"
 C-094112-1383,I-094112-1383,9,094112,1383,1403,,حق عضویت در باشگاه‌های ورزشی,Sports club membership fees
-C-094113-1383,I-094113-1383,9,094113,1383,1386,,بلیط برای پارک بازی و شهربازی و کلوپ بازی (انواع بازی‌های کامپیوتر و نظایر آن),"Tickets for playgrounds, amusement parks and game clubs (computer games and the like)"
-C-094113-1387,I-094113-1383,9,094113,1387,1403,,بلیط برای پارک بازی و شهربازی و کلوپ بازی (انواع بازی‌های کامپیوتری و نظایر آن),"Tickets for playgrounds, amusement parks and game clubs (computer games and the like)"
+C-094113-1383,I-094113-1383,9,094113,1383,1403,,بلیط برای پارک بازی و شهربازی و کلوپ بازی (انواع بازی‌های کامپیوتری و نظایر آن),"Tickets for playgrounds, amusement parks and game clubs (computer games and the like)"
 C-094114-1383,I-094114-1383,9,094114,1383,1403,,کرایه تجهیزات و لوازم ویژه ورزش و تفریح (از قبیل قایق، تجهیزات اسکی، انواع کفش‌های ورزشی، اسب، هواپیما و نظایر آن),"Hire of special sports and recreation equipment (e.g. boats, ski equipment, sports shoes, horses, aircraft and the like)"
 C-094115-1383,I-094115-1383,9,094115,1383,1403,,هزینه‌های پرداختی بابت آموزش موسیقی,Music lessons
 C-094116-1383,I-094116-1383,9,094116,1383,1403,,هزینه‌های پرداختی برای فراگیری هر نوع ورزش,Lessons for learning any sport
@@ -925,8 +889,7 @@ C-094219-1383,I-094219-1383,9,094219,1383,1403,,سایر هزینه‌های م�
 C-094221-1383,I-094221-1383,9,094221,1383,1403,,هزینه‌های پرداختی بابت خدمات ارائه شده توسط گروه‌های موسیقی (خواننده، نوازنده و نظایر آن),"Services of music groups (singers, musicians and the like)"
 C-094222-1384,I-094222-1384,9,094222,1384,1403,,سایر خدمات فرهنگی,Other cultural services
 C-094311-1383,I-094311-1383,9,094311,1383,1403,,کلیه بازی‌های شانسی,All games of chance
-C-095116-1383,I-095116-1383,9,095116,1383,1386,,کرایه کتب,Book rental
-C-095116-1387,I-095116-1383,9,095116,1387,1403,,کرایه کتاب,Book rental
+C-095116-1383,I-095116-1383,9,095116,1383,1403,,کرایه کتاب,Book rental
 C-095122-1383,I-095122-1383,9,095122,1383,1388,,انواع کتاب داستان و سرگرمی,Fiction and entertainment books
 C-095122-1389,I-095122-1383,9,095122,1389,1389,,انواع کتاب داستان و سرگرمی شامل کتاب‌های ادبی، نفیس، شعر و نظایر آن,"Fiction and entertainment books, incl. literary, deluxe and poetry books and the like"
 C-095122-1390,I-095122-1390,9,095122,1390,1403,,انواع کتاب داستان، علمی غیر دانشگاهی و سرگرمی شامل کتاب‌های ادبی، نفیس، شعر و نظایر آن,"Fiction, non-academic science and entertainment books, incl. literary, deluxe and poetry books and the like"
@@ -960,8 +923,7 @@ C-095425-1389,I-095425-1389,9,095425,1389,1403,,وسایل نقاشی شامل �
 C-095426-1383,I-095426-1383,9,095426,1383,1388,,کتاب و دفتر نقاشی,Drawing books and pads
 C-095427-1383,I-095427-1383,9,095427,1383,1403,,انواع وسایل مجسمه‌سازی و گل‌سازی شامل خمیر موم و نظایر آن,"Sculpting and flower-making supplies, incl. wax paste and the like"
 C-095428-1383,I-095428-1383,9,095428,1383,1403,,وسایل گوبلن‌بافی و گلدوزی شامل نخ، گوبلن و نظایر آن,"Gobelin tapestry and embroidery supplies, incl. thread, gobelin canvas and the like"
-C-095435-1384,I-095435-1384,9,095435,1384,1386,,سایر هزینه‌های لوازم تحریر,Other stationery expenses
-C-095435-1387,I-095435-1384,9,095435,1387,1403,,سایر هزینه‌های لوازم‌التحریر,Other stationery expenses
+C-095435-1384,I-095435-1384,9,095435,1384,1403,,سایر هزینه‌های لوازم‌التحریر,Other stationery expenses
 C-105112-1383,I-105112-1383,10,105112,1383,1403,,هزینه آموزش کلاس‌های فنی و حرفه‌ای (الکترونیک، کامپیوتر، تراشکاری و نظایر آن),"Technical and vocational classes (electronics, computers, lathe work and the like)"
 C-105113-1383,I-105113-1383,10,105113,1383,1403,,هزینه آموزش کلاس‌های آشپزی و نظایر آن,Cooking classes and the like
 C-111111-1383,I-111111-1383,11,111111,1383,1403,,چلوکباب برگ و چنجه,Chelow kabab barg and chenjeh (rice with fillet or chunk kebab)
@@ -1005,10 +967,8 @@ C-111211-1383,I-111211-1383,11,111211,1383,1403,,ارائه غذا و نوشاب
 C-112011-1383,I-112011-1383,11,112011,1383,1403,,هزینه پرداختی بابت کرایه اتاق در هتل و متل,Room rental in hotels and motels
 C-112012-1383,I-112012-1383,11,112012,1383,1403,,هزینه پرداختی بابت کرایه اتاق در مسافرخانه,Room rental in guesthouses (mosaferkhaneh)
 C-112013-1383,I-112013-1383,11,112013,1383,1403,,هزینه پرداختی در غیر از هتل، متل و مسافرخانه (نظیر اتاق، چادر، کمپینگ و نظایر آن),"Accommodation other than hotels, motels and guesthouses (rooms, tents, camping and the like)"
-C-112014-1383,I-112014-1383,11,112014,1383,1383,,هزینه خدمات تامین جا برای دانشگاه‌ها، مدارس شبانه‌روزی و سایر مؤسسات آموزشی,"Accommodation services for universities, boarding schools and other educational institutions"
-C-112014-1384,I-112014-1383,11,112014,1384,1403,,هزینه خدمات تامین جا در دانشگاه‌ها، مدارس شبانه‌روزی و سایر مؤسسات آموزشی,"Accommodation services in universities, boarding schools and other educational institutions"
-C-112015-1383,I-112015-1383,11,112015,1383,1385,,هزینه خدمات تامین جا برای برگزاری مجالس (تالار، باغ، مسجد و نظایر آن),"Venue services for holding gatherings (hall, garden, mosque and the like)"
-C-112015-1386,I-112015-1383,11,112015,1386,1403,,هزینه خدمات تامین جا برای برگزاری مجلس (تالار، باغ، مسجد و نظایر آن),"Venue services for holding a gathering (hall, garden, mosque and the like)"
+C-112014-1383,I-112014-1383,11,112014,1383,1403,,هزینه خدمات تامین جا در دانشگاه‌ها، مدارس شبانه‌روزی و سایر مؤسسات آموزشی,"Accommodation services for universities, boarding schools and other educational institutions"
+C-112015-1383,I-112015-1383,11,112015,1383,1403,,هزینه خدمات تامین جا برای برگزاری مجلس (تالار، باغ، مسجد و نظایر آن),"Venue services for holding gatherings (hall, garden, mosque and the like)"
 C-112016-1383,I-112016-1383,11,112016,1383,1403,,انعام و دستمزد باربر,Tips and porter fees
 C-121111-1383,I-121111-1383,12,121111,1383,1403,,هزینه اصلاح صورت خانم‌ها,Women's facial grooming
 C-121112-1383,I-121112-1383,12,121112,1383,1403,,هزینه کوتاه کردن موی سر خانم‌ها,Women's haircut
@@ -1090,8 +1050,7 @@ C-123223-1383,I-123223-1383,12,123223,1383,1387,,تسبیح، مهر، سوزن�
 C-123223-1388,I-123223-1383,12,123223,1388,1403,,تسبیح، مهر، سوزنی و جانماز، رحل قرآن,"Prayer beads, prayer stones (mohr), suzani and prayer mats, Quran stands"
 C-123227-1383,I-123227-1383,12,123227,1383,1403,,سوخت فندک,Lighter fuel
 C-123228-1383,I-123228-1383,12,123228,1383,1385,,فشارسنج دیواری,Wall barometers
-C-123228-1386,I-123228-1386,12,123228,1386,1388,,دماسنج و فشارسنج,Thermometers and barometers
-C-123228-1389,I-123228-1386,12,123228,1389,1403,,دماسنج و فشارسنج (فشار هوا),Thermometers and barometers (air pressure)
+C-123228-1386,I-123228-1386,12,123228,1386,1403,,دماسنج و فشارسنج (فشار هوا),Thermometers and barometers
 C-123229-1383,I-123229-1383,12,123229,1383,1385,,دماسنج,Thermometers
 C-123231-1388,I-123231-1388,12,123231,1388,1403,,سایر لوازم شخصی و هزینه تعمیرات آن,Other personal effects and their repair
 C-124111-1383,I-124111-1383,12,124111,1383,1403,,هزینه پرداختی به آسایشگاه سالمندان و معلولان (دولتی),Payments to nursing homes for the elderly and disabled (public)
@@ -1102,7 +1061,7 @@ C-124115-1383,I-124115-1383,12,124115,1383,1403,,خدمات مدارس معلو�
 C-124116-1383,I-124116-1383,12,124116,1383,1403,,خدمات مراکز توانبخشی,Services of rehabilitation centres
 C-125111-1383,I-125111-1383,12,125111,1383,1403,,حق بیمه عمر,Life insurance premiums
 C-125112-1383,I-125112-1383,12,125112,1383,1403,,حق بیمه حوادث (تحصیلی و نظایر آن),Accident insurance premiums (student and the like)
-C-125311-1383,I-125311-1383,12,125311,1383,1385,,حق بیمه استعلاجی و بهداشتی مربوط به خدمات درمانی که بوسیله خانوار مستقیماً پرداخت شده و یا از حقوق اعضای خانوار کسر شده باشد,Sickness and health insurance premiums for medical services paid directly by the household or deducted from members' wages
+C-125311-1383,I-125311-1383,12,125311,1383,1403,,حق بیمه استعلاجی و بهداشتی مربوط به خدمات درمانی که بوسیله خانوار مستقیماً پرداخت شده و یا از حقوق اعضای خانوار کسر شده باشد,Sickness and health insurance premiums for medical services paid directly by the household or deducted from members' wages
 C-125312-1383,I-125312-1383,12,125312,1383,1403,,حق بیمه استعلاجی و بهداشتی مربوط به خدمات درمانی که بوسیله دولت پرداخت شده باشد,Sickness and health insurance premiums for medical services paid by the government
 C-125313-1383,I-125313-1383,12,125313,1383,1403,,حق بیمه‌های اجتماعی مربوط به درمان (سهم مستخدم),Social insurance contributions for medical care (employee share)
 C-125314-1383,I-125314-1383,12,125314,1383,1403,,حق بیمه‌های اجتماعی مربوط به درمان (سهم کارفرما),Social insurance contributions for medical care (employer share)
@@ -1203,22 +1162,18 @@ C-051172-1386,I-051172-1386,13,051172,1386,1403,,کمد و دراور، بوفه
 C-051173-1386,I-051173-1386,13,051173,1386,1403,,انواع میز و صندلی و نیمکت,"Tables, chairs and benches"
 C-051174-1386,I-051174-1386,13,051174,1386,1403,,مبل و کاناپه,Sofas and couches
 C-051175-1386,I-051135-1383,13,051175,1386,1403,,مواد خریداری شده جهت تعمیر موارد بالا توسط خانوار,Materials bought by the household to repair the items above
-C-051211-1383,I-051211-1383,13,051211,1383,1385,,قالی، قالیچه، پشتی (دستبافت),"Carpets, rugs, cushions (hand-woven)"
-C-051211-1386,I-051211-1383,13,051211,1386,1403,,قالی، قالیچه، پشتی و نظایر آن (دستباف),"Carpets, rugs, cushions and the like (hand-woven)"
+C-051211-1383,I-051211-1383,13,051211,1383,1403,,قالی، قالیچه، پشتی و نظایر آن (دستباف),"Carpets, rugs, cushions (hand-woven)"
 C-051212-1383,I-051212-1383,13,051212,1383,1403,,قالی، قالیچه، پشتی و نظایر آن (ماشینی),"Carpets, rugs, cushions and the like (machine-made)"
 C-051213-1383,I-051213-1383,13,051213,1383,1403,,موکت و سایر انواع کفپوش ماشینی,Wall-to-wall carpet and other machine-made floor coverings
 C-051214-1383,I-051214-1383,13,051214,1383,1403,,زیلو، گلیم، نمد و نظایر آن,"Zilu (cotton flatweave), kilims, felt and the like"
 C-051215-1383,I-051215-1383,13,051215,1383,1403,,هزینه نصب کفپوش‌ها,Installation of floor coverings
-C-051311-1383,I-051311-1383,13,051311,1383,1385,,برآورد لوازم مورد نیاز جهت تعمیر مبلمان، اثاثه و کفپوش,"Estimated materials needed to repair furniture, furnishings and floor coverings"
-C-051311-1386,I-051311-1383,13,051311,1386,1386,,برآورد لوازم مورد نیاز جهت تعمیر مبلمان، اثاث و کفپوش,"Estimated materials needed to repair furniture, furnishings and floor coverings"
-C-051311-1387,I-051311-1383,13,051311,1387,1403,,لوازم مورد نیاز جهت تعمیر مبلمان، اثاث و کفپوش‌ها,"Materials needed to repair furniture, furnishings and floor coverings"
+C-051311-1383,I-051311-1383,13,051311,1383,1403,,لوازم مورد نیاز جهت تعمیر مبلمان، اثاث و کفپوش‌ها,"Estimated materials needed to repair furniture, furnishings and floor coverings"
 C-051312-1383,I-051312-1383,13,051312,1383,1385,,کلیه هزینه تعمیرات و شستشو مربوط به اقلام فوق توسط غیر از اعضای خانوار,All repair and cleaning of the items above by non-household members
-C-051312-1386,I-051312-1383,13,051312,1386,1386,,تمامی هزینه‌های تعمیر و شستشو مربوط به اقلام فوق توسط غیر از اعضا خانوار,All repair and cleaning of the items above by non-household members
+C-051312-1386,I-051312-1383,13,051312,1386,1386,,تمامی هزینه‌های تعمیر و شستشو مربوط به اقلام فوق توسط غیر از اعضای خانوار,All repair and cleaning of the items above by non-household members
 C-051312-1387,I-051312-1383,13,051312,1387,1403,,هزینه‌های تعمیر و شستشو مربوط به اقلام فوق توسط غیر از اعضای خانوار,Repair and cleaning of the items above by non-household members
 C-053111-1383,I-053111-1383,13,053111,1383,1403,,یخچال,Refrigerators
 C-053112-1383,I-053112-1383,13,053112,1383,1403,,فریزر و یخچال‌فریزر,Freezers and fridge-freezers
-C-053113-1383,I-053113-1383,13,053113,1383,1383,,ماشین لباسشویی و ماشین خشک‌کن,Washing machines and dryers
-C-053113-1384,I-053113-1383,13,053113,1384,1385,,انواع ماشین لباسشویی و ماشین خشک‌کن,Washing machines and dryers
+C-053113-1383,I-053113-1383,13,053113,1383,1385,,انواع ماشین لباسشویی و ماشین خشک‌کن,Washing machines and dryers
 C-053113-1386,I-053113-1386,13,053113,1386,1403,,انواع ماشین لباسشویی، ماشین خشک‌کن و ماشین‌ظرفشویی,"Washing machines, dryers and dishwashers"
 C-053114-1383,I-053114-1383,13,053114,1383,1385,,ماشین ظرفشویی,Dishwashers
 C-053115-1383,I-053115-1383,13,053115,1383,1403,,اطوپرسی,Ironing presses
@@ -1247,16 +1202,13 @@ C-053132-1389,I-053132-1389,13,053132,1389,1403,,چرخ خیاطی دستی، چ
 C-053133-1383,I-053133-1383,13,053133,1383,1388,,چرخ خیاطی برقی,Electric sewing machines
 C-053134-1383,I-053134-1383,13,053134,1383,1403,,انواع ماشین بافندگی,Knitting machines
 C-053135-1383,I-053135-1383,13,053135,1383,1385,,انواع صندوق نسوز,Safes
-C-053135-1386,I-053135-1386,13,053135,1386,1388,,انواع صندوق نسوز، کپسول آتش‌نشانی، دستگاه تصفیه آب و سایر موارد مشابه,"Safes, fire extinguishers, water purifiers and other similar items"
-C-053135-1389,I-053135-1386,13,053135,1389,1394,,انواع صندوق نسوز، کپسول‌های آتش‌نشانی، دستگاه تصفیه آب و سایر موارد مشابه,"Safes, fire extinguishers, water purifiers and other similar items"
-C-053135-1395,I-053135-1386,13,053135,1395,1403,,انواع صندوق نسوز، کپسول‌های آتش‌نشانی، دستگاه تصفیه آب و موارد مشابه,"Safes, fire extinguishers, water purifiers and similar items"
+C-053135-1386,I-053135-1386,13,053135,1386,1403,,انواع صندوق نسوز، کپسول‌های آتش‌نشانی، دستگاه تصفیه آب و موارد مشابه,"Safes, fire extinguishers, water purifiers and other similar items"
 C-053136-1383,I-053136-1383,13,053136,1383,1385,,انواع کپسول آتش‌نشانی,Fire extinguishers
 C-053137-1383,I-053137-1383,13,053137,1383,1384,,دستگاه تصفیه آب,Water purifiers
 C-053137-1385,I-053137-1383,13,053137,1385,1385,,دستگاه تصفیه آب، آب سرد کن و نظایر آن,"Water purifiers, water coolers and the like"
 C-053138-1383,I-053138-1383,13,053138,1383,1387,,انواع ژنراتور، ترانسفورماتور و انواع وسایل مشابه,"Generators, transformers and similar equipment"
 C-053138-1388,I-053138-1383,13,053138,1388,1403,,انواع ژنراتور، ترانسفورماتور، ترانس یخچال و انواع وسایل مشابه,"Generators, transformers, refrigerator voltage protectors and similar equipment"
-C-053139-1383,I-053139-1383,13,053139,1383,1386,,لوازم جهت تعمیر و نصب لوازم فوق,Parts for repairing and installing the appliances above
-C-053139-1387,I-053139-1383,13,053139,1387,1403,,لوازم جهت تعمیر و نصب وسایل فوق,Parts for repairing and installing the appliances above
+C-053139-1383,I-053139-1383,13,053139,1383,1403,,لوازم جهت تعمیر و نصب وسایل فوق,Parts for repairing and installing the appliances above
 C-053141-1383,I-053141-1383,13,053141,1383,1403,,هزینه تعمیر و نصب وسایل فوق,Repair and installation of the appliances above
 C-053211-1383,I-053211-1383,13,053211,1383,1403,,پلوپز برقی، آرام‌پز برقی، کباب‌پز برقی، سرخ‌کن و بخارپز,"Electric rice cookers, slow cookers, electric grills, fryers and steamers"
 C-053212-1383,I-053212-1383,13,053212,1383,1385,,قهوه جوش، کتری برقی، دستگاه تست نان,"Coffee makers, electric kettles, toasters"
@@ -1272,8 +1224,7 @@ C-053218-1383,I-053218-1383,13,053218,1383,1385,,پتو برقی (غیرپزشک
 C-053219-1383,I-053219-1383,13,053219,1383,1385,,انواع دستگاه‌های چندکاره (وسایل آشپزخانه),Multi-function kitchen appliances
 C-053225-1384,I-053225-1384,13,053225,1384,1385,,سایر وسایل کوچک برقی,Other small electric appliances
 C-053225-1386,I-053225-1386,13,053225,1386,1403,,سایر وسایل برقی,Other electric appliances
-C-053311-1383,I-053311-1383,13,053311,1383,1386,,لوازم جهت تعمیر و نصب لوازم فوق,Parts for repairing and installing the appliances above
-C-053311-1387,I-053311-1383,13,053311,1387,1403,,لوازم جهت تعمیر و نصب وسایل فوق,Parts for repairing and installing the appliances above
+C-053311-1383,I-053311-1383,13,053311,1383,1403,,لوازم جهت تعمیر و نصب وسایل فوق,Parts for repairing and installing the appliances above
 C-053312-1383,I-053312-1383,13,053312,1383,1385,,هزینه تعمیر و نصب وسایل فوق,Repair and installation of the appliances above
 C-053312-1386,I-053312-1386,13,053312,1386,1389,,هزینه تعمیر، اجاره و نصب وسایل فوق,"Repair, rental and installation of the appliances above"
 C-053312-1390,I-053312-1386,13,053312,1390,1403,,هزینه تبدیل، تعمیر، اجاره و نصب وسایل فوق,"Conversion, repair, rental and installation of the appliances above"
@@ -1301,10 +1252,8 @@ C-063141-1395,I-063141-1395,13,063141,1395,1403,,هزینه پرداختی بر�
 C-063142-1395,I-063142-1395,13,063142,1395,1403,,هزینه پرداختی برای دیالیز و شیمی‌درمانی NG,Dialysis and chemotherapy (non-public)
 C-063143-1395,I-063143-1395,13,063143,1395,1403,,هزینه پرداختی (صورت حساب) برای بیمار بستری در بیمارستان G,Hospital bill for inpatients (public)
 C-063144-1395,I-063144-1395,13,063144,1395,1403,,هزینه پرداختی (صورت حساب) برای بیمار بستری در بیمارستان NG,Hospital bill for inpatients (non-public)
-C-063145-1395,I-063145-1395,13,063145,1395,1396,,هزینه پرداختی برای آزمایشگاه، دارو و تجهیزات در طول مدت بستری و قبل از ترخیص (خارج از صورت حساب) G,"Laboratory, drugs and equipment during the stay and before discharge (outside the bill) (public)"
-C-063145-1397,I-063145-1395,13,063145,1397,1403,,هزینه پرداختی برای آزمایشگاه، دارو و تجهیزات در طول مدت بستری و قبل از ترخیص خارج از صورت حساب بیمارستان G,"Laboratory, drugs and equipment during the stay and before discharge, outside the hospital bill (public)"
-C-063146-1395,I-063146-1395,13,063146,1395,1396,,هزینه پرداختی برای آزمایشگاه، دارو و تجهیزات در طول مدت بستری و قبل از ترخیص (خارج از صورت حساب) NG,"Laboratory, drugs and equipment during the stay and before discharge (outside the bill) (non-public)"
-C-063146-1397,I-063146-1395,13,063146,1397,1403,,هزینه پرداختی برای آزمایشگاه، دارو و تجهیزات در طول مدت بستری و قبل از ترخیص خارج از صورت حساب بیمارستان NG,"Laboratory, drugs and equipment during the stay and before discharge, outside the hospital bill (non-public)"
+C-063145-1395,I-063145-1395,13,063145,1395,1403,,هزینه پرداختی برای آزمایشگاه، دارو و تجهیزات در طول مدت بستری و قبل از ترخیص خارج از صورت حساب بیمارستان G,"Laboratory, drugs and equipment during the stay and before discharge (outside the bill) (public)"
+C-063146-1395,I-063146-1395,13,063146,1395,1403,,هزینه پرداختی برای آزمایشگاه، دارو و تجهیزات در طول مدت بستری و قبل از ترخیص خارج از صورت حساب بیمارستان NG,"Laboratory, drugs and equipment during the stay and before discharge (outside the bill) (non-public)"
 C-063147-1395,I-063147-1395,13,063147,1395,1396,,حق‌الزحمه پرداختی بابت عمل جراحی و سایر موارد برای بیمار بستری خارج از صورت حساب بیمارستان G,Fees for surgery and other items for inpatients outside the hospital bill (public)
 C-063147-1397,I-063147-1395,13,063147,1397,1403,,سایر هزینه‌های پرداختی برای بیمار بستری خارج از صورت حساب بیمارستان G,Other payments for inpatients outside the hospital bill (public)
 C-063148-1395,I-063148-1395,13,063148,1395,1396,,حق‌الزحمه پرداختی بابت عمل جراحی و سایر موارد برای بیمار بستری خارج از صورت حساب بیمارستان NG,Fees for surgery and other items for inpatients outside the hospital bill (non-public)
@@ -1394,16 +1343,11 @@ C-072419-1383,I-072419-1383,13,072419,1383,1385,,عوارض سالیانه وس�
 C-072421-1384,I-072421-1384,13,072421,1384,1403,,هزینه تعویض پلاک خودرو,Licence plate replacement
 C-072422-1384,I-072422-1384,13,072422,1384,1398,,هزینه مجوز تردد در محدوده طرح ترافیک,Traffic-zone entry permit
 C-072422-1399,I-072422-1384,13,072422,1399,1403,,هزینه مجوز تردد در محدوده طرح ترافیک و محدوده کاهش آلودگی هوا,Traffic-zone and low-emission-zone entry permit
-C-082111-1383,I-082111-1383,13,082111,1383,1386,,خرید گوشی تلفن ثابت,Purchase of fixed telephone handsets
-C-082111-1387,I-082111-1383,13,082111,1387,1391,,گوشی تلفن ثابت,Fixed telephone handsets
-C-082111-1392,I-082111-1383,13,082111,1392,1403,,انواع گوشی تلفن ثابت,Fixed telephone handsets
+C-082111-1383,I-082111-1383,13,082111,1383,1403,,انواع گوشی تلفن ثابت,Purchase of fixed telephone handsets
 C-082112-1383,I-082112-1383,13,082112,1383,1385,,خرید فکس و تلفکس,Purchase of fax and telefax machines
-C-082112-1386,I-082112-1386,13,082112,1386,1386,,خرید فکس و تلفکس، پیجر و منشی تلفنی و سایر تجهیزات مشابه,"Purchase of fax and telefax machines, pagers, answering machines and other similar equipment"
-C-082112-1387,I-082112-1386,13,082112,1387,1398,,فکس و تلفکس، پیجر و منشی تلفنی و سایر تجهیزات مشابه,"Fax and telefax machines, pagers, answering machines and other similar equipment"
+C-082112-1386,I-082112-1386,13,082112,1386,1398,,فکس و تلفکس، پیجر و منشی تلفنی و سایر تجهیزات مشابه,"Purchase of fax and telefax machines, pagers, answering machines and other similar equipment"
 C-082112-1399,I-082112-1386,13,082112,1399,1403,,فکس و تلفکس، انواع مودم، پیجر و منشی تلفنی و سایر تجهیزات مشابه,"Fax and telefax machines, modems, pagers, answering machines and other similar equipment"
-C-082113-1383,I-082113-1383,13,082113,1383,1386,,خرید گوشی تلفن همراه (موبایل),Purchase of mobile phones
-C-082113-1387,I-082113-1383,13,082113,1387,1391,,گوشی تلفن همراه (موبایل),Mobile phones
-C-082113-1392,I-082113-1383,13,082113,1392,1403,,انواع گوشی تلفن همراه (موبایل),Mobile phones
+C-082113-1383,I-082113-1383,13,082113,1383,1403,,انواع گوشی تلفن همراه (موبایل),Purchase of mobile phones
 C-082114-1383,I-082114-1383,13,082114,1383,1385,,خرید دستگاه فراخوان (پیجر),Purchase of pagers
 C-082115-1383,I-082115-1383,13,082115,1383,1385,,خرید دستگاه منشی تلفنی و سایر تجهیزات مشابه,Purchase of answering machines and other similar equipment
 C-082117-1384,I-082117-1384,13,082117,1384,1384,,سایر تجهیزات تلفن و تلفکس,Other telephone and telefax equipment
@@ -1429,8 +1373,7 @@ C-091125-1383,I-091125-1383,13,091125,1383,1385,,انواع میکروفن و ه
 C-091125-1386,I-091125-1386,13,091125,1386,1387,,انواع میکروفن و هدفن، انواع واکمن و وسایل مشابه,"Microphones and headphones, Walkmans and similar devices"
 C-091125-1388,I-091125-1386,13,091125,1388,1396,,انواع میکروفن و هدفن، انواع واکمن، mp3، mp4 player و وسایل مشابه,"Microphones and headphones, Walkmans, MP3 and MP4 players and similar devices"
 C-091125-1397,I-091125-1386,13,091125,1397,1403,,انواع میکروفن و هدفن، انواع واکمن، MP3، MP4 Player و وسایل مشابه,"Microphones and headphones, Walkmans, MP3 and MP4 players and similar devices"
-C-091126-1383,I-091126-1383,13,091126,1383,1399,,خرید قطعات برای تعمیر وسایل فوق توسط خانوار,Parts bought by the household to repair the equipment above
-C-091126-1400,I-091126-1383,13,091126,1400,1403,,خرید قطعات برای تعمیر وسایل فوق,Parts bought to repair the equipment above
+C-091126-1383,I-091126-1383,13,091126,1383,1403,,خرید قطعات برای تعمیر وسایل فوق,Parts bought by the household to repair the equipment above
 C-091127-1384,I-091127-1384,13,091127,1384,1403,,سایر تجهیزات صوتی و تصویری,Other audio and video equipment
 C-091128-1390,I-091128-1390,13,091128,1390,1403,,انواع تلویزیون رنگی داخلی,Domestic colour televisions
 C-091129-1390,I-091129-1390,13,091129,1390,1403,,انواع تلویزیون رنگی خارجی,Imported colour televisions
@@ -1448,8 +1391,7 @@ C-091221-1383,I-091221-1383,13,091221,1383,1385,,خرید انواع فیلتر 
 C-091222-1383,I-091222-1383,13,091222,1383,1385,,خرید دوربین‌های صحرایی، میکروسکوپها,Purchase of binoculars and microscopes
 C-091223-1383,I-091223-1383,13,091223,1383,1385,,انواع قطب‌نماها,Compasses
 C-091224-1383,I-091224-1383,13,091224,1383,1385,,خرید قطعات برای تعمیر وسایل فوق توسط خانوار,Parts bought by the household to repair the equipment above
-C-091224-1386,I-091224-1383,13,091224,1386,1386,,خرید قطعات برای تعمیر وسایل عکاسی و فیلم‌برداری و تجهیزات نور,"Parts bought to repair photographic, video and lighting equipment"
-C-091224-1387,I-091224-1383,13,091224,1387,1403,,قطعات برای تعمیر وسایل عکاسی، فیلم‌برداری و تجهیزات نور,"Parts for repairing photographic, video and lighting equipment"
+C-091224-1386,I-091224-1383,13,091224,1386,1403,,قطعات برای تعمیر وسایل عکاسی، فیلم‌برداری و تجهیزات نور,"Parts bought to repair photographic, video and lighting equipment"
 C-091225-1384,I-091225-1384,13,091225,1384,1403,,سایر وسایل عکاسی، فیلم‌برداری و تجهیزات نور,"Other photographic, video and lighting equipment"
 C-091311-1383,I-091311-1383,13,091311,1383,1393,,انواع رایانه‌های شخصی (PC),Personal computers (PC)
 C-091311-1394,I-091311-1383,13,091311,1394,1403,,انواع رایانه‌های شخصی (PC) و تبلت,Personal computers (PC) and tablets
@@ -1463,15 +1405,12 @@ C-091316-1383,I-091316-1383,13,091316,1383,1403,,انواع نرم‌افزار,
 C-091317-1383,I-091317-1383,13,091317,1383,1385,,انواع ماشین‌حساب و واژه‌پرداز,Calculators and word processors
 C-091317-1386,I-091317-1386,13,091317,1386,1403,,انواع ماشین‌حساب، واژه‌پرداز و انواع ماشین‌تحریر,"Calculators, word processors and typewriters"
 C-091318-1383,I-091318-1383,13,091318,1383,1385,,انواع ماشین‌تحریر,Typewriters
-C-091319-1383,I-091319-1383,13,091319,1383,1386,,خرید قطعات برای تعمیر وسایل فوق توسط خانوار,Parts bought by the household to repair the equipment above
-C-091319-1387,I-091319-1383,13,091319,1387,1399,,قطعات برای تعمیر وسایل فوق توسط خانوار,Parts bought by the household to repair the equipment above
-C-091319-1400,I-091319-1383,13,091319,1400,1403,,قطعات برای تعمیر وسایل فوق,Parts for repairing the equipment above
+C-091319-1383,I-091319-1383,13,091319,1383,1403,,قطعات برای تعمیر وسایل فوق,Parts bought by the household to repair the equipment above
 C-091325-1384,I-091325-1384,13,091325,1384,1387,,سایر تجهیزات رایانه,Other computer equipment
 C-091325-1388,I-091325-1384,13,091325,1388,1389,,سایر تجهیزات رایانه از قبیل حافظه جانبی (Flash memory),Other computer equipment such as external storage (flash memory)
 C-091325-1390,I-091325-1384,13,091325,1390,1403,,سایر تجهیزات رایانه از قبیل حافظه جانبی و نظایر آن,Other computer equipment such as external storage and the like
 C-091511-1383,I-091511-1383,13,091511,1383,1385,,اجرت تعمیر و سرویس تلویزیون,Repair and servicing of televisions
-C-091511-1386,I-091511-1386,13,091511,1386,1386,,اجرت تعمیر و سرویس تلویزیون، رادیو ضبط و سایر وسایل صوتی و تصویری و عکاسی و فیلم‌برداری,"Repair and servicing of televisions, radio-cassette players and other audio-visual, photographic and video equipment"
-C-091511-1387,I-091511-1386,13,091511,1387,1403,,اجرت تعمیر و سرویس تلویزیون، رادیو ضبط، وسایل عکاسی و فیلم‌برداری و سایر وسایل صوتی و تصویری,"Repair and servicing of televisions, radio-cassette players, photographic and video equipment and other audio-visual equipment"
+C-091511-1386,I-091511-1386,13,091511,1386,1403,,اجرت تعمیر و سرویس تلویزیون، رادیو ضبط، وسایل عکاسی و فیلم‌برداری و سایر وسایل صوتی و تصویری,"Repair and servicing of televisions, radio-cassette players and other audio-visual, photographic and video equipment"
 C-091512-1383,I-091512-1383,13,091512,1383,1385,,اجرت تعمیر و سرویس رادیو ضبط,Repair and servicing of radio-cassette players
 C-091513-1383,I-091513-1383,13,091513,1383,1385,,اجرت تعمیر و سرویس سایر وسایل صوتی و تصویری,Repair and servicing of other audio-visual equipment
 C-091514-1383,I-091514-1383,13,091514,1383,1385,,اجرت تعمیر و سرویس وسایل عکاسی و فیلم‌برداری,Repair and servicing of photographic and video equipment
@@ -1493,13 +1432,11 @@ C-092212-1383,I-092212-1383,13,092212,1383,1385,,میزهای بیلیارد و 
 C-092213-1383,I-092213-1383,13,092213,1383,1385,,فوتبال دستی و سایر دستگاه‌های بازی غیرکامپیوتری,Table football and other non-computer game machines
 C-092213-1386,I-092213-1386,13,092213,1386,1403,,میزهای بیلیارد و پینگ‌پونگ، فوتبال‌دستی و سایر دستگاه‌های بازی غیرکامپیوتری,"Billiard and table-tennis tables, table football and other non-computer game machines"
 C-092214-1383,I-092214-1383,13,092214,1383,1385,,خرید مواد و لوازم جهت نگهداری و تعمیر وسایل فوق توسط خودخانوار,Materials and parts bought by the household itself for maintenance and repair of the items above
-C-092214-1386,I-092214-1386,13,092214,1386,1386,,خرید مواد و لوازم جهت نگهداری و تعمیر وسایل فوق توسط خانوار,Materials and parts bought by the household for maintenance and repair of the items above
-C-092214-1387,I-092214-1386,13,092214,1387,1403,,مواد و لوازم جهت نگهداری و تعمیر وسایل فوق توسط خانوار,Materials and parts for maintenance and repair of the items above by the household
+C-092214-1386,I-092214-1386,13,092214,1386,1403,,مواد و لوازم جهت نگهداری و تعمیر وسایل فوق توسط خانوار,Materials and parts bought by the household for maintenance and repair of the items above
 C-092311-1383,I-092311-1383,13,092311,1383,1403,,تعمیر و نگهداری وسایل عمده بادوام تفریح و فرهنگ,Maintenance and repair of major durables for recreation and culture
 C-092312-1383,I-092312-1383,13,092312,1383,1385,,خدمات لنگرگاه (برای مقاصد تفریحی),Marina services (for recreation)
 C-092313-1383,I-092313-1383,13,092313,1383,1403,,ویزیت دامپزشک، دارو، عمل جراحی و سایر هزینه‌های پرداختی برای اسب‌های مسابقه (برای مقاصد تفریحی),"Veterinary visits, drugs, surgery and other payments for racing horses (for recreation)"
-C-092314-1383,I-092314-1383,13,092314,1383,1383,,سایر خدمات (جا برای نگهداری، غذا دادن، نعل‌بندی و نظایر آن) برای اسب‌های مسابقه (برای مقاصد تفریحی),"Other services (stabling, feeding, shoeing and the like) for racing horses (for recreation)"
-C-092314-1384,I-092314-1383,13,092314,1384,1403,,خدمات جا برای نگهداری، غذا دادن، نعل‌بندی و نظایر آن برای اسب‌های مسابقه (برای مقاصد تفریحی),"Stabling, feeding, shoeing and the like for racing horses (for recreation)"
+C-092314-1383,I-092314-1383,13,092314,1383,1403,,خدمات جا برای نگهداری، غذا دادن، نعل‌بندی و نظایر آن برای اسب‌های مسابقه (برای مقاصد تفریحی),"Other services (stabling, feeding, shoeing and the like) for racing horses (for recreation)"
 C-093115-1383,I-093115-1383,13,093115,1383,1383,,انواع دوچرخه و سه‌چرخه تفریحی و روروئک,Recreational bicycles and tricycles and baby walkers
 C-093118-1383,I-093118-1383,13,093118,1383,1403,,انواع وسایل بازی و سرگرمی الکترونیکی,Electronic games and entertainment devices
 C-093119-1383,I-093119-1383,13,093119,1383,1403,,تعمیر وسایل فوق,Repair of the items above
@@ -1530,8 +1467,7 @@ C-093222-1383,I-093222-1383,13,093222,1383,1385,,کوله‌پشتی,Backpacks
 C-093223-1383,I-093223-1383,13,093223,1383,1403,,انواع اجاق پیک‌نیکی، کباب‌پز و نظایر آن,"Camping stoves, barbecues and the like"
 C-093224-1383,I-093224-1383,13,093224,1383,1403,,انواع کفش‌های ورزشی (اسکی، اسکیت، فوتبال و نظایر آن),"Sports shoes (ski, skating, football and the like)"
 C-093225-1383,I-093225-1383,13,093225,1383,1385,,انواع لوازم چوگان، چوب‌های گلف,"Polo equipment, golf clubs"
-C-093226-1383,I-093226-1383,13,093226,1383,1385,,انواع شمشیرهای بازی، وزنه‌های ورزشی، دیسک‌های ورزشی، نیزه، دمبل و سایر وسایل بدنسازی,"Fencing swords, weights, discuses, javelins, dumbbells and other bodybuilding equipment"
-C-093226-1386,I-093226-1383,13,093226,1386,1403,,انواع شمشیرهای بازی، وزنه‌های ورزشی، نیزه، دیسک‌های ورزشی، دمبل و سایر وسایل بدنسازی,"Fencing swords, weights, javelins, discuses, dumbbells and other bodybuilding equipment"
+C-093226-1383,I-093226-1383,13,093226,1383,1403,,انواع شمشیرهای بازی، وزنه‌های ورزشی، نیزه، دیسک‌های ورزشی، دمبل و سایر وسایل بدنسازی,"Fencing swords, weights, discuses, javelins, dumbbells and other bodybuilding equipment"
 C-093227-1383,I-093227-1383,13,093227,1383,1385,,چتر نجات و سایر تجهیزات فرود هوایی,Parachutes and other skydiving equipment
 C-093228-1383,I-093228-1383,13,093228,1383,1403,,انواع وسایل ماهیگیری (چوب، قلاب و تور),"Fishing equipment (rods, hooks and nets)"
 C-093229-1383,I-093229-1383,13,093229,1383,1403,,انواع تلمبه‌های باد,Air pumps
@@ -1543,19 +1479,15 @@ C-093234-1383,I-093234-1383,13,093234,1383,1385,,فریزبی (انواع بشق
 C-093235-1383,I-093235-1383,13,093235,1383,1403,,تعمیر انواع وسایل فوق,Repair of the items above
 C-093315-1383,I-093315-1383,13,093315,1383,1403,,انواع گل مصنوعی، سبدگل و شاخ و برگ مصنوعی,"Artificial flowers, flower baskets and artificial foliage"
 C-093316-1383,I-093316-1383,13,093316,1383,1403,,انواع درخت، درختچه، بوته و چمن (مصنوعی),"Trees, shrubs, bushes and grass (artificial)"
-C-093411-1383,I-093411-1383,13,093411,1383,1386,,پرندگان، ماهی‌های تزئینی و حیوانات خانگی,"Birds, ornamental fish and pets"
-C-093411-1387,I-093411-1383,13,093411,1387,1403,,پرندگان، ماهی‌های تزئینی و حیوان‌های خانگی,"Birds, ornamental fish and pets"
-C-093412-1383,I-093412-1383,13,093412,1383,1385,,انواع قفس چوبی حیوانات,Wooden animal cages
-C-093412-1386,I-093412-1386,13,093412,1386,1386,,انواع قفس چوبی و فلزی حیوانات، قلاده، انواع ریسمان و حلقه‌گردن,"Wooden and metal animal cages, collars, leashes and neck rings"
-C-093412-1387,I-093412-1386,13,093412,1387,1403,,انواع قفس چوبی و فلزی حیوان‌ها، قلاده، انواع ریسمان و حلقه‌گردن,"Wooden and metal animal cages, collars, leashes and neck rings"
-C-093413-1383,I-093413-1383,13,093413,1383,1385,,انواع قفس فلزی حیوانات,Metal animal cages
+C-093411-1383,I-093411-1383,13,093411,1383,1403,,پرندگان، ماهی‌های تزئینی و حیوان‌های خانگی,"Birds, ornamental fish and pets"
+C-093412-1383,I-093412-1383,13,093412,1383,1385,,انواع قفس چوبی حیوان‌ها,Wooden animal cages
+C-093412-1386,I-093412-1386,13,093412,1386,1403,,انواع قفس چوبی و فلزی حیوان‌ها، قلاده، انواع ریسمان و حلقه‌گردن,"Wooden and metal animal cages, collars, leashes and neck rings"
+C-093413-1383,I-093413-1383,13,093413,1383,1385,,انواع قفس فلزی حیوان‌ها,Metal animal cages
 C-093414-1383,I-093414-1383,13,093414,1383,1403,,انواع آکواریوم,Aquariums
 C-093415-1383,I-093415-1383,13,093415,1383,1385,,قلاده، انواع ریسمان و حلقه گردن,"Collars, leashes and neck rings"
-C-093416-1383,I-093416-1383,13,093416,1383,1386,,غذای حیوانات خانگی,Pet food
-C-093416-1387,I-093416-1383,13,093416,1387,1391,,غذای حیوان‌های خانگی,Pet food
+C-093416-1383,I-093416-1383,13,093416,1383,1391,,غذای حیوان‌های خانگی,Pet food
 C-093416-1392,I-093416-1383,13,093416,1392,1403,,غذای حیوان‌های خانگی و انواع دام‌های غیر شغلی,Food for pets and non-business livestock
-C-093417-1383,I-093417-1383,13,093417,1383,1386,,انواع محصولات دامپزشکی و ابزار تیمار حیوانات (نظیر دارو، سرنگ و نظایر آن),"Veterinary products and animal care tools (such as drugs, syringes and the like)"
-C-093417-1387,I-093417-1383,13,093417,1387,1403,,انواع محصولات دامپزشکی و ابزار تیمار حیوان‌ها (نظیر دارو، سرنگ و نظایر آن),"Veterinary products and animal care tools (such as drugs, syringes and the like)"
+C-093417-1383,I-093417-1383,13,093417,1383,1403,,انواع محصولات دامپزشکی و ابزار تیمار حیوان‌ها (نظیر دارو، سرنگ و نظایر آن),"Veterinary products and animal care tools (such as drugs, syringes and the like)"
 C-095111-1383,I-095111-1383,13,095111,1383,1403,,کتاب‌های دوره دبستانی و پیش‌دبستانی,Primary and pre-primary school books
 C-095112-1383,I-095112-1383,13,095112,1383,1400,,کتاب‌های دوره راهنمایی,Middle-school (rahnamaei) books
 C-095112-1401,I-095112-1383,13,095112,1401,1403,,کتاب‌های دوره راهنمایی / متوسطه 1,Middle-school / lower secondary books
@@ -1563,8 +1495,7 @@ C-095113-1383,I-095113-1383,13,095113,1383,1400,,کتاب‌های دوره دب
 C-095113-1401,I-095113-1383,13,095113,1401,1403,,کتاب‌های دوره دبیرستانی و پیش‌دانشگاهی / متوسطه 2,High-school and pre-university / upper secondary books
 C-095114-1383,I-095114-1383,13,095114,1383,1403,,کتاب‌های دوره دانشگاهی,University books
 C-095115-1383,I-095115-1383,13,095115,1383,1403,,انواع کتاب‌های کمک‌درسی,Supplementary study books
-C-095121-1383,I-095121-1383,13,095121,1383,1383,,انواع کتاب‌های علمی غیر دانشگاهی شامل دایره‌المعارف فرهنگ لغت و اطلس,"Non-academic science books incl. encyclopedias, dictionaries and atlases"
-C-095121-1384,I-095121-1383,13,095121,1384,1389,,انواع کتاب‌های علمی غیر دانشگاهی شامل دایره‌المعارف، فرهنگ لغت و اطلس‌ها,"Non-academic science books incl. encyclopedias, dictionaries and atlases"
+C-095121-1383,I-095121-1383,13,095121,1383,1389,,انواع کتاب‌های علمی غیر دانشگاهی شامل دایره‌المعارف، فرهنگ لغت و اطلس‌ها,"Non-academic science books incl. encyclopedias, dictionaries and atlases"
 C-095121-1390,I-095121-1390,13,095121,1390,1403,,انواع کتاب‌های مرجع شامل دایره‌المعارف، فرهنگ لغت و اطلس‌ها,"Reference books incl. encyclopedias, dictionaries and atlases"
 C-095125-1389,I-095125-1389,13,095125,1389,1403,,انواع کتاب‌های مذهبی شامل قرآن، نهج‌البلاغه، مفاتیح‌الجنان و نظایر آن,"Religious books incl. the Quran, Nahj al-Balagha, Mafatih al-Jinan and the like"
 C-096111-1383,I-096111-1383,13,096111,1383,1403,,هزینه مسافرت‌های مذهبی دستجمعی در داخل کشور (شامل: مسکن، غذا، حمل و نقل و راهنما),"Domestic group religious trips (incl. accommodation, food, transport and guide)"
@@ -1621,8 +1552,7 @@ C-123133-1383,I-123133-1383,13,123133,1383,1403,,تعمیر کلیه لوازم 
 C-123134-1384,I-123134-1384,13,123134,1384,1390,,سکه (طلا) به منظور هدیه,Gold coins as gifts
 C-123134-1391,I-123134-1384,13,123134,1391,1403,,انواع ربع‌سکه، نیم‌سکه و سکه‌های گرمی و نظایر آن به منظور هدیه,"Quarter, half and gram gold coins and the like as gifts"
 C-123224-1383,I-123224-1383,13,123224,1383,1403,,لوازم تدفین,Funeral supplies
-C-123225-1383,I-123225-1383,13,123225,1383,1383,,هزینه خرید آرامگاه,Purchase of a grave
-C-123225-1384,I-123225-1383,13,123225,1384,1403,,هزینه آرامگاه,Grave charges
+C-123225-1383,I-123225-1383,13,123225,1383,1403,,هزینه آرامگاه,Purchase of a grave
 C-125113-1383,I-125113-1383,13,125113,1383,1403,,حق بیمه تامین اجتماعی غیر درمانی (سهم مستخدم),Non-medical social security contributions (employee share)
 C-125114-1383,I-125114-1383,13,125114,1383,1403,,حق بیمه تامین اجتماعی غیر درمانی (سهم کارفرما),Non-medical social security contributions (employer share)
 C-125115-1383,I-125115-1383,13,125115,1383,1403,,حق بازنشستگی کارکنان مشمول خدمات درمانی (سهم مستخدم),Pension contributions of employees covered by medical services (employee share)
@@ -1633,21 +1563,17 @@ C-125119-1386,I-125119-1386,13,125119,1386,1403,,حق بازنشستگی بیم�
 C-125121-1390,I-125121-1390,13,125121,1390,1403,,حق بازنشستگی سایر دستگاه‌ها نظیر بانک‌ها، شرکت نفت و نظایر آن (سهم خانوار),"Pension contributions to other bodies such as banks, the oil company and the like (household share)"
 C-125211-1383,I-125211-1383,13,125211,1383,1387,,حق بیمه پرداخت شده برای منازل شخصی (سرقت، آتش‌سوزی و نظایر آن),"Insurance premiums for personal homes (theft, fire and the like)"
 C-125211-1388,I-125211-1383,13,125211,1388,1403,,حق بیمه پرداخت شده برای منازل شخصی (آتش‌سوزی و نظایر آن),Insurance premiums for personal homes (fire and the like)
-C-125212-1383,I-125212-1383,13,125212,1383,1385,,حق بیمه پرداختی بابت اثاثه منزل,Insurance premiums for household contents
-C-125212-1386,I-125212-1383,13,125212,1386,1387,,حق بیمه پرداختی بابت اثاث منزل,Insurance premiums for household contents
+C-125212-1383,I-125212-1383,13,125212,1383,1387,,حق بیمه پرداختی بابت اثاث منزل,Insurance premiums for household contents
 C-125212-1388,I-125212-1383,13,125212,1388,1403,,حق بیمه پرداختی بابت اثاث منزل (سرقت، آتش‌سوزی و نظایر آن),"Insurance premiums for household contents (theft, fire and the like)"
-C-125311-1386,I-125311-1383,13,125311,1386,1403,,حق بیمه استعلاجی و بهداشتی مربوط به خدمات درمانی که بوسیله خانوار مستقیماً پرداخت شده و یا از حقوق اعضا خانوار کسر شده باشد,Sickness and health insurance premiums for medical services paid directly by the household or deducted from members' wages
 C-125316-1384,I-125316-1384,13,125316,1384,1403,,حق بیمه‌های درمانی پرداختی توسط سازمان‌های عمومی و نهادها برای اشخاص,Health insurance premiums paid by public organizations and institutions for individuals
 C-125317-1385,I-125317-1385,13,125317,1385,1385,,حق بیمه روستایی (سهم دولت),Rural insurance premiums (government share)
 C-125317-1386,I-125317-1385,13,125317,1386,1393,,حق بیمه روستایی و عشایر (سهم دولت),Rural and nomad insurance premiums (government share)
 C-125317-1394,I-125317-1385,13,125317,1394,1403,,حق بیمه سلامت ایران، روستایی و عشایر (سهم دولت),"Iran Health, rural and nomad insurance premiums (government share)"
 C-125413-1389,I-125413-1383,13,125413,1389,1403,,حق بیمه شخص ثالث وسایل نقلیه شخصی,Third-party liability insurance for personal vehicles
 C-125512-1383,I-125512-1383,13,125512,1383,1383,,سایر حق بیمه پرداختی توسط خانوار که در جای دیگر طبقه‌بندی نشده است,Other insurance premiums paid by the household not classified elsewhere
-C-126111-1383,I-126111-1383,13,126111,1383,1386,,کارمزد پرداختی بابت وام‌های دریافتی توسط خانوار (مسکن),Fees paid on loans received by the household (housing)
-C-126111-1387,I-126111-1383,13,126111,1387,1391,,کارمزد پرداختی بابت وام‌های دریافتی (مسکن),Fees paid on loans received (housing)
+C-126111-1383,I-126111-1383,13,126111,1383,1391,,کارمزد پرداختی بابت وام‌های دریافتی (مسکن),Fees paid on loans received by the household (housing)
 C-126111-1392,I-126111-1383,13,126111,1392,1403,,کارمزد پرداختی بابت وام‌های دریافتی و اوراق بهادار (مسکن),Fees paid on loans received and securities (housing)
-C-126112-1383,I-126112-1383,13,126112,1383,1386,,کارمزد پرداختی بابت وام‌های دریافتی توسط خانوار (غیر مسکن),Fees paid on loans received by the household (non-housing)
-C-126112-1387,I-126112-1383,13,126112,1387,1403,,کارمزد پرداختی بابت وام‌های دریافتی (غیر مسکن),Fees paid on loans received (non-housing)
+C-126112-1383,I-126112-1383,13,126112,1383,1403,,کارمزد پرداختی بابت وام‌های دریافتی (غیر مسکن),Fees paid on loans received by the household (non-housing)
 C-126211-1383,I-126211-1383,13,126211,1383,1383,,هزینه‌های واقعی خدمات مالی بانک‌ها، ادارات پست، بانک‌های پس‌انداز، صرافی‌ها، و مؤسسات مالی مشابه,"Actual charges for financial services of banks, post offices, savings banks, exchange offices and similar financial institutions"
 C-126211-1384,I-126211-1383,13,126211,1384,1403,,هزینه‌های واقعی خدمات مالی بانک‌ها، اداره‌های پست، بانک‌های پس‌انداز، صرافی‌ها و موسسه‌های مالی مشابه,"Actual charges for financial services of banks, post offices, savings banks, exchange offices and similar financial institutions"
 C-126212-1383,I-126212-1383,13,126212,1383,1403,,هزینه خدمات حق‌العمل کاری مشاوره‌های سرمایه‌گذاری، مشاوران مالیاتی و خدمات مؤسسات مالی مشابه,"Brokerage, investment advice, tax adviser and similar financial institution services"
@@ -1661,8 +1587,7 @@ C-127116-1384,I-127116-1383,13,127116,1384,1403,,هزینه دلالی و محض
 C-127117-1383,I-127117-1383,13,127117,1383,1383,,هزینه دلالی و محضر جهت خرید و فروش اتومبیل,Brokerage and notary fees for buying and selling cars
 C-127117-1384,I-127117-1383,13,127117,1384,1403,,هزینه دلالی و محضر جهت خرید و فروش اتومبیل و انواع موتور,Brokerage and notary fees for buying and selling cars and motorcycles
 C-127118-1383,I-127118-1383,13,127118,1383,1403,,عوارض شهرداری و نوسازی و هزینه‌های مشابه,Municipal and renovation levies and similar charges
-C-127119-1383,I-127119-1383,13,127119,1383,1386,,تهیه شناسنامه، کارت ملی، ارزش تحصیلی، گواهی مرگ، کوپن,"Obtaining birth certificates, national ID cards, educational credential evaluation, death certificates, ration coupons"
-C-127119-1387,I-127119-1383,13,127119,1387,1403,,تهیه شناسنامه، کارت ملی، ارزش تحصیلی، کوپن و گواهی مرگ,"Obtaining birth certificates, national ID cards, educational credential evaluation, ration coupons and death certificates"
+C-127119-1383,I-127119-1383,13,127119,1383,1403,,تهیه شناسنامه، کارت ملی، ارزش تحصیلی، کوپن و گواهی مرگ,"Obtaining birth certificates, national ID cards, educational credential evaluation, death certificates, ration coupons"
 C-127121-1383,I-127121-1383,13,127121,1383,1388,,تهیه کارت پایان خدمت، گذرنامه,"Obtaining military service cards, passports"
 C-127121-1389,I-127121-1383,13,127121,1389,1403,,تهیه کارت پایان خدمت، گذرنامه و کارت کار برای اتباع خارجی,"Obtaining military service cards, passports and work permits for foreign nationals"
 C-127122-1383,I-127122-1383,13,127122,1383,1403,,تهیه دفترچه بیمه,Obtaining insurance booklets

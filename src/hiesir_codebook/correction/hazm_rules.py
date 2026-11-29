@@ -49,7 +49,7 @@ spaced_suffix  a known word and a suffix written apart (ها, های, هایی, 
              / ``تنها``)
 ============ ====================================================================
 
-Where a word row of ``typos.csv`` or ``spacing.csv`` matches a label, the rules leave that
+Where a word row of ``typos.csv`` or ``writing.csv`` matches a label, the rules leave that
 stretch to it, both when they find their fixes and when the build applies them,
 so a hand decision always wins; ``spaced_suffix``, which changes no word, may
 cross it.
@@ -407,7 +407,7 @@ def joined_plural(w: str, lex: Lexicon) -> Fix | None:
     without its ZWNJ.  Left alone after a letter that does not join
     (``کالاها`` needs none), when hazm vouches for the word as written
     (``تنها``, ``تنهایی``, ``آنها``), and when it may be a glued و as well
-    (``وبهای``: وب + های, or و + بهای; ``glued_vav`` ties, ``typos.csv`` or ``spacing.csv``
+    (``وبهای``: وب + های, or و + بهای; ``glued_vav`` ties, ``typos.csv`` or ``writing.csv``
     decides)."""
     if w.startswith("و") and lex.level(w[1:]) >= 2:
         return None
@@ -466,7 +466,7 @@ def find_fixes(
     before leave it: the rules on one word (``WORD_PASSES``: ``وسالنهای`` ->
     ``و سالنهای`` -> ``و سالن‌های``), then ``compound`` on two words, then
     ``spaced_suffix`` on a word and the suffix after it.  Where a ``protected``
-    fix (a word row of typos.csv or spacing.csv) matches, its words and pairs there are
+    fix (a word row of typos.csv or writing.csv) matches, its words and pairs there are
     left to it (a hand decision wins).  Each distinct label is read once, each
     rule asked once per word."""
     protected = protected or FixList()
@@ -494,7 +494,7 @@ def find_fixes(
                 text = _join_pairs(text, lambda a, b: ask(compound, f"{a} {b}", a, b))
             parts.append(text)
         # a suffix joined to its word changes no word, so it may cross a stretch
-        # a typos.csv or spacing.csv row matches (سی دی + های)
+        # a typos.csv or writing.csv row matches (سی دی + های)
         for m in _SPACED_PAIR.finditer("".join(parts)):
             ask(spaced_suffix, m.group(0), m.group(1), m.group(2))
 

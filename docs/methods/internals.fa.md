@@ -54,8 +54,8 @@
   `labels.py` تصمیم‌های سطری `labels.csv` را اعمال می‌کند (ستون `intended`، شرح همان‌طور
   که پرسشنامه منظور داشته)، سپس گام‌های یکدست‌سازی: `canonical` (`canonical.csv`)،
   `house_style` (`rules.py`: فاصله‌گذاری نشانه‌ها، قواعد املایی فرهنگستان)، `letters`
-  (سطرهای `text` فایل `spacing.csv`)، `words` (`words.csv`) و `spelling` (سطرهای
-  `word` فایل `spacing.csv`، ستون `label`، شرح اصلاح‌شده)؛ `labels.py` عبارت‌هایی را
+  (سطرهای `text` فایل `writing.csv`)، `words` (`words.csv`) و `spelling` (سطرهای
+  `word` فایل `writing.csv`)؛ سپس `wordings.py` به یک قلم یک نوشتار می‌دهد (`wordings.csv`: ستون `label`، شرح اصلاح‌شده)؛ `labels.py` عبارت‌هایی را
   هم که هنوز دو جور نوشته شده‌اند می‌یابد. `fixes.py` همه
   فایل‌های اصلاح را می‌خواند؛ `metrics.py` می‌شمارد هر ستون چه چیزی را تغییر می‌دهد.
 - `words.py` (`hiesir-codebook autocorrect`) دو فایل اصلاحی را که ساخت اعمال می‌کند

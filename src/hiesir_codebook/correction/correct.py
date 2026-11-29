@@ -16,12 +16,12 @@ column          what the step does                                       per yea
                 (``canonical.csv``)
 ``house_style`` punctuation spacing and the Academy's spelling rules     no
                 (:mod:`.rules`)
-``letters``     the ``text`` rows of ``spacing.csv``: letters inside     yes
+``letters``     the ``text`` rows of ``writing.csv``: letters inside     yes
                 words
 ``words``       the automatic word fixes (``words.csv``): learned from   no
                 the groups, folded letter forms, variants, hazm's
                 rules; applied until the label stops changing
-``spelling``    the ``word`` rows of ``spacing.csv``: the hand           yes
+``spelling``    the ``word`` rows of ``writing.csv``: the hand           yes
                 decisions on words
 =============== ======================================================== ==========
 
@@ -38,7 +38,7 @@ they are.
 (the files are described in :mod:`.fixes`).  A step runs once per distinct
 text (and year, for a step whose rows may be bound to some years): 27,000
 rows hold about 3,500 distinct labels.  The ``words`` step leaves the
-stretches a ``word`` row of ``spacing.csv`` matches to that row, so a hand
+stretches a ``word`` row of ``writing.csv`` matches to that row, so a hand
 decision always wins.
 
 The ``autocorrect`` command (:mod:`.words`) writes ``canonical.csv`` and
@@ -61,10 +61,11 @@ import polars as pl
 from .. import CORRECTED, CSV_COLUMNS, EXTRACTED, SUPPORTED_YEARS, csv_io
 from ..usage import CODE_USAGE
 from .corrections import CORRECTIONS, check_occurrence, corrected_questionnaires, load_corrections, verify
-from .fixes import CANONICAL, HAND, SPACING, TYPOS, WORDS, Fix, Fixes, read_hand
+from .fixes import CANONICAL, HAND, TYPOS, WORDS, WRITING, Fix, Fixes, read_hand
 from .labels import LABELS, LabelFix, apply_labels, read_labels, unsettled
 from .misreads import MISREADS, read_misreads
 from .rules import house_style
+from .wordings import WORDINGS, apply_wordings, read_wordings
 
 # the columns of a corrected questionnaire: the normalized label, then the
 # label as printed and as intended
@@ -133,12 +134,16 @@ def corrected(
     labels: list[LabelFix] | None = None,
     label_hits: list[int] | None = None,
     misreads: Path = MISREADS,
+    wordings: Path = WORDINGS,
+    wording_hits: list[int] | None = None,
 ) -> pl.DataFrame:
     """Every row of every year after step 1, traced through the label steps
     up to ``upto`` (see :func:`trace`): the typos, then ``intended``, the row
     decisions ``labels`` (``labels.csv`` when not given, see
     :func:`.labels.apply_labels`), then the steps that normalize; traced to
-    the end, also ``label``, the corrected description."""
+    the end, also ``label``, the corrected description: the last step with
+    one wording for an item whose labels say the same (``wordings.csv``, see
+    :func:`.wordings.apply_wordings`)."""
     rows = corrected_questionnaires(years, extracted, load_corrections(corrections), read_misreads(misreads))
     fixes = fixes or Fixes.load()
     first = trace(rows.select("year", "description"), fixes, INTENDED)
@@ -148,7 +153,10 @@ def corrected(
         return df
     rest = trace(df.select("year", pl.col("intended").alias("description")), fixes, upto, after=INTENDED)
     df = pl.concat([df, rest.drop("year", "description")], how="horizontal")
-    return df.with_columns(pl.col(STEPS[-1]).alias("label")) if upto == STEPS[-1] else df
+    if upto != STEPS[-1]:
+        return df
+    df = df.with_columns(pl.col(STEPS[-1]).alias("label"))
+    return apply_wordings(df, read_wordings(wordings), "label", wording_hits)
 
 
 def labels(
@@ -191,6 +199,7 @@ def correct(
     labels: Path = LABELS,
     label_hits: list[int] | None = None,
     misreads: Path = MISREADS,
+    wording_hits: list[int] | None = None,
 ) -> pl.DataFrame:
     """Write ``out/questionnaire_<year>.csv`` for every year; return the traced
     table (see :func:`corrected`)."""
@@ -207,6 +216,7 @@ def correct(
         labels=read_labels(labels),
         label_hits=label_hits,
         misreads=misreads,
+        wording_hits=wording_hits,
     )
     for (year,), rows in df.group_by("year", maintain_order=True):
         rows = rows.with_columns(pl.col("label").alias("description"))
@@ -216,7 +226,7 @@ def correct(
 
 
 def spelling_hits(df: pl.DataFrame) -> dict[str, int]:
-    """How many descriptions each hand fix (typos.csv, spacing.csv) matched, from a traced table."""
+    """How many descriptions each hand fix (typos.csv, writing.csv) matched, from a traced table."""
     columns = ("typos_hits", "letters_hits", "spelling_hits")
     hits = pl.concat([df.select(h=c).explode("h") for c in columns]).drop_nulls()
     counts = hits.group_by("h").len()
@@ -229,7 +239,7 @@ def main(
     out: Path = CORRECTED,
     corrections: Path = CORRECTIONS,
     typos: Path = TYPOS,
-    spacing: Path = SPACING,
+    writing: Path = WRITING,
     labels: Path = LABELS,
     check: bool = False,
     usage: Path = CODE_USAGE,
@@ -246,8 +256,8 @@ def main(
         The row corrections.
     typos
         The typos: the hand fixes that change what a label reads.
-    spacing
-        The hand fixes of spaces and ZWNJs alone.
+    writing
+        The hand fixes of how a word is written (spaces, ZWNJs, one form).
     labels
         The row decisions on labels.
     check
@@ -257,8 +267,16 @@ def main(
         The code usage table.
     """
     label_hits: list[int] = []
+    wording_hits: list[int] = []
     df = correct(
-        SUPPORTED_YEARS, extracted, out, corrections, (typos, spacing), labels=labels, label_hits=label_hits
+        SUPPORTED_YEARS,
+        extracted,
+        out,
+        corrections,
+        (typos, writing),
+        labels=labels,
+        label_hits=label_hits,
+        wording_hits=wording_hits,
     )
     misreads = read_misreads()
     print(f"{len(misreads)} misreads put right before the label is kept as printed")
@@ -269,7 +287,7 @@ def main(
         + ", ".join(f"{y}: {n}" for y, n in by_year.items() if n)
     )
     hits = spelling_hits(df)
-    rows = read_hand((typos, spacing))
+    rows = read_hand((typos, writing))
     print(f"{len(rows)} label fixes changed {sum(hits.values())} descriptions")
     if check:
         for fx in rows:
@@ -284,6 +302,11 @@ def main(
     idle = [f"{fx.code} {fx.find}".strip() for fx, n in zip(decisions, label_hits, strict=True) if not n]
     if idle:
         print("row decisions that match no row:\n    " + "\n    ".join(idle))
+    wordings = read_wordings()
+    print(f"{len(wordings)} items given one wording, {sum(wording_hits)} descriptions changed")
+    idle = [w.code for w, n in zip(wordings, wording_hits, strict=True) if not n]
+    if idle:
+        print("wordings that change no description: " + ", ".join(idle))
     left = unsettled(df["label"])
     if left:
         print(f"{len(left)} groups of descriptions differ only in how they are written ({labels} decides):")

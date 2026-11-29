@@ -82,9 +82,13 @@ def test_the_corrected_labels_are_settled_and_every_decision_is_used():
     every row of curated/2_corrected/labels.csv changes a description; if this
     fails, `uv run hiesir-codebook correct` lists what to decide."""
     hits: list[int] = []
-    df = corrected(SUPPORTED_YEARS, ROOT / "output" / "1_extracted", label_hits=hits)
+    worded: list[int] = []
+    df = corrected(SUPPORTED_YEARS, ROOT / "output" / "1_extracted", label_hits=hits, wording_hits=worded)
     assert unsettled(df["label"]) == []
     assert all(hits), [fx.find for fx, n in zip(read_labels(), hits, strict=True) if not n]
+    from hiesir_codebook.correction.wordings import read_wordings
+
+    assert all(worded), [w.code for w, n in zip(read_wordings(), worded, strict=True) if not n]
 
 
 def test_a_corrected_questionnaire_keeps_the_label_as_printed():

@@ -12,10 +12,10 @@ file                                             written by  applied in step
                                                              intended)
 ``output/2_corrected/autocorrect/canonical.csv`` autocorrect ``canonical``
                                                              (whole labels)
-``curated/2_corrected/spacing.csv``, ``text``    hand        ``letters``
+``curated/2_corrected/writing.csv``, ``text``    hand        ``letters``
 rows
 ``output/2_corrected/autocorrect/words.csv``     autocorrect ``words``
-``curated/2_corrected/spacing.csv``, ``word``    hand        ``spelling``
+``curated/2_corrected/writing.csv``, ``word``    hand        ``spelling``
 rows
 ================================================ =========== ===============
 
@@ -27,23 +27,23 @@ The hand fixes are two files of one form:
   (گرانبه -> گرانبها), a stray mark, a wrong word (کارت کدملی -> کارت ملی);
   a row that also parts glued words belongs here when it changes a letter
   (ویازم -> و یا زمین);
-- ``spacing.csv``, applied with the steps that normalize: where only the
-  spaces and ZWNJs are wrong, so the label reads the same once fixed: glued words (برگمو -> برگ مو), a glued و
-  (کباب پزو -> کباب پز و), a suffix or compound set apart (صرافی ها ->
-  صرافی‌ها).
+- ``writing.csv``, applied with the steps that normalize: how a word is
+  written, where the label reads the same once fixed: spaces and ZWNJs
+  (glued words: برگمو -> برگ مو; a glued و: کباب پزو -> کباب پز و; a suffix
+  or compound set apart: صرافی ها -> صرافی‌ها), or one of two correct forms
+  of a word, for one form in every label (حیوانات -> حیوان‌ها).
 
-A test keeps them apart: a row of ``spacing.csv`` leaves the
-:func:`.text.label_key` of what it finds unchanged, a row of ``typos.csv``
-changes it.
+A test checks ``typos.csv``: each of its rows changes the
+:func:`.text.label_key` of what it finds.
 
 The build itself needs none of hazm's data: it applies these files (the
 ``autocorrect`` command writes the two of ``output/``, see :mod:`.words`).
 
-Columns of ``typos.csv`` and ``spacing.csv``:
+Columns of ``typos.csv`` and ``writing.csv``:
 
 ========== ===================================================================
 find       the wrong form (may be several words): in ``typos.csv`` as
-           printed, in ``spacing.csv`` as it reads after the house style;
+           printed, in ``writing.csv`` as it reads after the house style;
            ZWNJs are ignored (شدهباشد finds شده‌باشد)
 replace    the right form
 match      ``word``: only as whole words (not inside a longer word);
@@ -75,9 +75,9 @@ from ..utils import ZWNJ, parse_years
 from .text import bare, whole
 
 TYPOS = CURATED_CORRECTED / "typos.csv"
-SPACING = CURATED_CORRECTED / "spacing.csv"
+WRITING = CURATED_CORRECTED / "writing.csv"
 #: the hand fixes, in the order they apply
-HAND = (TYPOS, SPACING)
+HAND = (TYPOS, WRITING)
 AUTOCORRECT_DIR = CORRECTED / "autocorrect"
 CANONICAL = AUTOCORRECT_DIR / "canonical.csv"
 WORDS = AUTOCORRECT_DIR / "words.csv"
@@ -212,7 +212,7 @@ def _read(path: Path, columns: list[str]) -> pl.DataFrame:
 
 
 def read_hand(paths: Path | Sequence[Path] = HAND) -> FixList:
-    """The hand fixes (``typos.csv``, then ``spacing.csv``), each file in
+    """The hand fixes (``typos.csv``, then ``writing.csv``), each file in
     order; every row needs a find and a reason, and ``match`` is ``word``
     (the default) or ``text``."""
     paths = [paths] if isinstance(paths, Path) else list(paths)
@@ -252,18 +252,18 @@ class Fixes:
 
     typos: FixList = field(default_factory=FixList)  # typos.csv: the print errors, before the rest
     variants: dict[str, str] = field(default_factory=dict)  # canonical.csv
-    letters: FixList = field(default_factory=FixList)  # spacing.csv: text rows
+    letters: FixList = field(default_factory=FixList)  # writing.csv: text rows
     words: FixList = field(default_factory=FixList)  # words.csv: the automatic word fixes
-    spelling: FixList = field(default_factory=FixList)  # spacing.csv: word rows, the hand decisions
+    spelling: FixList = field(default_factory=FixList)  # writing.csv: word rows, the hand decisions
 
     @classmethod
     def load(
         cls, hand: Path | Sequence[Path] = HAND, words: Path = WORDS, canonical: Path = CANONICAL
     ) -> Fixes:
-        """The fixes at these paths; ``hand`` is ``(typos.csv, spacing.csv)``
+        """The fixes at these paths; ``hand`` is ``(typos.csv, writing.csv)``
         (a single path: the typos alone)."""
-        typos, spacing = (hand, None) if isinstance(hand, Path) else hand
-        rows = read_hand(spacing) if spacing is not None else FixList()
+        typos, writing = (hand, None) if isinstance(hand, Path) else hand
+        rows = read_hand(writing) if writing is not None else FixList()
         return cls(
             typos=read_hand(typos),
             variants=read_variants(canonical),
@@ -274,5 +274,5 @@ class Fixes:
 
     @property
     def hand(self) -> FixList:
-        """Every hand fix (typos.csv, then spacing.csv)."""
+        """Every hand fix (typos.csv, then writing.csv)."""
         return FixList((*self.typos, *self.letters, *self.spelling))

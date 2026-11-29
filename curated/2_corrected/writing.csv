@@ -1,0 +1,45 @@
+﻿find,replace,match,years,reason
+کباب پزو,کباب پز و,word,,glued و (کباب پز و)
+جابرای,جا برای,word,,glued words
+پرورشی‌ورودخانه‌ای,پرورشی و رودخانه‌ای,word,,spaces lost (glued words)
+بالن های,بالن‌های,word,,"plural suffix attached (hazm advisor, 1 labels)"
+برگمو,برگ مو,word,,glued words (questionnaires write them apart)
+برگگل,برگ گل,word,,glued words (questionnaires write them apart)
+لباسزیر,لباس زیر,word,,glued words (questionnaires write them apart)
+صرافی ها,صرافی‌ها,word,,compound written with ZWNJ (also printed spaced)
+گرددندان,گرد دندان,word,,glued و (its glued و split by step 3)
+پیشبند,پیش‌بند,word,,glued words (found through relations) (its glued و split by step 3)
+لیمووگردغوره,لیمو و گردغوره,word,,glued words (found through relations)
+واشرسرسیلندر,واشر سرسیلندر,word,,glued words (found through relations)
+سازونظایر,ساز و نظایر,word,,glued words
+وسایربازی های,و سایر بازی‌های,word,,"glued: hazm: و 225,474,548 + سایر 6,593,387 + بازی 430,003,596; وسایربازی not a word"
+سودونظایرآن,سود و نظایر آن,word,,"glued: hazm: سود 2,591,374 + و 225,474,548 + نظایر 79,362 + آن 253,674,963; سودونظایرآن not a word"
+شلوارتنها,شلوار تنها,word,,"glued: hazm: شلوار 740,092 + تنها 11,404,821; شلوارتنها not a word; the questionnaires write it so elsewhere"
+واستخرشنای,و استخر شنای,word,,years: the labels write واستخرشنای 2; و استخر شنای 1
+صندلی‌چرخ داربچه,صندلی چرخ‌دار بچه,word,,"صندلی چرخ‌دار بچه (pushchair), as the labels wrote it before the automatic fixes settled otherwise (2026-11-29)"
+گالینابلانکا,گالینا بلانکا,word,,"a brand name in two words (Gallina Blanca), as the labels wrote it before the automatic fixes settled otherwise (2026-11-29)"
+چرخداربچه,چرخ‌دار بچه,word,1383,printed as one word in 1383; چرخ‌دار بچه as the other years write it (2026-11-29)
+شده‌باشد,شده باشد,word,,شده باشد is two words; the ZWNJ is left from a line the PDF glues together (125312)
+حیوانات خانگی,حیوان‌های خانگی,word,,"the row below with its ezafe: حیوان‌های خانگی (pets), not حیوان‌ها خانگی; before the row below, so it applies first"
+حیوانات,حیوان‌ها,word,,"two correct plurals of one word; the labels print حیوان‌ها from 1387 (093417, 093511 and others switch then), so every label takes it (with its ezafe before خانگی, the row above)"
+زمین شوی,زمین شور,word,,two correct forms of one word (floor scrubbing brushes); every year but 1384 prints زمین شور (056131)
+برس‌گردگیری,برس گردگیری,word,,"برس گردگیری (dusting brush) is two words, as the labels wrote it before the automatic fixes settled otherwise (056131)"
+جهت معلولین,برای معلولین,word,,"جهت and برای say the same; 061334 prints both (برای in 1384), 061319 always برای, so every label takes برای"
+اعضاء,اعضا,word,,"the house spelling, no hamza after a final ا (اعضا مصنوعی بدن); the automatic fixes found it only while 125311 still wrote اعضا"
+اقسام حبوب,اقسام حبوبات,word,,"the same word written two ways in one item; حبوبات, as 1383 prints it (011769)"
+نگهداری اثاثه,نگهداری اثاثیه,word,,"the same word written two ways in one item; اثاثیه, as 1383-1385 print it (054042)"
+مبلمان، اثاثه,مبلمان، اثاث,word,,"the same word written two ways in one item; اثاث, as 1386 onwards print it (051311)"
+بابت اثاثه,بابت اثاث,word,,"the same word written two ways in one item; اثاث, as 1386 onwards print it (125212)"
+کرایه کتب,کرایه کتاب,word,,"the same word written two ways in one item; کتاب, as 1387 onwards print it (095116)"
+برگزاری مجالس,برگزاری مجلس,word,,"the same word written two ways in one item; مجلس, as 1386 onwards print it (112015)"
+لوازم تحریر,لوازم‌التحریر,word,,"the same word written two ways in one item; لوازم‌التحریر, as 1387 onwards and the headers print it (095435)"
+بازی‌های کامپیوتر,بازی‌های کامپیوتری,word,,"the same word written two ways in one item; کامپیوتری, as 1387 onwards print it (094113)"
+دستبافت,دستباف,word,,"the same word written two ways in one item; دستباف, as 1386 onwards print it (051211)"
+نوشابه‌ها و یخ,نوشابه و یخ,word,,"the same word written two ways in one item; نوشابه, as 1386 onwards print it (012218)"
+نسوز، کپسول آتش‌نشانی,نسوز، کپسول‌های آتش‌نشانی,word,,"the same word written two ways in one item; کپسول‌های, as 1389 onwards print it (053135)"
+لغت و اطلس,لغت و اطلس‌ها,word,,"the same word written two ways in one item; اطلس‌ها, as 1384 onwards print it (095121)"
+مسکن مجانی,مسکن رایگان,word,,"the same word written two ways in one item; رایگان, as 1387 onwards print it (042214)"
+تعمیر کلیه تجهیزات,تعمیر تمامی تجهیزات,word,,"the same word written two ways in one item; تمامی, as 1386 onwards print it (082116)"
+تعمیر و نصب لوازم فوق,تعمیر و نصب وسایل فوق,word,,"the same word written two ways in one item; وسایل, as 1387 onwards print it (053139, 053311)"
+براورد,برآورد,word,,"one form in every label, hazm's (برآورد); the automatic variants fix found it only while 051311 printed both"
+کم‌دوام,کم دوام,word,,"one form in every label (کم دوام, as most labels print it); the automatic variants fix found it only while 054042 printed both"

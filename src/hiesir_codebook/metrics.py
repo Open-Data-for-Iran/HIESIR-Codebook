@@ -24,6 +24,7 @@ from .correction import corrections as step1
 from .correction.fixes import Fixes, read_hand
 from .correction.labels import LabelFix, read_labels
 from .correction.misreads import Misread, read_misreads
+from .correction.wordings import read_wordings
 from .linking.chains import read_chains
 from .linking.changes import BREAKING, CONTINUING, code_reuse
 from .linking.compare import YEARS
@@ -93,7 +94,8 @@ def _labels(extracted: Path, corrections: Path, fixes: Fixes, rows: list[LabelFi
         "canonical": changed(("intended", "canonical")),
         "punctuation": changed(("canonical", "house_style")),
         "autocorrect": changed(("letters", "words")),
-        "spacing": changed(("house_style", "letters"), ("words", "spelling")),
+        "writing": changed(("house_style", "letters"), ("words", "spelling")),
+        "wordings": changed(("spelling", "label")),
     }
 
 
@@ -118,7 +120,7 @@ def compute(
 ) -> dict:
     """Every figure, as plain JSON-able data."""
     corrections = curated / "corrections.csv"
-    hand = (curated / "typos.csv", curated / "spacing.csv")
+    hand = (curated / "typos.csv", curated / "writing.csv")
     auto = corrected / "autocorrect" / "words.csv"
     canonical = corrected / "autocorrect" / "canonical.csv"
 
@@ -163,13 +165,15 @@ def compute(
             "punctuation": changed["punctuation"],
             "typos": changed["typos"],
             "intended": changed["intended"],
-            "spacing": changed["spacing"],
+            "writing": changed["writing"],
+            "wordings": changed["wordings"],
             "autocorrect": changed["autocorrect"],
             "decisions": changed["decisions"],
         },
         "label_decisions": {"total": len(label_rows)},
         "typos": {"total": len(read_hand(hand[0]))},
-        "spacing": {"total": len(read_hand(hand[1]))},
+        "writing": {"total": len(read_hand(hand[1]))},
+        "wordings": {"total": len(read_wordings(curated / "wordings.csv"))},
         "canonical": {"total": len(canonical_rows)},
         "autocorrect": {
             "total": len(auto_rows),

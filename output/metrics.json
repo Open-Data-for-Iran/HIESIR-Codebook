@@ -44,64 +44,68 @@
   },
   "labels": {
     "total": 28261,
-    "canonical": 2848,
-    "punctuation": 3541,
-    "typos": 105,
-    "intended": 211,
-    "spacing": 224,
-    "autocorrect": 3961,
-    "decisions": 87
+    "canonical": 2912,
+    "punctuation": 3535,
+    "typos": 126,
+    "intended": 233,
+    "writing": 738,
+    "wordings": 163,
+    "autocorrect": 3494,
+    "decisions": 88
   },
   "label_decisions": {
-    "total": 49
+    "total": 50
   },
   "typos": {
-    "total": 33
+    "total": 36
   },
-  "spacing": {
-    "total": 22
+  "writing": {
+    "total": 44
+  },
+  "wordings": {
+    "total": 43
   },
   "canonical": {
-    "total": 1080
+    "total": 1106
   },
   "autocorrect": {
-    "total": 392,
+    "total": 372,
     "compound": 60,
-    "folded": 5,
-    "glued_vav": 59,
+    "folded": 4,
+    "glued_vav": 57,
     "glued_words": 38,
     "joined_plural": 6,
-    "learned": 171,
+    "learned": 159,
     "spaced_suffix": 14,
-    "variant": 39
+    "variant": 34
   },
   "chains": {
-    "total": 1756,
+    "total": 1681,
     "asked_last_year": 1042
   },
   "changes": {
     "continuing": {
-      "total": 289,
-      "kept": 247,
-      "code": 25,
-      "curated": 264,
+      "total": 215,
+      "kept": 172,
+      "code": 11,
+      "curated": 204,
       "open": 0,
-      "confirmed": 164,
-      "amended": 57,
-      "rejected": 42,
+      "confirmed": 129,
+      "amended": 31,
+      "rejected": 43,
       "added": 1,
-      "same": 236,
+      "same": 161,
       "recoded": 11
     },
     "breaking": {
-      "total": 183,
+      "total": 182,
       "kept": 161,
       "code": 0,
-      "curated": 183,
+      "curated": 182,
       "open": 0,
       "confirmed": 88,
       "amended": 0,
-      "rejected": 22,
+      "rejected": 21,
       "added": 73,
       "merged": 133,
       "split": 7,

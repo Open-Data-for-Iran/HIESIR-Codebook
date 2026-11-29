@@ -25,7 +25,7 @@ GROUPS = OUTPUT / "4_groups"  # group headers across years (+ curated/4_groups/)
 RESULTS = OUTPUT / "5_results"  # one flat table per thing, with the English labels
 CURATED_CORRECTED = (
     CURATED / "2_corrected"
-)  # misreads.csv, corrections.csv, typos.csv, spacing.csv, labels.csv, labels_en.csv
+)  # misreads.csv, corrections.csv, typos.csv, writing.csv, labels.csv, labels_en.csv
 CURATED_ITEMS = CURATED / "3_items"  # changes.csv, labels_en.csv
 CURATED_GROUPS = CURATED / "4_groups"  # changes.csv, labels_en.csv
 CURATED_RESULTS = CURATED / "5_results"  # section_notes.csv
