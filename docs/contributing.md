@@ -128,13 +128,16 @@ importing IPython. Restart it if a card does not show.
 ## Tests
 
 ```bash
-uv run pytest                 # unit tests + regression against output/1_extracted/ (needs data/pdf/)
-uv run pytest -m "not slow"   # unit tests only
+uv run pytest                     # everything but the slow tests (under a minute)
+uv run pytest -m slow             # the slow ones: re-extract every PDF (about 5 minutes; needs data/pdf/)
+uv run pytest -m "slow or not slow"   # all, as CI runs them
 uv run ruff check . && uv run ruff format --check .
 ```
 
-The regression tests re-extract every year and compare byte-for-byte with
-`output/1_extracted/`. When an extractor change is intended, regenerate with
+The slow tests re-extract every year and compare byte-for-byte with
+`output/1_extracted/`. `uv run pytest` skips them; run them with `-m slow`
+whenever extraction can change (Dabir, `misreads.csv`, the PDF reader), and
+CI runs them on every push. When an extractor change is intended, regenerate with
 `uv run hiesir-codebook extract` and review the CSV diff before committing.
 Fast tests also check that `output/2_corrected/`, `output/3_items/`,
 and `output/4_groups/` are up to date; after changing `curated/` or the code, run

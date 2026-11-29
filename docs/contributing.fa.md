@@ -124,13 +124,16 @@ IPython شکست بخورند. اگر کارتی نمایش داده نشد، آ
 ## آزمون‌ها {#tests}
 
 ```bash
-uv run pytest                 # unit tests + regression against output/1_extracted/ (needs data/pdf/)
-uv run pytest -m "not slow"   # unit tests only
+uv run pytest                     # everything but the slow tests (under a minute)
+uv run pytest -m slow             # the slow ones: re-extract every PDF (about 5 minutes; needs data/pdf/)
+uv run pytest -m "slow or not slow"   # all, as CI runs them
 uv run ruff check . && uv run ruff format --check .
 ```
 
-آزمون‌های رگرسیون همه سال‌ها را دوباره استخراج و بایت‌به‌بایت با
-`output/1_extracted/` مقایسه می‌کنند. وقتی تغییری در استخراج‌گر عمدی است، با
+آزمون‌های کند همه سال‌ها را دوباره استخراج و بایت‌به‌بایت با
+`output/1_extracted/` مقایسه می‌کنند. `uv run pytest` از آن‌ها می‌گذرد؛ هر بار که
+استخراج ممکن است تغییر کند (Dabir، `misreads.csv`، خواننده PDF) آن‌ها را با `-m slow`
+اجرا کنید، و CI در هر push اجرایشان می‌کند. وقتی تغییری در استخراج‌گر عمدی است، با
 `uv run hiesir-codebook extract` دوباره بسازید و پیش از commit تفاوت‌های CSV را
 بازبینی کنید. آزمون‌های سریع هم بررسی می‌کنند که `output/2_corrected/`،
 `output/3_items/` و `output/4_groups/` به‌روز باشند؛ پس از تغییر `curated/` یا

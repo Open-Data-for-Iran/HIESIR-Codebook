@@ -37,7 +37,7 @@ jobs:
             fi
           fi
       - name: Tests (output/ must be up to date; with the PDFs, 1_extracted/ too)
-        run: uv run --group docs pytest
+        run: uv run --group docs pytest -m "slow or not slow"
       - name: Lint
         run: uv run ruff check . && uv run ruff format --check .
       - name: Build the site

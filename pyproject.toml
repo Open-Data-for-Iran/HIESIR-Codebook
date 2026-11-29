@@ -56,7 +56,10 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["slow: re-extracts every PDF (needs data/); skip with -m 'not slow'"]
+# the slow tests re-extract every PDF (about 5 minutes): only when asked
+# (-m slow), and in CI, which runs everything
+addopts = "-m 'not slow'"
+markers = ["slow: re-extracts every PDF (needs data/pdf/); run with -m slow"]
 
 [tool.uv.sources]
 dabir = { path = "../OD4IR/Dabir", editable = true }
