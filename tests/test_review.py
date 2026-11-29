@@ -109,3 +109,13 @@ def test_a_confidence_out_of_range_is_refused(tmp_path):
     with pytest.raises(ValueError, match="not a number"):
         load_decisions(path)
 
+
+def test_approval_keeps_the_build_cached():
+    """The evidence is found once: an approval (``checked``) keeps the stamp,
+    an edited decision changes it."""
+    from hiesir_codebook.review import _stamp
+
+    rows = [{"from_series": "a", "to_series": "b", "note": "x", "checked": "false"}]
+    first = _stamp("items", ROOT, rows)
+    assert _stamp("items", ROOT, [rows[0] | {"checked": "true"}]) == first
+    assert _stamp("items", ROOT, [rows[0] | {"note": "y"}]) != first

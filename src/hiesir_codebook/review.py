@@ -32,8 +32,9 @@ changes nothing else in it.
 from __future__ import annotations
 
 import base64
+import hashlib
 import io
-from functools import cache, cached_property
+from functools import cache, cached_property, lru_cache
 from pathlib import Path
 
 import polars as pl
@@ -120,26 +121,56 @@ def _verdicts(root: Path) -> dict[str, tuple[str, float | None]]:
     return out
 
 
-def review_rows(kind: str, root: Path = Path()) -> pl.DataFrame:
-    """One row per decision of ``kind`` (``items`` or ``groups``), in the
-    order of the curated file: the decision with its type, detail and year as
-    the build has them (from the results, or for a rejection from the
-    suggestions), the verdict and ratio of its household evidence (item
-    changes), the two sides, the note, who decided and ``checked``."""
-    path, folder, (a, b) = KINDS[kind]
+def _stamp(kind: str, root: Path, rows: list[dict[str, str]]) -> tuple:
+    """What the build-derived part of :func:`review_rows` depends on: the
+    files the build writes and the decisions, all but ``checked``.  An
+    approval changes none of it; a rebuild or an edited decision does."""
+    _, folder, _ = KINDS[kind]
+    files = [
+        root / (ITEMS / "series.csv" if kind == "items" else GROUPS / "groups.csv"),
+        root / folder / "changes.csv",
+        root / folder / "suggested" / "changes.csv",
+        root / DATA_DIR / "code_usage.csv",
+    ]
+    times = tuple(f.stat().st_mtime_ns if f.exists() else 0 for f in files)
+    h = hashlib.sha1()
+    for r in rows:
+        h.update(repr(sorted((k, v) for k, v in r.items() if k != "checked")).encode())
+    return (*times, h.hexdigest())
+
+
+@lru_cache(maxsize=4)
+def _built(kind: str, root: Path, stamp: tuple) -> tuple[dict, dict, dict]:
+    """(sides, verdicts, found) of :func:`review_rows`, kept while ``stamp``
+    holds: finding every change and its household evidence takes seconds."""
     sides = _sides(kind, root)
     verdicts = _verdicts(root) if kind == "items" else {}
     # what each change is: the results first, then the suggestions (rejected ones)
     found: dict[str, dict[str, str]] = {}
     for name in ("changes.csv", "suggested/changes.csv"):
-        for r in csv_io.read(root / folder / name):
+        for r in csv_io.read(root / KINDS[kind][1] / name):
             found.setdefault(key_of(r, kind), r)
+    return sides, verdicts, found
+
+
+def review_rows(kind: str, root: Path = Path()) -> pl.DataFrame:
+    """One row per decision of ``kind`` (``items`` or ``groups``), in the
+    order of the curated file: the decision with its type, detail and year as
+    the build has them (from the results, or for a rejection from the
+    suggestions), the verdict and ratio of its household evidence (item
+    changes), the two sides, the note, who decided and ``checked``.
+
+    The part from the build is kept between calls (see :func:`_stamp`), so
+    after an approval only the curated file is read again."""
+    path, _, (a, b) = KINDS[kind]
+    decisions = csv_io.read(root / path)
+    sides, verdicts, found = _built(kind, root.resolve(), _stamp(kind, root, decisions))
 
     def side(ids: str, i: int) -> str:
         return " | ".join(sides[x][i] if x in sides else x for x in ids.split())
 
     out = []
-    for r in csv_io.read(root / path):
+    for r in decisions:
         k = key_of(r, kind)
         f = found.get(k, {})
         verdict, ratio = verdicts.get(k, ("", None))
