@@ -46,6 +46,8 @@ from .utils import _STOPWORDS, loose_key
 # words that only join the others: never marked as gained or lost
 CONNECTIVES = _STOPWORDS | {"بابت", "جهت", "برای", "مانند", "نظیر", "شامل"}
 _CONNECTIVE_KEYS = frozenset(loose_key(w) for w in CONNECTIVES)
+# they join items of a list: one stays when an item goes, so never marked
+_CONJUNCTION_KEYS = frozenset(loose_key(w) for w in ("و", "یا"))
 
 # kind -> (curated file, output folder, the two key columns)
 KINDS = {
@@ -195,15 +197,28 @@ def marked_words(labels: list[str], others: list[str]) -> list[list[list[str]]]:
     ``"gone"`` when none of ``others`` has it, so the words a label gained or
     lost stand out.  [[word, mark], ...] per label.  A word counts as there
     when its loose key is in another label's, spaces and ZWNJs ignored: one
-    word written apart or joined (نمک سود / نمک‌سود) is no change, and words
-    that only join the others (و، برای، بابت ...) are never marked."""
+    word written apart or joined (نمک سود / نمک‌سود) is no change.  A word
+    that only joins the others (آن، برای، بابت ...) is marked with the
+    phrase it belongs to: when a content word next to it is marked
+    («نظایر آن» dropped, «در بالا» added).  «و» and «یا» never are: they join the items of a list, and
+    one stays when an item goes."""
     there = [loose_key(o) for o in others]
 
-    def mark(w: str) -> str:
-        k = loose_key(w)
-        return "" if not k or k in _CONNECTIVE_KEYS or any(k in o for o in there) else "gone"
+    def marks(t: str) -> list[list[str]]:
+        ws = t.split()
+        ks = [loose_key(w) for w in ws]
+        joins = [not k or k in _CONNECTIVE_KEYS for k in ks]
+        out = ["" if j or any(k in o for o in there) else "gone" for k, j in zip(ks, joins, strict=True)]
+        # a joining word takes the mark of a marked content word next to it
+        # (one step: in «که در بالا» only «در» goes with «بالا»)
+        content = list(out)
+        for i, k in enumerate(ks):
+            beside = (i and content[i - 1]) or (i + 1 < len(ws) and content[i + 1])
+            if joins[i] and k and k not in _CONJUNCTION_KEYS and beside:
+                out[i] = "gone"
+        return [[w, m] for w, m in zip(ws, out, strict=True)]
 
-    return [[[w, mark(w)] for w in t.split()] for t in labels]
+    return [marks(t) for t in labels]
 
 
 @cache

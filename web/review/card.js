@@ -16,8 +16,17 @@ const PERIOD = { month: "last month", "12_months": "last 12 months" };
 const times = f => (f >= 1 ? `×${f}` : `÷${Math.round(1 / f)}`);
 const VERDICT = { "fits": "ok", "does not fit": "bad", "too few": "warn", "no data": "warn" };
 
+/* the label with the words it gained or lost marked; a run of marked words
+   (a phrase: «نظایر آن») is one mark */
 function words(ws, role) {
-  return ws.map(([w, mark]) => (mark ? `<mark class="${role === "from" ? "lost" : "gained"}" title="${role === "from" ? "not in the label after the change" : "not in the label before the change"}">${esc(w)}</mark>` : esc(w))).join(" ");
+  const cls = role === "from" ? "lost" : "gained";
+  const tip = role === "from" ? "not in the label after the change" : "not in the label before the change";
+  const out = [];
+  let run = [];
+  const flush = () => { if (run.length) out.push(`<mark class="${cls}" title="${tip}">${run.map(esc).join(" ")}</mark>`); run = []; };
+  for (const [w, mark] of ws) { if (mark) run.push(w); else { flush(); out.push(esc(w)); } }
+  flush();
+  return out.join(" ");
 }
 
 function side(list, role) {

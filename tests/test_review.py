@@ -48,9 +48,20 @@ def test_marked_words_ignore_spacing_and_mark_what_changed():
     (b,) = marked_words(before, after)
     (a,) = marked_words(after, before)
     # «نمک سود» / «نمک‌سود» is one word written two ways; «و نظایر آن» was
-    # dropped, and only its content word is marked
-    assert [w for w, m in b if m] == ["نظایر"]
+    # dropped: «نظایر آن» is marked, «و» joins the list and is not
+    assert [w for w, m in b if m] == ["نظایر", "آن"]
     assert [w for w, m in a if m] == ["شکار،"]
+    # the 1386 game-meat merge: «نظایر آن» goes, «و سایر» stays
+    (b,) = marked_words(
+        ["گوشت قورمه، نمک سود و نظایر آن و سایر انواع گوشت دام"],
+        ["گوشت قورمه، شکار، نمک‌سود و سایر انواع گوشت دام که در بالا اشاره نشده است"],
+    )
+    assert [w for w, m in b if m] == ["نظایر", "آن"]
+    (a,) = marked_words(
+        ["گوشت قورمه، شکار، نمک‌سود و سایر انواع گوشت دام که در بالا اشاره نشده است"],
+        ["گوشت قورمه، نمک سود و نظایر آن و سایر انواع گوشت دام که اشاره نشده است"],
+    )
+    assert [w for w, m in a if m] == ["شکار،", "در", "بالا"]  # «که» was there before
 
 
 def test_detail_of_a_merge():
@@ -97,3 +108,4 @@ def test_a_confidence_out_of_range_is_refused(tmp_path):
     path.write_text(head + "a-1,b-2,confirm,,,why,x,,false\n", encoding="utf-8")
     with pytest.raises(ValueError, match="not a number"):
         load_decisions(path)
+
