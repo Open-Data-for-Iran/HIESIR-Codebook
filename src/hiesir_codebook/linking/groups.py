@@ -29,13 +29,15 @@ moved       items moved between groups printed both before and after: an
             item reorganised, or a wrong item change
 =========== ===================================================================
 
-Every group change is an explicit decision, as item changes are: a row in
-``curated/4_groups/changes.csv`` decides it, with the columns and decisions
-of ``curated/3_items/changes.csv``: ``from_group``, ``to_group``,
-``decision`` (confirm, reject, amend, add), ``type`` (for amend and add),
-``note`` (why) and ``agent`` (who decided), with the additions, rejections
-and amendments on top, as there.  The code decides none on its own, and a
-suggestion without a decision is reported as undecided.
+Every group change is settled in ``curated/4_groups/changes.csv``, as item
+changes are in ``curated/3_items/changes.csv``: a row states a change
+(``from_group``, ``to_group``, ``type``, ``note``, ``agent``,
+``confidence``, ``checked``), or with type ``unrelated`` says the code's
+suggestion between the two groups is none.  The results say how each stated
+change relates to the suggestions (``decision``: confirm, amend, add).  A
+group change is a pair of groups, so none replaces another: a wrong
+suggestion needs its ``unrelated`` row.  The code decides none on its own,
+and a suggestion no row settles is reported as undecided.
 
 A group's id is ``G-``, its code and its first year (``G-0111-1383``,
 ``G-01121+01122-1383``, ``G-0314M-1389``); a group change's is ``GL0001``.
@@ -46,8 +48,8 @@ Output (``output/4_groups/``):
 * ``members.csv``: for every year and item, its group at each level,
   the crosswalk for summing items into groups;
 * ``changes.csv``: the group changes ``curated/4_groups/changes.csv``
-  confirms, amends or adds, with their type, the decision and its note,
-  numbered ``GL0001``... in order;
+  states, with their type, how they relate to the suggestions and the
+  note, numbered ``GL0001``... in order;
 * ``suggested/changes.csv``: every group change the code found, with the
   type it found, and nothing else: no id, no decision, no note.
 """
@@ -60,7 +62,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from .. import CORRECTED, CURATED_GROUPS, GROUPS, ITEMS, csv_io
-from .changes import DECISION_TYPES, check_confidence
+from .changes import DROPPED, KEPT, UNRELATED, check_confidence
 from .compare import MAX_GAP, YEARS, compare
 from .series import Series, read_series
 
@@ -219,7 +221,7 @@ class GroupChange:
     year: int
     items: set[str]  # item series that went from source to target
     type: str = ""
-    decision: str = ""  # the curated decision: confirm, amend, add, reject; "" undecided
+    decision: str = ""  # how it was settled: confirm, amend, add, unrelated; "" undecided
     note: str = ""
     confidence: str = ""  # how sure the deciding agent is, 0 to 1
     id: str = ""
@@ -245,8 +247,12 @@ class GroupChange:
 
     @property
     def final(self) -> bool:
-        """In the results: confirmed, amended or added in ``curated/``."""
-        return self.decision in ("confirm", "amend", "add")
+        """In the results: a row of ``curated/`` states it."""
+        return self.decision in KEPT
+
+    @property
+    def rejected(self) -> bool:
+        return self.decision in DROPPED
 
 
 def find_changes(groups: list[Group], placement: Placement, steps: list[Step]) -> list[GroupChange]:
@@ -284,30 +290,31 @@ def find_changes(groups: list[Group], placement: Placement, steps: list[Step]) -
 
 @dataclass
 class Decision:
+    """A row of ``curated/4_groups/changes.csv``: a change between the two
+    groups, or none (``unrelated``)."""
+
     from_group: str
     to_group: str
-    decision: str
     type: str
     note: str
     confidence: str = ""
 
     def __str__(self) -> str:
-        return f"{self.from_group} -> {self.to_group} {self.decision}"
+        return f"{self.from_group} -> {self.to_group} {self.type}"
 
 
 def load_decisions(path: Path = DECISIONS) -> list[Decision]:
     if not path.exists():
         return []
     out = [
-        Decision(r["from_group"], r["to_group"], r["decision"], r["type"], r["note"], r.get("confidence", ""))
+        Decision(r["from_group"], r["to_group"], r["type"], r["note"], r.get("confidence", ""))
         for r in csv_io.read(path)
     ]
     has_confidence = "confidence" in csv_io.columns(path)
+    kinds = (*GROUP_TYPES, UNRELATED)
     for d in out:
-        if d.decision not in DECISION_TYPES:
-            raise ValueError(f"{path}: unknown decision {d.decision!r} ({d})")
-        if d.decision in ("amend", "add") and d.type not in GROUP_TYPES:
-            raise ValueError(f"{path}: {d.decision} needs a type, one of {', '.join(GROUP_TYPES)} ({d})")
+        if d.type not in kinds:
+            raise ValueError(f"{path}: type {d.type!r} is none of {', '.join(kinds)} ({d})")
         if not d.note.strip():
             raise ValueError(f"{path}: every decision needs a note ({d})")
         if d.confidence or has_confidence:
@@ -318,8 +325,8 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
 def apply_decisions(
     changes: list[GroupChange], decisions: list[Decision], groups: list[Group]
 ) -> tuple[list[GroupChange], list[Decision]]:
-    """Apply the curated decisions; return the changes and the stale decisions.
-    Each change the code found keeps a copy of itself as found in ``found``."""
+    """Apply the curated rows; return the changes and the stale rows.  Each
+    change the code found keeps a copy of itself as found in ``found``."""
     for ch in changes:
         ch.found = replace(ch)
     by_key = {ch.key: ch for ch in changes}
@@ -327,19 +334,23 @@ def apply_decisions(
     stale = []
     for d in decisions:
         ch = by_key.get((d.from_group, d.to_group))
-        if d.decision == "add":
-            if ch is not None or d.from_group not in by_id or d.to_group not in by_id:
+        if d.type == UNRELATED:
+            if ch is None:
+                stale.append(d)
+                continue
+            ch.decision = UNRELATED
+        elif ch is None:
+            if d.from_group not in by_id or d.to_group not in by_id:
                 stale.append(d)
                 continue
             dst = by_id[d.to_group]
-            ch = GroupChange(by_id[d.from_group], dst, dst.years[0], set(), d.type)
+            ch = GroupChange(by_id[d.from_group], dst, dst.years[0], set(), d.type, "add")
             changes.append(ch)
-        elif ch is None:
-            stale.append(d)
-            continue
-        elif d.decision == "amend":
-            ch.type = d.type
-        ch.decision, ch.note, ch.confidence = d.decision, d.note, d.confidence
+        elif ch.type == d.type:
+            ch.decision = "confirm"
+        else:
+            ch.type, ch.decision = d.type, "amend"
+        ch.note, ch.confidence = d.note, d.confidence
     return changes, stale
 
 
@@ -410,9 +421,10 @@ def write_members(placement: Placement, path: Path) -> None:
 
 
 def write_changes(changes: list[GroupChange], path: Path, suggested: bool = False) -> None:
-    """The results: the group changes ``curated/`` confirms, amends or adds,
-    with the decision and its note; with ``suggested``, every change the code
-    found, as found: no id, no decision, no note."""
+    """The results: the group changes ``curated/`` states, with how they
+    relate to the suggestions (``decision``) and the note; with
+    ``suggested``, every change the code found, as found: no id, no
+    decision, no note."""
     head = [] if suggested else ["change_id"]
     decision = [] if suggested else ["decision", "confidence", "note"]
     columns = ["from_group", "to_group", "type", "year", "items", "from_items", "to_items"]

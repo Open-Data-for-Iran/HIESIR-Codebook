@@ -124,8 +124,8 @@ def test_group_changes_from_item_flows():
     # the decided ones get an id
     assert all(not ch.decision and not ch.final and not ch.id for ch in changes)
     keep = [
-        Decision("G-0313-1", "G-0313M-2", "confirm", "", "x"),
-        Decision("G-0315-1", "G-0316-1", "confirm", "", "x"),
+        Decision("G-0313-1", "G-0313M-2", "continued", "x"),
+        Decision("G-0315-1", "G-0316-1", "moved", "x"),
     ]
     changes, _ = build_changes(groups, placement, item_steps(series), keep)
     assert [(ch.key, ch.id) for ch in changes if ch.final] == [
@@ -146,7 +146,7 @@ def test_item_changes_carry_items_across_codes():
     (ch,) = changes
     assert (ch.key, ch.type, ch.decision) == (("G-0562M-1", "G-0563M-2"), "continued", "")
     changes, stale = build_changes(
-        groups, placement, steps, [Decision("G-0562M-1", "G-0563M-2", "confirm", "", "same services")]
+        groups, placement, steps, [Decision("G-0562M-1", "G-0563M-2", "continued", "same services")]
     )
     assert not stale and (changes[0].decision, changes[0].final) == ("confirm", True)
 
@@ -167,7 +167,7 @@ def test_curated_decides_every_group_change():
 
 def test_decisions_need_a_note(tmp_path):
     path = tmp_path / "groups.csv"
-    path.write_text("from_group,to_group,decision,type,note\na-1,b-2,confirm,,\n", encoding="utf-8")
+    path.write_text("from_group,to_group,type,note\na-1,b-2,continued,\n", encoding="utf-8")
     with pytest.raises(ValueError, match="note"):
         load_decisions(path)
 

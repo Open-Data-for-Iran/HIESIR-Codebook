@@ -29,10 +29,10 @@ def test_metrics_add_up():
     m = _compute()
     changes = m["changes"]
     for d in (changes["one_to_one"], changes["many"], m["groups"]["changes"]):
-        # every change is an explicit decision: none undecided, and what is
-        # kept is what was confirmed, amended or added
+        # every suggestion is settled: stated as found or amended, replaced by
+        # a stated change, or unrelated; and what is kept is what is stated
         assert d["undecided"] == 0
-        assert d["confirm"] + d["amend"] + d["reject"] == d["suggested"]
+        assert d["confirm"] + d["amend"] + d["replaced"] + d["unrelated"] == d["suggested"]
         assert d["confirm"] + d["amend"] + d["add"] == d["kept"]
     one, many = changes["one_to_one"], changes["many"]
     assert one["relabeled"] + one["recoded"] + one["recall_changed"] == one["kept"]

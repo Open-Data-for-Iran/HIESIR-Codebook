@@ -13,8 +13,8 @@ holds the decisions applied to the `output/` folder of the same name.
 | `2_corrected/wordings.csv` | one normalized label for an item whose labels read differently but cover the same thing (a word that adds nothing, a generic word, the same list reordered): the years take the label of the `like` year (`code`, `years`, `like`, `reason`); applied last | `correct` |
 | `2_corrected/words.csv` | correct words that hazm's word list lacks (`word`, `reason`), so the automatic fixes leave them alone (`والک`, a plant, is not و + الک) | `autocorrect` |
 | `2_corrected/header_exceptions.csv` | items printed under a header whose code does not cover them, accepted as printed | `check-structure` (a check, it changes nothing) |
-| `3_items/changes.csv` | decisions on changes between series (`from_series` → `to_series`: relabeled, recoded, recall_changed, merged, split, regrouped): add, reject, amend on top, confirm below | `changes` |
-| `4_groups/changes.csv` | decisions on changes between group headers (`from_group` → `to_group`: continued, split, merged, regrouped, moved): add, reject, amend on top, confirm below | `groups` |
+| `3_items/changes.csv` | the changes between series that happened, one row each (`from_series` → `to_series`, `type`: relabeled, recoded, recall_changed, merged, split, regrouped), or `unrelated` for a suggestion that is none; a suggestion a stated change covers needs no row; in series-id order | `changes` |
+| `4_groups/changes.csv` | the changes between group headers that happened, one row each (`from_group` → `to_group`, `type`: continued, split, merged, regrouped, moved), or `unrelated` for a suggestion that is none; in group-id order | `groups` |
 | `2_corrected/labels_en.csv` | the English label of each section wording (`section`, `label_fa` as printed, `label_en`, `note`, `source`, `checked`) | `results` |
 | `3_items/labels_en.csv` | the English label of each series (`series_id`, `label_en`, `note`: what was looked up, `source`, `checked`) | `results` |
 | `4_groups/labels_en.csv` | the English label of each group (`group_id`, `label_en`, `note`, `source`, `checked`) | `results` |

@@ -119,37 +119,53 @@ begins out of a merge is not taken for a new item.
 
 ## Suggestions and decisions {#who-decides}
 
-The code only suggests; every change is an explicit decision.
+The code only suggests; `curated/` states what happened.
 `output/3_items/suggested/changes.csv` and
 `output/4_groups/suggested/changes.csv` list everything the code found, as it
-found it (its type and detail, before any `amend`), and nothing else: no
-id, no decision, no note. A suggestion is named by its two sides, as a
-decision is. `output/3_items/changes.csv` and `output/4_groups/changes.csv`
-hold the results: only the changes a row of `curated/` confirms, amends or
-adds, numbered in order (`L0001`, `GL0001`), with the `decision` and its
-`note`. The code decides none on its own: a suggestion with no row in
-`curated/` is reported by the build as undecided, and the tests fail on it.
+found it, and nothing else: no id, no decision, no note. A suggestion is
+named by its two sides, as a curated row is. `output/3_items/changes.csv` and
+`output/4_groups/changes.csv` hold the results: only the changes a row of
+`curated/` states, numbered in order (`L0001`, `GL0001`), with the `note`.
+
+A row of `curated/3_items/changes.csv` is a statement, read and approved on
+its own: "these series were regrouped in 1399", never "reject this
+suggestion". Each suggestion is settled one of four ways, and `decision` in
+the results says which:
+
+| How | When |
+|---|---|
+| `confirm` | a row states it as found: same series, type and detail |
+| `amend` | a row states it with the same series and another type or detail |
+| `add` | a row states a change the code did not find |
+| replaced | no row states it, and all its series are in one stated change of the same year: the two relabels of 083115 and 083116 that the 1399 regrouping stands for. It has no row of its own; the review notebook lists it with the change that replaces it |
+| `unrelated` | a row of type `unrelated` says the suggestion is no change (خمیر نان, dough, is not مایه خمیر نان, yeast) |
+
+Replaced and unrelated suggestions are not in the results. The code decides
+none on its own: a suggestion that nothing settles is reported by the build
+as undecided, and the tests fail on it. A group change is a pair of groups,
+so none replaces another: every wrong group suggestion has its `unrelated`
+row.
 
 A 1 → 1 change whose labels carry the same content words, so only
 punctuation, the conjunction (`،` / `و`), word order, spacing, generic words
 (`انواع`) or "etc." markers (`و نظایر آن` / `و ...`) differ, is suggested
 with the detail `minor` (`جگر، دل، قلوه` → `جگر، دل و قلوه`), and needs its
-decision like any other. All are decided: of {{ changes.one_to_one.suggested }}
-suggested 1 → 1 changes, `curated/3_items/changes.csv` confirms
-{{ changes.one_to_one.confirm }}, amends {{ changes.one_to_one.amend }} and
-rejects {{ changes.one_to_one.reject }}, and adds {{ changes.one_to_one.add }};
-of {{ changes.many.suggested }} suggested merges, splits and regroupings it
-confirms {{ changes.many.confirm }} and rejects {{ changes.many.reject }},
-and adds {{ changes.many.add }}.
+decision like any other. All are settled: of {{ changes.one_to_one.suggested }}
+suggested 1 → 1 changes, {{ changes.one_to_one.confirm }} are confirmed,
+{{ changes.one_to_one.amend }} amended and {{ changes.one_to_one.replaced }}
+replaced (by a merge or regrouping), and {{ changes.one_to_one.add }} is
+added; of {{ changes.many.suggested }} suggested merges, splits and
+regroupings, {{ changes.many.confirm }} are confirmed,
+{{ changes.many.replaced }} replaced and {{ changes.many.unrelated }}
+unrelated, and {{ changes.many.add }} are added.
 
-Decisions go in `curated/3_items/changes.csv`, one row per change, named by
-its series:
+`curated/3_items/changes.csv` has one row per change, named by its series:
 
 | Column | Meaning |
 |---|---|
 | `from_series`, `to_series` | the series of each side, ids separated by spaces (one each for `relabeled`, `recoded` and `recall_changed`) |
-| `decision` | `confirm` (right as found), `reject` (not related this way), `amend` (right series, use `type`/`detail` instead), or `add` (a change the code missed, e.g. a regrouping) |
-| `type`, `detail` | for `amend` and `add` |
+| `type` | what happened (`relabeled`, `recoded`, `recall_changed`, `merged`, `split`, `regrouped`), or `unrelated`: the code suggested a change between these series, and there is none |
+| `detail` | for a 1 → 1 change: how the label changed (`minor`, `label_broadened`, `label_narrowed`, `label_reworded`, or empty) |
 | `note` | why |
 | `agent` | who decided: the person, or the AI model and its effort |
 | `confidence` | how sure the agent is of its judgment, from 0 to 1: its own estimate, not a probability (the review notebook can list the least confident first) |
@@ -273,18 +289,17 @@ label unchanged (125112 in 1384, 127119 in 1387). Three notes leave the
 cause open: 053312 halving in 1390, the 1386 public surgery fees halving, and
 dialysis and chemotherapy rising from 36 to 207 households in 1395.
 
-The rows that do what the code would not do on its own come first:
-`add`, then `reject`, then `amend`; the confirmations follow, and each
-block is in series-id order (`curated/4_groups/changes.csv` is kept the same
-way, and a test checks both). A `relabeled`, `recoded` or `recall_changed`
-decision joins one series to one; any other is an error. To correct the series of a change,
-reject it and add the right one; when a merge replaces a relabel (the
-"outside the home" items), reject that change. `changes.csv` records each
-decision it keeps in `decision` (`confirm`, `amend`, `add`) with the `note`;
-a rejected change is left out of it. A decision whose change is not found
-(for example after a label correction merged two series) is reported as
-stale, and a suggestion with no decision as undecided; the tests fail on
-both until `curated/` is updated.
+The rows follow the series ids, so the rows of one item are together
+(`curated/4_groups/changes.csv` is kept the same way, by group ids, and a
+test checks both). A `relabeled`, `recoded` or `recall_changed` row joins
+one series to one; any other is an error. To correct the series of a change,
+state the right one: the suggestion it covers is replaced (the "outside the
+home" items, where a merge stands for a relabel); a wrong suggestion that
+nothing covers gets an `unrelated` row. A row of type `unrelated` whose
+suggestion is not found, or a row that names an unknown series (for example
+after a label correction merged two series), is reported as stale, and a
+suggestion nothing settles as undecided; the tests fail on both until
+`curated/` is updated.
 
 ## How labels are compared
 

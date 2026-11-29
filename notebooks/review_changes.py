@@ -38,7 +38,11 @@ def _(mo):
     # Review the changes
 
     Every change in the codebook is a decision in `curated/`, most of them
-    made by an AI model. Select decisions in the table to judge them below:
+    made by an AI model: a change that happened (`confirm` as the code found
+    it, `amend`ed, or `add`ed where the code missed it), or `unrelated`, a
+    suggestion that is none. A suggestion a change replaces has no row: it is
+    listed under *replaces* with that change. Select decisions in the table
+    to judge them below:
     the usage of each side year by year, the items around them before and
     after the change, and the rows as printed. Approve the ones you agree
     with: their `checked` becomes `true` in `curated/3_items/changes.csv` or
@@ -139,10 +143,10 @@ def _(data, decisions, order, pl, show, types, verdicts):
         view = view.filter(pl.col("verdict").is_in(verdicts.value))
     if order.value == "Riskiest first":
         # first the decisions the household evidence disagrees with: a change
-        # kept although it does not fit, or rejected although it fits; then
-        # the kept ones with too few households to tell; inside each, the
-        # furthest from x1 first
-        kept = pl.col("decision") != "reject"
+        # kept although it does not fit, or called unrelated although it
+        # fits; then the kept ones with too few households to tell; inside
+        # each, the furthest from x1 first
+        kept = pl.col("decision") != "unrelated"
         rank = (
             pl.when(kept & (pl.col("verdict") == "does not fit"))
             .then(0)
@@ -187,6 +191,7 @@ def _(kind, mo, pl, view):
             "from_label",
             pl.col("to_codes").alias("to"),
             "to_label",
+            "replaces",
             "confidence",
             "checked",
             "note",

@@ -58,6 +58,6 @@ before it:
 | **series** | an item followed across years while its code and label stay the same (differences only in spacing, ZWNJ, punctuation, hamza or digits do not count; any other change, or a gap of more than two questionnaires, starts a new series); its id is `I-`, its code and first year, e.g. `I-011241-1384` |
 | **change** | what happened to an item between two years; its `type` says what: `relabeled` (the same code, a new label), `recoded` (a new code) and `recall_changed` (the same item asked over another recall period) join one series to one, `merged`, `split` and `regrouped` sets of series; every change ends the series before it and starts those after it, so a long time series follows its changes |
 | **group change** | how two groups relate, read from where their items went (`continued`, `moved`, `merged`, `split`, `regrouped`) |
-| **decision** | a row in `curated/` that settles a change or group change the code suggested (`confirm`, `amend`, `reject`) or adds one it missed (`add`); every change is decided, the code decides none |
+| **decision** | a row in `curated/` that states a change that happened, or (`unrelated`) that a suggestion is none; the results say how each stated change relates to the code's suggestions (`confirm`, `amend`, `add`), and a suggestion a stated change covers is replaced; every suggestion is settled, the code decides none |
 
 Every item belongs to exactly one series, and every item sits under one group at each level.

@@ -21,7 +21,7 @@ way the series follow items:
   `4_groups/members.csv` (`year`, `expenditure_code`, `level_2`, `level_3`,
   `level_4`) is the crosswalk for summing items into groups.
 - Where the items go tells how groups relate. When an item continues to the
-  next year (in its series, or through a change that is not rejected: a
+  next year (in its series, or through a change that is stated: a
   relabel, a recode, a merge, a split or a regrouping) under another group at the same
   level, the two groups get a group change in `4_groups/changes.csv`:
 
@@ -39,15 +39,16 @@ parts, and the items say which went where (see the `M` and `A` suffixes below):
 <!-- diagram: clothing-split -->
 
 As for items, the code only suggests (`4_groups/suggested/changes.csv`: what
-it found, with no id, decision or note), and every group change is an
-explicit decision: a row in `curated/4_groups/changes.csv` (`from_group`,
-`to_group`, `decision`, `type`, `note`, `agent`, `confidence`, `checked`; the decisions of
-`curated/3_items/changes.csv`). Even a header printed again under a related
-code with the same label (`0313` → `0313 M`) is confirmed there. All
-{{ groups.changes.suggested }} suggested group changes are decided
+it found, with no id, decision or note), and `curated/4_groups/changes.csv`
+states what happened, one row per group change (`from_group`, `to_group`,
+`type`, `note`, `agent`, `confidence`, `checked`), or with type `unrelated`
+that a suggestion is none. Even a header printed again under a related
+code with the same label (`0313` → `0313 M`) is stated there. A group change
+is a pair of groups, so none replaces another. All
+{{ groups.changes.suggested }} suggested group changes are settled
 ({{ groups.changes.confirm }} confirmed; {{ groups.changes.amend }} `split`
 amended to `continued`, as only one of its items left for another group;
-{{ groups.changes.reject }} rejected: a regrouping joins every source with
+{{ groups.changes.unrelated }} unrelated: a regrouping joins every source with
 every target, so the 1384 baby gear and 16-inch bicycle seemed to swap
 groups). Two more `moved` changes came from the
 1388–1390 questionnaires, which print the level-2 header `124 M` as

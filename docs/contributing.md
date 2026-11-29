@@ -40,8 +40,8 @@ each with its reason:
 | `2_corrected/wordings.csv` | one normalized label for an item whose labels read differently but cover the same thing; applied last | `correct` |
 | `2_corrected/words.csv` | correct words that hazm's word list lacks, so the automatic fixes leave them alone | `autocorrect` |
 | `2_corrected/header_exceptions.csv` | items printed under a header whose code does not cover them, accepted as printed (a check, it changes nothing) | `check-structure` |
-| `3_items/changes.csv` | decisions on changes between series (`from_series` → `to_series`: relabeled, recoded, merged, split, regrouped): add, reject, amend on top, confirm below | `changes` |
-| `4_groups/changes.csv` | decisions on changes between group headers (`from_group` → `to_group`: continued, split, merged, regrouped, moved): add, reject, amend on top, confirm below | `groups` |
+| `3_items/changes.csv` | the changes between series that happened, one row each (`from_series` → `to_series`, `type`: relabeled, recoded, recall_changed, merged, split, regrouped), or `unrelated` for a suggestion that is none; a suggestion a stated change covers needs no row | `changes` |
+| `4_groups/changes.csv` | the changes between group headers that happened, one row each (`from_group` → `to_group`, `type`: continued, split, merged, regrouped, moved), or `unrelated` for a suggestion that is none | `groups` |
 
 The columns of each are described in [Methods](methods/index.md): [corrections](methods/corrections.md)
 and [matching decisions](methods/items.md). After editing,
@@ -51,7 +51,7 @@ run `uv run hiesir-codebook build --no-extract` and review the diff in `output/`
 
 A label change between two years becomes a recorded change of the item only
 when what the item covers changes. Anything else is settled in correction,
-so the item keeps one chain:
+so the item keeps one series:
 
 - the PDF reader got the page wrong: `misreads.csv`;
 - the print is wrong and the label reads otherwise once fixed (a wrong
@@ -66,21 +66,21 @@ so the item keeps one chain:
 A real change in coverage (an item added to a list or dropped, a renamed
 school level) stays a change of the item.
 
-### When a fix merges chains
+### When a fix merges series {#when-a-fix-merges-chains}
 
-A fix that makes two years' labels alike merges their chains, and the build
-then reports what still points at the chain that went away:
+A fix that makes two years' labels alike merges their series, and the build
+then reports what still points at the series that went away:
 
-1. **Stale decisions** in `curated/3_items/changes.csv`. Point each at the
-   chain of the same code that now covers its years; delete a decision that
-   now has the same chain on both sides (it recorded the label change you
-   just settled). An `add` the code now suggests by itself becomes a
-   `confirm`; a `reject` of a suggestion the code no longer makes goes.
-2. **English labels** of chains that no longer exist in
-   `curated/3_items/labels_en.csv`: delete them (the surviving chain keeps its
+1. **Stale rows** in `curated/3_items/changes.csv`. Point each at the
+   series of the same code that now covers its years; delete a row that
+   now has the same series on both sides (it recorded the label change you
+   just settled). An `unrelated` row for a suggestion the code no longer
+   makes goes.
+2. **English labels** of series that no longer exist in
+   `curated/3_items/labels_en.csv`: delete them (the surviving series keeps its
    own).
 3. **Household figures** quoted in decision notes can move a little, since a
-   merged chain changes its group's totals; a test checks every quote. Update
+   merged series changes its group's totals; a test checks every quote. Update
    the figure, and look again at any decision whose verdict changed.
 4. **Run `uv run hiesir-codebook autocorrect`** and compare the normalized
    labels with the build before. A `variants` fix exists only while some
@@ -98,7 +98,9 @@ uv run marimo run notebooks/review_changes.py
 It lists the item or group decisions still to review (or the approved ones),
 filtered by decision, type and household evidence. *Riskiest first* puts on
 top the decisions the evidence disagrees with: a change kept although its
-households do not fit, or rejected although they do. Each selected decision
+households do not fit, or called unrelated although they do. A suggestion
+that a stated change replaces has no row: the change lists it under
+*replaces*, and approving the change approves that too. Each selected decision
 gets a card with what it takes to judge it:
 
 - the two sides, codes, years and labels, with the words a label gained or

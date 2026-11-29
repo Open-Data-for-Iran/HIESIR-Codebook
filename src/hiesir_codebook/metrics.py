@@ -43,7 +43,7 @@ from .linking.series import read_series
 
 OUT = OUTPUT / "metrics.json"
 SERIES_SIDES = ("from_series", "to_series")
-DECISIONS = ("confirm", "amend", "reject", "add")
+DECISIONS = ("confirm", "amend", "add", "replaced", "unrelated")
 
 
 def _read(path: Path) -> list[dict[str, str]]:
@@ -63,14 +63,29 @@ def _decisions(
     folder: Path, decisions: Path, sides: tuple[str, str], kinds: tuple[str, ...]
 ) -> dict[str, int]:
     """For the changes of the types ``kinds``: how many the code suggested
-    (``folder/suggested/changes.csv``, by the type it found), how the
-    ``decisions`` decided them (``add``: by the type added), how many are
-    still undecided, how many are kept (``folder/changes.csv``) and how many
-    of each type."""
+    (``folder/suggested/changes.csv``, by the type it found), how each was
+    settled (``confirm``, ``amend`` as the results say; ``unrelated`` by a
+    row of ``decisions``; ``replaced`` when one kept change of the same year
+    holds all its ids; ``add``: by the type added), how many are still
+    undecided, how many are kept (``folder/changes.csv``) and how many of
+    each type."""
     suggested = [r for r in _read(folder / "suggested" / "changes.csv") if r["type"] in kinds]
-    final = [r for r in _read(folder / "changes.csv") if r["type"] in kinds]
-    decided = {_key(r, sides): r["decision"] for r in _read(decisions)}
-    how = Counter(decided.get(_key(r, sides), "") for r in suggested)
+    kept = _read(folder / "changes.csv")
+    final = [r for r in kept if r["type"] in kinds]
+    settled = {_key(r, sides): r["decision"] for r in kept}
+    settled |= {_key(r, sides): "unrelated" for r in _read(decisions) if r["type"] == "unrelated"}
+
+    def ids(r: dict[str, str]) -> frozenset[str]:
+        a, b = _key(r, sides)
+        return a | b
+
+    def how_settled(r: dict[str, str]) -> str:
+        if (d := settled.get(_key(r, sides))) is not None:
+            return d
+        mine = ids(r)
+        return "replaced" if any(k["year"] == r["year"] and mine <= ids(k) for k in kept) else ""
+
+    how = Counter(how_settled(r) for r in suggested)
     how["add"] = sum(r["decision"] == "add" for r in final)
     out = {"suggested": len(suggested), "kept": len(final)}
     out |= {k: how[k] for k in DECISIONS}

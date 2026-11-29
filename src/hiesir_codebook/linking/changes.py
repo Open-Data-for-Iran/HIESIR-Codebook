@@ -25,11 +25,10 @@ merge or split goes on through it.
 Suggestions and results are kept apart.  ``output/3_items/suggested/changes.csv``
 holds every change the code found, as it found it, and nothing else: no
 decision, no note and no id; a suggestion is named by its series, as a
-decision is.  ``output/3_items/changes.csv`` holds the results: only the
-changes that a row of ``curated/3_items/changes.csv`` confirms, amends or
-adds, numbered ``L0001``... in order.  Every change is an explicit decision:
-the code decides none on its own, and a suggestion without a decision is
-reported as undecided (a test fails on it).
+curated row is.  ``output/3_items/changes.csv`` holds the results: only the
+changes ``curated/3_items/changes.csv`` states, numbered ``L0001``... in
+order.  The code decides none on its own: a suggestion that no curated row
+settles is reported as undecided (a test fails on it).
 
 They are found together, since a merge is found by extending a 1 -> 1
 change.  A series has at most one 1 -> 1 change each way, and a series that
@@ -58,32 +57,35 @@ questionnaires apart are not related.
 
 Decisions
 ---------
-Decisions are kept in ``curated/3_items/changes.csv``, one row per change:
+``curated/3_items/changes.csv`` states what happened, one row per change:
 
 ============ ================================================================
 from_series  the earlier series, ids separated by spaces
 to_series    the later series
-decision     ``confirm``: the change is right as found
-             ``reject``: the series are not related this way
-             ``amend``: right series, but use ``type``/``detail``
-             ``add``: a change the code did not find (e.g. a regrouping)
-type         for ``amend`` and ``add``
-detail       for ``amend`` and ``add`` (may be empty)
+type         what happened (a type above), or ``unrelated``: the code
+             suggested a change between these series, and there is none
+detail       for a 1 -> 1 change: how the label changed (may be empty)
 note         why
 agent        who decided (the person or the AI model and its effort)
-checked      true once a person has checked the decision; false: an AI
-             model's decision nobody has checked yet (the build does not read it)
+confidence   how sure the agent is of its judgment, 0 to 1
+checked      true once a person has checked the row; false: an AI model's
+             row nobody has checked yet (the build does not read it)
 ============ ================================================================
 
-To correct the series of a change, reject it and add the right one.  The
-results record each decision (``confirm``, ``amend``, ``add``) in
-``decision``, with its ``note``.  A decision whose change was not found (or,
-for ``add``, already exists or names unknown series) is reported as stale.
+Each suggestion is settled one of four ways, and the results say which in
+``decision``:
 
-The rows that do what the code would not do on its own come first, in
-the order of :data:`DECISION_ORDER` (``add``, ``reject``, ``amend``), and
-the confirmations last; inside each block the rows follow the series ids
-(:func:`decision_order`).
+* ``confirm``: a row states it as found (same series, type and detail);
+* ``amend``: a row states it with the same series but another type or detail;
+* ``add``: a row states a change the code did not find;
+* a suggestion no row states is *replaced* when all its series are in one
+  change a row states in the same year (the relabels a regrouping
+  replaces); a row of type ``unrelated`` dismisses one that nothing
+  replaces.  Neither is in the results.
+
+A row whose suggestion is not found (``unrelated``) or that names unknown
+series is reported as stale.  The rows follow the series ids
+(:func:`decision_order`), so the rows of one item are together.
 """
 
 from __future__ import annotations
@@ -109,7 +111,11 @@ ONE_TO_ONE = ("relabeled", "recoded", "recall_changed")  # one series to one
 RECALL_FACTOR = {("month", "12_months"): 12.0, ("12_months", "month"): 1 / 12}
 MANY = ("merged", "split", "regrouped")  # between sets of series
 TYPES = ONE_TO_ONE + MANY
-DECISION_TYPES = ("confirm", "reject", "amend", "add")
+UNRELATED = "unrelated"  # a curated row's type: the code suggested a change, there is none
+# how the build settled a suggestion (or an added change): kept in the
+# results, or not (replaced by a stated change, or dismissed as unrelated)
+KEPT = ("confirm", "amend", "add")
+DROPPED = ("replaced", UNRELATED)
 
 
 def check_confidence(value: str, where: str) -> str:
@@ -125,7 +131,6 @@ def check_confidence(value: str, where: str) -> str:
     return value
 
 
-DECISION_ORDER = ("add", "reject", "amend", "confirm")  # the order of the blocks in curated/
 DETAILS = {
     "same": "",
     "minor": "minor",
@@ -137,10 +142,9 @@ RELATED = ("same", "minor", "broadened", "narrowed", "reworded")
 
 
 def decision_order(rows: list[dict[str, str]], key: tuple[str, ...]) -> list[dict[str, str]]:
-    """Curated decision rows in their order: the blocks of
-    :data:`DECISION_ORDER` (what the code would not do on its own on top),
-    and inside each block by the ``key`` columns (the ids it decides on)."""
-    return sorted(rows, key=lambda r: (DECISION_ORDER.index(r["decision"]), *(r[k] for k in key)))
+    """Curated rows in their order: by the ``key`` columns (the ids they
+    state a change between), so the rows of one item are together."""
+    return sorted(rows, key=lambda r: tuple(r[k] for k in key))
 
 
 # --- changes ------------------------------------------------------------------
@@ -153,12 +157,13 @@ class Change:
     type: str
     detail: str = ""
     score: float | None = None
-    decision: str = ""  # the curated decision: confirm, amend, add, reject; "" undecided
+    decision: str = ""  # how it was settled: confirm, amend, add, replaced, unrelated; "" undecided
     note: str = ""
     confidence: str = ""  # how sure the deciding agent is, 0 to 1
     id: str = ""
     at: int | None = None  # the year of the change, when not the targets' first year
     found: Change | None = None  # as the code found it, before any decision (None: added)
+    replaced_by: list[Change] = field(default_factory=list)  # the stated changes that replace it
 
     @property
     def key(self) -> tuple[frozenset[str], frozenset[str]]:
@@ -197,12 +202,13 @@ class Change:
 
     @property
     def rejected(self) -> bool:
-        return self.decision == "reject"
+        """Not in the results: replaced by a stated change, or unrelated."""
+        return self.decision in DROPPED
 
     @property
     def final(self) -> bool:
-        """In the results: confirmed, amended or added in ``curated/``."""
-        return self.decision in ("confirm", "amend", "add")
+        """In the results: a row of ``curated/`` states it."""
+        return self.decision in KEPT
 
     def reshape(self) -> None:
         """Name the change after its shape once series were added to it."""
@@ -476,27 +482,32 @@ def _splits(y: _Year) -> list[Change]:
 
 @dataclass
 class Decision:
+    """A row of ``curated/3_items/changes.csv``: a change between these
+    series (``type`` one of :data:`TYPES`), or none (:data:`UNRELATED`)."""
+
     from_series: frozenset[str]
     to_series: frozenset[str]
-    decision: str
     type: str
     detail: str
     note: str
     confidence: str = ""
 
+    @property
+    def unrelated(self) -> bool:
+        return self.type == UNRELATED
+
     def __str__(self) -> str:
-        return f"{' '.join(sorted(self.from_series))} -> {' '.join(sorted(self.to_series))} {self.decision}"
+        return f"{' '.join(sorted(self.from_series))} -> {' '.join(sorted(self.to_series))} {self.type}"
 
 
 def load_decisions(path: Path = DECISIONS) -> list[Decision]:
-    """Decisions from ``curated/3_items/changes.csv``."""
+    """The rows of ``curated/3_items/changes.csv``."""
     if not path.exists():
         return []
     out = [
         Decision(
             frozenset(r["from_series"].split()),
             frozenset(r["to_series"].split()),
-            r["decision"],
             r["type"],
             r["detail"],
             r["note"],
@@ -505,11 +516,14 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
         for r in csv_io.read(path)
     ]
     has_confidence = "confidence" in csv_io.columns(path)
+    kinds = (*TYPES, UNRELATED)
     for d in out:
-        if d.decision not in DECISION_TYPES:
-            raise ValueError(f"{path}: unknown decision {d.decision!r} ({d})")
-        if d.decision in ("amend", "add") and d.type not in TYPES:
-            raise ValueError(f"{path}: {d.decision} needs a type, one of {', '.join(TYPES)} ({d})")
+        if d.type not in kinds:
+            raise ValueError(f"{path}: type {d.type!r} is none of {', '.join(kinds)} ({d})")
+        if d.unrelated and d.detail:
+            raise ValueError(f"{path}: an unrelated row has no detail ({d})")
+        if d.detail and d.detail not in DETAILS.values():
+            raise ValueError(f"{path}: unknown detail {d.detail!r} ({d})")
         if not d.from_series or not d.to_series:
             raise ValueError(f"{path}: from_series and to_series are required ({d})")
         if d.type in ONE_TO_ONE and not len(d.from_series) == len(d.to_series) == 1:
@@ -558,8 +572,10 @@ def conflicts(changes: list[Change]) -> list[str]:
 def apply_decisions(
     changes: list[Change], decisions: list[Decision], series: list[Series]
 ) -> tuple[list[Change], list[Decision]]:
-    """Apply the curated decisions; return the changes and the stale decisions.
-    Each change the code found keeps a copy of itself as found in ``found``."""
+    """Apply the curated rows; return the changes and the stale rows.  Each
+    change the code found keeps a copy of itself as found in ``found``; a
+    suggestion no row states is replaced when all its series are in one
+    stated change of the same year (see the module's docstring)."""
     for r in changes:
         r.found = replace(r)
     by_key = {r.key: r for r in changes}
@@ -568,8 +584,13 @@ def apply_decisions(
     for d in decisions:
         key = (d.from_series, d.to_series)
         r = by_key.get(key)
-        if d.decision == "add":
-            if r is not None or not (d.from_series | d.to_series) <= by_id.keys():
+        if d.unrelated:
+            if r is None:
+                stale.append(d)
+                continue
+            r.decision = UNRELATED
+        elif r is None:
+            if not (d.from_series | d.to_series) <= by_id.keys():
                 stale.append(d)
                 continue
             r = Change(
@@ -588,12 +609,23 @@ def apply_decisions(
                 r.at = min(after)
             changes.append(r)
             by_key[key] = r
-        elif r is None:
-            stale.append(d)
+            r.decision = "add"
+        elif (r.type, r.detail) == (d.type, d.detail):
+            r.decision = "confirm"
+        else:
+            r.type, r.detail, r.decision = d.type, d.detail, "amend"
+        r.note, r.confidence = d.note, d.confidence
+
+    def ids(r: Change) -> set[str]:
+        return {c.id for c in r.sources} | {c.id for c in r.targets}
+
+    stated = [r for r in changes if r.final]
+    for r in changes:
+        if r.decision:
             continue
-        elif d.decision == "amend":
-            r.type, r.detail = d.type, d.detail
-        r.decision, r.note, r.confidence = d.decision, d.note, d.confidence
+        r.replaced_by = [k for k in stated if k.year == r.year and ids(r) <= ids(k)]
+        if r.replaced_by:
+            r.decision = "replaced"
     return changes, stale
 
 
@@ -613,7 +645,8 @@ def build_changes(
 
 
 def undecided(changes: list[Change]) -> list[Change]:
-    """The suggestions no row of ``curated/`` decides."""
+    """The suggestions no row of ``curated/`` settles: none states them,
+    none replaces them and none calls them unrelated."""
     return [r for r in changes if not r.decision]
 
 
@@ -732,8 +765,9 @@ def evidence(
 
 
 def write_changes(changes: list[Change], path: Path) -> None:
-    """The results: the changes ``curated/`` confirms, amends or adds, with the
-    decision, how sure its agent is and its note."""
+    """The results: the changes ``curated/`` states, with how they relate to
+    the suggestions (``decision``: confirm, amend, add), how sure the agent
+    is and the note."""
     header = [
         "change_id",
         "from_series",

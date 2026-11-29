@@ -156,8 +156,8 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
     "score": ("number", "How alike the labels are, 0 to 1, for a 1 to 1 change; empty otherwise.", {}),
     "decision": (
         "string",
-        "The decision in curated/ that keeps it: confirm (right as the code found it), amend (the code "
-        "found it, with another type or detail) or add (the code did not find it). Every change is decided.",
+        "How the change curated/ states relates to the code's suggestions: confirm (as the code found "
+        "it), amend (found, with another type or detail) or add (the code did not find it).",
         {"enum": ["confirm", "amend", "add"], "required": True},
     ),
     "confidence": (

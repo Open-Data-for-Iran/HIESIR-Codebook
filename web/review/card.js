@@ -163,6 +163,7 @@ function card(c, measure) {
     <div class="rv-sides">
       <div>${side(c.from, "from")}</div><div class="rv-arrow">→</div><div>${side(c.to, "to")}</div>
     </div>
+    ${c.replaces ? `<div class="rv-replaces"><span class="rv-sub">Replaces the code's suggestions</span>${c.replaces.split("; ").map(x => `<code>${esc(x)}</code>`).join("")}</div>` : ""}
     <section>
       <div class="rv-sec-h"><span class="rv-sub">Usage by year</span>
         <span class="rv-tabs">

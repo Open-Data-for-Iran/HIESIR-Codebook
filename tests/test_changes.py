@@ -114,20 +114,45 @@ def test_decisions():
     series = build_series(data)
     rels = find_changes(series, [1, 2])
     f = frozenset
+    # a row states what happened; how it relates to the suggestions is derived
     decisions = [
-        Decision(f({"I-012-1"}), f({"I-012-2"}), "confirm", "", "", "checked"),
-        Decision(
-            f({"I-013-1"}), f({"I-013-2"}), "add", "relabeled", "label_reworded", "code reuse misjudged"
-        ),
-        Decision(f({"I-014-1", "I-015-1"}), f({"I-016-2", "I-017-2"}), "add", "regrouped", "", "1395 dental"),
-        Decision(f({"I-012-1"}), f({"I-999-1"}), "reject", "", "", "no such change"),
+        Decision(f({"I-012-1"}), f({"I-012-2"}), "relabeled", "label_broadened", "checked"),
+        Decision(f({"I-013-1"}), f({"I-013-2"}), "relabeled", "label_reworded", "code reuse misjudged"),
+        Decision(f({"I-014-1", "I-015-1"}), f({"I-016-2", "I-017-2"}), "regrouped", "", "1395 dental"),
+        Decision(f({"I-012-1"}), f({"I-999-1"}), "unrelated", "", "no such suggestion"),
     ]
     rels, stale = apply_decisions(rels, decisions, series)
     got = {r.key: (r.type, r.detail, r.decision, r.final) for r in rels}
     assert got[(f({"I-012-1"}), f({"I-012-2"}))] == ("relabeled", "label_broadened", "confirm", True)
     assert got[(f({"I-013-1"}), f({"I-013-2"}))] == ("relabeled", "label_reworded", "add", True)
     assert got[(f({"I-014-1", "I-015-1"}), f({"I-016-2", "I-017-2"}))] == ("regrouped", "", "add", True)
-    assert [str(d) for d in stale] == ["I-012-1 -> I-999-1 reject"]
+    assert [str(d) for d in stale] == ["I-012-1 -> I-999-1 unrelated"]
+
+
+def test_a_stated_change_replaces_the_suggestions_inside_it():
+    """083115 / 083116 in 1399: two relabels found, one regrouping stated;
+    the relabels need no rows of their own.  A suggestion with a series
+    outside the stated change is not replaced: it needs its own row."""
+    from hiesir_codebook.linking.series import Series
+
+    series = [
+        Series("A-1", 1, "011", "اینترنت داخل منزل", [1]),
+        Series("A-2", 1, "011", "اینترنت و بسته‌های اینترنت", [2]),
+        Series("B-1", 1, "012", "اینترنت خارج از منزل", [1]),
+        Series("B-2", 1, "012", "اینترنت خارج از منزل مانند کافی نت", [2]),
+    ]
+    f = frozenset
+    stated = Decision(f({"A-1", "B-1"}), f({"A-2", "B-2"}), "regrouped", "", "mobile packages moved")
+    rels, stale = apply_decisions(find_changes(series, [1, 2]), [stated], series)
+    by = {r.key: r for r in rels}
+    regroup = by[(f({"A-1", "B-1"}), f({"A-2", "B-2"}))]
+    assert (regroup.decision, stale) == ("add", [])
+    for k in ((f({"A-1"}), f({"A-2"})), (f({"B-1"}), f({"B-2"}))):
+        assert (by[k].decision, by[k].replaced_by, by[k].final) == ("replaced", [regroup], False)
+    # only A is stated: B's relabel is not inside it and stays undecided
+    only_a = Decision(f({"A-1"}), f({"A-2"}), "relabeled", "label_broadened", "x")
+    rels, _ = apply_decisions(find_changes(series, [1, 2]), [only_a], series)
+    assert [r.key for r in rels if not r.decision] == [(f({"B-1"}), f({"B-2"}))]
 
 
 def test_change_decision():
@@ -136,7 +161,7 @@ def test_change_decision():
     f = frozenset
     rels, stale = apply_decisions(
         find_changes(series, [1, 2]),
-        [Decision(f({"I-012-1"}), f({"I-012-2"}), "amend", "relabeled", "minor", "only packaging added")],
+        [Decision(f({"I-012-1"}), f({"I-012-2"}), "relabeled", "minor", "only packaging added")],
         series,
     )
     (r,) = rels
@@ -247,25 +272,30 @@ def test_decisions_of_every_kind_in_one_file(tmp_path):
 
     from hiesir_codebook.linking.changes import load_decisions
 
-    head = "from_series,to_series,decision,type,detail,note\n"
+    head = "from_series,to_series,type,detail,note\n"
     decisions_csv = tmp_path / "changes.csv"
     decisions_csv.write_text(
-        head + "011-1,011-3,amend,relabeled,minor,x\n011-1 012-1,011-3,add,merged,,x\n", encoding="utf-8"
+        head + "011-1,011-3,relabeled,minor,x\n011-1 012-1,011-3,merged,,x\n011-1,014-3,unrelated,,x\n",
+        encoding="utf-8",
     )
-    one, merge = load_decisions(decisions_csv)
+    one, merge, none = load_decisions(decisions_csv)
     assert (one.from_series, one.to_series, one.detail) == ({"011-1"}, {"011-3"}, "minor")
     assert (merge.from_series, merge.type) == ({"011-1", "012-1"}, "merged")
-    decisions_csv.write_text(head + "011-1 012-1,011-3,add,relabeled,,x\n", encoding="utf-8")
+    assert none.unrelated
+    decisions_csv.write_text(head + "011-1 012-1,011-3,relabeled,,x\n", encoding="utf-8")
     with pytest.raises(ValueError, match="one series to one series"):
         load_decisions(decisions_csv)
-    decisions_csv.write_text(head + "011-1,011-3,add,moved,,x\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="needs a type"):
+    decisions_csv.write_text(head + "011-1,011-3,moved,,x\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="is none of"):
+        load_decisions(decisions_csv)
+    decisions_csv.write_text(head + "011-1,011-3,unrelated,minor,x\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="no detail"):
         load_decisions(decisions_csv)
 
 
 def test_curated_decisions_in_order():
-    """In curated/, what the code would not do on its own comes first (add,
-    reject, amend), the confirmations last, each block in id order."""
+    """In curated/, the rows follow the ids they state a change between, so
+    the rows of one item are together."""
     from pathlib import Path
 
     from hiesir_codebook import csv_io
@@ -299,12 +329,10 @@ def test_suggestions_apart_from_results(tmp_path):
         Series("013-1", 1, "013", "پنیر", [1]),
         Series("013-2", 1, "013", "پنیر محلی و پاستوریزه", [2]),
     ]
-    pick = {"011": "amend", "012": "reject"}  # 013 stays undecided
+    # 011: another detail than found (amend); 012: none (unrelated); 013 undecided
     decisions = [
-        Decision(
-            frozenset({f"{c}-1"}), frozenset({f"{c}-2"}), d, "relabeled" if d == "amend" else "", "", "why"
-        )
-        for c, d in pick.items()
+        Decision(frozenset({"011-1"}), frozenset({"011-2"}), "relabeled", "", "why"),
+        Decision(frozenset({"012-1"}), frozenset({"012-2"}), "unrelated", "", "why"),
     ]
     changes, stale = build_changes(series, decisions, [1, 2])
     assert not stale
@@ -312,7 +340,7 @@ def test_suggestions_apart_from_results(tmp_path):
     write_suggested(changes, tmp_path / "suggested")
     final = csv_io.read(tmp_path / "changes.csv")
     found = csv_io.read(tmp_path / "suggested" / "changes.csv")
-    # the results: only what curated/ confirms, amends or adds, numbered, with the decision's detail
+    # the results: only what curated/ states, numbered, with its detail and how it relates to the suggestion
     assert [(r["change_id"], r["from_series"], r["decision"], r["detail"]) for r in final] == [
         ("L0001", "011-1", "amend", "")
     ]
@@ -336,7 +364,7 @@ def test_conflicts_between_one_to_one_changes():
     assert relabel.is_one_to_one and not merge.is_one_to_one
     # a ends in the merge yet continues; c starts in it yet continues a
     assert len(conflicts([relabel, merge])) == 2
-    relabel.decision = "reject"
+    relabel.decision = "replaced"
     assert conflicts([relabel, merge]) == []
     # a series that goes on with its label on both sides of a merge keeps its 1 -> 1 change
     keep = Change([a, b], [a], "merged", id="L0003")

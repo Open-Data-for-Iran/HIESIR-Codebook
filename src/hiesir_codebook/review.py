@@ -1,8 +1,11 @@
 """Supervising the decisions on changes: the data of ``notebooks/review_changes.py``.
 
 Every row of ``curated/3_items/changes.csv`` and ``curated/4_groups/changes.csv``
-is a decision, most of them made by an AI model (``agent``).  ``checked``
-says whether a person has looked at it: ``false`` until then.  The review
+is a decision, most of them made by an AI model (``agent``): a change that
+happened, or (``unrelated``) a suggestion that is none.  ``checked`` says
+whether a person has looked at it: ``false`` until then.  A suggestion that
+a stated change replaces has no row of its own: it is listed with that
+change (``replaces``), so it is judged with it.  The review
 notebook lists the decisions (:func:`review_rows`), riskiest first if asked:
 an item change carries the verdict of its household evidence
 (:func:`hiesir_codebook.linking.changes.evidence`).  For a decision picked,
@@ -69,6 +72,7 @@ COLUMNS = [
     "to_codes",
     "to_years",
     "to_label",
+    "replaces",
     "note",
     "agent",
     "confidence",
@@ -100,25 +104,32 @@ def key_of(row: dict[str, str], kind: str) -> str:
     return f"{' '.join(sorted(row[a].split()))} -> {' '.join(sorted(row[b].split()))}"
 
 
-def _verdicts(root: Path) -> dict[str, tuple[str, float | None]]:
-    """The household evidence of every item change the build knows (final or
-    rejected), by key: (verdict, ratio)."""
+def _key(r) -> str:
+    return f"{' '.join(sorted(c.id for c in r.sources))} -> {' '.join(sorted(c.id for c in r.targets))}"
+
+
+def _verdicts(root: Path) -> tuple[dict[str, tuple[str, float | None]], dict[str, str]]:
+    """The household evidence of every item change the build knows (stated
+    or not), by key: (verdict, ratio); and for each stated change that
+    replaces suggestions, what they were (``relabeled A -> B; ...``)."""
     from .linking.changes import build_changes, evidence, load_decisions
     from .linking.series import read_series
     from .usage import load_occurrence
 
-    usage = root / DATA_DIR / "code_usage.csv"
-    if not usage.exists():
-        return {}
     series = read_series(root / ITEMS / "series.csv")
     changes, _ = build_changes(series, load_decisions(root / KINDS["items"][0]), YEARS)
-    occ = {y: v for y, v in load_occurrence(usage).items() if y in YEARS}
-    out = {}
+    replaces: dict[str, list[str]] = {}
     for r in changes:
-        e = evidence(r, occ, series)
-        k = f"{' '.join(sorted(c.id for c in r.sources))} -> {' '.join(sorted(c.id for c in r.targets))}"
-        out[k] = (e.verdict, e.ratio) if e else ("no data", None)
-    return out
+        for k in r.replaced_by:
+            replaces.setdefault(_key(k), []).append(f"{r.type} {_key(r)}")
+    usage = root / DATA_DIR / "code_usage.csv"
+    out = {}
+    if usage.exists():
+        occ = {y: v for y, v in load_occurrence(usage).items() if y in YEARS}
+        for r in changes:
+            e = evidence(r, occ, series)
+            out[_key(r)] = (e.verdict, e.ratio) if e else ("no data", None)
+    return out, {k: "; ".join(v) for k, v in replaces.items()}
 
 
 def _stamp(kind: str, root: Path, rows: list[dict[str, str]]) -> tuple:
@@ -140,23 +151,24 @@ def _stamp(kind: str, root: Path, rows: list[dict[str, str]]) -> tuple:
 
 
 @lru_cache(maxsize=4)
-def _built(kind: str, root: Path, stamp: tuple) -> tuple[dict, dict, dict]:
-    """(sides, verdicts, found) of :func:`review_rows`, kept while ``stamp``
-    holds: finding every change and its household evidence takes seconds."""
+def _built(kind: str, root: Path, stamp: tuple) -> tuple[dict, dict, dict, dict]:
+    """(sides, verdicts, replaces, found) of :func:`review_rows`, kept while
+    ``stamp`` holds: finding every change and its household evidence takes
+    seconds."""
     sides = _sides(kind, root)
-    verdicts = _verdicts(root) if kind == "items" else {}
-    # what each change is: the results first, then the suggestions (rejected ones)
+    verdicts, replaces = _verdicts(root) if kind == "items" else ({}, {})
+    # what each change is: the results first, then the suggestions (unrelated ones)
     found: dict[str, dict[str, str]] = {}
     for name in ("changes.csv", "suggested/changes.csv"):
         for r in csv_io.read(root / KINDS[kind][1] / name):
             found.setdefault(key_of(r, kind), r)
-    return sides, verdicts, found
+    return sides, verdicts, replaces, found
 
 
 def review_rows(kind: str, root: Path = Path()) -> pl.DataFrame:
     """One row per decision of ``kind`` (``items`` or ``groups``), in the
     order of the curated file: the decision with its type, detail and year as
-    the build has them (from the results, or for a rejection from the
+    the build has them (from the results, or for an unrelated row from the
     suggestions), the verdict and ratio of its household evidence (item
     changes), the two sides, the note, who decided and ``checked``.
 
@@ -164,7 +176,7 @@ def review_rows(kind: str, root: Path = Path()) -> pl.DataFrame:
     after an approval only the curated file is read again."""
     path, _, (a, b) = KINDS[kind]
     decisions = csv_io.read(root / path)
-    sides, verdicts, found = _built(kind, root.resolve(), _stamp(kind, root, decisions))
+    sides, verdicts, replaces, found = _built(kind, root.resolve(), _stamp(kind, root, decisions))
 
     def side(ids: str, i: int) -> str:
         return " | ".join(sides[x][i] if x in sides else x for x in ids.split())
@@ -174,12 +186,15 @@ def review_rows(kind: str, root: Path = Path()) -> pl.DataFrame:
         k = key_of(r, kind)
         f = found.get(k, {})
         verdict, ratio = verdicts.get(k, ("", None))
+        unrelated = r["type"] == "unrelated"
         out.append(
             {
                 "key": k,
-                "decision": r["decision"],
-                "type": f.get("type", r.get("type", "")),
-                "detail": f.get("detail", r.get("detail", "")),
+                # how it relates to the suggestions, as the build has it
+                "decision": "unrelated" if unrelated else f.get("decision", ""),
+                # an unrelated row: the change the code suggested
+                "type": f.get("type", "") if unrelated else r["type"],
+                "detail": f.get("detail", "") if unrelated else r.get("detail", ""),
                 "year": f.get("year", ""),
                 "verdict": verdict,
                 "ratio": ratio,
@@ -189,6 +204,7 @@ def review_rows(kind: str, root: Path = Path()) -> pl.DataFrame:
                 "to_codes": side(r[b], 0),
                 "to_years": side(r[b], 1),
                 "to_label": side(r[b], 2),
+                "replaces": replaces.get(k, ""),
                 "note": r["note"],
                 "agent": r["agent"],
                 "confidence": float(r["confidence"]) if r.get("confidence") else None,
@@ -401,6 +417,7 @@ class Context:
                 "confidence",
                 "checked",
                 "verdict",
+                "replaces",
             )
         }
         out |= {"year": year, "before": before, "ratio": row.get("ratio")}

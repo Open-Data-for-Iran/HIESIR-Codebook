@@ -101,11 +101,11 @@ def test_a_confidence_out_of_range_is_refused(tmp_path):
     from hiesir_codebook.linking.changes import load_decisions
 
     path = tmp_path / "changes.csv"
-    head = "from_series,to_series,decision,type,detail,note,agent,confidence,checked\n"
-    path.write_text(head + "a-1,b-2,confirm,,,why,x,1.5,false\n", encoding="utf-8")
+    head = "from_series,to_series,type,detail,note,agent,confidence,checked\n"
+    path.write_text(head + "a-1,b-2,recoded,,why,x,1.5,false\n", encoding="utf-8")
     with pytest.raises(ValueError, match="between 0 and 1"):
         load_decisions(path)
-    path.write_text(head + "a-1,b-2,confirm,,,why,x,,false\n", encoding="utf-8")
+    path.write_text(head + "a-1,b-2,recoded,,why,x,,false\n", encoding="utf-8")
     with pytest.raises(ValueError, match="not a number"):
         load_decisions(path)
 
