@@ -1,0 +1,99 @@
+from pathlib import Path
+
+import pytest
+
+from hiesir_codebook import csv_io
+from hiesir_codebook.review import KINDS, key_of, review_rows, set_checked
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.mark.parametrize("kind", ["items", "groups"])
+def test_every_decision_is_shown_with_its_change(kind):
+    """One row per curated decision, in its order, each with the change it
+    decides on (a type and a year from the results or the suggestions)."""
+    rows = review_rows(kind, ROOT)
+    curated = csv_io.read(ROOT / KINDS[kind][0])
+    assert rows["key"].to_list() == [key_of(r, kind) for r in curated]
+    assert rows.filter((rows["type"] == "") | (rows["year"] == "")).height == 0
+    assert rows["checked"].to_list() == [r["checked"] == "true" for r in curated]
+
+
+def test_set_checked_changes_only_that_cell(tmp_path):
+    for path, _, _ in KINDS.values():
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_bytes((ROOT / path).read_bytes())
+    path = tmp_path / KINDS["items"][0]
+    before = path.read_bytes()
+    rows = csv_io.read(path)
+    keys = [key_of(r, "items") for r in rows[:2]]
+    assert set_checked("items", keys, True, tmp_path) == 2
+    after = csv_io.read(path)
+    assert [r["checked"] for r in after[:2]] == ["true", "true"]
+    assert [{k: v for k, v in r.items() if k != "checked"} for r in after] == [
+        {k: v for k, v in r.items() if k != "checked"} for r in rows
+    ]
+    assert set_checked("items", keys, True, tmp_path) == 0  # already approved
+    assert set_checked("items", keys, False, tmp_path) == 2
+    assert path.read_bytes() == before  # taken back: the file as it was
+    with pytest.raises(ValueError, match="no decision"):
+        set_checked("items", ["I-1-1383 -> I-2-1384"], True, tmp_path)
+
+
+def test_marked_words_ignore_spacing_and_mark_what_changed():
+    from hiesir_codebook.review import marked_words
+
+    before = ["گوشت قورمه، نمک سود و نظایر آن"]
+    after = ["گوشت قورمه، شکار، نمک‌سود"]
+    (b,) = marked_words(before, after)
+    (a,) = marked_words(after, before)
+    # «نمک سود» / «نمک‌سود» is one word written two ways; «و نظایر آن» was
+    # dropped, and only its content word is marked
+    assert [w for w, m in b if m] == ["نظایر"]
+    assert [w for w, m in a if m] == ["شکار،"]
+
+
+def test_detail_of_a_merge():
+    """The card of the 1389 hamburger merge: three series before, one after,
+    usage only in each series' own years, its neighbours and the printed rows
+    when the PDFs are there."""
+    from hiesir_codebook.linking.compare import YEARS
+    from hiesir_codebook.review import Context
+
+    key = "I-011241-1384 I-011242-1383 I-011243-1383 -> I-011241-1389"
+    rows = review_rows("items", ROOT)
+    row = rows.filter(rows["key"] == key).to_dicts()[0]
+    d = Context(ROOT).detail("items", row)
+    assert (d["year"], d["before"]) == (1389, 1388)
+    assert [s["code"] for s in d["from"]] == ["011241", "011242", "011243"]
+    assert [s["crop_year"] for s in d["from"] + d["to"]] == [1388, 1388, 1388, 1389]
+    lines = {line["name"]: line for line in d["usage"]["lines"]}
+    after = lines["011241 1389"]["share"]
+    if (ROOT / "data" / "code_usage.csv").exists():
+        assert after[YEARS.index(1389)] is not None and after[YEARS.index(1388)] is None
+    (block,) = d["neighbours"]["before"]  # all under one header: ready-to-cook meat
+    assert [code for code, _ in block["path"]] == ["011", "0112, 0113", "01124"]
+    near = {(n["code"], n["side"], n["status"]) for n in block["items"]}
+    assert ("011242", "from", "ends") in near and ("011241", "both", "ends") in near
+    if (ROOT / "data" / "pdf" / "questionnaire_1389.pdf").exists():
+        assert d["to"][0]["crop"].startswith("data:image/png;base64,")
+
+
+@pytest.mark.parametrize("kind", ["items", "groups"])
+def test_every_decision_says_how_sure_its_agent_is(kind):
+    """Each curated decision has a confidence from 0 to 1."""
+    rows = csv_io.read(ROOT / KINDS[kind][0])
+    assert all(0 <= float(r["confidence"]) <= 1 for r in rows)
+
+
+def test_a_confidence_out_of_range_is_refused(tmp_path):
+    from hiesir_codebook.linking.changes import load_decisions
+
+    path = tmp_path / "changes.csv"
+    head = "from_series,to_series,decision,type,detail,note,agent,confidence,checked\n"
+    path.write_text(head + "a-1,b-2,confirm,,,why,x,1.5,false\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="between 0 and 1"):
+        load_decisions(path)
+    path.write_text(head + "a-1,b-2,confirm,,,why,x,,false\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="not a number"):
+        load_decisions(path)

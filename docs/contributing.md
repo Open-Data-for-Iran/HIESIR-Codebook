@@ -47,6 +47,84 @@ The columns of each are described in [Methods](methods/index.md): [corrections](
 and [matching decisions](methods/items.md). After editing,
 run `uv run hiesir-codebook build --no-extract` and review the diff in `output/`.
 
+### Which file a label fix goes in
+
+A label change between two years becomes a recorded change of the item only
+when what the item covers changes. Anything else is settled in correction,
+so the item keeps one chain:
+
+- the PDF reader got the page wrong: `misreads.csv`;
+- the print is wrong and the label reads otherwise once fixed (a wrong
+  letter, a word cut off, a missing ezafe): `typos.csv`;
+- a missing or extra comma, bracket or colon, where the meaning decides:
+  `labels.csv`;
+- the same word written two ways (spacing, ZWNJ, two correct forms or
+  plurals): `writing.csv`;
+- two wordings that cover the same thing (a word that adds nothing, the same
+  list reordered): `wordings.csv`, taking the latest wording.
+
+A real change in coverage (an item added to a list or dropped, a renamed
+school level) stays a change of the item.
+
+### When a fix merges chains
+
+A fix that makes two years' labels alike merges their chains, and the build
+then reports what still points at the chain that went away:
+
+1. **Stale decisions** in `curated/3_items/changes.csv`. Point each at the
+   chain of the same code that now covers its years; delete a decision that
+   now has the same chain on both sides (it recorded the label change you
+   just settled). An `add` the code now suggests by itself becomes a
+   `confirm`; a `reject` of a suggestion the code no longer makes goes.
+2. **English labels** of chains that no longer exist in
+   `curated/3_items/labels_en.csv`: delete them (the surviving chain keeps its
+   own).
+3. **Household figures** quoted in decision notes can move a little, since a
+   merged chain changes its group's totals; a test checks every quote. Update
+   the figure, and look again at any decision whose verdict changed.
+4. **Run `uv run hiesir-codebook autocorrect`** and compare the normalized
+   labels with the build before. A `variants` fix exists only while some
+   item prints a word two ways in consecutive years; when the merge removes
+   that item, the fix goes and the word can flip in every label (`برآورد`,
+   `کم دوام`). Pin the form with a row in `writing.csv`.
+
+Most decisions on changes were made by an AI model, with `checked` `false`.
+To supervise them, open the review notebook:
+
+```bash
+uv run marimo run notebooks/review_changes.py
+```
+
+It lists the item or group decisions still to review (or the approved ones),
+filtered by decision, type and household evidence. *Riskiest first* puts on
+top the decisions the evidence disagrees with: a change kept although its
+households do not fit, or rejected although they do. Each selected decision
+gets a card with what it takes to judge it:
+
+- the two sides, codes, years and labels, with the words a label gained or
+  lost marked;
+- the usage of each side by year (`data/code_usage.csv`): households, shown
+  first, or share of expenditure, which adds up across codes (after a merge
+  the share after should come near the sum before), where households do not;
+  the change marked, and the rest of the code group as a trend line; where
+  the recall period changes, each side shows its period and the households
+  before, times the factor (×12 from the last month to the last 12 months),
+  are drawn as a dashed line to compare with those after;
+- the neighbours: the items under the same headers in the year before and
+  the year of the change, those that end or start marked;
+- the rows as printed, cropped from the questionnaire PDFs (when they are in
+  `data/pdf/`);
+- the note.
+
+*Approve selected* sets `checked` to `true` in `curated/3_items/changes.csv`
+or `curated/4_groups/changes.csv`, *Take back* to `false`; nothing else in
+the file changes. A decision you disagree with stays unapproved: change the
+row and rebuild.
+
+Open the notebook in one browser tab while it starts: `marimo run` gives
+each tab its own session, and two sessions starting at once can fail on
+importing IPython. Restart it if a card does not show.
+
 ## Tests
 
 ```bash
@@ -94,7 +172,7 @@ styled in `docs/assets/extra.css` with the theme's colours, so a diagram takes
 the site's light or dark scheme. An unknown name stops the site build.
 
 Counts are never typed into a page: write the name of a figure in
-`output/metrics.json` between double curly braces, such as `changes.one_to_one.confirmed`,
+`output/metrics.json` between double curly braces, such as `changes.one_to_one.confirm`,
 and the build writes the number (in Persian digits on Farsi pages). Each build
 rewrites the file, so its diff shows what a change did; an unknown name
 stops the site build and fails a test.

@@ -29,8 +29,10 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "anywidget>=0.11.0",  # the decision card of notebooks/review_changes.py
     "marimo>=0.25.2",  # notebooks for drafts (*_draft.py); not needed by the package
     "openpyxl>=3.1.5",
+    "pypdfium2>=5.15.2",  # crops of the printed page in the review notebook
     "pytest>=9.2.0",
     "ruff>=0.17.5",
 ]
@@ -47,6 +49,10 @@ target-version = "py311"
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "RUF"]
 # Persian text legitimately contains characters ruff flags as "ambiguous"
 ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+# a marimo cell shows its last expression
+"notebooks/*" = ["B018"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
