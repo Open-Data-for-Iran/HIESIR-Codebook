@@ -42,11 +42,13 @@ def test_the_bundle_passes_its_own_schema(folder):
 def test_check_finds_a_bom_a_bad_value_and_a_broken_key(folder, tmp_path):
     bad = _copy(folder, tmp_path)
     (bad / "years.csv").write_bytes(b"\xef\xbb\xbf" + (bad / "years.csv").read_bytes())
-    text = (bad / "chains.csv").read_text(encoding="utf-8")
+    text = (bad / "change_series.csv").read_text(encoding="utf-8")
     first = text.splitlines()[1]
-    (bad / "chains.csv").write_text(text.replace(first, first.replace("C-", "X-", 1), 1), encoding="utf-8")
+    (bad / "change_series.csv").write_text(
+        text.replace(first, first.replace("I-", "X-", 1), 1), encoding="utf-8"
+    )
     with pytest.raises(ValueError) as e:
         bundle.check(bad)
     assert "years.csv: has a BOM" in str(e.value)
     assert "does not match" in str(e.value)
-    assert "is not in chains" in str(e.value)
+    assert "is not in series" in str(e.value)

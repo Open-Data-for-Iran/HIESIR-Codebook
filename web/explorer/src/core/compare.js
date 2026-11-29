@@ -2,17 +2,17 @@
  * heading as asked in a reference year. No DOM. */
 import { is11 } from "./model.js";
 
-/* How each year can express the target: the series' item as asked in year R.
+/* How each year can express the target: the series as asked in year R.
    Every change says its two sides cover the same ground. Walking away from
    R, a change whose whole near side is in the target set swaps it for the
    far side (exact: add those codes up); one that takes only part of it buries
    the target inside items that also hold other things (not recoverable).
    st: "ref" | 0 strictly comparable | 1 scope changed | 2 recoverable by adding
-   codes | 3 not recoverable | null not asked; set: the chains to add up (for 3:
-   the chains it is buried in). */
+   codes | 3 not recoverable | null not asked; set: the series to add up (for 3:
+   the series it is buried in). */
 const LEVEL = r => is11(r) ? (r.detail === "label_broadened" || r.detail === "label_narrowed" ? 1 : 0) : 2;
 const byCodeOrder = (a, b) => a.code.localeCompare(b.code);
-/* the chains ids (asked in year R) followed to every other year: for each
+/* the series ids (asked in year R) followed to every other year: for each
    year the set that covers the same ground (set), those asked that year
    (asked), the worst change crossed (lvl), the changes that changed the scope
    (via) and the first change that took only part of the set (broken) */
@@ -79,7 +79,7 @@ export function gcompare(M, n, R) {
     const S = new Set(e.set.map(c => c.id));
     const plus = e.asked.filter(c => !Gy.has(c.id));
     const extra = mem.filter(c => !S.has(c.id));
-    const moved = extra.filter(c => M.serOf.get(c.id).years.includes(R)), gone = extra.filter(c => !moved.includes(c));
+    const moved = extra.filter(c => c.years.includes(R)), gone = extra.filter(c => !moved.includes(c));
     const miss = e.set.filter(c => !c.years.includes(y));
     const via = e.via.filter(r => is11(r) && LEVEL(r) === 1);
     if (!mem.length && !e.asked.length) { out.set(y, { st: null, set: [], mem, plus, moved, gone, miss, via }); continue; }

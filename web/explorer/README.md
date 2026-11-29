@@ -63,7 +63,7 @@ The ui/ factories share one context, built by `app/mount.js`:
 | `fmt` | `i18n/format.js` for the language |
 | `state` | what is shown: `{ selected, focus, ref, selGroup }` (mutable) |
 | `refOf(s)`, `nodeRef(n)` | the year a series or heading is compared with |
-| `pdfBase`, `pdfUrl(c, y)` | where the PDFs are; the page of chain `c` in year `y` |
+| `pdfBase`, `pdfUrl(c, y)` | where the PDFs are; the page of series `c` in year `y` |
 | `filesRoot`, `docs` | where the CSVs and the methods page are |
 | `root` | the element |
 | `labels`, `timeline` | the shared factories, created first |
@@ -101,7 +101,7 @@ import { search } from "./src/core/search.js";
 import { compare } from "./src/core/compare.js";
 
 const M = model(JSON.parse(readFileSync("data.json", "utf8")));
-const [[series]] = search(M, "011111");        // [series, rank, chain]
+const [[series]] = search(M, "011111");        // [series, rank]
 const cmp = compare(M, series, 1403);         // year -> { st, set, via, ... }
 cmp.get(1383).st;                             // "ref", 0-3, or null (not asked)
 ```

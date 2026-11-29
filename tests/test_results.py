@@ -14,15 +14,15 @@ def _labels(path, key, rows):
 
 
 def test_every_id_needs_an_english_label(tmp_path):
-    path = _labels(tmp_path / "l.csv", "chain_id", [("C-1-1383", "Rice"), ("C-2-1383", "")])
-    with pytest.raises(ValueError, match="no English label for 1: C-2-1383"):
-        results.read_labels(path, "chain_id", ["C-1-1383", "C-2-1383"])
+    path = _labels(tmp_path / "l.csv", "series_id", [("I-1-1383", "Rice"), ("I-2-1383", "")])
+    with pytest.raises(ValueError, match="no English label for 1: I-2-1383"):
+        results.read_labels(path, "series_id", ["I-1-1383", "I-2-1383"])
 
 
-def test_a_label_for_a_chain_that_is_gone_is_an_error(tmp_path):
-    path = _labels(tmp_path / "l.csv", "chain_id", [("C-1-1383", "Rice"), ("C-9-1383", "Old")])
-    with pytest.raises(ValueError, match="no longer exist: C-9-1383"):
-        results.read_labels(path, "chain_id", ["C-1-1383"])
+def test_a_label_for_a_series_that_is_gone_is_an_error(tmp_path):
+    path = _labels(tmp_path / "l.csv", "series_id", [("I-1-1383", "Rice"), ("I-9-1383", "Old")])
+    with pytest.raises(ValueError, match="no longer exist: I-9-1383"):
+        results.read_labels(path, "series_id", ["I-1-1383"])
 
 
 def test_two_labels_for_one_id_is_an_error(tmp_path):
@@ -90,38 +90,50 @@ def test_every_section_has_an_english_label():
     assert all(r["label_en"] for r in csv_io.read(OUT / "sections.csv"))
 
 
-def test_every_item_has_one_chain_series_and_group():
+def test_every_item_has_one_series_and_group():
     """items.csv is the crosswalk: one row per year and code, each with a
-    chain, a series and a group at every level, all of which exist."""
+    series and a group at every level, all of which exist."""
     items = csv_io.read(OUT / "items.csv")
     keys = [(r["year"], r["expenditure_code"]) for r in items]
     assert len(keys) == len(set(keys))
-    chains = {r["chain_id"]: r for r in csv_io.read(OUT / "chains.csv")}
-    series = {r["series_id"] for r in csv_io.read(OUT / "series.csv")}
+    series = {r["series_id"]: r for r in csv_io.read(OUT / "series.csv")}
     groups = {r["group_id"] for r in csv_io.read(OUT / "groups.csv")}
     members = csv_io.read(ROOT / "output" / "4_groups" / "members.csv")
     assert len(items) == len(members)
     for r in items:
-        assert chains[r["chain_id"]]["series_id"] == r["series_id"] in series
-        assert chains[r["chain_id"]]["expenditure_code"] == r["expenditure_code"]
+        s = series[r["series_id"]]
+        assert s["expenditure_code"] == r["expenditure_code"] and s["label_en"] == r["label_en"]
+        assert int(s["first_year"]) <= int(r["year"]) <= int(s["last_year"])
         assert all(r[f"group_l{n}"] in groups for n in (2, 3) if r[f"group_l{n}"])
         assert r["label_en"]
 
 
-def test_a_series_is_labelled_by_its_last_chain():
-    chains = {r["chain_id"]: r for r in csv_io.read(OUT / "chains.csv")}
+def test_a_series_starts_and_ends_with_its_changes():
+    """starts and ends name the changes on each side of a series; one on both
+    sides of a merge or split goes on through it."""
+    changes = csv_io.read(OUT / "changes.csv")
     for s in csv_io.read(OUT / "series.csv"):
-        last = chains[s["chains"].split()[-1]]
-        assert (s["label_fa"], s["label_en"]) == (last["label_fa"], last["label_en"])
+        sid = s["series_id"]
+        into = [
+            c["change_id"]
+            for c in changes
+            if sid in c["to_series"].split() and sid not in c["from_series"].split()
+        ]
+        onward = [
+            c["change_id"]
+            for c in changes
+            if sid in c["from_series"].split() and sid not in c["to_series"].split()
+        ]
+        assert (s["starts"].split(), s["ends"].split()) == (into, onward), sid
 
 
-def test_change_chains_is_the_long_form_of_changes():
-    long = {(r["change_id"], r["side"], r["chain_id"]) for r in csv_io.read(OUT / "change_chains.csv")}
+def test_change_series_is_the_long_form_of_changes():
+    long = {(r["change_id"], r["side"], r["series_id"]) for r in csv_io.read(OUT / "change_series.csv")}
     wide = {
         (c["change_id"], side, x)
         for c in csv_io.read(OUT / "changes.csv")
         for side in ("from", "to")
-        for x in c[f"{side}_chains"].split()
+        for x in c[f"{side}_series"].split()
     }
     assert long == wide
 

@@ -239,7 +239,7 @@ def pipeline(lang: str) -> Drawing:
 
 
 def change_shapes(lang: str) -> Drawing:
-    """One example of each change between sets of chains, codes and labels as printed."""
+    """One example of each change between sets of series, codes and labels as printed."""
     d = Drawing(
         "change-shapes",
         lang,
@@ -323,7 +323,7 @@ def change_shapes(lang: str) -> Drawing:
 
 
 def hamburger(lang: str) -> Drawing:
-    """A continuing change keeps one series; a merge ends three series and starts one."""
+    """A relabel ends one series and starts another; a merge ends three series and starts one."""
     d = Drawing(
         "hamburger",
         lang,
@@ -331,29 +331,28 @@ def hamburger(lang: str) -> Drawing:
         d_t(lang, "The ready-to-cook hamburger, 1383–1403", "همبرگر آماده برای طبخ، ۱۳۸۳ تا ۱۴۰۳"),
         d_t(
             lang,
-            "The hamburger item's label broadens in 1384, a change that keeps one series; in 1389 it absorbs"
-            " the cutlet"
-            " and steak items, a merge that ends three series and starts one.",
-            "عنوان قلم همبرگر در ۱۳۸۴ گسترده‌تر می‌شود، تغییری که یک سری را نگه می‌دارد؛ در ۱۳۸۹ اقلام کتلت"
-            " و استیک"
-            " را در بر می‌گیرد، ادغامی که سه سری را پایان می‌دهد و یکی را آغاز می‌کند.",
+            "The hamburger item's label broadens in 1384, a relabel that ends its first series and starts a"
+            " second; in 1389 it absorbs the cutlet and steak items, a merge that ends three series and"
+            " starts one.",
+            "عنوان قلم همبرگر در ۱۳۸۴ گسترده‌تر می‌شود، تغییر عبارتی که سری نخستش را پایان می‌دهد و سری دومی"
+            " را آغاز می‌کند؛ در ۱۳۸۹ اقلام کتلت و استیک را در بر می‌گیرد، ادغامی که سه سری را پایان می‌دهد"
+            " و یکی را آغاز می‌کند.",
         ),
     )
 
-    def item(x, y, w, h, chain, label, years, kind=""):
-        lines = [("code", chain)] + [("name", s) for s in label.split("|")] + [("meta", d.year(years))]
+    def item(x, y, w, h, series, label, years, kind=""):
+        lines = [("code", series)] + [("name", s) for s in label.split("|")] + [("meta", d.year(years))]
         d.node(x, y, w, h, lines, kind)
 
-    d.zone(0, 0, 372, 124, d.t("one series", "یک سری"))
-    item(12, 28, 124, 84, "C-011241-1383", "همبرگر آماده|برای طبخ", "1383")
-    item(208, 28, 152, 84, "C-011241-1384", "همبرگر و کباب لقمه|آماده برای طبخ", "1384–1388")
+    item(12, 28, 124, 84, "I-011241-1383", "همبرگر آماده|برای طبخ", "1383")
+    item(208, 28, 152, 84, "I-011241-1384", "همبرگر و کباب لقمه|آماده برای طبخ", "1384–1388")
     d.edge([(136, 70), (208, 70)])
-    d.label(172, 54, d.t("broadened", "گسترده‌تر"))
-    item(12, 136, 348, 64, "C-011242-1383", "کتلت آماده برای طبخ", "1383–1388")
-    item(12, 212, 348, 64, "C-011243-1383", "استیک آماده برای طبخ", "1383–1388")
+    d.label(172, 54, d.t("relabeled", "تغییر عبارت"))
+    item(12, 136, 348, 64, "I-011242-1383", "کتلت آماده برای طبخ", "1383–1388")
+    item(12, 212, 348, 64, "I-011243-1383", "استیک آماده برای طبخ", "1383–1388")
     bus(d, 404, [(360, 70), (360, 168), (360, 244)], [(444, 157)], kind="accent")
     d.label(460, 70, d.t("merged ", "ادغام ") + d.year("1389"))  # beside the top of the bar
-    item(444, 115, 236, 84, "C-011241-1389", "همبرگر، کباب لقمه، کتلت|و استیک آماده برای طبخ", "1389–1403")
+    item(444, 115, 236, 84, "I-011241-1389", "همبرگر، کباب لقمه، کتلت|و استیک آماده برای طبخ", "1389–1403")
     return d
 
 

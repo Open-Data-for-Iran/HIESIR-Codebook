@@ -14,9 +14,8 @@ TEXT = {"code": str, "sub": str, "expenditure_code": str}
 q = pd.read_csv("output/2_corrected/questionnaire_1403.csv", dtype=TEXT)
 items = q[q.kind == "item"]
 
-chains = pd.read_csv("output/3_items/chains.csv", dtype={"expenditure_code": str})
-changes = pd.read_csv("output/3_items/changes.csv")  # same, recoded, merged, split, regrouped
-series = pd.read_csv("output/3_items/series.csv", dtype={"codes": str})  # chains that continuing changes join
+series = pd.read_csv("output/3_items/series.csv", dtype={"expenditure_code": str})  # one code, one label
+changes = pd.read_csv("output/3_items/changes.csv")  # relabeled, recoded, merged, split, regrouped
 
 # or the results: one table per thing, with English labels
 crosswalk = pd.read_csv("output/5_results/items.csv", dtype={"expenditure_code": str, "code": str, "sub": str})
@@ -27,26 +26,26 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 
 همین فایل‌ها را می‌توانید از این سایت دریافت کنید:
 [2_corrected/questionnaire_1403.csv](2_corrected/questionnaire_1403.csv) (هر سال دیگری را به جای ۱۴۰۳ بگذارید)،
-[3_items/chains.csv](3_items/chains.csv)، [3_items/changes.csv](3_items/changes.csv)، [3_items/series.csv](3_items/series.csv)،
-[4_groups/groups.csv](4_groups/groups.csv)، [4_groups/members.csv](4_groups/members.csv) و [4_groups/changes.csv](4_groups/changes.csv)؛ نتیجه‌ها: [5_results/years.csv](5_results/years.csv)، [5_results/pdfs.csv](5_results/pdfs.csv)، [5_results/sections.csv](5_results/sections.csv)، [5_results/headers.csv](5_results/headers.csv)، [5_results/items.csv](5_results/items.csv)، [5_results/chains.csv](5_results/chains.csv)، [5_results/series.csv](5_results/series.csv)، [5_results/groups.csv](5_results/groups.csv)، [5_results/changes.csv](5_results/changes.csv)، [5_results/change_chains.csv](5_results/change_chains.csv)، [5_results/group_changes.csv](5_results/group_changes.csv)، [5_results/code_corrections.csv](5_results/code_corrections.csv) و [5_results/code_usage.csv](5_results/code_usage.csv).
+[3_items/series.csv](3_items/series.csv)، [3_items/changes.csv](3_items/changes.csv)، [3_items/folded.csv](3_items/folded.csv)،
+[4_groups/groups.csv](4_groups/groups.csv)، [4_groups/members.csv](4_groups/members.csv) و [4_groups/changes.csv](4_groups/changes.csv)؛ نتیجه‌ها: [5_results/years.csv](5_results/years.csv)، [5_results/pdfs.csv](5_results/pdfs.csv)، [5_results/sections.csv](5_results/sections.csv)، [5_results/headers.csv](5_results/headers.csv)، [5_results/items.csv](5_results/items.csv)، [5_results/series.csv](5_results/series.csv)، [5_results/groups.csv](5_results/groups.csv)، [5_results/changes.csv](5_results/changes.csv)، [5_results/change_series.csv](5_results/change_series.csv)، [5_results/group_changes.csv](5_results/group_changes.csv)، [5_results/code_corrections.csv](5_results/code_corrections.csv) و [5_results/code_usage.csv](5_results/code_usage.csv).
 
 | فایل | هر سطر یعنی | جزئیات |
 |---|---|---|
 | `2_corrected/questionnaire_<year>.csv` | یک بخش، سرگروه یا قلمِ پرسشنامه آن سال | [ستون‌ها](#csv-columns) |
 | `2_corrected/autocorrect/canonical.csv` | عبارتی که به چند شکل چاپ شده، با نوشتاری که گروهش می‌گیرد و دلیل آن | [اصلاحات](methods/corrections.md) |
 | `2_corrected/autocorrect/words.csv` | واژه‌ای که به‌طور خودکار اصلاح شده: آموخته از گروه‌های عبارت‌ها، یکی‌شده (ی، ک، همزه)، یک شکل برای واژه‌ای که یک قلم به دو شکل چاپ کرده، یا یافته با فهرست واژه‌های hazm، با نوع، شمار کاربرد و شاهد آن | [اصلاحات](methods/corrections.md) |
-| `3_items/chains.csv` | یک قلم (زنجیره): یک کد با یک عبارت، تا زمانی که هر دو ثابت بمانند | [مرحله ۱](methods/items.md#stage-1-chains) |
-| `3_items/changes.csv` | یک تغییر میان زنجیره‌ها: تغییری پیوسته که قلمی را ادامه می‌دهد (همان قلم، تغییر کد، ۱ ← ۱)، یا ادغام، تفکیک یا بازگروه‌بندی میان مجموعه‌هایی از زنجیره‌ها | [مرحله ۲](methods/items.md#stage-2-changes) |
-| `3_items/series.csv` | یک سری: زنجیره‌هایی که تغییرهای پیوسته به هم وصل می‌کنند، یک کالا یا خدمت که تا ادغام، تفکیک یا بازگروه‌بندی دنبال می‌شود | [مرحله ۳](methods/items.md#stage-3-series) |
+| `3_items/series.csv` | یک سری: یک کد با یک عبارت، تا زمانی که هر دو ثابت بمانند | [مرحله ۱](methods/items.md#stage-1-series) |
+| `3_items/folded.csv` | جایی که سری ادامه می‌یابد با این‌که عبارت مقصودش واژه‌ای به دست آورده، از دست داده یا دگرگون کرده: آن‌چه یکدست‌سازی یکی کرده | [مرحله ۱](methods/items.md#stage-1-series) |
+| `3_items/changes.csv` | یک تغییر میان سری‌ها: تغییر عبارت یا تغییر کد (۱ ← ۱)، یا ادغام، تفکیک یا بازگروه‌بندی میان مجموعه‌هایی از سری‌ها؛ هر تغییر سری‌های پیش از خود را پایان می‌دهد و سری‌های پس از خود را آغاز می‌کند | [مرحله ۲](methods/items.md#stage-2-changes) |
 | `3_items/suggested/changes.csv` | تغییری که برنامه پیدا کرده، همان‌گونه که پیدا کرده، با این‌که چه کسی و چگونه درباره‌اش تصمیم گرفته؛ ردشده‌ها و تصمیم‌نگرفته‌ها فقط این‌جا هستند | [مرحله ۲](methods/items.md#stage-2-changes) |
 | `4_groups/groups.csv` | یک سرگروه: یک کد چاپی، تا زمانی که چاپ می‌شود | [سرگروه‌ها](methods/groups.md) |
 | `4_groups/members.csv` | یک قلم در یک سال: گروه آن در سطح ۲، ۳ و ۴ | [سرگروه‌ها](methods/groups.md) |
 | `4_groups/changes.csv` | دو گروهی که اقلامی میانشان جابه‌جا شده: ادامه، تفکیک، ادغام، بازگروه‌بندی، جابه‌جایی | [سرگروه‌ها](methods/groups.md) |
 | `4_groups/suggested/changes.csv` | تغییر گروهی که برنامه پیدا کرده، همان‌گونه که پیدا کرده، با این‌که چه کسی و چگونه درباره‌اش تصمیم گرفته | [سرگروه‌ها](methods/groups.md) |
-| `5_results/items.csv` | یک قلم در یک سال: عبارت فارسی و انگلیسی، زنجیره، سری، گروه در سطح ۲، ۳ و ۴، و جای چاپ آن: جدول پیوند با داده‌های خانوار | [نتیجه‌ها](#results) |
-| `5_results/chains.csv`، `series.csv`، `groups.csv` | یک زنجیره، سری یا گروه، با `label_fa` و `label_en` (برچسب سری همان برچسب آخرین زنجیره آن است) | [نتیجه‌ها](#results) |
-| `5_results/changes.csv`، `group_changes.csv` | یک تغییر میان زنجیره‌ها یا میان گروه‌ها، مانند `3_items/` و `4_groups/`، با ستون‌های متنی `from_label_fa` / `to_label_fa` | [نتیجه‌ها](#results) |
-| `5_results/change_chains.csv` | زنجیره‌ای در یک سوی یک تغییر: `from_chains` / `to_chains` به شکل بلند | [نتیجه‌ها](#results) |
+| `5_results/items.csv` | یک قلم در یک سال: عبارت فارسی و انگلیسی، سری، گروه در سطح ۲، ۳ و ۴، و جای چاپ آن: جدول پیوند با داده‌های خانوار | [نتیجه‌ها](#results) |
+| `5_results/series.csv`، `groups.csv` | یک سری یا گروه، با `label_fa` و `label_en`؛ سری همراه با تغییرهایی که آغازش کرده و پایانش داده‌اند (`starts`، `ends`) | [نتیجه‌ها](#results) |
+| `5_results/changes.csv`، `group_changes.csv` | یک تغییر میان سری‌ها یا میان گروه‌ها، مانند `3_items/` و `4_groups/`، با ستون‌های متنی `from_label_fa` / `to_label_fa` | [نتیجه‌ها](#results) |
+| `5_results/change_series.csv` | سری‌ای در یک سوی یک تغییر: `from_series` / `to_series` به شکل بلند | [نتیجه‌ها](#results) |
 | `5_results/years.csv` | یک سال از ۱۳۶۳ تا ۱۴۰۳: `covered`، `old_code_scheme` (۱۳۸۲)، `scan_only` یا `no_pdf`، با شمار PDFها و اقلامش، و یادداشتی درباره وضعیتش به انگلیسی و فارسی (`note_en`، `note_fa`) | [نتیجه‌ها](#results) |
 | `5_results/pdfs.csv` | یک PDF پرسشنامه: `data/pdfs.csv` با نشانی دریافت آن (`url`) | [نتیجه‌ها](#results) |
 | `5_results/sections.csv`، `headers.csv` | یک بخش یا سرگروه، همان‌گونه که آن سال چاپ شده؛ بخش با `label_en` و دوره یادآوری‌اش (`recall_period`: `month`، `12_months`)، سرگروه با `group_id` آن؛ جایی که چیزی چاپ نشده `page` و کادر خالی است (بخش ۲ سال ۱۳۸۳: صفحه ۱۴ آن PDF سفید است و بخش از ۱۳۸۴ رونویسی شده)؛ بخش، جایی که نکته‌ای هست، با یادداشتی به انگلیسی و فارسی (`note_en`، `note_fa`) از `curated/5_results/section_notes.csv` | [نتیجه‌ها](#results) |
@@ -63,7 +62,7 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 نمی‌شود: `2_corrected/`، `3_items/` و `4_groups/` را با برچسب‌های انگلیسی
 پیوند می‌دهد که دستی نگه داشته می‌شوند: `curated/2_corrected/labels_en.csv` (یکی برای هر عبارت بخش)،
 `curated/3_items/labels_en.csv` (یکی
-برای هر زنجیره) و `curated/4_groups/labels_en.csv` (یکی برای هر گروه). هر
+برای هر سری) و `curated/4_groups/labels_en.csv` (یکی برای هر گروه). هر
 ستون متنی `label_fa` یا `label_en` است.
 
 برچسب‌های انگلیسی هرجا که با فارسی جور باشند واژه‌هایشان را از عنوان‌های
@@ -71,9 +70,9 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 درستی ندارد با حروف انگلیسی نوشته می‌شود (`Charghad`، `Kalbas`). در هر فایل
 برچسب، ستون `note` می‌گوید چه بررسی شده و ستون `source` کجا.
 
-ساخت بررسی می‌کند که هر قلم یک زنجیره، یک سری و یک گروه داشته باشد، و هر
-زنجیره و گروه برچسب انگلیسی داشته باشد و هیچ برچسبی به زنجیره یا گروهی که
-دیگر نیست اشاره نکند.
+ساخت بررسی می‌کند که هر قلم یک سری و یک گروه داشته باشد، و هر سری و گروه
+برچسب انگلیسی داشته باشد و هیچ برچسبی به سری یا گروهی که دیگر نیست اشاره
+نکند.
 
 همین فایل‌ها، بدون BOM، به شکل یک بسته داده منتشر می‌شوند: یک فایل zip با
 `datapackage.json` که نوع، معنی و مقدارهای مجاز هر ستون و کلیدهای میان
@@ -87,7 +86,7 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | پوشه | محتوا | در git | ویرایش توسط |
 |---|---|---|---|
 | `data/` | ورودی‌های بیرونی: فایل‌های PDF و جدول تعداد خانوارهای گزارش‌دهنده هر کد | جدول تعداد خانوار و `pdfs.csv` (PDFها در یک انتشار GitHub‌اند) | هیچ‌کس (فقط جایگزین می‌شود) |
-| `curated/` | تصمیم‌های دستی: `2_corrected/` (`misreads.csv`: جاهایی که خواننده PDF صفحه را نادرست خوانده؛ `corrections.csv`: اصلاح اقلام و سرگروه‌ها؛ `typos.csv` و `writing.csv`: اصلاح دستی خطاهای چاپی و شیوه نوشتن واژه‌ها؛ `labels.csv`: تصمیم‌های سطری درباره عبارت‌ها؛ `wordings.csv`: یک نوشتار برای یک قلم؛ `words.csv`: واژه‌هایی که hazm ندارد؛ `header_exceptions.csv`؛ `labels_en.csv`: برچسب انگلیسی بخش‌ها)، `3_items/` (`changes.csv`؛ `labels_en.csv`: برچسب انگلیسی زنجیره‌ها)، `4_groups/` (`changes.csv`؛ `labels_en.csv`: برچسب انگلیسی گروه‌ها): تصمیم‌های پوشه هم‌نام در `output/`؛ `data/` (`code_corrections.csv`): کدهای اشتباه داده خام، برای بعد | بله | افراد |
+| `curated/` | تصمیم‌های دستی: `2_corrected/` (`misreads.csv`: جاهایی که خواننده PDF صفحه را نادرست خوانده؛ `corrections.csv`: اصلاح اقلام و سرگروه‌ها؛ `typos.csv` و `writing.csv`: اصلاح دستی خطاهای چاپی و شیوه نوشتن واژه‌ها؛ `labels.csv`: تصمیم‌های سطری درباره عبارت‌ها؛ `wordings.csv`: یک نوشتار برای یک قلم؛ `words.csv`: واژه‌هایی که hazm ندارد؛ `header_exceptions.csv`؛ `labels_en.csv`: برچسب انگلیسی بخش‌ها)، `3_items/` (`changes.csv`؛ `labels_en.csv`: برچسب انگلیسی سری‌ها)، `4_groups/` (`changes.csv`؛ `labels_en.csv`: برچسب انگلیسی گروه‌ها): تصمیم‌های پوشه هم‌نام در `output/`؛ `data/` (`code_corrections.csv`): کدهای اشتباه داده خام، برای بعد | بله | افراد |
 | `output/` | خروجی همه مراحل: `1_extracted/`، `2_corrected/`، `3_items/`، `4_groups/`، `5_results/` و `metrics.json` (اعداد ساخت، که همین صفحه‌ها نقل می‌کنند) | بله | فقط برنامه |
 | `reports/` | کمک‌های بازبینی: `change_evidence.csv` (تعداد خانوارهای پشت هر تغییر) و `code_reuse.csv` (کدهایی که برای قلم دیگری به کار رفته‌اند) | خیر | فقط برنامه |
 

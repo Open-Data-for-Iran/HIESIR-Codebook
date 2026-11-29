@@ -79,12 +79,13 @@
     "spaced_suffix": 14,
     "variant": 34
   },
-  "chains": {
+  "series": {
     "total": 1681,
-    "asked_last_year": 1042
+    "asked_last_year": 1042,
+    "folded": 65
   },
   "changes": {
-    "continuing": {
+    "one_to_one": {
       "total": 215,
       "kept": 172,
       "code": 11,
@@ -94,10 +95,10 @@
       "amended": 31,
       "rejected": 43,
       "added": 1,
-      "same": 161,
+      "relabeled": 161,
       "recoded": 11
     },
-    "breaking": {
+    "many": {
       "total": 182,
       "kept": 161,
       "code": 0,

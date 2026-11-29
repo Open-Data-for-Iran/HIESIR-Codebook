@@ -45,7 +45,7 @@ def build(*, no_extract: bool = False, data: Path = DATA_DIR) -> None:
     """Regenerate every stage of output/, in order.
 
     extract (PDFs -> 1_extracted, skipped when the PDFs are not there) -> correct
-    (-> 2_corrected) -> chains, changes and series (-> 3_items) -> groups (-> 4_groups)
+    (-> 2_corrected) -> series and changes (-> 3_items) -> groups (-> 4_groups)
     -> results (-> 5_results) -> metrics (-> metrics.json).
 
     Parameters
@@ -84,14 +84,13 @@ def extract(years: list[int] | None = None, *, data: Path = DATA_DIR, csv_dir: P
 LAZY = [
     ("correct", "correction.correct:main", STAGES, "Apply curated/2_corrected/ -> output/2_corrected/."),
     ("check-structure", "correction.corrections:main", STAGES, "What must hold in every questionnaire CSV."),
-    ("chains", "linking.chains:main", STAGES, "Matching stage 1: chains -> output/3_items/chains.csv."),
+    ("series", "linking.series:main", STAGES, "Matching stage 1: series -> output/3_items/series.csv."),
     (
         "changes",
         "linking.changes:main",
         STAGES,
-        "Matching stage 2: changes between chains -> output/3_items/changes.csv.",
+        "Matching stage 2: changes between series -> output/3_items/changes.csv.",
     ),
-    ("series", "linking.series:main", STAGES, "Matching stage 3: series and their codes -> output/3_items/."),
     ("groups", "linking.groups:main", STAGES, "Group headers across years -> output/4_groups/."),
     ("results", "results:main", STAGES, "One table per thing, with English labels -> output/5_results/."),
     ("metrics", "metrics:main", STAGES, "The figures of the build -> output/metrics.json."),

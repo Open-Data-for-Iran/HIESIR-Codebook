@@ -1,60 +1,94 @@
-from pathlib import Path
-
 import pytest
 
-from hiesir_codebook.linking.chains import Chain
-from hiesir_codebook.linking.series import build_series, main
+from hiesir_codebook.linking.compare import Item
+from hiesir_codebook.linking.series import build_series, folds, read_series, write_series
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def _c(code, years, section=1, text="x"):
-    return Chain(f"C-{code}-{years[0]}", section, code, text, list(years))
+YEARS = [1, 2, 3, 4, 5]
 
 
-def test_links_join_chains_into_one_series():
-    a = _c("011114", [1383, 1384, 1385, 1386])
-    b = _c("011114", [1387, 1388])
-    c = _c("011174", [1390])  # recoded, after a skipped year
-    alone = _c("011111", [1383, 1388])
-    series = build_series([a, b, c, alone], [(a.id, b.id), (b.id, c.id)])
-    assert [s.id for s in series] == ["I-011111-1383", "I-011114-1383"]
-    s = series[1]
-    assert [x.id for x in s.chains] == [a.id, b.id, c.id]
-    assert s.codes == ["011114", "011174"]
-    assert s.years == [1383, 1384, 1385, 1386, 1387, 1388, 1390]
+def _items(year, *rows):
+    return [Item(year, 1, code, text) for code, text in rows]
 
 
-def test_merges_start_and_end_series_but_not_one_that_goes_on():
-    burger = _c("011241", [1383, 1388])
-    cutlet = _c("011242", [1383, 1388])
-    merged = _c("011241", [1389, 1403])
-    goes_on = _c("011243", [1383, 1403])
-    rel = ("L0003", [burger.id, cutlet.id, goes_on.id], [merged.id, goes_on.id])
-    by_chain = {s.chains[0].id: s for s in build_series([burger, cutlet, merged, goes_on], [], [rel])}
-    assert by_chain[burger.id].ends == ["L0003"] and by_chain[burger.id].starts == []
-    assert by_chain[cutlet.id].ends == ["L0003"]
-    assert by_chain[merged.id].starts == ["L0003"] and by_chain[merged.id].ends == []
-    assert by_chain[goes_on.id].starts == [] and by_chain[goes_on.id].ends == []
+DATA = {
+    1: _items(1, ("011", "برنج طارم"), ("012", "آبگرمکن گازی"), ("013", "پاکت نامه"), ("014", "سمعک")),
+    2: _items(2, ("011", "برنج  طارم،"), ("012", "کولرگازی"), ("013", "پاکت‌نامه و هزینه بسته‌بندی")),
+    3: _items(3, ("012", "کولرگازی"), ("013", "پاکت‌نامه و هزینه بسته‌بندی")),
+    4: _items(4, ("011", "برنج طارم"), ("012", "کولر گازی")),
+    5: _items(5, ("014", "سمعک")),
+}
 
 
-def test_a_chain_continues_through_one_change_onward():
-    a, b, c = _c("1", [1383]), _c("2", [1384]), _c("3", [1384])
-    with pytest.raises(ValueError, match="one change onward"):
-        build_series([a, b, c], [(a.id, b.id), (a.id, c.id)])
+def test_one_code_and_one_label_per_series():
+    series = {s.id: s for s in build_series(DATA, max_gap=2)}
+    assert series["I-011-1"].years == [1, 2, 4]  # trivial differences, missing in year 3
+    assert series["I-012-1"].years == [1]
+    assert series["I-012-2"].years == [2, 3, 4]  # "کولرگازی" / "کولر گازی": same label
+    assert series["I-013-1"].years == [1]
+    assert series["I-013-2"].years == [2, 3]  # broadened label: a new series
+    # missing from three questionnaires: more than the gap allows
+    assert series["I-014-1"].years == [1]
+    assert series["I-014-5"].years == [5]
 
 
-def test_linked_chains_may_not_overlap():
-    a, b = _c("1", [1383, 1385]), _c("2", [1385, 1386])
-    with pytest.raises(ValueError, match="overlap"):
-        build_series([a, b], [(a.id, b.id)])
+def test_code_printed_twice_is_refused():
+    # the structure check of output/2_corrected/ rules it out; series do not guess
+    data = {**DATA, 3: _items(3, ("012", "کولرگازی"), ("012", "کولر آبی"))}
+    with pytest.raises(ValueError, match="printed twice"):
+        build_series(data)
 
 
-def test_series_are_up_to_date(tmp_path):
-    """output/3_items/series.csv must match chains.csv and changes.csv; if this
-    fails, run `uv run hiesir-codebook build --no-extract`."""
-    items = ROOT / "output" / "3_items"
-    for name in ("chains.csv", "changes.csv"):
-        (tmp_path / name).write_bytes((items / name).read_bytes())
-    main(items=tmp_path)
-    assert (tmp_path / "series.csv").read_bytes() == (items / "series.csv").read_bytes()
+def test_every_item_in_one_series():
+    covered = sorted((y, s.code) for s in build_series(DATA) for y in s.years)
+    assert covered == sorted((y, it.code) for y, items in DATA.items() for it in items)
+
+
+def test_folds_list_the_labels_normalization_joined():
+    # the same label after normalization, though a word was dropped as intended
+    data = {
+        1: [Item(1, 1, "044111", "آب لوله‌کشی", "آب لوله‌کشی و قبض آب"), Item(1, 1, "045111", "برق", "برق،")],
+        2: [Item(2, 1, "044111", "آب لوله‌کشی", "آب لوله‌کشی"), Item(2, 1, "045111", "برق", "برق")],
+    }
+    series = build_series(data)
+    assert len(series) == 2  # each goes on
+    assert [(s.code, a, b, how) for s, a, b, how in folds(series)] == [("044111", 1, 2, "narrowed")]
+
+
+def test_series_round_trip(tmp_path):
+    series = build_series(DATA)
+    write_series(series, tmp_path / "series.csv", YEARS)
+    back = read_series(tmp_path / "series.csv", YEARS)
+    assert sorted((s.id, s.code, s.text, s.years) for s in back) == sorted(
+        (s.id, s.code, s.text, s.years) for s in series
+    )
+
+
+def test_matched_is_up_to_date(tmp_path):
+    """output/3_items/series.csv, folded.csv and changes.csv must match
+    output/2_corrected/; if this fails, run `uv run hiesir-codebook build --no-extract`."""
+    from pathlib import Path
+
+    from hiesir_codebook.linking.changes import (
+        build_changes,
+        conflicts,
+        load_decisions,
+        write_changes,
+        write_suggested,
+    )
+    from hiesir_codebook.linking.compare import YEARS as ALL_YEARS
+    from hiesir_codebook.linking.compare import load_year
+    from hiesir_codebook.linking.series import write_folds
+
+    root = Path(__file__).resolve().parents[1]
+    matched = root / "output" / "3_items"
+    series = build_series({y: load_year(y, root / "output" / "2_corrected") for y in ALL_YEARS})
+    write_series(series, tmp_path / "series.csv", ALL_YEARS)
+    write_folds(series, tmp_path / "folded.csv")
+    decisions = load_decisions(root / "curated" / "3_items" / "changes.csv")
+    changes, stale = build_changes(series, decisions, ALL_YEARS)
+    assert not stale, [str(d) for d in stale]
+    assert not conflicts(changes), conflicts(changes)
+    write_changes(changes, tmp_path / "changes.csv")
+    write_suggested(changes, tmp_path / "suggested")
+    for name in ("series.csv", "folded.csv", "changes.csv", "suggested/changes.csv"):
+        assert (tmp_path / name).read_bytes() == (matched / name).read_bytes(), name

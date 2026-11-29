@@ -4,8 +4,8 @@ export const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;"
 // Persian text, right to left inside any page
 export const fat = (s, tag = "span", cls = "") => `<${tag} class="fa ${cls}">${esc(s)}</${tag}>`;
 export const code = s => `<span class="code">${esc(s)}</span>`;
-// a link to an item (a chain id) and to a heading's page (a node id)
-export const chainLink = c => `<a data-go="${esc(c.id)}">${code(c.code)}</a>`;
+// a link to an item (a series id) and to a heading's page (a node id)
+export const seriesLink = c => `<a data-go="${esc(c.id)}">${code(c.code)}</a>`;
 export const gLink = (id, label) => `<a data-group="${esc(id)}">${label}</a>`;
 
 /* the buttons after a card's title: back to it in the list; the same,

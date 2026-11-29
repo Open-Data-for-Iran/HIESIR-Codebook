@@ -38,7 +38,7 @@ export const en = {
   summary: (n, y, r) => `${n} items across ${y} questionnaires, ${r} changes between them.`,
   tryThese: "Try", or: "or",
   section: s => `section ${s}`, seriesId: "series id", groupId: "group id",
-  timeline: "Timeline", cameFrom: "Came from", wentInto: "Went into",
+  timeline: "Timeline", cameFrom: "Came from", wentInto: "Went into", tookIn: "Went on through",
   otherUnder: c => `Other items under code ${c}`, corrections: "Corrections to the printed questionnaire", evidence: "Evidence",
   openPdf: (y, p) => `${y}: page ${p}, open the printed form`,
   pdfHint: "Click a year to see the item on the printed questionnaire; double-click it to compare every year with it.",
@@ -52,7 +52,6 @@ export const en = {
     useTitle: "Codes to use, year by year",
     useNote: y => `Add up the codes listed for a year to rebuild the item as asked in ${y}. This is exact for expenditure amounts; household counts can't be added up, since one household may report several codes.`,
     copy: "Copy as Python", copied: "Copied",
-    history: "Wording history", earlier: "earlier wording",
     yearLabel: "Year", yearAll: "All items",
     yearTip: "Show the items asked in this year, and compare every other year with it; All items: every item, each compared with its latest year",
     notInRef: y => `Not asked in ${y}; compared with its latest year instead.`,
@@ -70,7 +69,7 @@ export const en = {
   period: { m: "last month", y: "last 12 months", head: { m: "Last month", y: "Last 12 months" },
             secs: r => `sections ${r}`, moved: l => `its items are listed under section ${l}`,
             movedFrom: (l, y) => `its items as asked here until ${y}; after that they are listed under section ${l}` },
-  rel: { same: "same item", recoded: "recoded", merged: "merged", split: "split", regrouped: "regrouped" },
+  rel: { relabeled: "relabeled", recoded: "recoded", merged: "merged", split: "split", regrouped: "regrouped" },
   det: { minor: "minor wording", label_reworded: "reworded", label_broadened: "broadened", label_narrowed: "narrowed" },
   v: { confirmed: "confirmed", amended: "amended by review", added: "added by review", definite: "definite", unverified: "unverified",
        confirmedTip: "checked by hand", amendedTip: "corrected by hand", addedTip: "added by hand", definiteTip: "only wording differs" },
@@ -97,9 +96,8 @@ export const en = {
     <p>Every expenditure item of the HIES questionnaires 1383–1403, after the corrections, and how each item changed through the years.${docs ? ` The full method is in <a href="${docs}">Methods</a>.` : ""}</p>
     <h4>Terms</h4>
     <dl>
-      <dt>Item (chain)</dt><dd>One expenditure code with one label, followed while both stay the same. Its id is the code and first year, e.g. <span class="code">011114-1387</span>. Spacing, ZWNJ, punctuation and digit style do not count as a change.</dd>
-      <dt>Comparable series</dt><dd>Items joined by continuing changes (label reworded, or the same item under a new code). Values can be compared across the series; a <span class="pill warn">narrowed</span> or <span class="pill warn">broadened</span> step means the scope changed, so check the evidence first.</dd>
-      <dt>Merged, split, regrouped</dt><dd>Several items became one, one became several, or a group was reorganised. The series ends there: sum the parts to compare.</dd>
+      <dt>Item (series)</dt><dd>One expenditure code with one label, followed while both stay the same. Its id is the code and first year, e.g. <span class="code">I-011114-1387</span>. Spacing, ZWNJ, punctuation and digit style do not count as a change; any other change of the label or the code starts a new series.</dd>
+      <dt>Changes</dt><dd>What happened between series: <span class="pill info">relabeled</span> (the same code, a new label), <span class="pill info">recoded</span> (a new code), or merged, split and regrouped (several items became one, one became several, or a group was reorganised). The timeline follows the changes, so a series can be compared with the years before and after it: a <span class="pill warn">narrowed</span> or <span class="pill warn">broadened</span> label means the scope changed, so check the evidence first; after a merge or split, sum the parts.</dd>
       <dt>Groups</dt><dd>The list follows the group headers printed above the items (levels 2 to 4), as printed in the year picked in the Year field. Some headers are printed twice: <span class="code">M</span> in the sections about the last month, <span class="code">A</span> in section 13, about the last 12 months. An item that moved between them is listed where it was printed that year.</dd>
       <dt>Verification</dt><dd><span class="pill ok">definite</span> only the wording differs; <span class="pill ok">confirmed</span>, <span class="pill info">amended by review</span> and <span class="pill info">added by review</span> were decided by hand in <span class="code">curated/3_items/changes.csv</span>, mostly by checking how many households reported each code.</dd>
     </dl>
@@ -110,9 +108,8 @@ export const en = {
     <p>Codes keep their leading zero (<span class="code">011111</span>); the raw data's <span class="code">Commodity_Code</span> stores them as numbers (<span class="code">11111</span>), so join on <span class="code">int(expenditure_code)</span>.</p>
     <h4>Download</h4>
     <ul>
-      <li><a href="${root}3_items/chains.csv">3_items/chains.csv</a>: one row per item (chain)</li>
-      <li><a href="${root}3_items/series.csv">3_items/series.csv</a>: one row per comparable series</li>
-      <li><a href="${root}3_items/changes.csv">3_items/changes.csv</a>: the changes between items: same, recoded, merged, split, regrouped</li>
+      <li><a href="${root}3_items/series.csv">3_items/series.csv</a>: one row per item (series)</li>
+      <li><a href="${root}3_items/changes.csv">3_items/changes.csv</a>: the changes between series: relabeled, recoded, merged, split, regrouped</li>
       <li><a href="${root}2_corrected/questionnaire_1403.csv">2_corrected/questionnaire_1403.csv</a>: one questionnaire, corrected (change the year in the link)</li>
     </ul>`,
 };

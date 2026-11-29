@@ -4,13 +4,13 @@ Stages 1 to 4 each keep what the next stage needs; this one gathers what a
 user of the codebook wants, without having to know the stages:
 
 - ``items.csv``: every item of every year (year + expenditure code) with its
-  chain, its series and its group at levels 2, 3 and 4: the crosswalk to
-  join with the household data;
-- ``chains.csv``, ``series.csv``, ``groups.csv``: one row each, with the
-  Persian label and the English one;
-- ``changes.csv`` and ``group_changes.csv``: the changes between chains and
-  between groups; ``change_chains.csv`` is ``from_chains`` / ``to_chains``
-  in long form, one row per chain on each side of a change;
+  series and its group at levels 2, 3 and 4: the crosswalk to join with the
+  household data;
+- ``series.csv``, ``groups.csv``: one row each, with the Persian label and
+  the English one; a series also names the changes that started and ended it;
+- ``changes.csv`` and ``group_changes.csv``: the changes between series and
+  between groups; ``change_series.csv`` is ``from_series`` / ``to_series``
+  in long form, one row per series on each side of a change;
 - ``years.csv``: every year from the first questionnaire PDF to the last,
   and whether the codebook covers it; ``pdfs.csv``: the PDFs, with where to
   download them;
@@ -22,15 +22,14 @@ user of the codebook wants, without having to know the stages:
   as the raw data stores it, a number without its leading zero.
 
 The English labels are hand-kept: ``curated/2_corrected/labels_en.csv``
-(per section wording), ``curated/3_items/labels_en.csv`` (per chain) and
-``curated/4_groups/labels_en.csv`` (per group).  A series is
-labelled by its last chain, in English as in Persian.  Every text column is
+(per section wording), ``curated/3_items/labels_en.csv`` (per series) and
+``curated/4_groups/labels_en.csv`` (per group).  Every text column is
 ``label_fa`` or ``label_en``.
 
 Nothing here is decided anew: the stage only joins.  It checks that every
-item has one chain and one series and a group at each level, and that every
-section, chain and group has an English label and no label names a chain or group
-that is gone.
+item has one series and a group at each level, and that every section, series
+and group has an English label and no label names a series or group that is
+gone.
 
 The notes come in both languages, ``note_en`` and ``note_fa``: a year's from
 its status, a section's from ``curated/5_results/section_notes.csv`` (a
@@ -58,8 +57,8 @@ from . import (
     csv_io,
 )
 from .extraction.pdfs import RELEASE_URL
-from .linking.chains import read_chains
 from .linking.compare import YEARS
+from .linking.series import read_series
 
 ITEM_COLUMNS = [
     "year",
@@ -69,7 +68,6 @@ ITEM_COLUMNS = [
     "sub",
     "label_fa",
     "label_en",
-    "chain_id",
     "series_id",
     "group_l2",
     "group_l3",
@@ -80,25 +78,13 @@ ITEM_COLUMNS = [
     "left",
     "right",
 ]
-CHAIN_COLUMNS = [
-    "chain_id",
+SERIES_COLUMNS = [
     "series_id",
     "section",
     "expenditure_code",
     "first_year",
     "last_year",
     "missing_years",
-    "label_fa",
-    "label_en",
-]
-SERIES_COLUMNS = [
-    "series_id",
-    "section",
-    "first_year",
-    "last_year",
-    "missing_years",
-    "codes",
-    "chains",
     "starts",
     "ends",
     "label_fa",
@@ -122,8 +108,8 @@ CHANGE_COLUMNS = [
     "type",
     "detail",
     "year",
-    "from_chains",
-    "to_chains",
+    "from_series",
+    "to_series",
     "score",
     "decided_by",
     "verified",
@@ -131,7 +117,7 @@ CHANGE_COLUMNS = [
     "from_label_fa",
     "to_label_fa",
 ]
-CHANGE_CHAIN_COLUMNS = ["change_id", "side", "chain_id"]
+CHANGE_SERIES_COLUMNS = ["change_id", "side", "series_id"]
 GROUP_CHANGE_COLUMNS = [
     "change_id",
     "from_group",
@@ -146,7 +132,7 @@ GROUP_CHANGE_COLUMNS = [
     "note",
     "from_label_fa",
     "to_label_fa",
-    "item_chains",
+    "item_series",
 ]
 YEAR_COLUMNS = ["year", "status", "pdfs", "items", "note_en", "note_fa"]
 PDF_COLUMNS = ["year", "area", "name", "kind", "bytes", "sha256", "url"]
@@ -259,7 +245,7 @@ def build(
     items: Path = ITEMS,
     groups: Path = GROUPS,
     section_labels: Path = CURATED_CORRECTED / "labels_en.csv",
-    chain_labels: Path = CURATED_ITEMS / "labels_en.csv",
+    series_labels: Path = CURATED_ITEMS / "labels_en.csv",
     group_labels: Path = CURATED_GROUPS / "labels_en.csv",
     section_notes: Path = CURATED_RESULTS / "section_notes.csv",
     data: Path = DATA_DIR,
@@ -267,27 +253,17 @@ def build(
     years: list[int] = YEARS,
 ) -> dict[str, tuple[list[str], list[dict[str, str]]]]:
     """Every results table, by file name: (columns, rows)."""
-    chains = read_chains(items / "chains.csv", years)
-    chain_rows = {r["chain_id"]: r for r in csv_io.read(items / "chains.csv")}
+    series = read_series(items / "series.csv", years)
     series_rows = csv_io.read(items / "series.csv")
     group_rows = csv_io.read(groups / "groups.csv")
-    en_chain = read_labels(chain_labels, "chain_id", list(chain_rows))
+    en_series = read_labels(series_labels, "series_id", [r["series_id"] for r in series_rows])
     en_group = read_labels(group_labels, "group_id", [r["group_id"] for r in group_rows])
 
-    # chain -> series, and (year, code) -> chain
-    series_of: dict[str, str] = {}
-    for s in series_rows:
-        for c in s["chains"].split():
-            if c in series_of:
-                raise ValueError(f"chain {c} is in two series: {series_of[c]} and {s['series_id']}")
-            series_of[c] = s["series_id"]
-    no_series = [c for c in chain_rows if c not in series_of]
-    if no_series:
-        raise ValueError(f"chains in no series: {' '.join(no_series[:10])}")
-    chain_of: dict[tuple[int, str], str] = {}
-    for c in chains:
-        for y in c.years:
-            chain_of[y, c.code] = c.id
+    # (year, code) -> series
+    series_of: dict[tuple[int, str], str] = {}
+    for s in series:
+        for y in s.years:
+            series_of[y, s.code] = s.id
     member = {(int(r["year"]), r["expenditure_code"]): r for r in csv_io.read(groups / "members.csv")}
 
     # (section, code) -> [(years printed, group id)]: the group of a printed header
@@ -333,11 +309,11 @@ def build(
             if r["kind"] != "item" or not r["expenditure_code"]:
                 continue
             key = (y, r["expenditure_code"])
-            if key not in chain_of:
-                raise ValueError(f"{y} {key[1]}: an item in no chain")
+            if key not in series_of:
+                raise ValueError(f"{y} {key[1]}: an item in no series")
             if key not in member:
                 raise ValueError(f"{y} {key[1]}: an item in no group (members.csv)")
-            cid, m = chain_of[key], member[key]
+            sid, m = series_of[key], member[key]
             item_rows.append(
                 {
                     "year": str(y),
@@ -346,17 +322,16 @@ def build(
                     "code": r["code"],
                     "sub": r["sub"],
                     "label_fa": r["description"],
-                    "label_en": en_chain[cid],
-                    "chain_id": cid,
-                    "series_id": series_of[cid],
+                    "label_en": en_series[sid],
+                    "series_id": sid,
                     "group_l2": m["level_2"],
                     "group_l3": m["level_3"],
                     "group_l4": m["level_4"],
                     **{k: r[k] for k in ("page", "top", "bottom", "left", "right")},
                 }
             )
-    if len(item_rows) != len(chain_of):
-        raise ValueError(f"{len(item_rows)} items but the chains name {len(chain_of)}")
+    if len(item_rows) != len(series_of):
+        raise ValueError(f"{len(item_rows)} items but the series name {len(series_of)}")
     wordings = list(dict.fromkeys((r["section"], r["label_fa"]) for r in section_rows))
     en_section = read_labels(section_labels, ("section", "label_fa"), wordings)
     for r in section_rows:
@@ -365,21 +340,26 @@ def build(
     for r in section_rows:
         r["note_en"], r["note_fa"] = notes.get((r["year"], r["section"]), ("", ""))
 
-    out_chains = [
-        {
-            "chain_id": cid,
-            "series_id": series_of[cid],
-            **{k: r[k] for k in CHAIN_COLUMNS[2:7]},
-            "label_fa": r["text"],
-            "label_en": en_chain[cid],
-        }
-        for cid, r in chain_rows.items()
-    ]
+    item_changes = csv_io.read(items / "changes.csv")
+    # the changes that started and ended each series: a series on both sides
+    # of a merge or split goes on through it
+    starts: dict[str, list[str]] = {}
+    ends: dict[str, list[str]] = {}
+    for c in item_changes:
+        before, after = c["from_series"].split(), c["to_series"].split()
+        for x in after:
+            if x not in before:
+                starts.setdefault(x, []).append(c["change_id"])
+        for x in before:
+            if x not in after:
+                ends.setdefault(x, []).append(c["change_id"])
     out_series = [
         {
-            **{k: s[k] for k in SERIES_COLUMNS[:9]},
+            **{k: s[k] for k in SERIES_COLUMNS[:6]},
+            "starts": " ".join(starts.get(s["series_id"], [])),
+            "ends": " ".join(ends.get(s["series_id"], [])),
             "label_fa": s["text"],
-            "label_en": en_chain[s["chains"].split()[-1]],
+            "label_en": en_series[s["series_id"]],
         }
         for s in series_rows
     ]
@@ -387,7 +367,6 @@ def build(
         {**{k: g[k] for k in GROUP_COLUMNS[:9]}, "label_fa": g["label"], "label_en": en_group[g["group_id"]]}
         for g in group_rows
     ]
-    item_changes = csv_io.read(items / "changes.csv")
     out_changes = [
         {
             **{k: c[k] for k in CHANGE_COLUMNS[:10]},
@@ -396,18 +375,18 @@ def build(
         }
         for c in item_changes
     ]
-    out_change_chains = [
-        {"change_id": c["change_id"], "side": side, "chain_id": x}
+    out_change_series = [
+        {"change_id": c["change_id"], "side": side, "series_id": x}
         for c in item_changes
         for side in ("from", "to")
-        for x in c[f"{side}_chains"].split()
+        for x in c[f"{side}_series"].split()
     ]
     out_group_changes = [
         {
             **{k: c[k] for k in GROUP_CHANGE_COLUMNS[:11]},
             "from_label_fa": c["from_label"],
             "to_label_fa": c["to_label"],
-            "item_chains": c["item_chains"],
+            "item_series": c["item_series"],
         }
         for c in csv_io.read(groups / "changes.csv")
     ]
@@ -468,11 +447,10 @@ def build(
         "sections.csv": (SECTION_COLUMNS, section_rows),
         "headers.csv": (HEADER_COLUMNS, header_rows),
         "items.csv": (ITEM_COLUMNS, item_rows),
-        "chains.csv": (CHAIN_COLUMNS, out_chains),
         "series.csv": (SERIES_COLUMNS, out_series),
         "groups.csv": (GROUP_COLUMNS, out_groups),
         "changes.csv": (CHANGE_COLUMNS, out_changes),
-        "change_chains.csv": (CHANGE_CHAIN_COLUMNS, out_change_chains),
+        "change_series.csv": (CHANGE_SERIES_COLUMNS, out_change_series),
         "group_changes.csv": (GROUP_CHANGE_COLUMNS, out_group_changes),
         "code_corrections.csv": (CODE_CORRECTION_COLUMNS, out_code_corrections),
         "code_usage.csv": (CODE_USAGE_COLUMNS, out_code_usage),
@@ -499,13 +477,13 @@ def main(
     corrected
         The yearly CSVs.
     items
-        The folder with chains.csv, changes.csv and series.csv.
+        The folder with series.csv and changes.csv.
     groups
         The folder with groups.csv, members.csv and changes.csv.
     curated_corrected
         The folder with labels_en.csv for the sections.
     curated_items
-        The folder with labels_en.csv for the chains.
+        The folder with labels_en.csv for the series.
     curated_groups
         The folder with labels_en.csv for the groups.
     curated_results

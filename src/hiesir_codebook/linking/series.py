@@ -1,172 +1,139 @@
-"""Matching, stage 3: series.
+"""Matching, stage 1: series.
 
-A *series* is the chains that continuing changes join (``same``: the label
-reworded; ``recoded``: a new code): one good or service followed through
-rewording and recoding, until a merge, split or regrouping ends it.  A
-continuing change is always one chain to one, and a chain has at most one
-onward and one into it, so a series is a row of chains, one after the
-other, and has one code in each year it is asked.
+A *series* is one expenditure code with one label, followed through the
+corrected questionnaires (``output/2_corrected/``) for as long as both stay
+the same.  The label compared is the normalized one (``description``), and
+labels count as the same when they differ only in spacing, ZWNJ,
+punctuation, hamza or digit style (``same`` in
+:func:`hiesir_codebook.linking.compare.compare`).
 
-Breaking changes (merges, splits and regroupings, the other rows of
-``changes.csv``) join no series: they end some and start others.  ``starts``
-and ``ends`` name the changes that started or ended a series, so a series
-that begins in 1389 out of a merge is not taken for a new item.  A chain on
-both sides of such a change goes on through it, so the change neither ends
-nor starts its series.
+A series ends when its code disappears for more than ``MAX_GAP``
+questionnaires in a row, or when its label or its code changes in any other
+way; what follows is a new series.  So every series has exactly one code and
+one text, and every item of every year belongs to exactly one series.  That
+needs each code printed once a year, which the structure check of
+``output/2_corrected/`` guarantees; a code printed twice is an error.
 
-Output: ``output/3_items/series.csv``, one row per series; its id is ``I-``,
-the code and the first year of its first chain (``I-011111-1383``; the chain
-is ``C-011111-1383``).
+How series relate to each other (a broadened label, a new code, a merge) is
+the job of the next stage, :mod:`hiesir_codebook.linking.changes`.
+
+Since normalization decides what counts as the same label, the labels it
+folds together are listed: ``folded.csv`` has every place where a series
+goes on from one year to the next although its label as intended (before
+normalization) gained, lost or reworded a word (``broadened``, ``narrowed``,
+``reworded`` in :func:`hiesir_codebook.linking.compare.compare`); a respelled
+word or a change of punctuation is not listed.  A fold that joins two
+different things belongs in ``curated/2_corrected/``.
+
+Output (``output/3_items/``): ``series.csv``, one row per series, and
+``folded.csv``.  A series' id is ``I-``, its code and its first year:
+``I-011111-1383``.
 """
 
 from __future__ import annotations
 
-from collections import defaultdict
-from dataclasses import dataclass
-from itertools import pairwise
+from dataclasses import dataclass, field
 from pathlib import Path
 
-from .. import ITEMS, csv_io
-from .chains import Chain, read_chains
-from .changes import CONTINUING
-from .compare import YEARS
+from .. import CORRECTED, ITEMS, csv_io
+from .compare import MAX_GAP, YEARS, Item, compare, load_year, relate
 
 
 @dataclass
 class Series:
-    chains: list[Chain]  # in order of their years
-    starts: list[str]  # ids of the merges, splits and regroupings that started it
-    ends: list[str]  # ids of those that ended it
-
-    @property
-    def id(self) -> str:
-        first = self.chains[0]
-        return f"I-{first.code}-{first.years[0]}"
-
-    @property
-    def years(self) -> list[int]:
-        return [y for c in self.chains for y in c.years]
-
-    @property
-    def last(self) -> Chain:
-        return self.chains[-1]
-
-    @property
-    def codes(self) -> list[str]:
-        """Its codes, each once, in the order it used them."""
-        return list(dict.fromkeys(c.code for c in self.chains))
+    id: str
+    section: int
+    code: str
+    text: str
+    years: list[int] = field(default_factory=list)
+    intended: dict[int, str] = field(default_factory=dict)  # the label before normalization, by year
 
 
-def build_series(
-    chains: list[Chain],
-    continuing: list[tuple[str, str]],
-    breaking: list[tuple[str, list[str], list[str]]] = (),
-) -> list[Series]:
-    """The series of ``chains``, joined by the ``continuing`` changes (from
-    chain, to chain); ``breaking`` are the merges, splits and regroupings as
-    (id, from chains, to chains)."""
-    by_id = {c.id: c for c in chains}
-    onward: dict[str, str] = {}
-    into: dict[str, str] = {}
-    for a, b in continuing:
-        for x in (a, b):
-            if x not in by_id:
-                raise ValueError(f"change {a} -> {b}: no chain {x}")
-        if a in onward or b in into:
-            raise ValueError(
-                f"change {a} -> {b}: a chain continues through one change onward and one into it"
-            )
-        onward[a], into[b] = b, a
+def build_series(items_by_year: dict[int, list[Item]], max_gap: int = MAX_GAP) -> list[Series]:
+    """Series of the items of every year.  Each code is printed once a year:
+    the structure check of ``output/2_corrected/`` guarantees it (``duplicate``)."""
+    years = sorted(items_by_year)
+    series: list[Series] = []
+    current: dict[str, Series] = {}  # code -> its latest series
 
-    started: dict[str, list[str]] = defaultdict(list)
-    ended: dict[str, list[str]] = defaultdict(list)
-    for rid, before, after in breaking:
-        for x in after:
-            if x not in before:
-                started[x].append(rid)
-        for x in before:
-            if x not in after:
-                ended[x].append(rid)
+    for yi, year in enumerate(years):
+        window = set(years[max(0, yi - max_gap - 1) : yi])
+        codes = [it.code for it in items_by_year[year]]
+        if len(set(codes)) != len(codes):
+            twice = sorted({c for c in codes if codes.count(c) > 1})
+            raise ValueError(f"{year}: codes printed twice {twice}; fix them in curated/2_corrected/")
+        for it in items_by_year[year]:
+            s = current.get(it.code)
+            if s is not None and s.years[-1] in window and relate(s.text, it.text).kind == "same":
+                s.years.append(year)
+                s.text = it.text
+            else:
+                s = current[it.code] = Series(f"I-{it.code}-{year}", it.section, it.code, it.text, [year])
+                series.append(s)
+            s.intended[year] = it.intended or it.text
+    return series
 
+
+def folds(series: list[Series]) -> list[tuple[Series, int, int, str]]:
+    """(series, year, next year, how the label as intended changed) where the
+    series goes on although a word was added, dropped or reworded: the labels
+    normalization folded together."""
     out = []
-    for c in chains:
-        if c.id in into:
-            continue
-        row = [c]
-        while row[-1].id in onward:
-            row.append(by_id[onward[row[-1].id]])
-            if len(row) > len(chains):
-                raise ValueError(f"changes from {c.id} run in a circle")
-        for a, b in pairwise(row):
-            if a.years[-1] >= b.years[0]:
-                raise ValueError(f"series of {c.id}: {a.id} and {b.id} overlap in years")
-        out.append(Series(row, started[row[0].id], ended[row[-1].id]))
-    if sum(len(s.chains) for s in out) != len(chains):
-        raise ValueError("changes run in a circle")
-    return sorted(out, key=lambda s: (s.last.section, s.last.code, s.years[0]))
+    for s in series:
+        for a, b in zip(s.years, s.years[1:], strict=False):
+            kind = compare(s.intended[a], s.intended[b]).kind
+            if kind not in ("same", "minor"):
+                out.append((s, a, b, kind))
+    return out
 
 
-# --- files ---------------------------------------------------------------------
+def missing_years(s: Series, years: list[int]) -> list[int]:
+    return [y for y in years if s.years[0] <= y <= s.years[-1] and y not in s.years]
 
 
-def read_changes(path: Path) -> tuple[list[tuple[str, str]], list[tuple[str, list[str], list[str]]]]:
-    """The continuing changes of ``changes.csv`` (from chain, to chain), and
-    the breaking ones (id, from chains, to chains)."""
-    rows = csv_io.read(path)
-    continuing = [(r["from_chains"], r["to_chains"]) for r in rows if r["type"] in CONTINUING]
-    breaking = [
-        (r["change_id"], r["from_chains"].split(), r["to_chains"].split())
-        for r in rows
-        if r["type"] not in CONTINUING
-    ]
-    return continuing, breaking
-
-
-def write_series(series: list[Series], path: Path, years: list[int] = YEARS) -> None:
-    header = [
-        "series_id",
-        "section",
-        "first_year",
-        "last_year",
-        "missing_years",
-        "codes",
-        "chains",
-        "starts",
-        "ends",
-        "text",
-    ]
+def write_series(series: list[Series], path: Path, years: list[int]) -> None:
+    header = ["series_id", "section", "expenditure_code", "first_year", "last_year", "missing_years", "text"]
     with csv_io.writer(path, header) as w:
-        for s in series:
-            ys = s.years
-            missing = " ".join(str(y) for y in years if ys[0] <= y <= ys[-1] and y not in ys)
-            w.writerow(
-                [
-                    s.id,
-                    s.last.section,
-                    ys[0],
-                    ys[-1],
-                    missing,
-                    " ".join(s.codes),
-                    " ".join(c.id for c in s.chains),
-                    " ".join(s.starts),
-                    " ".join(s.ends),
-                    s.last.text,
-                ]
-            )
+        for s in sorted(series, key=lambda s: (s.section, s.code, s.years[0])):
+            missing = " ".join(map(str, missing_years(s, years)))
+            w.writerow([s.id, s.section, s.code, s.years[0], s.years[-1], missing, s.text])
 
 
-def main(*, items: Path = ITEMS) -> None:
-    """Matching stage 3: series, chains.csv + changes.csv -> output/3_items/series.csv.
+def write_folds(series: list[Series], path: Path) -> None:
+    header = ["series_id", "year", "next_year", "how", "intended", "next_intended", "text"]
+    with csv_io.writer(path, header) as w:
+        for s, a, b, how in sorted(folds(series), key=lambda f: (f[0].section, f[0].code, f[1])):
+            w.writerow([s.id, a, b, how, s.intended[a], s.intended[b], s.text])
+
+
+def read_series(path: Path, years: list[int] = YEARS) -> list[Series]:
+    """Series back from ``series.csv`` (years rebuilt from the span and the
+    missing years)."""
+    out = []
+    for r in csv_io.read(path):
+        first, last = int(r["first_year"]), int(r["last_year"])
+        missing = {int(y) for y in r["missing_years"].split()}
+        ys = [y for y in years if first <= y <= last and y not in missing]
+        out.append(Series(r["series_id"], int(r["section"]), r["expenditure_code"], r["text"], ys))
+    return out
+
+
+def main(*, source: Path = CORRECTED, out: Path = ITEMS, max_gap: int = MAX_GAP) -> None:
+    """Matching stage 1: series, output/2_corrected/ -> output/3_items/series.csv.
 
     Parameters
     ----------
-    items
-        The folder with chains.csv and changes.csv; series.csv is written
-        there.
+    source
+        The yearly CSVs.
+    out
+        Where series.csv and folded.csv go.
+    max_gap
+        Questionnaires a series may skip.
     """
-    series = build_series(read_chains(items / "chains.csv"), *read_changes(items / "changes.csv"))
-    write_series(series, items / "series.csv")
-    full = sum(s.years[0] == YEARS[0] and s.years[-1] == YEARS[-1] for s in series)
-    recoded = sum(len(s.codes) > 1 for s in series)
-    span = f"{YEARS[0]} to {YEARS[-1]}"
-    print(f"{len(series)} series: {full} asked from {span}, {recoded} under more than one code")
+    series = build_series({y: load_year(y, source) for y in YEARS}, max_gap)
+    write_series(series, out / "series.csv", YEARS)
+    write_folds(series, out / "folded.csv")
+    print(
+        f"{len(series)} series, {sum(s.years[-1] == YEARS[-1] for s in series)} still asked in {YEARS[-1]}; "
+        f"{len(folds(series))} labels folded by normalization -> {(out / 'folded.csv').as_posix()}"
+    )

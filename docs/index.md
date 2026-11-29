@@ -57,8 +57,8 @@ wording change.
 | | |
 |---|---|
 | Questionnaires | {{ questionnaires.years }} years: 1383–1403 (1382, with its older code scheme, is left out; 1363–1381 are scans) |
-| Items | {{ chains.total }} chains: one code with one label, followed while both stay the same |
-| Changes between them | {{ changes.continuing.kept }} continuing changes (reworded or recoded) and {{ changes.breaking.kept }} merges, splits and regroupings; every one verified |
+| Items | {{ series.total }} series: one code with one label, followed while both stay the same |
+| Changes between them | {{ changes.one_to_one.kept }} relabels and recodes and {{ changes.many.kept }} merges, splits and regroupings; every one verified |
 | Corrections | {{ corrections.total }} fixes to the printed questionnaires, plus spelling and punctuation across all years |
 
 ## How it is made

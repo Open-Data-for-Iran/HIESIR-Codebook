@@ -2,7 +2,7 @@
 
 The code lives in three folders under `src/hiesir_codebook/`, one per kind of
 work: `extraction/` (PDFs to `output/1_extracted/`), `correction/` (to
-`output/2_corrected/`) and `linking/` (chains, changes, series and groups
+`output/2_corrected/`) and `linking/` (series, changes and groups
 across years, to `output/3_items/` and `output/4_groups/`).
 
 - `dabir_text.py` reads the PDFs with [Dabir](https://github.com/Open-Data-for-Iran/Dabir)
@@ -73,10 +73,9 @@ across years, to `output/3_items/` and `output/4_groups/`).
   column alike.
 - `compare.py` compares two descriptions (`same`, `minor`, `broadened`, ...)
   and handles provider qualifiers; shared by the matching stages.
-- `chains.py` builds the chains (matching stage 1), `changes.py` finds the
-  changes between them (stage 2), `series.py` joins them into series
-  (stage 3), and `groups.py`
-  follows the group headers.
+- `series.py` builds the series and lists what normalization folded
+  (matching stage 1), `changes.py` finds the changes between them (stage 2),
+  and `groups.py` follows the group headers.
 - `pdfs.py` lists the PDFs in `data/pdfs.csv` (name, year, form, size,
   SHA-256), downloads them from the release and checks a copy against it.
 - `usage.py` reads the code usage table

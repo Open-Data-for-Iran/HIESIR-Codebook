@@ -1,7 +1,7 @@
 /* The URL scheme: what the page shows lives in the location hash, so a link,
  * a reload or the language menu opens the same view. No DOM.
  *
- *   #item=I-011111-1383&ref=1390&q=برنج&sec=1&partial=1   an item (its series, or any chain of it)
+ *   #item=I-011111-1383&ref=1390&q=برنج&sec=1&partial=1   an item (a series)
  *   #group=G-0111-1383 / #group=s1                        a heading's page (a group, a section)
  *   #changes&year=1386&section=1&kinds=merged,split        changes by year
  *   #about
@@ -34,8 +34,8 @@ export function changesHash(ch) {
 
 /* "#..." -> the view, checked against the data:
      { view: "years", y, sec, kinds } | { view: "about" } |
-     { view: "items", q, sec, partial, ref, id, series, group }
-   (id: the series or chain id asked for, series: its series, group: a heading node) */
+     { view: "items", q, sec, partial, ref, series, group }
+   (series: the item asked for, group: a heading node) */
 export function parseHash(M, hash) {
   const raw = hash.replace(/^#/, ""), p = new URLSearchParams(raw);
   if (p.has("changes") || p.has("year")) {
@@ -49,10 +49,10 @@ export function parseHash(M, hash) {
   }
   if (decodeURIComponent(raw) === "about") return { view: "about" };
   const q = p.get("q") || "", sec = M.DATA.sections[p.get("sec")] ? p.get("sec") : "", partial = p.get("partial") === "1";
-  const id = p.get("item"), series = (id && M.serOf.get(id)) || null;
+  const id = p.get("item"), series = (id && M.CH.get(id)) || null;
   const group = (!series && M.NODES.get(p.get("group") || "")) || null;
   let ref = p.get("ref") === "all" ? null : M.YEARS.includes(+p.get("ref")) ? +p.get("ref") : M.LAST;
   // a link to an item (or heading) not asked in the default year opens it among all items
   if ((series || group) && !p.has("ref") && !(series || group).years.includes(ref)) ref = null;
-  return { view: "items", q, sec, partial, ref, id, series, group };
+  return { view: "items", q, sec, partial, ref, series, group };
 }

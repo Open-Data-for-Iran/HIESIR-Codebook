@@ -21,9 +21,9 @@ import { changesHash, itemsHash, parseHash } from "./state.js";
 export function mount(root, M) {
   const lang = root.dataset.lang === "fa" ? "fa" : "en";
   const pdfBase = root.dataset.pdf || "";
-  /* what is shown: an item (selected, its series; focus, the chain asked
-     for) or a heading (selGroup), compared with year ref (null: all items) */
-  const S = { selected: null, focus: null, ref: M.LAST, selGroup: null };
+  /* what is shown: an item (selected, a series id) or a heading (selGroup),
+     compared with year ref (null: all items) */
+  const S = { selected: null, ref: M.LAST, selGroup: null };
   const ctx = {
     M, lang, root, state: S, pdfBase,
     t: STRINGS[lang], fa: lang === "fa",
@@ -65,7 +65,7 @@ export function mount(root, M) {
 
   /* the hash */
   const hashFor = id => itemsHash(M, { item: id, group: S.selGroup, ref: S.ref, q: elQ.value.trim(), sec: elSec.value, partial: elLinked.checked });
-  const current = () => (S.selected ? S.focus || S.selected : null);
+  const current = () => S.selected;
   /* the language menu (the site's header) opens the other language at the same state */
   function syncLang() {
     document.querySelectorAll("a[hreflang]").forEach(a => { a.href = a.href.split("#")[0] + location.hash; });
@@ -76,7 +76,7 @@ export function mount(root, M) {
      after browsing elsewhere; filters that hide it are cleared */
   function locate(only = false) {
     if (!S.selected && !S.selGroup) return;
-    const years = S.selGroup ? M.NODES.get(S.selGroup).years : M.serOf.get(S.selected).years;
+    const years = S.selGroup ? M.NODES.get(S.selGroup).years : M.CH.get(S.selected).years;
     const find = () => S.selGroup ? tree.headOf(S.selGroup) : tree.rowOf(S.selected);
     if (!find()) {
       elQ.value = ""; elSec.value = ""; elLinked.checked = false;
@@ -92,7 +92,7 @@ export function mount(root, M) {
   }
   function selectGroup(id, push = true) {
     if (!M.NODES.has(id)) return;
-    S.selGroup = id; S.selected = null; S.focus = null;
+    S.selGroup = id; S.selected = null;
     root.querySelectorAll(".row.sel, summary.sel").forEach(e => e.classList.remove("sel"));
     root.querySelectorAll(`summary[data-g="${CSS.escape(id)}"]`).forEach(e => e.classList.add("sel"));
     const sm = tree.headOf(id);
@@ -101,13 +101,13 @@ export function mount(root, M) {
     if (push) setHash(hashFor(null));
     if (window.innerWidth <= 860) elDetail.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  function select(sid, focusId = null, push = true) {
-    S.selected = sid; S.focus = focusId; S.selGroup = null;
+  function select(sid, push = true) {
+    S.selected = sid; S.selGroup = null;
     root.querySelectorAll(".row.sel, summary.sel").forEach(e => e.classList.remove("sel"));
     const row = tree.rowOf(sid);
     if (row) { row.classList.add("sel"); tree.reveal(row, false); }
     renderDetail(sid);
-    if (push) setHash(hashFor(S.focus || sid));
+    if (push) setHash(hashFor(sid));
     if (window.innerWidth <= 860) elDetail.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   ctx.actions.selectGroup = selectGroup;
@@ -136,13 +136,13 @@ export function mount(root, M) {
     if (v.q !== elQ.value.trim() || v.sec !== elSec.value || v.partial !== elLinked.checked) {
       elQ.value = v.q; elSec.value = v.sec; elLinked.checked = v.partial; renderList();
     }
-    const { id, series: s, group: gn } = v;
+    const { series: s, group: gn } = v;
     if (v.ref !== S.ref) { S.ref = v.ref; elRef.value = S.ref === null ? "all" : String(S.ref); renderList(); renderSel(); }
     if (s) {
-      if (S.selected !== s.id || S.focus !== (id === s.id ? null : id)) {
+      if (S.selected !== s.id) {
         // an item outside the list is searched for, unless the hash sets the filters
-        if (!v.q && !v.sec && !v.partial && !tree.rowOf(s.id)) { elQ.value = s.at(ctx.refOf(s)).code; renderList(); }
-        select(s.id, id === s.id ? null : id, false);
+        if (!v.q && !v.sec && !v.partial && !tree.rowOf(s.id)) { elQ.value = s.code; renderList(); }
+        select(s.id, false);
       }
     } else if (gn) {
       if (S.selGroup !== gn.id) selectGroup(gn.id, false);
@@ -164,14 +164,14 @@ export function mount(root, M) {
   });
   let cellTimer = null, cellYear = null;
   function setRefYear(y) {
-    const s = S.selGroup ? M.NODES.get(S.selGroup) : M.serOf.get(S.selected);
+    const s = S.selGroup ? M.NODES.get(S.selGroup) : M.CH.get(S.selected);
     if (!s || !s.years.includes(y) || S.ref === y) return;
     S.ref = y; elRef.value = String(y);
     renderList(); renderSel();
     tree.rowOf(S.selected)?.classList.add("sel");
     setHash(hashFor(current()));
   }
-  const chainsOf = ids => ids.split(" ").map(id => M.CH.get(id)).filter(Boolean);
+  const seriesOf = ids => ids.split(" ").map(id => M.CH.get(id)).filter(Boolean);
   root.addEventListener("click", e => {
     // a timeline year: one click opens the printed form, a double click makes
     // it the reference year (the click waits a moment to tell them apart)
@@ -183,13 +183,13 @@ export function mount(root, M) {
       clearTimeout(cellTimer); cellYear = y;
       cellTimer = setTimeout(() => {
         cellTimer = null;
-        if (cell.dataset.pdf) viewer.open(chainsOf(cell.dataset.pdf), y, cell, cell.dataset.st);
+        if (cell.dataset.pdf) viewer.open(seriesOf(cell.dataset.pdf), y, cell, cell.dataset.st);
       }, 280);
       return;
     }
     const pdfLink = e.target.closest("a[data-pdf]");
     if (pdfLink && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button)) {
-      e.preventDefault(); viewer.open(chainsOf(pdfLink.dataset.pdf), +pdfLink.dataset.year, pdfLink, pdfLink.dataset.st); return;
+      e.preventDefault(); viewer.open(seriesOf(pdfLink.dataset.pdf), +pdfLink.dataset.year, pdfLink, pdfLink.dataset.st); return;
     }
     const lc = e.target.closest("[data-locate]");
     if (lc) { locate(lc.dataset.locate === "only"); return; }

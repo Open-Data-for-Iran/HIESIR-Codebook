@@ -1,7 +1,7 @@
 /* Changes by year: the kinds as filter chips, the table of sections by
  * year, and the changes in the cell, row or column picked. */
-import { KINDS, corrChain, events } from "../core/changes.js";
-import { chainLink, code, esc, fat, gLink } from "./html.js";
+import { KINDS, corrSeries, events } from "../core/changes.js";
+import { seriesLink, code, esc, fat, gLink } from "./html.js";
 
 export function createChangesView(ctx) {
   const { M, t, pdfBase, pdfUrl } = ctx;
@@ -78,14 +78,14 @@ export function createChangesView(ctx) {
     if (!list.length) return h + `<div class="panel chlist empty">${t.ch.none}</div>`;
     const many = ch.y === null, wide = ch.sec === null;
     const tag = e => (many ? `<span class="pill yr">${yr(e.y)}</span>` : "") + (wide && e.sec !== null ? `<span class="pill">${t.section(yr(e.sec))}</span>` : "");
-    const item = c => `<div class="side">${chainLink(c)}${fat(c.text)}</div>`;
+    const item = c => `<div class="side">${seriesLink(c)}${fat(c.text)}</div>`;
     const side = ids => `<div class="side">${ids.map(i => M.CH.get(i)).filter(Boolean).map(item).join("")}</div>`;
     const gside = (gi, y) => `<div class="side"><div class="gh">${M.nodeOfG[gi] ? gLink(M.nodeOfG[gi].id, code(M.G[gi][0])) : code(M.G[gi][0])}${fat(M.groupLabel(gi, y))}</div></div>`;
     const row = e => {
       if (e.r) return `<div class="yi">${side(e.r.from)}<span class="arrow">${ARROW}</span>${side(e.r.to)}<div class="reason">${tag(e)}${relPills(e.r)}</div></div>`;
-      if (e.c) return `<div class="yi single">${chainLink(e.c)}<div>${fat(e.c.text)}</div><div class="reason">${tag(e)}<span class="pill">${ylabel(e.c)}</span></div></div>`;
+      if (e.c) return `<div class="yi single">${seriesLink(e.c)}<div>${fat(e.c.text)}</div><div class="reason">${tag(e)}<span class="pill">${ylabel(e.c)}</span></div></div>`;
       if (e.g) return `<div class="yi">${gside(e.g[0], prevOf(e.y))}<span class="arrow">${ARROW}</span>${gside(e.g[1], e.y)}<div class="reason">${tag(e)}<span class="pill info">${t.ch.grel[e.g[2]] || e.g[2]}</span> ${t.ch.moved(num(e.g[4]))}</div></div>`;
-      const k = e.k, c = corrChain(M, k), y = +k.year, pg = c && c.page.get(y);
+      const k = e.k, c = corrSeries(M, k), y = +k.year, pg = c && c.page.get(y);
       return `<div class="yi single">${code(k.expenditure_code || "—")}<div><span class="pill warn">${esc(k.action)}</span> ${fat(k.description)}` +
         `${k.value ? ` ${ARROW} ${/^\d+$/.test(k.value) ? code(k.value) : fat(k.value)}` : ""}` +
         (pdfBase && pg ? ` <a class="doc" href="${pdfUrl(c, y)}" target="_blank" rel="noopener" data-pdf="${esc(c.id)}" data-year="${y}" title="${esc(t.openPdf(yr(y), num(pg)))}"></a>` : "") +

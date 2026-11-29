@@ -3,16 +3,16 @@
  * hiesir_codebook.explorer.collect() from output/; this file is its
  * contract, for editors and for any other site or service that reads it.
  *
- * Years are Iranian (Solar Hijri) survey years, such as 1383. A "chain" is
- * one item under one code over a run of years; a change is what happened
- * between chains (the same item reworded or recoded, a merge, a split ...).
+ * Years are Iranian (Solar Hijri) survey years, such as 1383. A "series" is
+ * one item, one code with one label, over a run of years; a change is what
+ * happened between series (an item relabeled or recoded, a merge, a split ...).
  */
 
 export type Year = number;
 /** "011111": a six-digit expenditure code, kept as text (leading zero). */
 export type Code = string;
-/** "C-011111-1383": an expenditure code and the first year it is asked under it. */
-export type ChainId = string;
+/** "I-011111-1383": an expenditure code and the first year it is asked with its label. */
+export type SeriesId = string;
 
 export interface HxData {
   /** the survey years, in order */
@@ -27,8 +27,8 @@ export interface HxData {
   groupChanges: GroupChange[];
   /** groupIds[i]: the id of group i ("G-0111-1383": code and first year, as in output/4_groups/) */
   groupIds: string[];
-  chains: Chain[];
-  /** changes between chains (output/3_items/changes.csv), except the rejected ones */
+  series: Series[];
+  /** changes between series (output/3_items/changes.csv), except the rejected ones */
   changes: Change[];
   /** the hand corrections to the printed questionnaires (curated/2_corrected/corrections.csv) */
   corrections: Correction[];
@@ -46,9 +46,9 @@ export type Group =
 /** [from group, to group, type, year, number of items it moved]: group indexes into groups */
 export type GroupChange = [from: number, to: number, rel: "continued" | "moved" | "merged" | "split" | "regrouped", year: Year, items: number];
 
-export interface Chain {
-  id: ChainId;
-  /** its section in its first year (Chain.gp gives later ones) */
+export interface Series {
+  id: SeriesId;
+  /** its section in its first year (Series.gp gives later ones) */
   s: number;
   code: Code;
   first: Year;
@@ -69,11 +69,11 @@ export interface Chain {
 
 export interface Change {
   id: string;
-  from: ChainId[];
-  to: ChainId[];
-  /** same and recoded join one chain to one; the others many to many */
-  rel: "same" | "recoded" | "merged" | "split" | "regrouped";
-  /** for "same": how the wording changed ("" when it did not) */
+  from: SeriesId[];
+  to: SeriesId[];
+  /** relabeled and recoded join one series to one; the others many to many */
+  rel: "relabeled" | "recoded" | "merged" | "split" | "regrouped";
+  /** for relabeled and recoded: how the wording changed ("" when it did not) */
   detail: "" | "minor" | "label_reworded" | "label_broadened" | "label_narrowed";
   /** the first year of the "to" side */
   year: Year;

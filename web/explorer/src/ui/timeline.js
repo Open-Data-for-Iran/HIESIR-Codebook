@@ -30,7 +30,7 @@ export function createTimeline(ctx) {
     const by = byState(cmp), cls = by[3].length ? "bad" : by[1].length || by[2].length ? "warn" : "ok";
     return `<div class="verdict ${cls}"><b>${seenFrom(`<span class="refy">${yr(R)}</span>`)}</b><ul class="spans">${spans(by, labels)}${extra}</ul></div>`;
   }
-  /* the timeline and its legend. cell(y, e) gives a year's chains to open
+  /* the timeline and its legend. cell(y, e) gives a year's series to open
      on the printed form, its tooltip, and for a year on no printed page
      np: true; the years in asked can be double-clicked to become R */
   function timelineHtml(cmp, R, asked, labels, cell) {
@@ -40,8 +40,8 @@ export function createTimeline(ctx) {
     let np = false;
     h += M.YEARS.map(y => {
       const e = cmp.get(y), c = cell(y, e), dy = asked.includes(y) ? ` data-y="${y}"` : "";
-      if (pdfBase && c.chains.length) {
-        return `<a class="c ${stCls(e)}"${dy} href="${pdfUrl(c.chains[0], y)}" target="_blank" rel="noopener" data-pdf="${esc(c.chains.map(x => x.id).join(" "))}" data-year="${y}" data-st="${stOf(e)}" title="${esc(c.tip)} · ${t.cm.openForm}"></a>`;
+      if (pdfBase && c.series.length) {
+        return `<a class="c ${stCls(e)}"${dy} href="${pdfUrl(c.series[0], y)}" target="_blank" rel="noopener" data-pdf="${esc(c.series.map(x => x.id).join(" "))}" data-year="${y}" data-st="${stOf(e)}" title="${esc(c.tip)} · ${t.cm.openForm}"></a>`;
       }
       if (c.np) np = true;
       return `<div class="c ${stCls(e)}${c.np ? " np" : ""}"${dy} title="${esc(c.tip)}${c.np ? ` · ${t.notPrinted}` : ""}"></div>`;

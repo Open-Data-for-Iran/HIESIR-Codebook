@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import difflib
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -211,6 +212,19 @@ def relate(old: str, new: str) -> Relation:
     return compare(a, b)
 
 
+def _content(text: str) -> tuple[list[str], str]:
+    base, provider = split_qualifier(text)
+    return [w for w in words(base) if not is_etc(w)], provider
+
+
+def definite(old: str, new: str) -> bool:
+    """Do the two labels carry the same content words?  True when only
+    punctuation, the conjunction, word order, spacing, generic words or
+    "etc." markers differ: "جگر، دل، قلوه" / "جگر، دل و قلوه"."""
+    (a, pa), (b, pb) = _content(old), _content(new)
+    return pa == pb and (Counter(a) == Counter(b) or "".join(a) == "".join(b))
+
+
 def contained(part: str, whole: str) -> Relation | None:
     """``part`` is (mostly) contained in ``whole``: the basis of merges and splits.
     A provider-specific part may be contained in an item for all providers."""
@@ -229,12 +243,13 @@ class Item:
     year: int
     section: int
     code: str  # expenditure code, e.g. "011111"
-    text: str
+    text: str  # the label, normalized (``description``)
+    intended: str = ""  # the label as intended, before normalization
 
 
 def load_year(year: int, source: Path) -> list[Item]:
     return [
-        Item(year, int(r["section"]), r["expenditure_code"], r["description"])
+        Item(year, int(r["section"]), r["expenditure_code"], r["description"], r["intended"])
         for r in csv_io.read(source / f"questionnaire_{year}.csv")
         if r["kind"] == "item" and r["expenditure_code"]
     ]

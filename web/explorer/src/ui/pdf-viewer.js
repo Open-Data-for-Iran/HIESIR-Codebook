@@ -2,8 +2,8 @@
  * (the browser handles focus, Escape and the backdrop), with the rows of
  * the items highlighted. PDF.js is loaded from its CDN on the first use.
  *
- * createPdfViewer(ctx).open(chains, year, from, st): the questionnaire of
- * that year at the first page holding one of the chains; from gets the
+ * createPdfViewer(ctx).open(series, year, from, st): the questionnaire of
+ * that year at the first page holding one of the series; from gets the
  * focus back on closing; st (0-3) colours the highlights.
  */
 import { esc } from "./html.js";
@@ -102,10 +102,10 @@ export function createPdfViewer(ctx) {
     }
   }
   /* open year y of the questionnaire at the first page holding one of the
-     given chains, highlighting all of them, on every page, in the colour of
+     given series, highlighting all of them, on every page, in the colour of
      the year's comparability st (0-3; "" none) */
-  function open(chains, y, from, st = "") {
-    const all = chains.filter(c => c.page.get(y)).map(c => ({ page: c.page.get(y), box: c.box.get(y), code: c.code }));
+  function open(series, y, from, st = "") {
+    const all = series.filter(c => c.page.get(y)).map(c => ({ page: c.page.get(y), box: c.box.get(y), code: c.code }));
     if (!all.length) return;
     const page = Math.min(...all.map(m => m.page));
     Object.assign(vs, { url: `${pdfBase}questionnaire_${y}.pdf`, year: y, page, n: 0, zoom: 1, marks: all,

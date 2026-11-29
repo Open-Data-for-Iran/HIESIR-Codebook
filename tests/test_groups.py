@@ -2,7 +2,6 @@ from pathlib import Path
 
 import pytest
 
-from hiesir_codebook.linking.chains import Chain
 from hiesir_codebook.linking.groups import (
     Decision,
     build_changes,
@@ -12,6 +11,7 @@ from hiesir_codebook.linking.groups import (
     related_codes,
     same_labels,
 )
+from hiesir_codebook.linking.series import Series
 
 
 def _q(*rows):
@@ -35,8 +35,8 @@ def _q(*rows):
     return out
 
 
-def _chain(code, *years):
-    return Chain(f"{code}-{years[0]}", 1, code, code, list(years))
+def _series(code, *years):
+    return Series(f"{code}-{years[0]}", 1, code, code, list(years))
 
 
 def test_related_codes():
@@ -64,8 +64,8 @@ def test_a_reused_header_starts_a_new_group():
     }
     groups, _ = build_groups(rows)
     assert [g.id for g in groups] == ["G-0631A-1", "G-0631A-2"]
-    # an item that goes on under it, here through a breaking change, keeps one group
-    steps = item_steps([_chain("063117", 1), _chain("063141", 2)], [], [(["063117-1"], ["063141-2"], 2)])
+    # an item that goes on under it, here through a change, keeps one group
+    steps = item_steps([_series("063117", 1), _series("063141", 2)], [(["063117-1"], ["063141-2"], 2)])
     groups, _ = build_groups(rows, steps=steps)
     assert [g.id for g in groups] == ["G-0631A-1"]
     # and so does a label that changes while the items stay
@@ -128,8 +128,8 @@ def test_group_changes_from_item_flows():
         ),
     }
     groups, placement = build_groups(rows)
-    chains = [_chain(c, 1, 2) for c in ("031311", "031421", "031422", "031511")]
-    changes, stale = build_changes(groups, placement, item_steps(chains, [], []), [])
+    series = [_series(c, 1, 2) for c in ("031311", "031421", "031422", "031511")]
+    changes, stale = build_changes(groups, placement, item_steps(series), [])
     assert not stale
     got = {(ch.source.id, ch.target.id): (ch.type, ch.decided_by) for ch in changes}
     assert got == {
@@ -147,8 +147,8 @@ def test_item_changes_carry_items_across_codes():
         2: _q(("s", 5, "x"), ("h", 5, 3, "0563 M", "خدمات خانگی"), ("i", 5, "056311")),
     }
     groups, placement = build_groups(rows)
-    chains = [_chain("056211", 1), _chain("056311", 2)]
-    steps = item_steps(chains, [("056211-1", "056311-2")], [])
+    series = [_series("056211", 1), _series("056311", 2)]
+    steps = item_steps(series, [(["056211-1"], ["056311-2"])])
     changes, _ = build_changes(groups, placement, steps, [])
     (ch,) = changes
     assert (ch.key, ch.type, ch.decided_by) == (("G-0562M-1", "G-0563M-2"), "continued", "open")
@@ -171,7 +171,7 @@ def test_related_codes_still_need_matching_labels(new_label, decided_by):
         2: _q(("s", 1, "x"), ("h", 1, 3, "0115 M", new_label), ("i", 1, "011511")),
     }
     groups, placement = build_groups(rows)
-    changes, _ = build_changes(groups, placement, item_steps([_chain("011511", 1, 2)], [], []), [])
+    changes, _ = build_changes(groups, placement, item_steps([_series("011511", 1, 2)]), [])
     assert [(ch.type, ch.decided_by) for ch in changes] == [("continued", decided_by)]
 
 

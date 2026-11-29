@@ -14,9 +14,8 @@ TEXT = {"code": str, "sub": str, "expenditure_code": str}
 q = pd.read_csv("output/2_corrected/questionnaire_1403.csv", dtype=TEXT)
 items = q[q.kind == "item"]
 
-chains = pd.read_csv("output/3_items/chains.csv", dtype={"expenditure_code": str})
-changes = pd.read_csv("output/3_items/changes.csv")  # same, recoded, merged, split, regrouped
-series = pd.read_csv("output/3_items/series.csv", dtype={"codes": str})  # chains that continuing changes join
+series = pd.read_csv("output/3_items/series.csv", dtype={"expenditure_code": str})  # one code, one label
+changes = pd.read_csv("output/3_items/changes.csv")  # relabeled, recoded, merged, split, regrouped
 
 # or the results: one table per thing, with English labels
 crosswalk = pd.read_csv("output/5_results/items.csv", dtype={"expenditure_code": str, "code": str, "sub": str})
@@ -27,26 +26,26 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 
 The same files can be downloaded from this site:
 [2_corrected/questionnaire_1403.csv](2_corrected/questionnaire_1403.csv) (any year in place of 1403),
-[3_items/chains.csv](3_items/chains.csv), [3_items/changes.csv](3_items/changes.csv), [3_items/series.csv](3_items/series.csv),
-[4_groups/groups.csv](4_groups/groups.csv), [4_groups/members.csv](4_groups/members.csv) and [4_groups/changes.csv](4_groups/changes.csv); the results: [5_results/years.csv](5_results/years.csv), [5_results/pdfs.csv](5_results/pdfs.csv), [5_results/sections.csv](5_results/sections.csv), [5_results/headers.csv](5_results/headers.csv), [5_results/items.csv](5_results/items.csv), [5_results/chains.csv](5_results/chains.csv), [5_results/series.csv](5_results/series.csv), [5_results/groups.csv](5_results/groups.csv), [5_results/changes.csv](5_results/changes.csv), [5_results/change_chains.csv](5_results/change_chains.csv), [5_results/group_changes.csv](5_results/group_changes.csv), [5_results/code_corrections.csv](5_results/code_corrections.csv) and [5_results/code_usage.csv](5_results/code_usage.csv).
+[3_items/series.csv](3_items/series.csv), [3_items/changes.csv](3_items/changes.csv), [3_items/folded.csv](3_items/folded.csv),
+[4_groups/groups.csv](4_groups/groups.csv), [4_groups/members.csv](4_groups/members.csv) and [4_groups/changes.csv](4_groups/changes.csv); the results: [5_results/years.csv](5_results/years.csv), [5_results/pdfs.csv](5_results/pdfs.csv), [5_results/sections.csv](5_results/sections.csv), [5_results/headers.csv](5_results/headers.csv), [5_results/items.csv](5_results/items.csv), [5_results/series.csv](5_results/series.csv), [5_results/groups.csv](5_results/groups.csv), [5_results/changes.csv](5_results/changes.csv), [5_results/change_series.csv](5_results/change_series.csv), [5_results/group_changes.csv](5_results/group_changes.csv), [5_results/code_corrections.csv](5_results/code_corrections.csv) and [5_results/code_usage.csv](5_results/code_usage.csv).
 
 | File | One row per | Details |
 |---|---|---|
 | `2_corrected/questionnaire_<year>.csv` | section, group header or item of that year | [CSV columns](#csv-columns) |
 | `2_corrected/autocorrect/canonical.csv` | label printed in several ways, with the one wording its group gets and why | [Corrections](methods/corrections.md) |
 | `2_corrected/autocorrect/words.csv` | word fixed automatically: learned from the groups of labels, folded (ی, ک, hamza), one form of a word an item prints two ways, or found with hazm's word list, with its kind, uses and evidence | [Corrections](methods/corrections.md) |
-| `3_items/chains.csv` | item: one code with one label, followed while both stay the same | [Stage 1](methods/items.md#stage-1-chains) |
-| `3_items/changes.csv` | change between chains: a continuing one (same, recoded, 1 → 1), or a merge, split or regrouping between sets of chains | [Stage 2](methods/items.md#stage-2-changes) |
-| `3_items/series.csv` | series: the chains that continuing changes join, one good or service followed until a merge, split or regrouping ends it | [Stage 3](methods/items.md#stage-3-series) |
+| `3_items/series.csv` | series: one code with one label, followed while both stay the same | [Stage 1](methods/items.md#stage-1-series) |
+| `3_items/folded.csv` | place where a series goes on although its label as intended gained, lost or reworded a word: what normalization folded together | [Stage 1](methods/items.md#stage-1-series) |
+| `3_items/changes.csv` | change between series: relabeled or recoded (1 → 1), or a merge, split or regrouping between sets of series; every change ends the series before it and starts those after it | [Stage 2](methods/items.md#stage-2-changes) |
 | `3_items/suggested/changes.csv` | change the code found, as it found it, with who decided it and how; rejected and open ones are only here | [Who decides](methods/items.md#who-decides) |
 | `4_groups/groups.csv` | group header: one printed code, followed while it is printed | [Groups](methods/groups.md) |
 | `4_groups/members.csv` | item and year: its group at levels 2, 3 and 4 | [Groups](methods/groups.md) |
 | `4_groups/changes.csv` | pair of groups that items moved between: continued, split, merged, regrouped, moved | [Groups](methods/groups.md) |
 | `4_groups/suggested/changes.csv` | group change the code found, as it found it, with who decided it and how | [Groups](methods/groups.md) |
-| `5_results/items.csv` | item and year: its Persian and English label, chain, series and group at levels 2, 3 and 4, and where it is printed: the crosswalk to join with the household data | [Results](#results) |
-| `5_results/chains.csv`, `series.csv`, `groups.csv` | chain, series or group, with `label_fa` and `label_en` (a series is labelled by its last chain) | [Results](#results) |
-| `5_results/changes.csv`, `group_changes.csv` | change between chains or between groups, as in `3_items/` and `4_groups/`, text columns named `from_label_fa` / `to_label_fa` | [Results](#results) |
-| `5_results/change_chains.csv` | chain on one side of a change: `from_chains` / `to_chains` in long form | [Results](#results) |
+| `5_results/items.csv` | item and year: its Persian and English label, series and group at levels 2, 3 and 4, and where it is printed: the crosswalk to join with the household data | [Results](#results) |
+| `5_results/series.csv`, `groups.csv` | series or group, with `label_fa` and `label_en`; a series also with the changes that started and ended it (`starts`, `ends`) | [Results](#results) |
+| `5_results/changes.csv`, `group_changes.csv` | change between series or between groups, as in `3_items/` and `4_groups/`, text columns named `from_label_fa` / `to_label_fa` | [Results](#results) |
+| `5_results/change_series.csv` | series on one side of a change: `from_series` / `to_series` in long form | [Results](#results) |
 | `5_results/years.csv` | year from 1363 to 1403: `covered`, `old_code_scheme` (1382), `scan_only` or `no_pdf`, with its PDFs and items, and a note on the status in English and Persian (`note_en`, `note_fa`) | [Results](#results) |
 | `5_results/pdfs.csv` | questionnaire PDF: `data/pdfs.csv` with its download `url` | [Results](#results) |
 | `5_results/sections.csv`, `headers.csv` | section or group header as printed that year; a section with its `label_en` and `recall_period` (`month`, `12_months`), a header with its `group_id`; `page` and the box are empty where nothing was printed (1383 section 2: page 14 of that PDF is blank, the section is copied from 1384); a section with a note in English and Persian (`note_en`, `note_fa`) where there is something to know, from `curated/5_results/section_notes.csv` | [Results](#results) |
@@ -62,7 +61,7 @@ suggested before any decision is in `suggested/`, with the same ids.
 folder, without knowing the stages. Nothing in it is decided anew: it joins
 `2_corrected/`, `3_items/` and `4_groups/` with the English labels kept by
 hand in `curated/2_corrected/labels_en.csv` (one per section wording),
-`curated/3_items/labels_en.csv` (one per chain) and
+`curated/3_items/labels_en.csv` (one per series) and
 `curated/4_groups/labels_en.csv` (one per group). Every text column is
 `label_fa` or `label_en`.
 
@@ -71,9 +70,9 @@ those fit the Persian; they are not a COICOP classification. A term with no
 proper English name stays in English letters (`Charghad`, `Kalbas`). Each
 label file has a `note` with what was checked and a `source` with where.
 
-The build checks that every item has one chain, one series and a group, and
-that every chain and group has an English label and no label names one that
-is gone.
+The build checks that every item has one series and a group, and that
+every series and group has an English label and no label names one that is
+gone.
 
 The same files, without the BOM, are released as a data package: a zip
 with a `datapackage.json` that gives every column its type, meaning and
@@ -88,7 +87,7 @@ a column.
 | Folder | Content | In git | Edited by |
 |---|---|---|---|
 | `data/` | external inputs: the PDFs, the code usage table | the code usage table and `pdfs.csv` (the PDFs are in a GitHub release) | nobody (only replaced) |
-| `curated/` | hand-kept decisions: `2_corrected/` (`misreads.csv`: where the PDF reader got the page wrong; `corrections.csv`: item and header fixes; `typos.csv` and `writing.csv`: hand fixes of print errors and of how words are written; `labels.csv`: row decisions on labels; `wordings.csv`: one wording for an item; `words.csv`: words hazm lacks; `header_exceptions.csv`; `labels_en.csv`: English labels of sections), `3_items/` (`changes.csv`; `labels_en.csv`: English labels of chains), `4_groups/` (`changes.csv`; `labels_en.csv`: English labels of groups): the decisions for the `output/` folder of the same name; `data/` (`code_corrections.csv`): wrong codes in the raw data, kept for later | yes | people |
+| `curated/` | hand-kept decisions: `2_corrected/` (`misreads.csv`: where the PDF reader got the page wrong; `corrections.csv`: item and header fixes; `typos.csv` and `writing.csv`: hand fixes of print errors and of how words are written; `labels.csv`: row decisions on labels; `wordings.csv`: one wording for an item; `words.csv`: words hazm lacks; `header_exceptions.csv`; `labels_en.csv`: English labels of sections), `3_items/` (`changes.csv`; `labels_en.csv`: English labels of series), `4_groups/` (`changes.csv`; `labels_en.csv`: English labels of groups): the decisions for the `output/` folder of the same name; `data/` (`code_corrections.csv`): wrong codes in the raw data, kept for later | yes | people |
 | `output/` | every stage's result: `1_extracted/`, `2_corrected/`, `3_items/`, `4_groups/`, `5_results/` and `metrics.json` (the figures of the build, which these pages quote) | yes | the pipeline only |
 | `reports/` | review aids: `change_evidence.csv` (household counts behind each change) and `code_reuse.csv` (codes reused for another item) | no | the pipeline only |
 

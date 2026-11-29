@@ -78,12 +78,12 @@ export function createTree(ctx, elList, filters) {
   function render() {
     const f = filters(), ref = S.ref;
     const res = search(M, f.q), sec = f.sec;
-    const rows = (res || M.SER.map(s => [s, 0, null])).map(([s, rank, hit]) => [s, rank, hit, s.at(ctx.refOf(s))])
-      .filter(([s, , , c]) => c && (!ref || s.years.includes(ref)) && (!sec || c.secAt(ctx.refOf(s)) == sec) && (!f.partial || notFull(s)));
+    const rows = (res || M.SER.map(s => [s, 0])).map(([s, rank]) => [s, rank, s.at(ctx.refOf(s))])
+      .filter(([s, , c]) => c && (!ref || s.years.includes(ref)) && (!sec || c.secAt(ctx.refOf(s)) == sec) && (!f.partial || notFull(s)));
     const top = new Map();
     const node = (kids, key, extra) => kids.get(key) || kids.set(key, { key, kids: new Map(), items: [], n: 0, min: "~", ...extra }).get(key);
     for (const row of rows) {
-      const c = row[3];
+      const c = row[2];
       const sn = c.secAt(ctx.refOf(row[0]));
       let n = node(top, `s${sn}`, { sec: sn });
       const trail = [n];
@@ -96,8 +96,7 @@ export function createTree(ctx, elList, filters) {
     fold = auto ? foldAuto : foldBrowse;
     fold.base = auto ? Infinity : sec || top.size === 1 ? 1 : 0;
     const isOpen = (n, depth) => fold.open.has(n.key) || (!fold.closed.has(n.key) && depth < lvl(fold));
-    const item = ([s, , hit, c, past]) => `<div class="row${past ? " past" : ""}${S.selected === s.id && !past ? " sel" : ""}" data-id="${esc(s.id)}">${code(c.code)}${fat(c.text, "div")}` +
-      (hit && hit !== c ? `<div class="was">${t.cm.earlier}: <span class="fa">${esc(hit.text)}</span></div>` : "") +
+    const item = ([s, , c, past]) => `<div class="row${past ? " past" : ""}${S.selected === s.id && !past ? " sel" : ""}" data-id="${esc(s.id)}">${code(c.code)}${fat(c.text, "div")}` +
       `<div class="meta">${strip(s)}<span class="yrs">${span(s.years[0], s.last)}</span></div></div>`;
     const gLabel = n => M.groupLabel(n.gi, ref);
     const same = (a, b) => norm(a).includes(norm(b)) || norm(b).includes(norm(a));
@@ -111,7 +110,7 @@ export function createTree(ctx, elList, filters) {
       // when that is not every year (most groups are printed in all of them)
       const gYears = n.g && M.nodeOfG[n.gi] && M.nodeOfG[n.gi].years.length < M.YEARS.length ? M.nodeOfG[n.gi].years : null;
       const head = n.sec ? secHead(n.sec, ref) : `${code(n.g[0])}${fat(gLabel(n))}` + (gYears ? `<span class="yrs">${ranges(gYears)}</span>` : "");
-      const parts = [...n.kids.values()].map(k => [k.min, k]).concat(n.items.map(r => [r[3].code, r]));
+      const parts = [...n.kids.values()].map(k => [k.min, k]).concat(n.items.map(r => [r[2].code, r]));
       parts.sort((a, b) => a[0].localeCompare(b[0]) || (Array.isArray(a[1]) ? 1 : -1));
       const body = (n.movedTo ? `<div class="secnote">${t.period.movedFrom([...n.movedTo].sort((a, b) => a - b).map(yr).join(fa ? "، " : ", "), yr(n.until))}</div>` : "") +
         parts.map(([, x]) => Array.isArray(x) ? item(x) : draw(x, depth + 1, n.sec ? secTitle(n.sec, ref) : gLabel(n))).join("");
@@ -150,7 +149,7 @@ export function createTree(ctx, elList, filters) {
             let n = sec0;
             const trail = [n];
             for (const gi of c.groupsAt(y)) { n = node(n.kids, `${n.key}/${gi}`, { g: M.G[gi], gi }); trail.push(n); }
-            n.items.push([s, 0, null, c, true]);
+            n.items.push([s, 0, c, true]);
             for (const x of trail) { x.n++; if (c.code < x.min) x.min = c.code; }
           }
           moved.delete(sn);

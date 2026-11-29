@@ -6,7 +6,7 @@ its items. In 1403, the hamburger item sits under its section and three headers:
 <!-- diagram: header-levels -->
 
 `groups.py` follows the group headers (levels 2–4, above the items) the
-way the chains follow items:
+way the series follow items:
 
 - A **group** is one header, its section and its code as printed (`0111`,
   `01121, 01122`, `0314 M`), for as long as it is printed, skipping at most
@@ -21,8 +21,8 @@ way the chains follow items:
   `4_groups/members.csv` (`year`, `expenditure_code`, `level_2`, `level_3`,
   `level_4`) is the crosswalk for summing items into groups.
 - Where the items go tells how groups relate. When an item continues to the
-  next year (in its chain, through a continuing change, or through a merge,
-  split or regrouping that is not rejected) under another group at the same
+  next year (in its series, or through a change that is not rejected: a
+  relabel, a recode, a merge, a split or a regrouping) under another group at the same
   level, the two groups get a group change in `4_groups/changes.csv`:
 
 | Type | Meaning |
@@ -56,9 +56,9 @@ to swap groups). Two more `moved` changes came from the
 1388–1390 questionnaires, which print the level-2 header `124 M` as
 `1241 M`; `curated/2_corrected/corrections.csv` restores the code.
 A `moved` change that comes from a wrong item change is fixed in
-`curated/3_items/changes.csv`, not here. `items` counts the item chains that moved,
+`curated/3_items/changes.csv`, not here. `items` counts the item series that moved,
 `from_items` and `to_items` the items under each group that year, and
-`item_chains` lists the chains.
+`item_series` lists the series.
 
 ## The `M` and `A` suffixes
 

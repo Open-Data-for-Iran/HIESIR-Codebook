@@ -26,12 +26,12 @@ def test_metrics_are_up_to_date():
 def test_metrics_add_up():
     m = _compute()
     changes = m["changes"]
-    for d in (changes["continuing"], changes["breaking"], m["groups"]["changes"]):
+    for d in (changes["one_to_one"], changes["many"], m["groups"]["changes"]):
         assert d["code"] + d["curated"] + d["open"] == d["total"]
         assert d["total"] - d["rejected"] - d["open"] == d["kept"]
-    continuing, breaking = changes["continuing"], changes["breaking"]
-    assert continuing["same"] + continuing["recoded"] == continuing["kept"]
-    assert sum(breaking[k] for k in ("merged", "split", "regrouped")) == breaking["kept"]
+    one, many = changes["one_to_one"], changes["many"]
+    assert one["relabeled"] + one["recoded"] == one["kept"]
+    assert sum(many[k] for k in ("merged", "split", "regrouped")) == many["kept"]
     assert sum(m["questionnaires"]["items_by_year"].values()) == m["questionnaires"]["items"]
     assert m["labels"]["writing"] <= m["labels"]["total"]
 

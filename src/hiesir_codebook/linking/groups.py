@@ -3,14 +3,14 @@
 A *group* is one printed group header, its section and its code as printed
 (``0111``, ``01121, 01122``, ``0314 M``), followed through
 ``output/2_corrected/`` for as long as it is printed, skipping at most
-``MAX_GAP`` questionnaires, like an item chain.  Its label may change; the
+``MAX_GAP`` questionnaires, like an item series.  Its label may change; the
 latest one is shown.  Only a header printed again for something else
 starts a new group (:func:`reused`).  Every item of every year sits under the groups whose
 headers are above it, one per level (2-4).
 
 Where the items go tells how the groups relate.  When an item continues
-from one year to the next (inside its chain, or through a change in
-``output/3_items/changes.csv``: one that continues it, or a merge, split or
+from one year to the next (inside its series, or through a change in
+``output/3_items/changes.csv``: a relabel, a recode, a merge, a split or a
 regrouping) and the group above it at
 some level is a different one, the item *flows* from the old group to the
 new one.  Every pair of groups with a flow is a group change; its shape
@@ -63,9 +63,9 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from .. import CORRECTED, CURATED_GROUPS, GROUPS, ITEMS, csv_io
-from .chains import Chain, read_chains
-from .changes import CONTINUING, DECISION_TYPES, VERIFIED, decided_by, definite
-from .compare import MAX_GAP, YEARS, compare
+from .changes import DECISION_TYPES, VERIFIED, decided_by
+from .compare import MAX_GAP, YEARS, compare, definite
+from .series import Series, read_series
 
 DECISIONS = CURATED_GROUPS / "changes.csv"
 GROUP_TYPES = ("continued", "split", "merged", "regrouped", "moved")
@@ -73,7 +73,7 @@ LEVELS = (2, 3, 4)
 
 # (year, expenditure code) -> {level: group id}
 Placement = dict[tuple[int, str], dict[int, str]]
-# (item chain id, (year, code) before, (year, code) after)
+# (item series id, (year, code) before, (year, code) after)
 Step = tuple[str, tuple[int, str], tuple[int, str]]
 
 
@@ -202,20 +202,19 @@ def build_groups(
 
 
 def item_steps(
-    chains: list[Chain],
-    continuing: list[tuple[str, str]],
-    breaking: list[tuple[list[str], list[str]] | tuple[list[str], list[str], int]],
+    series: list[Series],
+    changes: list[tuple[list[str], list[str]] | tuple[list[str], list[str], int]] = (),
 ) -> list[Step]:
-    """Every step from one year to the next where an item continues: inside
-    its chain, through a continuing change, or from each chain a breaking
-    change ends to each it starts.  A breaking change may give its year: a chain on both
-    sides goes on, so its own first or last year is not the change."""
-    by_id = {c.id: c for c in chains}
+    """Every step from one year to the next where an item goes on: inside
+    its series, or from each series a change ends to each it starts.  A change
+    may give its year: a series on both sides goes on, so its own first or
+    last year is not the change."""
+    by_id = {c.id: c for c in series}
     steps: list[Step] = []
-    for c in chains:
+    for c in series:
         steps += [(c.id, (a, c.code), (b, c.code)) for a, b in zip(c.years, c.years[1:], strict=False)]
-    pairs = [(a, b, None) for a, b in continuing]
-    for srcs, dsts, *year in breaking:
+    pairs = []
+    for srcs, dsts, *year in changes:
         pairs += [(a, b, year[0] if year else None) for a in srcs for b in dsts if a != b]
     for a, b, year in pairs:
         ca, cb = by_id[a], by_id[b]
@@ -233,7 +232,7 @@ class GroupChange:
     source: Group
     target: Group
     year: int
-    items: set[str]  # item chains that went from source to target
+    items: set[str]  # item series that went from source to target
     type: str = ""
     needs_verification: bool = False
     verified: str = ""
@@ -381,18 +380,10 @@ def _read(path: Path) -> list[dict[str, str]]:
     return csv_io.read(path)
 
 
-def read_changes(path: Path) -> tuple[list[tuple[str, str]], list[tuple[list[str], list[str], int]]]:
-    """The final item changes of ``output/3_items/changes.csv``: the
-    continuing ones (from chain, to chain), and the breaking ones (merges,
-    splits and regroupings), with the year of each."""
-    rows = _read(path)
-    continuing = [(r["from_chains"], r["to_chains"]) for r in rows if r["type"] in CONTINUING]
-    breaking = [
-        (r["from_chains"].split(), r["to_chains"].split(), int(r["year"]))
-        for r in rows
-        if r["type"] not in CONTINUING
-    ]
-    return continuing, breaking
+def read_changes(path: Path) -> list[tuple[list[str], list[str], int]]:
+    """The final item changes of ``output/3_items/changes.csv``: (from
+    series, to series, year)."""
+    return [(r["from_series"].split(), r["to_series"].split(), int(r["year"])) for r in _read(path)]
 
 
 def write_groups(groups: list[Group], path: Path, years: list[int] = YEARS) -> None:
@@ -456,7 +447,7 @@ def write_changes(changes: list[GroupChange], path: Path, suggested: bool = Fals
             *note,
             "from_label",
             "to_label",
-            "item_chains",
+            "item_series",
         ],
     ) as w:
         for ch in changes:
@@ -497,7 +488,7 @@ def main(
     source
         The yearly CSVs.
     items
-        The folder with chains.csv and changes.csv.
+        The folder with series.csv and changes.csv.
     out
         Where groups.csv, members.csv and changes.csv go (the code's
         suggestions, before the decisions, in suggested/changes.csv).
@@ -507,7 +498,7 @@ def main(
         Questionnaires a group may skip.
     """
     rows = {y: _read(source / f"questionnaire_{y}.csv") for y in YEARS}
-    steps = item_steps(read_chains(items / "chains.csv"), *read_changes(items / "changes.csv"))
+    steps = item_steps(read_series(items / "series.csv"), read_changes(items / "changes.csv"))
     groups, placement = build_groups(rows, max_gap, steps)
     changes, stale = build_changes(groups, placement, steps, load_decisions(decisions))
     write_groups(groups, out / "groups.csv")

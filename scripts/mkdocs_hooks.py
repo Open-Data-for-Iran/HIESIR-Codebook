@@ -193,7 +193,7 @@ def pdf_table(found: list[pdfs.Pdf], lang: str, books: dict[int, Path] | None = 
 
 # --- the home page's heatmap: items changed by section and year -------------------
 # The same count as the explorer's Changes by year with its default kinds
-# (web/explorer/src/core/changes.js, events()): a new or dropped chain counts 1,
+# (web/explorer/src/core/changes.js, events()): a new or dropped series counts 1,
 # a merge, split or regrouping its larger side, a reworded item (wording or
 # scope) 1; group-heading changes and PDF corrections are left out. Ported here so
 # the home page needs no script and not the explorer's data.json.
@@ -206,7 +206,7 @@ def year_changes(data: dict) -> dict:
     from explorer.collect()."""
     years: list[int] = data["years"]
     groups = data["groups"]
-    chains = {c["id"]: c for c in data["chains"]}
+    series = {c["id"]: c for c in data["series"]}
     ins: dict[str, list[dict]] = {}
     outs: dict[str, list[dict]] = {}
     for r in data["changes"]:
@@ -232,17 +232,17 @@ def year_changes(data: dict) -> dict:
 
     events: list[tuple[str, int, int | None, int]] = []
     for r in data["changes"]:
-        if r["rel"] == "same":
+        if r["rel"] == "relabeled":
             kind = "scope" if r.get("detail") and r["detail"] != "minor" else None
         else:
             kind = r["rel"]
         if not kind:
             continue
-        tgt = chains.get(r["to"][0]) if r["to"] else None
-        src = chains.get(r["from"][0]) if r["from"] else None
+        tgt = series.get(r["to"][0]) if r["to"] else None
+        src = series.get(r["from"][0]) if r["from"] else None
         sec = sec_at(tgt, r["year"]) if tgt else sec_at(src, prev(r["year"])) if src else None
         events.append((kind, r["year"], sec, max(len(r["from"]), len(r["to"]))))
-    for c in data["chains"]:
+    for c in data["series"]:
         ys = asked(c)
         first, last = ys[0], ys[-1]
         if first != years[0] and not any(r["year"] == first for r in ins.get(c["id"], [])):

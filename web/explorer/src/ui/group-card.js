@@ -3,7 +3,7 @@
  * year by year, its subgroups and items, its links with other headings. */
 import { gcompare } from "../core/compare.js";
 import { codesSnippet } from "../core/snippets.js";
-import { chainLink, code, esc, fat, gLink, locateBtns } from "./html.js";
+import { seriesLink, code, esc, fat, gLink, locateBtns } from "./html.js";
 
 export function createGroupCard(ctx) {
   const { M, t, pdfBase, pdfUrl, state: S } = ctx;
@@ -41,7 +41,7 @@ export function createGroupCard(ctx) {
     h += verdictHtml(cmp, R, t.g.seenFrom, t.g.st);
     // timeline: a click opens its items on the printed form
     h += `<h3>${t.timeline}</h3><div class="pdfhint">${pdfBase ? t.g.hint : t.refHint}</div>`;
-    h += timelineHtml(cmp, R, n.years, t.g.st, (y, e) => ({ chains: e ? e.mem.filter(x => pdfUrl(x, y)) : [], tip: gtip(y, e) }));
+    h += timelineHtml(cmp, R, n.years, t.g.st, (y, e) => ({ series: e ? e.mem.filter(x => pdfUrl(x, y)) : [], tip: gtip(y, e) }));
 
     // what differs, year by year: consecutive years with the same differences in one row
     const where = (c, y) => { const g = c.groupsAt(y); return g.length ? M.groupLabel(g[g.length - 1], y) : secTitle(c.secAt(y), y); };
@@ -55,11 +55,11 @@ export function createGroupCard(ctx) {
       if (last && last.sig === sig && M.YEARS.indexOf(y) === M.YEARS.indexOf(last.ys[last.ys.length - 1]) + 1) last.ys.push(y);
       else rows.push({ sig, k, ys: [y], e });
     }
-    // a list of codes, folded after the first six; the years of each chain
+    // a list of codes, folded after the first six; the years of each series
     // where the same code can be two items (removed, or not asked)
     const list = (cs, y, label, sign, years = false) => {
       if (!cs.length) return "";
-      const one = c => `<span title="${esc(`${c.text} · ${where(c, y)}`)}">${sign}${chainLink(c)}${years ? ` <span class="yrs">${ylabel(c)}</span>` : ""}</span>`;
+      const one = c => `<span title="${esc(`${c.text} · ${where(c, y)}`)}">${sign}${seriesLink(c)}${years ? ` <span class="yrs">${ylabel(c)}</span>` : ""}</span>`;
       const head = cs.slice(0, 6).map(one).join(" "), rest = cs.slice(6);
       return `<div class="gdiff"><span class="muted">${label}</span> ${head}` +
         (rest.length ? ` <details class="more"><summary>${t.g.more(num(rest.length))}</summary>${rest.map(one).join(" ")}</details>` : "") + `</div>`;
@@ -67,14 +67,14 @@ export function createGroupCard(ctx) {
     // a label broadened or narrowed: the link and the item it reached
     const viaList = e => {
       if (!e.via.length) return "";
-      const one = r => `<span class="via" title="${esc(`${t.det[r.detail]} ${yr(r.year)}`)}">${r.to.map(id => M.CH.get(id)).filter(Boolean).map(chainLink).join(" ")} <span class="yrs">${t.det[r.detail]} ${yr(r.year)}</span></span>`;
+      const one = r => `<span class="via" title="${esc(`${t.det[r.detail]} ${yr(r.year)}`)}">${r.to.map(id => M.CH.get(id)).filter(Boolean).map(seriesLink).join(" ")} <span class="yrs">${t.det[r.detail]} ${yr(r.year)}</span></span>`;
       const rest = e.via.slice(6);
       return `<div class="gdiff"><span class="muted">${t.g.via}</span> ${e.via.slice(0, 6).map(one).join(" · ")}` +
         (rest.length ? ` <details class="more"><summary>${t.g.more(num(rest.length))}</summary>${rest.map(one).join(" · ")}</details>` : "") + `</div>`;
     };
     h += `<h3>${t.g.useTitle}</h3><div class="uses">` + rows.map(u => {
       const y = u.ys[0], e = u.e;
-      const body = e.st === 3 ? `<span class="muted">${t.g.inside}${e.broken ? `: ${e.broken.from.concat(e.broken.to).map(id => M.CH.get(id)).filter(Boolean).map(chainLink).join(" ")}` : ""}</span>`
+      const body = e.st === 3 ? `<span class="muted">${t.g.inside}${e.broken ? `: ${e.broken.from.concat(e.broken.to).map(id => M.CH.get(id)).filter(Boolean).map(seriesLink).join(" ")}` : ""}</span>`
         : list(e.plus, y, t.g.plus, "+") + list(e.moved, y, t.g.movedIn, "−") + list(e.gone, y, t.g.gone, "−", true) + list(e.miss, y, t.g.miss, "", true) + viaList(e);
       return `<div class="use"><span class="yrs">${ranges(u.ys)}</span><span class="codes gcodes">${t.g.items(num(e.mem.length))}${body}</span>` +
         `<span class="st"><i class="sw s${u.k}"></i>${e.st === "ref" ? t.cm.ref : t.g.st[u.k]}</span></div>`;
@@ -93,7 +93,7 @@ export function createGroupCard(ctx) {
         .map(([g, k]) => `<div class="link">${gLink(M.nodeOfG[g].id, code(M.G[g][0]))} ${fat(M.groupLabel(g, R))} <span class="muted">${t.g.nItems(num(k))}</span></div>`).join("");
     }
     h += `<details class="members"${memR.length <= 40 ? " open" : ""}><summary><h3>${t.g.members(yr(R), num(memR.length))}</h3></summary>` +
-      memR.map(c => `<div class="link">${chainLink(c)} ${fat(c.text)}</div>`).join("") + `</details>`;
+      memR.map(c => `<div class="link">${seriesLink(c)} ${fat(c.text)}</div>`).join("") + `</details>`;
 
     // links with other headings
     if (n.kind === "g") {

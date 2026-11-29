@@ -1,14 +1,14 @@
-"""Matching, stage 2: the changes between chains.
+"""Matching, stage 2: the changes between series.
 
-Reads ``output/3_items/chains.csv`` (stage 1).  A change is what happened to
-an item between two years: it joins a *set* of earlier chains to a *set* of
-later chains, and its shape gives its ``type``:
+Reads ``output/3_items/series.csv`` (stage 1).  A change is what happened to
+an item between two years: it joins a *set* of earlier series to a *set* of
+later series, and its shape gives its ``type``:
 
 ========== ======== =========================================================
 type       shape    meaning
 ========== ======== =========================================================
-same       1 -> 1   the same code with a changed label
-recoded    1 -> 1   the same item under a new code
+relabeled  1 -> 1   the same code with a changed label
+recoded    1 -> 1   the item under a new code
 merged     n -> 1   several items combined into one
 split      1 -> n   one item divided into several
 regrouped  n -> m   items reorganised (only from curated decisions so far)
@@ -16,15 +16,11 @@ regrouped  n -> m   items reorganised (only from curated decisions so far)
 
 For 1 -> 1 changes ``detail`` says how the label changed: ``minor``
 (wording only), ``label_broadened``, ``label_narrowed``, ``label_reworded``,
-or empty when the label is the same.
+or empty when the label is the same (a recode).
 
-All changes share one table (``output/3_items/changes.csv``, decided in
-``curated/3_items/changes.csv``), and the type says what each does:
-
-* ``same`` and ``recoded`` (always 1 -> 1) are *continuing* changes: the
-  chains they join form one series (stage 3);
-* ``merged``, ``split`` and ``regrouped`` are *breaking* changes: they end
-  series and start others.
+A series is one code with one label, so every change ends the series on its
+"from" side and starts those on its "to" side; a series on both sides of a
+merge or split goes on through it.
 
 Suggestions and results are kept apart.  ``output/3_items/suggested/changes.csv``
 holds every change the code found, as it found it, with who decided it and
@@ -32,30 +28,29 @@ how (``open``: not yet); ``output/3_items/changes.csv`` holds only the final
 ones: decided by the code or in ``curated/``, and not rejected.  The two
 share ids (``L0001``).
 
-They are found together, since a merge is found by extending a continuing
-change.  A chain continues through at most one change each way, and a chain
-that goes into a merge, split or regrouping (without also continuing on its
-other side) has no continuing change onward from it; ``conflicts`` reports
-any breach.
+They are found together, since a merge is found by extending a 1 -> 1
+change.  A series has at most one 1 -> 1 change each way, and a series that
+goes into a merge, split or regrouping (without also going on on its other
+side) has no 1 -> 1 change onward from it; ``conflicts`` reports any breach.
 
 How changes are found, year by year
 -----------------------------------
-1. consecutive chains of the same code whose labels are related: ``same``;
-2. a chain that ends and a chain that starts the next year, in the same
+1. consecutive series of the same code whose labels are related: ``relabeled``;
+2. a series that ends and a series that starts the next year, in the same
    section and with similar labels, or in another section with the same
    label, is ``recoded`` (best matches first);
 3. an item for all providers that is now asked as a public / private pair
    (دولتی / خصوصی, G / NG) is ``split`` into the pair;
-4. a chain that ends while its label is contained in a chain that continues
-   another one is ``merged`` into it; so are the items of a code group that
-   vanish when its "سایر X" (other X) item becomes "X" (1390: 21-inch TVs +
+4. a series that ends while its label is contained in a series that goes on
+   from another one is ``merged`` into it; so are the items of a code group
+   that vanish when its "سایر X" (other X) item becomes "X" (1390: 21-inch TVs +
    other TVs -> all TVs);
-5. a chain that starts with a label that was part of a chain of the year
+5. a series that starts with a label that was part of a series of the year
    before is ``split`` from it.
 
 When the new label of a code is unrelated, the code was reused for another
 item: that is *no* change.  These pairs are listed in
-``reports/code_reuse.csv`` for review.  Chains more than ``MAX_GAP``
+``reports/code_reuse.csv`` for review.  Series more than ``MAX_GAP``
 questionnaires apart are not related.
 
 Verification
@@ -69,11 +64,11 @@ split or regrouping, needs a human decision.
 Decisions are kept in ``curated/3_items/changes.csv``, one row per change:
 
 ============ ================================================================
-from_chains  the earlier chains, ids separated by spaces
-to_chains    the later chains
+from_series  the earlier series, ids separated by spaces
+to_series    the later series
 decision     ``confirm``: the change is right as found
-             ``reject``: the chains are not related this way
-             ``amend``: right chains, but use ``type``/``detail``
+             ``reject``: the series are not related this way
+             ``amend``: right series, but use ``type``/``detail``
              ``add``: a change the code did not find (e.g. a regrouping)
 type         for ``amend`` and ``add``
 detail       for ``amend`` and ``add`` (may be empty)
@@ -83,16 +78,16 @@ checked      true once a person has checked the decision; false: an AI
              model's decision nobody has checked yet (the build does not read it)
 ============ ================================================================
 
-To correct the chains of a change, reject it and add the right one.  The
+To correct the series of a change, reject it and add the right one.  The
 output records each decision in ``verified`` (``confirmed``, ``rejected``,
 ``amended``, ``added``); a decided change no longer needs verification.
 Rejected and open changes are only in ``suggested/``, where the decision
 on each suggestion stays visible.  A decision whose change was not found (or, for ``add``,
-already exists or names unknown chains) is reported as stale.
+already exists or names unknown series) is reported as stale.
 
 The rows that do what the code would not do on its own come first, in
 the order of :data:`DECISION_ORDER` (``add``, ``reject``, ``amend``), and
-the confirmations last; inside each block the rows follow the chain ids
+the confirmations last; inside each block the rows follow the series ids
 (:func:`decision_order`).
 """
 
@@ -108,13 +103,13 @@ from pathlib import Path
 from .. import CURATED_ITEMS, ITEMS, REPORTS, csv_io
 from ..usage import CODE_USAGE, Occurrence, load_occurrence
 from ..utils import loose_key, words
-from .chains import Chain, read_chains
-from .compare import MAX_GAP, YEARS, compare, contained, is_etc, relate, split_qualifier
+from .compare import MAX_GAP, YEARS, compare, contained, definite, is_etc, relate, split_qualifier
+from .series import Series, read_series
 
 DECISIONS = CURATED_ITEMS / "changes.csv"
-CONTINUING = ("same", "recoded")  # the series continues
-BREAKING = ("merged", "split", "regrouped")  # series end and others start
-TYPES = CONTINUING + BREAKING
+ONE_TO_ONE = ("relabeled", "recoded")  # one series to one
+MANY = ("merged", "split", "regrouped")  # between sets of series
+TYPES = ONE_TO_ONE + MANY
 DECISION_TYPES = ("confirm", "reject", "amend", "add")
 DECISION_ORDER = ("add", "reject", "amend", "confirm")  # the order of the blocks in curated/
 VERIFIED = {"confirm": "confirmed", "reject": "rejected", "amend": "amended", "add": "added"}
@@ -125,7 +120,7 @@ DETAILS = {
     "narrowed": "label_narrowed",
     "reworded": "label_reworded",
 }
-CONTINUES = ("same", "minor", "broadened", "narrowed", "reworded")
+RELATED = ("same", "minor", "broadened", "narrowed", "reworded")
 DECIDED_BY = ("code", "curated", "open")
 
 
@@ -145,29 +140,13 @@ def decided_by(needs_verification: bool, verified: str) -> str:
     return "open" if needs_verification else "code"
 
 
-# --- definite label changes ---------------------------------------------------
-
-
-def _content(text: str) -> tuple[list[str], str]:
-    base, provider = split_qualifier(text)
-    return [w for w in words(base) if not is_etc(w)], provider
-
-
-def definite(old: str, new: str) -> bool:
-    """Do the two labels carry the same content words?  True when only
-    punctuation, the conjunction, word order, spacing, generic words or
-    "etc." markers differ: "جگر، دل، قلوه" / "جگر، دل و قلوه"."""
-    (a, pa), (b, pb) = _content(old), _content(new)
-    return pa == pb and (Counter(a) == Counter(b) or "".join(a) == "".join(b))
-
-
 # --- changes ------------------------------------------------------------------
 
 
 @dataclass
 class Change:
-    sources: list[Chain]
-    targets: list[Chain]
+    sources: list[Series]
+    targets: list[Series]
     type: str
     detail: str = ""
     score: float | None = None
@@ -191,9 +170,9 @@ class Change:
         return self.sources[0].section
 
     @property
-    def is_continuing(self) -> bool:
-        """A 1 -> 1 continuation (same item), as opposed to a merge, split or regrouping."""
-        return self.type in CONTINUING
+    def is_one_to_one(self) -> bool:
+        """Relabeled or recoded, as opposed to a merge, split or regrouping."""
+        return self.type in ONE_TO_ONE
 
     @property
     def rejected(self) -> bool:
@@ -209,24 +188,24 @@ class Change:
         return not self.rejected and self.decided_by != "open"
 
     def reshape(self) -> None:
-        """Name the change after its shape once chains were added to it."""
+        """Name the change after its shape once series were added to it."""
         n, m = len(self.sources), len(self.targets)
         if n > 1 or m > 1:
             self.type = "regrouped" if n > 1 and m > 1 else ("merged" if n > 1 else "split")
             self.detail, self.needs_verification = "", True
 
 
-def _one_to_one(a: Chain, b: Chain, type_: str, rel) -> Change:
+def _one_to_one(a: Series, b: Series, type_: str, rel) -> Change:
     """A 1 -> 1 change; definite when the labels carry the same content."""
     if rel.kind != "same" and definite(a.text, b.text):
         return Change([a], [b], type_, "minor", rel.score, needs_verification=False)
     return Change([a], [b], type_, DETAILS[rel.kind], rel.score, needs_verification=rel.kind != "same")
 
 
-def _consecutive(chains: list[Chain], years: list[int], max_gap: int):
-    """(earlier chain, next chain of the same code, comparison of their labels)."""
-    by_code: dict[str, list[Chain]] = {}
-    for c in chains:
+def _consecutive(series: list[Series], years: list[int], max_gap: int):
+    """(earlier series, next series of the same code, comparison of their labels)."""
+    by_code: dict[str, list[Series]] = {}
+    for c in series:
         by_code.setdefault(c.code, []).append(c)
     for cs in by_code.values():
         cs.sort(key=lambda c: c.years[0])
@@ -236,49 +215,49 @@ def _consecutive(chains: list[Chain], years: list[int], max_gap: int):
 
 
 def code_reuse(
-    chains: list[Chain], years: list[int] = YEARS, max_gap: int = MAX_GAP
-) -> list[tuple[Chain, Chain, float]]:
-    """Consecutive chains of one code whose labels are unrelated: the code was
-    reused for another item, so the chains are *not* related."""
+    series: list[Series], years: list[int] = YEARS, max_gap: int = MAX_GAP
+) -> list[tuple[Series, Series, float]]:
+    """Consecutive series of one code whose labels are unrelated: the code was
+    reused for another item, so the series are *not* related."""
     return [
-        (a, b, rel.score) for a, b, rel in _consecutive(chains, years, max_gap) if rel.kind == "different"
+        (a, b, rel.score) for a, b, rel in _consecutive(series, years, max_gap) if rel.kind == "different"
     ]
 
 
 @dataclass
 class _Year:
-    """The chains that end before and start in one questionnaire year."""
+    """The series that end before and start in one questionnaire year."""
 
     prev: int  # the questionnaire before this one
-    ending: list[Chain]  # last asked within MAX_GAP questionnaires, not related yet
-    starting: list[Chain]  # first asked this year, not related yet
-    continuing: list[Chain]  # asked, with the same label, the year before and this year
+    ending: list[Series]  # last asked within MAX_GAP questionnaires, not related yet
+    starting: list[Series]  # first asked this year, not related yet
+    continuing: list[Series]  # asked, with the same label, the year before and this year
     one_to_one: list[Change] = field(default_factory=list)
 
-    def just_ended(self) -> list[Chain]:
-        """Merges and splits only involve chains last asked the year before."""
+    def just_ended(self) -> list[Series]:
+        """Merges and splits only involve series last asked the year before."""
         return [c for c in self.ending if c.years[-1] == self.prev]
 
     @property
-    def index(self) -> dict[str, list[Chain]]:
-        """Continuing chains by their content words, to find candidates fast."""
+    def index(self) -> dict[str, list[Series]]:
+        """Continuing series by their content words, to find candidates fast."""
         if not hasattr(self, "_index"):
-            self._index: dict[str, list[Chain]] = {}
+            self._index: dict[str, list[Series]] = {}
             for c in self.continuing:
                 for w in _keywords(c.text):
                     self._index.setdefault(w, []).append(c)
         return self._index
 
-    def continuing_like(self, c: Chain) -> list[Chain]:
-        """Continuing chains of ``c``'s section that share a content word with it."""
+    def continuing_like(self, c: Series) -> list[Series]:
+        """Continuing series of ``c``'s section that share a content word with it."""
         found = {x.id: x for w in _keywords(c.text) for x in self.index.get(w, ())}
         found.update({x.id: x for x in self.by_section.get(c.section, ()) if _share_words(c.text, x.text)})
         return [x for x in found.values() if x.id != c.id]
 
     @property
-    def by_section(self) -> dict[int, list[Chain]]:
+    def by_section(self) -> dict[int, list[Series]]:
         if not hasattr(self, "_by_section"):
-            self._by_section: dict[int, list[Chain]] = {}
+            self._by_section: dict[int, list[Series]] = {}
             for c in self.continuing:
                 self._by_section.setdefault(c.section, []).append(c)
         return self._by_section
@@ -304,11 +283,11 @@ def _share_words(a: str, b: str) -> bool:
     return any(w in jb for w in ka if len(w) > 3) or any(w in ja for w in kb if len(w) > 3)
 
 
-def find_changes(chains: list[Chain], years: list[int] = YEARS, max_gap: int = MAX_GAP) -> list[Change]:
-    chains = sorted(chains, key=lambda c: c.id)  # the result must not depend on the input order
+def find_changes(series: list[Series], years: list[int] = YEARS, max_gap: int = MAX_GAP) -> list[Change]:
+    series = sorted(series, key=lambda c: c.id)  # the result must not depend on the input order
     changes = [
-        _one_to_one(a, b, "same", rel)
-        for a, b, rel in _consecutive(chains, years, max_gap)
+        _one_to_one(a, b, "relabeled", rel)
+        for a, b, rel in _consecutive(series, years, max_gap)
         if rel.kind != "different"
     ]
     has_out = {c.id for r in changes for c in r.sources}
@@ -319,9 +298,9 @@ def find_changes(chains: list[Chain], years: list[int] = YEARS, max_gap: int = M
         prev = years[yi - 1]
         y = _Year(
             prev,
-            [c for c in chains if c.years[-1] in window and c.id not in has_out],
-            [c for c in chains if c.years[0] == year and c.id not in has_in],
-            [c for c in chains if prev in c.years and year in c.years],
+            [c for c in series if c.years[-1] in window and c.id not in has_out],
+            [c for c in series if c.years[0] == year and c.id not in has_in],
+            [c for c in series if prev in c.years and year in c.years],
         )
         new = _provider_splits(y) + _recodes(y)
         y.one_to_one = [r for r in changes if r.year == year and len(r.sources) == len(r.targets) == 1]
@@ -338,7 +317,7 @@ def find_changes(chains: list[Chain], years: list[int] = YEARS, max_gap: int = M
 
 
 def _best_first(cands):
-    """Greedy assignment: highest score first, each chain used once."""
+    """Greedy assignment: highest score first, each series used once."""
     used: set[str] = set()
     for score, a, b, *rest in sorted(cands, key=lambda c: (-c[0], c[1].id, c[2].id)):
         if a.id in used or b.id in used:
@@ -349,7 +328,7 @@ def _best_first(cands):
 
 def _provider_splits(y: _Year) -> list[Change]:
     """An item for all providers now asked as a public / private pair."""
-    pairs: dict[tuple[int, str], dict[str, Chain]] = {}
+    pairs: dict[tuple[int, str], dict[str, Series]] = {}
     for c in y.starting:
         base, provider = split_qualifier(c.text)
         if provider:
@@ -362,7 +341,7 @@ def _provider_splits(y: _Year) -> list[Change]:
         for e in y.ending:
             if e.section == section and not split_qualifier(e.text)[1]:
                 rel = compare(e.text, base)
-                if rel.kind in CONTINUES and rel.score >= 0.5:
+                if rel.kind in RELATED and rel.score >= 0.5:
                     cands.append((rel.score, e, pair["public"], pair["private"]))
     out = []
     for score, e, pub, priv in _best_first(cands):
@@ -375,7 +354,7 @@ def _provider_splits(y: _Year) -> list[Change]:
 
 
 def _recodes(y: _Year) -> list[Change]:
-    """A chain that ends and one that starts with a similar label, new code."""
+    """A series that ends and one that starts with a similar label, new code."""
     cands = []
     keys = {c.id: loose_key(c.text) for c in y.ending + y.starting}
     for e in y.ending:
@@ -399,8 +378,8 @@ def _recodes(y: _Year) -> list[Change]:
     return out
 
 
-def _absorbs(r: Change, t: Chain):
-    """Does change ``r``'s target absorb the ending chain ``t``?  Returns a
+def _absorbs(r: Change, t: Series):
+    """Does change ``r``'s target absorb the ending series ``t``?  Returns a
     score or None."""
     src, tgt = r.sources[0], r.targets[0]
     # the target may have moved to another section (061214: 6 -> 13 in 1395)
@@ -418,10 +397,10 @@ def _absorbs(r: Change, t: Chain):
 
 
 def _merges(y: _Year) -> list[Change]:
-    """Ending chains whose label lives on in the target of a 1 -> 1 change,
-    or in a chain that goes on with its label unchanged (which then appears
-    on both sides: it continues and took in the ending chain)."""
-    best: dict[str, tuple[float, Change | Chain]] = {}
+    """Ending series whose label lives on in the target of a 1 -> 1 change,
+    or in a series that goes on with its label unchanged (which then appears
+    on both sides: it continues and took in the ending series)."""
+    best: dict[str, tuple[float, Change | Series]] = {}
     for t in y.just_ended():
         for r in y.one_to_one:
             score = _absorbs(r, t)
@@ -436,7 +415,7 @@ def _merges(y: _Year) -> list[Change]:
         if t.id not in best:
             continue
         score, into = best[t.id]
-        if isinstance(into, Chain):
+        if isinstance(into, Series):
             into = out.setdefault(into.id, Change([into], [into], "merged", "", score))
         into.sources.append(t)
         into.reshape()
@@ -445,11 +424,11 @@ def _merges(y: _Year) -> list[Change]:
 
 
 def _splits(y: _Year) -> list[Change]:
-    """Starting chains whose label was part of a chain of the year before."""
-    sources: list[tuple[Chain, Change | None]] = [(r.sources[0], r) for r in y.one_to_one]
+    """Starting series whose label was part of a series of the year before."""
+    sources: list[tuple[Series, Change | None]] = [(r.sources[0], r) for r in y.one_to_one]
     sources += [(e, None) for e in y.just_ended()]
     going_on = {c.id for c in y.continuing}
-    best: dict[str, tuple[float, Chain, Change | None]] = {}
+    best: dict[str, tuple[float, Series, Change | None]] = {}
     for s in y.starting:
         for src, r in sources + [(c, None) for c in y.continuing_like(s)]:
             if src.section != s.section or not _share_words(s.text, src.text):
@@ -476,15 +455,15 @@ def _splits(y: _Year) -> list[Change]:
 
 @dataclass
 class Decision:
-    from_chains: frozenset[str]
-    to_chains: frozenset[str]
+    from_series: frozenset[str]
+    to_series: frozenset[str]
     decision: str
     type: str
     detail: str
     note: str
 
     def __str__(self) -> str:
-        return f"{' '.join(sorted(self.from_chains))} -> {' '.join(sorted(self.to_chains))} {self.decision}"
+        return f"{' '.join(sorted(self.from_series))} -> {' '.join(sorted(self.to_series))} {self.decision}"
 
 
 def load_decisions(path: Path = DECISIONS) -> list[Decision]:
@@ -493,8 +472,8 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
         return []
     out = [
         Decision(
-            frozenset(r["from_chains"].split()),
-            frozenset(r["to_chains"].split()),
+            frozenset(r["from_series"].split()),
+            frozenset(r["to_series"].split()),
             r["decision"],
             r["type"],
             r["detail"],
@@ -507,71 +486,71 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
             raise ValueError(f"{path}: unknown decision {d.decision!r} ({d})")
         if d.decision in ("amend", "add") and d.type not in TYPES:
             raise ValueError(f"{path}: {d.decision} needs a type, one of {', '.join(TYPES)} ({d})")
-        if not d.from_chains or not d.to_chains:
-            raise ValueError(f"{path}: from_chains and to_chains are required ({d})")
-        if d.type in CONTINUING and not len(d.from_chains) == len(d.to_chains) == 1:
-            raise ValueError(f"{path}: {d.type} joins one chain to one chain ({d})")
+        if not d.from_series or not d.to_series:
+            raise ValueError(f"{path}: from_series and to_series are required ({d})")
+        if d.type in ONE_TO_ONE and not len(d.from_series) == len(d.to_series) == 1:
+            raise ValueError(f"{path}: {d.type} joins one series to one series ({d})")
     return out
 
 
 def conflicts(changes: list[Change]) -> list[str]:
-    """Breaches of the rule that keeps the changes consistent: a chain
-    continues through at most one change each way, and none goes on from (or into) a chain
+    """Breaches of the rule that keeps the changes consistent: a series
+    has at most one 1 -> 1 change each way, and none goes on from (or into) a series
     that a merge, split or regrouping ends (or starts)."""
     live = [r for r in changes if not r.rejected]
     onward: dict[str, list[Change]] = {}
     into: dict[str, list[Change]] = {}
     for r in live:
-        if r.is_continuing:
+        if r.is_one_to_one:
             onward.setdefault(r.sources[0].id, []).append(r)
             into.setdefault(r.targets[0].id, []).append(r)
     problems = [
-        f"{c} has {len(rs)} continuing changes onward: {', '.join(r.id for r in rs)}"
+        f"{c} has {len(rs)} 1 -> 1 changes onward: {', '.join(r.id for r in rs)}"
         for c, rs in onward.items()
         if len(rs) > 1
     ]
     problems += [
-        f"{c} has {len(rs)} continuing changes into it: {', '.join(r.id for r in rs)}"
+        f"{c} has {len(rs)} 1 -> 1 changes into it: {', '.join(r.id for r in rs)}"
         for c, rs in into.items()
         if len(rs) > 1
     ]
     for r in live:
-        if r.is_continuing:
+        if r.is_one_to_one:
             continue
         both = {c.id for c in r.sources} & {c.id for c in r.targets}
         for c in r.sources:
             if c.id not in both and c.id in onward:
-                problems.append(
-                    f"{c.id} ends in {r.id} ({r.type}) but also continues in {onward[c.id][0].id}"
-                )
+                problems.append(f"{c.id} ends in {r.id} ({r.type}) but also goes on in {onward[c.id][0].id}")
         for c in r.targets:
             if c.id not in both and c.id in into:
-                problems.append(f"{c.id} starts in {r.id} ({r.type}) but also continues {into[c.id][0].id}")
+                problems.append(
+                    f"{c.id} starts in {r.id} ({r.type}) but also goes on from {into[c.id][0].id}"
+                )
     return problems
 
 
 def apply_decisions(
-    changes: list[Change], decisions: list[Decision], chains: list[Chain]
+    changes: list[Change], decisions: list[Decision], series: list[Series]
 ) -> tuple[list[Change], list[Decision]]:
     """Apply the curated decisions; return the changes and the stale decisions.
     Each change the code found keeps a copy of itself as found in ``found``."""
     for r in changes:
         r.found = replace(r)
     by_key = {r.key: r for r in changes}
-    by_id = {c.id: c for c in chains}
+    by_id = {c.id: c for c in series}
     stale = []
     for d in decisions:
-        key = (d.from_chains, d.to_chains)
+        key = (d.from_series, d.to_series)
         r = by_key.get(key)
         if d.decision == "add":
-            if r is not None or not (d.from_chains | d.to_chains) <= by_id.keys():
+            if r is not None or not (d.from_series | d.to_series) <= by_id.keys():
                 stale.append(d)
                 continue
             r = Change(
-                [by_id[i] for i in sorted(d.from_chains)], [by_id[i] for i in sorted(d.to_chains)], d.type
+                [by_id[i] for i in sorted(d.from_series)], [by_id[i] for i in sorted(d.to_series)], d.type
             )
             r.detail = d.detail
-            # a chain on both sides goes on: the change is when the new chains
+            # a series on both sides goes on: the change is when the new series
             # start, or else the year after the others end
             starting = [c for c in r.targets if c not in r.sources]
             ending = [c for c in r.sources if c not in r.targets] or r.sources
@@ -593,11 +572,11 @@ def apply_decisions(
 
 
 def build_changes(
-    chains: list[Chain], decisions: list[Decision], years: list[int] = YEARS, max_gap: int = MAX_GAP
+    series: list[Series], decisions: list[Decision], years: list[int] = YEARS, max_gap: int = MAX_GAP
 ) -> tuple[list[Change], list[Decision]]:
     """Every change the code finds, with the curated decisions applied, in
     order and numbered."""
-    changes, stale = apply_decisions(find_changes(chains, years, max_gap), decisions, chains)
+    changes, stale = apply_decisions(find_changes(series, years, max_gap), decisions, series)
     for r in changes:
         r.sources.sort(key=lambda c: (c.code, c.years[0]))
         r.targets.sort(key=lambda c: (c.code, c.years[0]))
@@ -639,7 +618,7 @@ class Evidence:
 def evidence(
     r: Change,
     occ: Occurrence,
-    chains: list[Chain] | None = None,
+    series: list[Series] | None = None,
     min_siblings: int = 2,
     min_households: int = 20,
 ) -> Evidence | None:
@@ -655,7 +634,7 @@ def evidence(
     source and the sum of the sources, and before a split the source lies
     between the largest target and the sum of the targets.
 
-    With ``chains``, a sibling counts only when one chain asks it in both
+    With ``series``, a sibling counts only when one series asks it in both
     years, so a code reused for another item in a redesign (1395 health) does
     not distort the comparison."""
     y = r.year
@@ -677,8 +656,8 @@ def evidence(
         and occ[y][c] >= min_households
         and occ[before_year].get(c, 0) >= min_households
     ]
-    if chains is not None:
-        stable = {int(ch.code) for ch in chains if before_year in ch.years and y in ch.years}
+    if series is not None:
+        stable = {int(ch.code) for ch in series if before_year in ch.years and y in ch.years}
         siblings = [c for c in siblings if c in stable]
     g = 1.0
     if len(siblings) >= min_siblings:
@@ -719,8 +698,8 @@ def _write(rows: list[Change], path: Path, suggested: bool = False) -> None:
     code found them, and no note (the note is a decision's)."""
     head = [
         "change_id",
-        "from_chains",
-        "to_chains",
+        "from_series",
+        "to_series",
         "type",
         "detail",
         "year",
@@ -749,14 +728,14 @@ def _write(rows: list[Change], path: Path, suggested: bool = False) -> None:
             )
 
 
-def write_code_reuse(pairs: list[tuple[Chain, Chain, float]], path: Path) -> None:
-    header = ["expenditure_code", "from_chain", "to_chain", "score", "from_text", "to_text"]
+def write_code_reuse(pairs: list[tuple[Series, Series, float]], path: Path) -> None:
+    header = ["expenditure_code", "from_series", "to_series", "score", "from_text", "to_text"]
     with csv_io.writer(path, header) as w:
         for a, b, score in sorted(pairs, key=lambda p: (p[0].code, p[0].years[0])):
             w.writerow([a.code, a.id, b.id, score, a.text, b.text])
 
 
-def write_evidence(changes: list[Change], chains: list[Chain], occ: Occurrence, path: Path) -> Counter:
+def write_evidence(changes: list[Change], series: list[Series], occ: Occurrence, path: Path) -> Counter:
     """One row per change with its household evidence; return the verdicts
     of the changes still to verify."""
     todo: Counter = Counter()
@@ -780,7 +759,7 @@ def write_evidence(changes: list[Change], chains: list[Chain], occ: Occurrence, 
         ],
     ) as w:
         for r in changes:
-            e = evidence(r, occ, chains)
+            e = evidence(r, occ, series)
             if r.needs_verification:
                 todo[e.verdict if e else "no data"] += 1
             w.writerow(
@@ -797,7 +776,7 @@ def write_evidence(changes: list[Change], chains: list[Chain], occ: Occurrence, 
 
 def main(
     *,
-    chains: Path = ITEMS / "chains.csv",
+    series: Path = ITEMS / "series.csv",
     out: Path = ITEMS / "changes.csv",
     suggested: Path = ITEMS / "suggested",
     decisions: Path = DECISIONS,
@@ -806,12 +785,12 @@ def main(
     usage: Path = CODE_USAGE,
     max_gap: int = MAX_GAP,
 ) -> None:
-    """Matching stage 2: chains.csv -> output/3_items/changes.csv.
+    """Matching stage 2: series.csv -> output/3_items/changes.csv.
 
     Parameters
     ----------
-    chains
-        The chains of stage 1.
+    series
+        The series of stage 1.
     out
         Where the changes go.
     suggested
@@ -827,16 +806,16 @@ def main(
     max_gap
         Questionnaires a change may skip.
     """
-    chain_list = read_chains(chains)
-    changes, stale = build_changes(chain_list, load_decisions(decisions), YEARS, max_gap)
+    series_list = read_series(series)
+    changes, stale = build_changes(series_list, load_decisions(decisions), YEARS, max_gap)
     write_changes(changes, out)
     write_suggested(changes, suggested)
     linked = {(a.id, b.id) for r in changes for a in r.sources for b in r.targets}
-    reused = [p for p in code_reuse(chain_list, YEARS, max_gap) if (p[0].id, p[1].id) not in linked]
+    reused = [p for p in code_reuse(series_list, YEARS, max_gap) if (p[0].id, p[1].id) not in linked]
     write_code_reuse(reused, reuse_report)
     for name, rs in (
-        ("changes that continue an item (same, recoded)", [r for r in changes if r.is_continuing]),
-        ("merges, splits and regroupings", [r for r in changes if not r.is_continuing]),
+        ("1 -> 1 changes (relabeled, recoded)", [r for r in changes if r.is_one_to_one]),
+        ("merges, splits and regroupings", [r for r in changes if not r.is_one_to_one]),
     ):
         kinds = Counter(r.type for r in rs)
         verified = Counter(r.verified for r in rs if r.verified)
@@ -854,7 +833,7 @@ def main(
     if usage.exists():
         # only the years compared: 1382 is no year before 1383 (other codes)
         occ = {y: v for y, v in load_occurrence(usage).items() if y in YEARS}
-        todo_ev = write_evidence(changes, chain_list, occ, evidence_report)
+        todo_ev = write_evidence(changes, series_list, occ, evidence_report)
         print(
             "household evidence for those still to verify: "
             + (", ".join(f"{k} {v}" for k, v in todo_ev.most_common()) or "none")

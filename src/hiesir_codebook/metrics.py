@@ -3,7 +3,7 @@
 Written at the end of every ``hiesir-codebook build``, so any change to the
 curated decisions or the code shows its effect as a diff of this file, and
 read by the documentation (``scripts/mkdocs_hooks.py``), which writes
-``{{ changes.continuing.confirmed }}`` for the number of confirmed continuing
+``{{ changes.one_to_one.confirmed }}`` for the number of confirmed 1 -> 1
 changes, so the pages
 never quote an out-of-date figure.
 
@@ -25,9 +25,9 @@ from .correction.fixes import Fixes, read_hand
 from .correction.labels import LabelFix, read_labels
 from .correction.misreads import Misread, read_misreads
 from .correction.wordings import read_wordings
-from .linking.chains import read_chains
-from .linking.changes import BREAKING, CONTINUING, code_reuse
+from .linking.changes import MANY, ONE_TO_ONE, code_reuse
 from .linking.compare import YEARS
+from .linking.series import read_series
 
 OUT = OUTPUT / "metrics.json"
 DECIDED_BY = ("code", "curated", "open")
@@ -137,11 +137,11 @@ def compute(
         rows = _read(corrected / f"questionnaire_{y}.csv")
         item_years[str(y)] = sum(r["kind"] == "item" for r in rows)
 
-    chains = read_chains(items / "chains.csv")
+    series = read_series(items / "series.csv")
     final, rows = _all(items, "changes.csv")
     # as changes.main: a pair already related by any change is no reuse
-    linked = {(a, b) for r in rows for a in r["from_chains"].split() for b in r["to_chains"].split()}
-    reused = [p for p in code_reuse(chains, YEARS) if (p[0].id, p[1].id) not in linked]
+    linked = {(a, b) for r in rows for a in r["from_series"].split() for b in r["to_series"].split()}
+    reused = [p for p in code_reuse(series, YEARS) if (p[0].id, p[1].id) not in linked]
 
     return {
         "questionnaires": {
@@ -179,13 +179,14 @@ def compute(
             "total": len(auto_rows),
             **dict(sorted(Counter(r["kind"] for r in auto_rows).items())),
         },
-        "chains": {
-            "total": len(chains),
-            "asked_last_year": sum(c.years[-1] == YEARS[-1] for c in chains),
+        "series": {
+            "total": len(series),
+            "asked_last_year": sum(s.years[-1] == YEARS[-1] for s in series),
+            "folded": len(_read(items / "folded.csv")),
         },
         "changes": {
-            "continuing": _decisions(*_kinds(final, rows, CONTINUING), CONTINUING),
-            "breaking": _decisions(*_kinds(final, rows, BREAKING), BREAKING),
+            "one_to_one": _decisions(*_kinds(final, rows, ONE_TO_ONE), ONE_TO_ONE),
+            "many": _decisions(*_kinds(final, rows, MANY), MANY),
         },
         "code_reuse": len(reused),
         "groups": {
@@ -202,7 +203,7 @@ def to_json(metrics: dict) -> str:
 
 
 def lookup(metrics: dict, key: str):
-    """``lookup(m, "changes.continuing.confirmed")``: one figure by its dotted name."""
+    """``lookup(m, "changes.one_to_one.confirmed")``: one figure by its dotted name."""
     value = metrics
     for part in key.split("."):
         if not isinstance(value, dict) or part not in value:

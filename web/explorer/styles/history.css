@@ -14,6 +14,9 @@
 .hx .rel ul { list-style: none; margin: 0; padding: 0; }
 .hx .rel li { padding: 3px 0; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; }
 .hx .rel li .fa { text-align: right; font-size: .93em; }
+/* a series on a side: its code, and under it the years it is asked */
+.hx .rel li .cy { display: flex; flex-direction: column; line-height: 1.25; }
+.hx .rel li .cy .yrs { font-size: .78em; color: var(--muted); white-space: nowrap; }
 .hx .rel li.me .fa { font-weight: 700; }
 .hx .note { margin-top: 8px; font-size: .9em; color: var(--muted); background: var(--bg); border-radius: 8px; padding: 8px 10px; }
 /* plain disclosures (the evidence of a link, a folded list, a heading's

@@ -22,7 +22,7 @@ before it:
 
     ---
 
-    Chains, changes and series: how an item is followed through rewording,
+    Series and changes: how an item is followed through relabeling,
     recoding, merges and splits, who decided each change, and what the
     household counts showed.
 
@@ -54,11 +54,10 @@ before it:
 |---|---|
 | **item** | one row of one year's questionnaire: an expenditure code and its label, e.g. `011241` «همبرگر آماده برای طبخ» in 1383; identified by year and code |
 | **section** | a numbered part of the questionnaire, e.g. section 1, food bought in the past month; section 13, purchases in the past 12 months |
-| **group** | a header printed above items (levels 2–4), followed across years while its code is printed, skipping at most two questionnaires; unlike a chain, a reworded label keeps the group, and only a header reused for something else starts a new one; its id is `G-`, its code and first year, e.g. `G-01124-1383` |
-| **chain** | an item followed across years while its code and label stay the same (differences only in spacing, ZWNJ, punctuation, hamza or digits do not count; any other change, or a gap of more than two questionnaires, starts a new chain); its id is `C-`, its code and first year, e.g. `C-011241-1384` |
-| **change** | what happened to an item between two years; its `type` says what: `same` (reworded) and `recoded` (new code) are *continuing* changes, one chain to one, and the series goes on; `merged`, `split` and `regrouped` are *breaking* changes: they end a set of series and start another |
-| **series** | chains joined by continuing changes: one good or service followed through rewording and recoding, until a merge, split or regrouping ends it; the unit for time series; its id is `I-` and the code and first year of its first chain, e.g. `I-011241-1383` |
+| **group** | a header printed above items (levels 2–4), followed across years while its code is printed, skipping at most two questionnaires; unlike a series, a reworded label keeps the group, and only a header reused for something else starts a new one; its id is `G-`, its code and first year, e.g. `G-01124-1383` |
+| **series** | an item followed across years while its code and label stay the same (differences only in spacing, ZWNJ, punctuation, hamza or digits do not count; any other change, or a gap of more than two questionnaires, starts a new series); its id is `I-`, its code and first year, e.g. `I-011241-1384` |
+| **change** | what happened to an item between two years; its `type` says what: `relabeled` (the same code, a new label) and `recoded` (a new code) join one series to one, `merged`, `split` and `regrouped` sets of series; every change ends the series before it and starts those after it, so a long time series follows its changes |
 | **group change** | how two groups relate, read from where their items went (`continued`, `moved`, `merged`, `split`, `regrouped`) |
 | **decision** | who settled a change or group change (`decided_by`): the code, a row in `curated/`, or nobody yet (`open`) |
 
-Every item belongs to exactly one chain, every chain to exactly one series, and every item sits under one group at each level.
+Every item belongs to exactly one series, and every item sits under one group at each level.

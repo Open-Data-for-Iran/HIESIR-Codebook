@@ -1,7 +1,7 @@
 """The explorer's data and component, for the documentation site.
 
 :func:`collect` reads the tables of ``output/5_results/`` (sections, headers,
-items, chains, changes, groups and group changes: the same join the data
+items, series, changes, groups and group changes: the same join the data
 release publishes) and ``curated/2_corrected/corrections.csv``;
 :func:`bundle_js` and :func:`bundle_css` join the component of
 ``web/explorer/`` into one script and one stylesheet. Nothing is written to
@@ -96,8 +96,8 @@ def collect(
         box = _box(r)
         if box:
             boxes[key] = box
-    chains = []
-    for c in _read(results / "chains.csv"):
+    series = []
+    for c in _read(results / "series.csv"):
         first, last = int(c["first_year"]), int(c["last_year"])
         miss = [int(y) for y in c["missing_years"].split()]
         code = c["expenditure_code"]
@@ -108,9 +108,9 @@ def collect(
             g = members.get((y, code), [])
             if not gp or gp[-1][1] != g:
                 gp.append([y, g])
-        chains.append(
+        series.append(
             {
-                "id": c["chain_id"],
+                "id": c["series_id"],
                 "s": int(c["section"]),
                 "code": code,
                 "first": first,
@@ -118,7 +118,7 @@ def collect(
                 "miss": miss,
                 "text": c["label_fa"],
                 "path": paths.get((last, code), []),
-                # the printed page in each year the chain is asked, in year order
+                # the printed page in each year the series is asked, in year order
                 "pg": [pages.get((y, code)) for y in asked],
                 # and its box on that page, for the highlight
                 "bx": [boxes.get((y, code)) for y in asked],
@@ -128,8 +128,8 @@ def collect(
     changes = [
         {
             "id": r["change_id"],
-            "from": r["from_chains"].split(),
-            "to": r["to_chains"].split(),
+            "from": r["from_series"].split(),
+            "to": r["to_series"].split(),
             "rel": r["type"],
             "detail": r["detail"],
             "year": int(r["year"]),
@@ -157,7 +157,7 @@ def collect(
         "groupChanges": group_changes,
         # the id of each group (G-, code and first year, as in output/5_results/), for links to its page
         "groupIds": [r["group_id"] for r in group_rows],
-        "chains": chains,
+        "series": series,
         "changes": changes,
         "corrections": corrections,
     }

@@ -7,14 +7,14 @@
  * headings and one per correction.
  */
 
-const isScope = r => r.rel === "same" && r.detail && r.detail !== "minor";
+const isScope = r => r.rel === "relabeled" && r.detail && r.detail !== "minor";
 const prevOf = (M, y) => M.YEARS[M.YEARS.indexOf(y) - 1];
 
 export const KINDS = ["added", "dropped", "recoded", "merged", "split", "regrouped", "scope", "groups", "corr"];
 export const DEFAULT_KINDS = KINDS.filter(k => k !== "groups" && k !== "corr");
 
-/* the chain a correction is about, in its year */
-export function corrChain(M, k) {
+/* the series a correction is about, in its year */
+export function corrSeries(M, k) {
   const y = +k.year;
   for (const cd of [k.value, k.expenditure_code]) {
     const cs = M.byCode.get(cd) || [];
@@ -26,7 +26,7 @@ export function corrChain(M, k) {
 /* the section a correction is in */
 export function corrSec(M, k) {
   if (k.action === "add_section") return +k.description;
-  const c = corrChain(M, k);
+  const c = corrSeries(M, k);
   if (c) return c.secAt(+k.year);
   const g = M.G.find(g => g[0] === k.expenditure_code || g[0] === k.value);
   return g ? g[3] : null;
@@ -36,12 +36,12 @@ export function events(M) {
   if (M.events) return M.events;
   const EV = (M.events = []);
   for (const r of M.DATA.changes) {
-    const kind = r.rel === "same" ? (isScope(r) ? "scope" : null) : r.rel;
+    const kind = r.rel === "relabeled" ? (isScope(r) ? "scope" : null) : r.rel;
     if (!kind) continue;
     const tgt = M.CH.get(r.to[0]), src = M.CH.get(r.from[0]);
     EV.push({ kind, y: r.year, sec: tgt ? tgt.secAt(r.year) : src ? src.secAt(prevOf(M, r.year)) : null, n: Math.max(r.from.length, r.to.length), r });
   }
-  for (const c of M.DATA.chains) {
+  for (const c of M.SER) {
     const y = c.years[0], last = c.years[c.years.length - 1];
     if (y !== M.YEARS[0] && !c.ins.some(r => r.year === y)) EV.push({ kind: "added", y, sec: c.secAt(y), n: 1, c });
     const next = M.YEARS[M.YEARS.indexOf(last) + 1];

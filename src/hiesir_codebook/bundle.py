@@ -45,7 +45,6 @@ TAG = f"data-v{DATA_VERSION}"
 BUNDLE = Path("dist") / "bundle"
 
 CODE = r"[0-9]{5,6}"
-CHAIN = rf"C-{CODE}-[0-9]{{4}}"
 SERIES = rf"I-{CODE}-[0-9]{{4}}"
 GROUP = r"G-[0-9A-Z+]+-[0-9]{4}(-[0-9]+)?"
 
@@ -81,16 +80,10 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
         "Not a COICOP classification.",
         {},
     ),
-    "chain_id": (
-        "string",
-        "A chain: one code with one label, followed across the years while both stay the same. "
-        "C-<code>-<first year>.",
-        {"pattern": f"^{CHAIN}$"},
-    ),
     "series_id": (
         "string",
-        "A series: the chains that continuing changes (same, recoded) join, one good or service "
-        "followed until a merge, split or regrouping. I-<code>-<first year>.",
+        "A series: one code with one label, followed across the years while both stay the same; "
+        "any other change of the label or the code starts a new one. I-<code>-<first year>.",
         {"pattern": f"^{SERIES}$"},
     ),
     "group_id": (
@@ -124,33 +117,32 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
         "Years between the first and the last in which it is not printed, space-separated.",
         {"pattern": _list("[0-9]{4}")},
     ),
-    "codes": (
-        "string",
-        "The codes of the series' chains, space-separated, in order.",
-        {"pattern": _list(CODE)},
-    ),
-    "chains": ("string", "The series' chains, space-separated, in order.", {"pattern": _list(CHAIN)}),
     "starts": (
         "string",
-        "The change the series starts with (a merge, split or regrouping); empty: none.",
-        {},
+        "The changes the series starts with, space-separated; empty: none (a new item).",
+        {"pattern": _list("L[0-9]{4}")},
     ),
-    "ends": ("string", "The change the series ends with (a merge, split or regrouping); empty: none.", {}),
+    "ends": (
+        "string",
+        "The changes the series ends with, space-separated; empty: none (dropped, or still asked).",
+        {"pattern": _list("L[0-9]{4}")},
+    ),
     "items": ("integer", "Items under the group, at any depth, in its last year.", {}),
-    "change_id": ("string", "A change between chains. L<number>.", {"pattern": "^L[0-9]{4}$"}),
+    "change_id": ("string", "A change between series. L<number>.", {"pattern": "^L[0-9]{4}$"}),
     "type": (
         "string",
-        "same, recoded (1 to 1, the item goes on), merged, split or regrouped (between sets of chains).",
-        {"enum": ["same", "recoded", "merged", "split", "regrouped"], "required": True},
+        "relabeled (the same code, a new label), recoded (a new code), merged, split or regrouped "
+        "(between sets of series).",
+        {"enum": ["relabeled", "recoded", "merged", "split", "regrouped"], "required": True},
     ),
     "detail": (
         "string",
-        "How the label changed in a continuing change: minor, label_broadened, label_narrowed, "
+        "How the label changed in a 1 to 1 change: minor, label_broadened, label_narrowed, "
         "label_reworded; empty: not at all.",
         {"enum": ["minor", "label_broadened", "label_narrowed", "label_reworded"]},
     ),
-    "from_chains": ("string", "The chains before the change, space-separated.", {"pattern": _list(CHAIN)}),
-    "to_chains": ("string", "The chains after the change, space-separated.", {"pattern": _list(CHAIN)}),
+    "from_series": ("string", "The series before the change, space-separated.", {"pattern": _list(SERIES)}),
+    "to_series": ("string", "The series after the change, space-separated.", {"pattern": _list(SERIES)}),
     "score": ("number", "How alike the labels are, 0 to 1, for a 1 to 1 change; empty otherwise.", {}),
     "decided_by": (
         "string",
@@ -170,7 +162,7 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
     "to_group": ("string", "The group the items moved to.", {"pattern": f"^{GROUP}$"}),
     "from_items": ("integer", "Items under the group before, that year.", {}),
     "to_items": ("integer", "Items under the group after, that year.", {}),
-    "item_chains": ("string", "The item chains that moved, space-separated.", {"pattern": _list(CHAIN)}),
+    "item_series": ("string", "The item series that moved, space-separated.", {"pattern": _list(SERIES)}),
     "status": (
         "string",
         "covered: in the codebook; old_code_scheme: a text PDF whose 3+2 digit codes are not matched; "
@@ -218,10 +210,10 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
         "continued, split, merged, regrouped, or moved (items left for a group that existed already).",
         {"enum": ["continued", "split", "merged", "regrouped", "moved"], "required": True},
     ),
-    ("group_changes.csv", "items"): ("integer", "Item chains that moved.", {}),
+    ("group_changes.csv", "items"): ("integer", "Item series that moved.", {}),
     ("group_changes.csv", "from_label_fa"): ("string", "The Persian label of the group before.", {}),
     ("group_changes.csv", "to_label_fa"): ("string", "The Persian label of the group after.", {}),
-    ("change_chains.csv", "change_id"): FIELDS["change_id"],
+    ("change_series.csv", "change_id"): FIELDS["change_id"],
     ("headers.csv", "code"): (
         "string",
         "The group code as printed: digits, maybe several ('01121, 01122'), maybe with an M or A "
@@ -250,10 +242,9 @@ RESOURCES: dict[str, tuple[str, list[str], list[tuple[list[str], str, list[str]]
         [(["group_id"], "groups", ["group_id"]), (["year"], "years", ["year"])],
     ),
     "items.csv": (
-        "An item of a year: the crosswalk from year and code to chain, series and groups.",
+        "An item of a year: the crosswalk from year and code to series and groups.",
         ["year", "expenditure_code"],
         [
-            (["chain_id"], "chains", ["chain_id"]),
             (["series_id"], "series", ["series_id"]),
             (["group_l2"], "groups", ["group_id"]),
             (["group_l3"], "groups", ["group_id"]),
@@ -261,22 +252,17 @@ RESOURCES: dict[str, tuple[str, list[str], list[tuple[list[str], str, list[str]]
             (["year"], "years", ["year"]),
         ],
     ),
-    "chains.csv": (
-        "A chain: one code with one label, while both stay the same.",
-        ["chain_id"],
-        [(["series_id"], "series", ["series_id"])],
-    ),
-    "series.csv": ("A series: chains joined by continuing changes.", ["series_id"], []),
+    "series.csv": ("A series: one code with one label, while both stay the same.", ["series_id"], []),
     "groups.csv": (
         "A group header across years.",
         ["group_id"],
         [(["parent_id"], "groups", ["group_id"])],
     ),
-    "changes.csv": ("A change between chains.", ["change_id"], []),
-    "change_chains.csv": (
-        "A chain on one side of a change: from_chains and to_chains of changes.csv in long form.",
-        ["change_id", "side", "chain_id"],
-        [(["change_id"], "changes", ["change_id"]), (["chain_id"], "chains", ["chain_id"])],
+    "changes.csv": ("A change between series.", ["change_id"], []),
+    "change_series.csv": (
+        "A series on one side of a change: from_series and to_series of changes.csv in long form.",
+        ["change_id", "side", "series_id"],
+        [(["change_id"], "changes", ["change_id"]), (["series_id"], "series", ["series_id"])],
     ),
     "group_changes.csv": (
         "A pair of groups that items moved between.",
@@ -378,7 +364,7 @@ Expenditure Survey, {span}: extracted from the PDF forms, corrected and
 matched across years, with English labels.
 
 Start with `items.csv`: one row per year and expenditure code, with its
-chain, series and groups. Join it with the household data on `year` and
+series and groups. Join it with the household data on `year` and
 `int(expenditure_code)` = `Commodity_Code`.
 
 ```python

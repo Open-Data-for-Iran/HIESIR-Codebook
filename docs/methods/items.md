@@ -1,38 +1,49 @@
 # Matching items across years
 
 `output/3_items/` follows each item through the 1383–1403 questionnaires as a
-*series*: the same thing asked about year after year, even when its wording
-changes slightly, its code changes, or it is missing from a year.
+*series*: one code with one label, year after year, even when it is missing
+from a year. Whatever happens to an item between two years (a new label, a
+new code, a merge, a split) is a *change*, and every change ends the series
+on its one side and starts those on its other side.
 
 ```bash
-uv run hiesir-codebook chains      # stage 1: output/2_corrected/ -> output/3_items/chains.csv
-uv run hiesir-codebook changes     # stage 2: chains.csv -> output/3_items/changes.csv
-uv run hiesir-codebook series      # stage 3: chains.csv + changes.csv -> output/3_items/series.csv
+uv run hiesir-codebook series      # stage 1: output/2_corrected/ -> output/3_items/series.csv
+uv run hiesir-codebook changes     # stage 2: series.csv -> output/3_items/changes.csv
 ```
 
-Matching runs in three stages.
+Matching runs in two stages.
 
-## Stage 1: chains
+## Stage 1: series
 
-A *chain* is one expenditure code with one label,
-followed from year to year while both stay the same (labels that differ only
-in spacing, ZWNJ, punctuation, hamza or digit style count as the same). Any
-other label change, or the code disappearing for more than two
-questionnaires, starts a new chain. So every chain has one code and one
-text, and every item of every year belongs to exactly one chain.
-`chains.csv` has one row per chain: `chain_id` (`C-`, code and first year, e.g.
-`C-011114-1387`), `section`, `expenditure_code`, `first_year`, `last_year`,
-`missing_years`, `text`.
+A *series* is one expenditure code with one label, followed from year to
+year while both stay the same. The label compared is the normalized one
+(the corrected `description`, see [Corrections](corrections.md)), and labels
+that differ only in spacing, ZWNJ, punctuation, hamza or digit style count
+as the same. Any other label change, a new code, or the code disappearing
+for more than two questionnaires starts a new series. So every series has
+one code and one text, and every item of every year belongs to exactly one
+series. `series.csv` has one row per series: `series_id` (`I-`, code and
+first year, e.g. `I-011114-1387`), `section`, `expenditure_code`,
+`first_year`, `last_year`, `missing_years`, `text`.
+
+Since normalization decides what counts as the same label, the stage lists
+the labels it folds together: `folded.csv` has every place where a series
+goes on from one year to the next although its label as intended, before
+normalization, gained, lost or reworded a word ({{ series.folded }} places,
+for example `آب لوله‌کشی و قبض آب` → `آب لوله‌کشی` in 1389). A respelled
+word or a change of punctuation is not listed. A fold that joins two
+different things is corrected in `curated/2_corrected/`, and the series
+breaks there.
 
 ## Stage 2: changes
 
 A change is what happened to an item between two
-years. It joins a *set* of earlier chains to a *set* of later chains, and
+years. It joins a *set* of earlier series to a *set* of later series, and
 the shape gives its `type`:
 
 | `type` | Shape | Example |
 |---|---|---|
-| `same` | 1 → 1, same code | برنج چمپا و آشی → برنج آشی |
+| `relabeled` | 1 → 1, same code | برنج چمپا و آشی → برنج آشی |
 | `recoded` | 1 → 1, new code | شیرینی خشک: 011837 → 011174 (1386) |
 | `merged` | n → 1 | باغبانی + سرایداری + میراب → one item (1386); 21-inch + other TVs → all TVs (1390) |
 | `split` | 1 → n | خدمات آمبولانس → G / NG (1395) |
@@ -42,44 +53,42 @@ One example of each shape (codes and labels as printed):
 
 <!-- diagram: change-shapes -->
 
-The type says what a change does:
-
-- `same` and `recoded` (always 1 → 1) are *continuing* changes. The chains
-  such a change joins are one series, and the question to verify is how the label's
-  scope changed.
-- `merged`, `split` and `regrouped` are *breaking* changes: they *end* series and start others. The
-  question is which chains belong on each side. A chain that goes on with
-  its label unchanged can appear on both sides of a merge or split.
+Every change ends the series on its "from" side and starts the series on
+its "to" side. For a relabel or a recode (always 1 → 1) the question to
+verify is how the item's scope changed; for a merge, split or regrouping
+it is which series belong on each side. A series that goes on with its
+label unchanged can appear on both sides of a merge or split, and goes on
+through it.
 
 All changes are in one table, `changes.csv`: `change_id` (`L0001`…),
-`from_chains` and `to_chains` (chain ids separated by spaces; one each for
-`same` and `recoded`), `type`, `detail` (for `same` and `recoded`:
-`minor`, `label_broadened`, `label_narrowed`, `label_reworded`, or empty
-when the label is the same), `year` (of the change), `score`, `decided_by`,
-`verified`, `note`, and both texts for reading.
+`from_series` and `to_series` (series ids separated by spaces; one each for
+`relabeled` and `recoded`), `type`, `detail` (for `relabeled` and
+`recoded`: `minor`, `label_broadened`, `label_narrowed`, `label_reworded`,
+or empty when the label is the same), `year` (of the change), `score`,
+`decided_by`, `verified`, `note`, and both texts for reading.
 
 The ready-to-cook hamburger shows both at work. Its first label is printed
-only in 1383; in 1384 it adds کباب لقمه, a continuing change (`same`, broadened) that
-keeps one series. In 1389 the cutlet and steak items stop and the hamburger
-label takes them in: a merge (`L0021`) ends three series and starts one.
-From 1389 the hamburger alone has no match in 1388; the sum of the three
-does.
+only in 1383; in 1384 it adds کباب لقمه, a relabel (broadened) that ends
+the first series and starts a second. In 1389 the cutlet and steak items
+stop and the hamburger label takes them in: a merge ends three series and
+starts one. To follow the hamburger from 1383 to 1403, follow the two
+changes: the label broadened once, and from 1389 the hamburger alone has
+no match in 1388, while the sum of the three does.
 
 <!-- diagram: hamburger -->
 
 All changes are found in one pass, because a merge is found by extending a
-`same` change. They must agree: a chain has at most one continuing change
-onward and one into it,
-and a chain that a merge, split or regrouping ends (or starts) has no
-continuing change onward from it (or into it), unless it appears on both sides. The build
-reports any breach, and a test fails on it.
+relabel. They must agree: a series has at most one 1 → 1 change onward and
+one into it, and a series that a merge, split or regrouping ends (or
+starts) has no 1 → 1 change onward from it (or into it), unless it appears
+on both sides. The build reports any breach, and a test fails on it.
 
-The code finds the 1 → 1 changes within a code, recodings (a chain that
+The code finds the relabels within a code, recodings (a series that
 ends and a similar one that starts the next year under a new code, in the same
 section, or in another section with the same label: رفتگر 056215 → 044418 in
 1384), merges
-(an ending chain whose label lives on in another; a "سایر X" item that
-becomes "X" while the rest of its group vanishes), and splits (a new chain
+(an ending series whose label lives on in another; a "سایر X" item that
+becomes "X" while the rest of its group vanishes), and splits (a new series
 whose label was part of an older one; an item asked for all providers that
 becomes a G / NG pair).
 
@@ -88,17 +97,9 @@ item. That is no change, so nothing goes into `changes.csv`; the {{ code_reuse }
 pairs (for example 053125: انواع آبگرمکن گازی → کولرگازی) are listed in
 `reports/code_reuse.csv` for review.
 
-## Stage 3: series
-
-The chains that continuing changes join are one series, so a series
-has one code in each year it is asked. `series.csv` has one row per series:
-`series_id` (`I-` and the code and first year of its first chain), `section`, `first_year`,
-`last_year`, `missing_years`, `codes` (in the order it used them: two or
-more when it was recoded), `chains`, `starts` and `ends` (the merges, splits
-and regroupings that started or ended it, so a series that begins out of a merge is not taken for
-a new item) and its latest `text`. The ready-to-cook
-hamburger is two series: `I-011241-1383` (1383–1388) and `I-011241-1389`, which
-`L0021` ends and starts.
+The results (`output/5_results/series.csv`) name, for every series, the
+changes that started and ended it (`starts`, `ends`), so a series that
+begins out of a merge is not taken for a new item.
 
 ## Who decides
 
@@ -128,18 +129,18 @@ A 1 → 1 change is *definite* (`decided_by` `code`) when both labels carry the 
 the conjunction (`،` / `و`), word order, spacing, generic words (`انواع`)
 or "etc." markers (`و نظایر آن` / `و ...`) differ: `جگر، دل، قلوه` →
 `جگر، دل و قلوه`. Every other 1 → 1 change, and every merge, split or
-regrouping, needs a check. Everything is now settled: of {{ changes.continuing.total }} 1 → 1 changes, {{ changes.continuing.code }} are
-definite and `curated/3_items/changes.csv` decides the rest ({{ changes.continuing.confirmed }} confirmed, {{ changes.continuing.amended }}
-amended, {{ changes.continuing.rejected }} rejected, {{ changes.continuing.added }} added), and all {{ changes.breaking.total }}
-merges, splits and regroupings ({{ changes.breaking.confirmed }} confirmed, {{ changes.breaking.rejected }} rejected, {{ changes.breaking.added }} added).
+regrouping, needs a check. Everything is now settled: of {{ changes.one_to_one.total }} 1 → 1 changes, {{ changes.one_to_one.code }} are
+definite and `curated/3_items/changes.csv` decides the rest ({{ changes.one_to_one.confirmed }} confirmed, {{ changes.one_to_one.amended }}
+amended, {{ changes.one_to_one.rejected }} rejected, {{ changes.one_to_one.added }} added), and all {{ changes.many.total }}
+merges, splits and regroupings ({{ changes.many.confirmed }} confirmed, {{ changes.many.rejected }} rejected, {{ changes.many.added }} added).
 
 Decisions go in `curated/3_items/changes.csv`, one row per change, named by
-its chains:
+its series:
 
 | Column | Meaning |
 |---|---|
-| `from_chains`, `to_chains` | the chains of each side, ids separated by spaces (one each for `same` and `recoded`) |
-| `decision` | `confirm` (right as found), `reject` (not related this way), `amend` (right chains, use `type`/`detail` instead), or `add` (a change the code missed, e.g. a regrouping) |
+| `from_series`, `to_series` | the series of each side, ids separated by spaces (one each for `relabeled` and `recoded`) |
+| `decision` | `confirm` (right as found), `reject` (not related this way), `amend` (right series, use `type`/`detail` instead), or `add` (a change the code missed, e.g. a regrouping) |
 | `type`, `detail` | for `amend` and `add` |
 | `note` | why |
 | `agent` | who decided: the person, or the AI model and its effort |
@@ -173,13 +174,13 @@ later merged counts once afterwards. So after a merge the count lies between
 the largest source and the sum of the sources. Before a split, the source
 lies between the largest target and the sum of the targets. The evidence
 gives this range (`expected x0.32-1.67`). A sibling code only enters the
-group comparison when one chain asks it in both years, so a code reused for
+group comparison when one series asks it in both years, so a code reused for
 another item does not distort it.
 
 What the verification found:
 
 - **Wrong direction.** Dropping a qualifier broadens an item, adding one
-  narrows it, and compare reads both the other way round (22 of the {{ changes.continuing.amended }}
+  narrows it, and compare reads both the other way round (22 of the {{ changes.one_to_one.amended }}
   amended changes, see above).
 - **"Outside the home" items (1386).** 062315, 062321, 062323, 062328 and
   062331 ended when their "at home" twins dropped `در منزل`. These are
@@ -254,15 +255,15 @@ dialysis and chemotherapy rising from 36 to 207 households in 1395.
 
 The rows that do what the code would not do on its own come first:
 `add`, then `reject`, then `amend`; the confirmations follow, and each
-block is in chain-id order (`curated/4_groups/changes.csv` is kept the same
-way, and a test checks both). A `same` or `recoded` decision joins one
-chain to one; any other is an error. To correct the chains of a change,
-reject it and add the right one; when a merge replaces a `same` change (the
+block is in series-id order (`curated/4_groups/changes.csv` is kept the same
+way, and a test checks both). A `relabeled` or `recoded` decision joins one
+series to one; any other is an error. To correct the series of a change,
+reject it and add the right one; when a merge replaces a relabel (the
 "outside the home" items), reject that change. `changes.csv` records each
 decision in `verified` (`confirmed`, `rejected`, `amended`, `added`) and
 the `note`; rejected changes are left out of it and stay visible in
 `suggested/`. A decision whose change is not
-found (for example after a label correction merged two chains) is reported
+found (for example after a label correction merged two series) is reported
 as stale, and the tests fail until it is updated. The rows still to check
 are those with `decided_by` `open` in `suggested/`.
 
@@ -285,7 +286,7 @@ A group can collapse into its
 residual item: in 1390 "سایر انواع تلویزیون رنگی داخلی" (other domestic
 colour TVs) became "انواع تلویزیون رنگی داخلی" (all of them) while the
 21-inch item disappeared. When a "سایر X" item becomes "X" and related items
-of its code group vanish that year, they are all merged into the new chain
+of its code group vanish that year, they are all merged into the new series
 (six cases: TVs and new cars in 1390, collections and surgery fees in 1386).
 
 ## Providers
@@ -295,6 +296,6 @@ Many health services are asked once per kind of provider:
 centres owned by the medical universities and NG all other providers,
 including social security, the armed forces, private and charity, so NG
 covers more than خصوصی did. The qualifier stays in the text but is left out
-of the comparison, and a chain only continues as an item for the same provider:
+of the comparison, and a series only continues as an item for the same provider:
 دولتی → G, خصوصی → NG. An item asked for all providers that becomes a G/NG
 pair is a split (e.g. خدمات آمبولانس in 1395).

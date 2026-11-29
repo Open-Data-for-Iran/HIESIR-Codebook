@@ -17,22 +17,22 @@ def _collect():
     )
 
 
-def test_every_chain_and_kept_change_is_embedded():
+def test_every_series_and_kept_change_is_embedded():
     data = _collect()
-    ids = {c["id"] for c in data["chains"]}
-    assert len(ids) == len(data["chains"])
+    ids = {c["id"] for c in data["series"]}
+    assert len(ids) == len(data["series"])
     for r in data["changes"]:
         assert set(r["from"]) | set(r["to"]) <= ids, r["id"]
         assert r["verified"] != "rejected"
     # the group headers of an item as printed in its last year, outermost first
-    rice = next(c for c in data["chains"] if c["id"] == "C-011111-1383")
+    rice = next(c for c in data["series"] if c["id"] == "I-011111-1383")
     assert [p[0] for p in rice["path"]] == ["011", "0111", "01111, 01112"]
     assert set(data["sections"]) == set(range(1, 15))
     # and its groups in each year (indexes into data["groups"])
     (y0, path), *_ = rice["gp"]
     assert y0 == 1383 and [data["groups"][i][0] for i in path] == ["011", "0111", "01111, 01112"]
     assert [data["groupIds"][i] for i in path] == ["G-011-1383", "G-0111-1383", "G-01111+01112-1383"]
-    for c in data["chains"]:
+    for c in data["series"]:
         assert [y for y, _ in c["gp"]] == sorted({y for y, _ in c["gp"]}), c["id"]
     # a group's wording by year, for the list under a picked year, the latest last
     # (a fifth entry, only for a group whose label changed)
@@ -121,8 +121,8 @@ const fa = makeFormat("fa", M.YEARS);
 const v = { item: "I-011111-1383", ref: 1390, q: "برنج", sec: "1", partial: true };
 const item = parseHash(M, itemsHash(M, v));
 const ch = parseHash(M, changesHash({ y: 1386, sec: 2, kinds: new Set(["merged", "split"]) }));
-const ids = res => res.map(([s, rank, hit]) => [hit.id, rank]);
-const rice = M.serOf.get("I-011111-1383");
+const ids = res => res.map(([s, rank]) => [s.id, rank]);
+const rice = M.CH.get("I-011111-1383");
 const st = cmp => Object.fromEntries([...cmp].map(([y, e]) => [y, e.st]));
 console.log(JSON.stringify({
   norm: norm("كتاب‌ها ۱۲"),
@@ -157,7 +157,7 @@ def test_core_runs_on_its_own(tmp_path):
     assert r.returncode == 0, r.stderr
     out = json.loads(r.stdout)
     assert out["norm"] == "کتابها12"  # Arabic letter forms, ZWNJ, Persian digits
-    assert out["code"] == [["C-011111-1383", 0]]
+    assert out["code"] == [["I-011111-1383", 0]]
     assert "011114" in out["short"]  # the raw data's 5-digit code finds the 6-digit one
     assert out["text"] > 0
     assert out["rice"]["1403"] == "ref" and set(out["rice"].values()) == {"ref", 0}

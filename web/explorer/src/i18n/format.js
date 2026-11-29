@@ -8,7 +8,7 @@ export function makeFormat(lang, years) {
   const num = n => Number(n).toLocaleString(fa ? "fa-IR" : "en-US");
   const yr = y => fa ? String(y).replace(/\d/g, d => FA_DIGITS[d]) : String(y);
   const span = (a, b) => a === b ? yr(a) : `${yr(a)}–${yr(b)}`;
-  // the years a chain is asked under its code
+  // the years a series is asked
   const ylabel = c => span(c.first, c.last);
   const ARROW = fa ? "←" : "→";
   /* consecutive survey years as ranges: 1383–1389، 1391 */

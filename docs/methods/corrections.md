@@ -201,7 +201,7 @@ others leave:
    then the majority, never one a row of the hand fixes rewrites.
 3. `variant`: one form for a word the same item prints two ways in
    consecutive years (`variants.py`), so an item reads alike across the years
-   and its chain holds. The two forms differ only in spaces and ZWNJs
+   and its series holds. The two forms differ only in spaces and ZWNJs
    (`جا به جایی` / `جابه‌جایی`), or by one letter changed anywhere but at the
    end (`ذغال` / `زغال`, `برآورد` / `براورد`) or one `ه`, `و` or `ئ` added inside
    the word (`بجز` / `به جز`, `آینه` / `آئینه`), or only in how hamza is written
