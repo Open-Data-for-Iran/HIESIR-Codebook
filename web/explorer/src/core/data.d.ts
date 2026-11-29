@@ -72,15 +72,15 @@ export interface Change {
   from: SeriesId[];
   to: SeriesId[];
   /** relabeled and recoded join one series to one; the others many to many */
-  rel: "relabeled" | "recoded" | "merged" | "split" | "regrouped";
+  rel: "relabeled" | "recoded" | "recall_changed" | "merged" | "split" | "regrouped";
+  /** the recall periods of the two sides when they differ ("month -> 12_months"); "" the same */
+  recall: string;
   /** for relabeled and recoded: how the wording changed ("" when it did not) */
   detail: "" | "minor" | "label_reworded" | "label_broadened" | "label_narrowed";
   /** the first year of the "to" side */
   year: Year;
-  /** decided by no rule and not yet reviewed */
-  check: boolean;
-  /** the review: "" none */
-  verified: "" | "confirmed" | "amended" | "added";
+  /** the decision in curated/3_items/changes.csv that keeps it: every change has one */
+  decision: "confirm" | "amend" | "add";
   /** the evidence */
   note: string;
 }

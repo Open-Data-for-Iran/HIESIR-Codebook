@@ -23,10 +23,13 @@ A series is one code with one label, so every change ends the series on its
 merge or split goes on through it.
 
 Suggestions and results are kept apart.  ``output/3_items/suggested/changes.csv``
-holds every change the code found, as it found it, with who decided it and
-how (``open``: not yet); ``output/3_items/changes.csv`` holds only the final
-ones: decided by the code or in ``curated/``, and not rejected.  The two
-share ids (``L0001``).
+holds every change the code found, as it found it, and nothing else: no
+decision, no note and no id; a suggestion is named by its series, as a
+decision is.  ``output/3_items/changes.csv`` holds the results: only the
+changes that a row of ``curated/3_items/changes.csv`` confirms, amends or
+adds, numbered ``L0001``... in order.  Every change is an explicit decision:
+the code decides none on its own, and a suggestion without a decision is
+reported as undecided (a test fails on it).
 
 They are found together, since a merge is found by extending a 1 -> 1
 change.  A series has at most one 1 -> 1 change each way, and a series that
@@ -53,14 +56,8 @@ item: that is *no* change.  These pairs are listed in
 ``reports/code_reuse.csv`` for review.  Series more than ``MAX_GAP``
 questionnaires apart are not related.
 
-Verification
-------------
-A 1 -> 1 change is *definite* (``decided_by`` ``code``) when both
-labels carry the same content words: only punctuation, the conjunction
-(، / و), word order, spacing, generic words (انواع، اقسام) or "etc." markers
-(و نظایر آن، و ...، غیره) differ.  Every other 1 -> 1 change, and every merge,
-split or regrouping, needs a human decision.
-
+Decisions
+---------
 Decisions are kept in ``curated/3_items/changes.csv``, one row per change:
 
 ============ ================================================================
@@ -79,11 +76,9 @@ checked      true once a person has checked the decision; false: an AI
 ============ ================================================================
 
 To correct the series of a change, reject it and add the right one.  The
-output records each decision in ``verified`` (``confirmed``, ``rejected``,
-``amended``, ``added``); a decided change no longer needs verification.
-Rejected and open changes are only in ``suggested/``, where the decision
-on each suggestion stays visible.  A decision whose change was not found (or, for ``add``,
-already exists or names unknown series) is reported as stale.
+results record each decision (``confirm``, ``amend``, ``add``) in
+``decision``, with its ``note``.  A decision whose change was not found (or,
+for ``add``, already exists or names unknown series) is reported as stale.
 
 The rows that do what the code would not do on its own come first, in
 the order of :data:`DECISION_ORDER` (``add``, ``reject``, ``amend``), and
@@ -107,12 +102,30 @@ from .compare import MAX_GAP, YEARS, compare, contained, definite, is_etc, relat
 from .series import Series, read_series
 
 DECISIONS = CURATED_ITEMS / "changes.csv"
-ONE_TO_ONE = ("relabeled", "recoded")  # one series to one
+ONE_TO_ONE = ("relabeled", "recoded", "recall_changed")  # one series to one
+# the recall periods of the sections, and how many more households a longer
+# one catches at most: an item bought every month gains nothing, one bought
+# once a year up to twelvefold
+RECALL_FACTOR = {("month", "12_months"): 12.0, ("12_months", "month"): 1 / 12}
 MANY = ("merged", "split", "regrouped")  # between sets of series
 TYPES = ONE_TO_ONE + MANY
 DECISION_TYPES = ("confirm", "reject", "amend", "add")
+
+
+def check_confidence(value: str, where: str) -> str:
+    """A decision's ``confidence``: how sure the agent that decided it is of
+    its judgment, a number from 0 to 1 (``0.9``); empty only in a file that
+    has no such column."""
+    try:
+        c = float(value)
+    except ValueError:
+        raise ValueError(f"{where}: confidence {value!r} is not a number from 0 to 1") from None
+    if not 0 <= c <= 1:
+        raise ValueError(f"{where}: confidence {value!r} is not between 0 and 1")
+    return value
+
+
 DECISION_ORDER = ("add", "reject", "amend", "confirm")  # the order of the blocks in curated/
-VERIFIED = {"confirm": "confirmed", "reject": "rejected", "amend": "amended", "add": "added"}
 DETAILS = {
     "same": "",
     "minor": "minor",
@@ -121,7 +134,6 @@ DETAILS = {
     "reworded": "label_reworded",
 }
 RELATED = ("same", "minor", "broadened", "narrowed", "reworded")
-DECIDED_BY = ("code", "curated", "open")
 
 
 def decision_order(rows: list[dict[str, str]], key: tuple[str, ...]) -> list[dict[str, str]]:
@@ -129,15 +141,6 @@ def decision_order(rows: list[dict[str, str]], key: tuple[str, ...]) -> list[dic
     :data:`DECISION_ORDER` (what the code would not do on its own on top),
     and inside each block by the ``key`` columns (the ids it decides on)."""
     return sorted(rows, key=lambda r: (DECISION_ORDER.index(r["decision"]), *(r[k] for k in key)))
-
-
-def decided_by(needs_verification: bool, verified: str) -> str:
-    """Who decided a change: ``curated`` (a row in ``curated/``;
-    ``verified`` says how), ``code`` (found and sure without one) or
-    ``open`` (found, not sure, not decided yet)."""
-    if verified:
-        return "curated"
-    return "open" if needs_verification else "code"
 
 
 # --- changes ------------------------------------------------------------------
@@ -150,9 +153,9 @@ class Change:
     type: str
     detail: str = ""
     score: float | None = None
-    needs_verification: bool = True
-    verified: str = ""
+    decision: str = ""  # the curated decision: confirm, amend, add, reject; "" undecided
     note: str = ""
+    confidence: str = ""  # how sure the deciding agent is, 0 to 1
     id: str = ""
     at: int | None = None  # the year of the change, when not the targets' first year
     found: Change | None = None  # as the code found it, before any decision (None: added)
@@ -170,36 +173,54 @@ class Change:
         return self.sources[0].section
 
     @property
+    def recall(self) -> str:
+        """The recall periods of the two sides, ``month -> 12_months``, when
+        they differ; "" when they do not (or a side prints none)."""
+        a = sorted({c.recall for c in self.sources if c.recall})
+        b = sorted({c.recall for c in self.targets if c.recall})
+        return "" if not a or not b or a == b else f"{'+'.join(a)} -> {'+'.join(b)}"
+
+    @property
+    def recall_factor(self) -> float | None:
+        """How many times longer the recall period after the change is than
+        before (12, or 1/12), when each side has one; None otherwise."""
+        a = {c.recall for c in self.sources if c.recall}
+        b = {c.recall for c in self.targets if c.recall}
+        if len(a) == len(b) == 1:
+            return RECALL_FACTOR.get((a.pop(), b.pop()))
+        return None
+
+    @property
     def is_one_to_one(self) -> bool:
         """Relabeled or recoded, as opposed to a merge, split or regrouping."""
         return self.type in ONE_TO_ONE
 
     @property
     def rejected(self) -> bool:
-        return self.verified == "rejected"
-
-    @property
-    def decided_by(self) -> str:
-        return decided_by(self.needs_verification, self.verified)
+        return self.decision == "reject"
 
     @property
     def final(self) -> bool:
-        """In the results: decided (by the code or in ``curated/``) and not rejected."""
-        return not self.rejected and self.decided_by != "open"
+        """In the results: confirmed, amended or added in ``curated/``."""
+        return self.decision in ("confirm", "amend", "add")
 
     def reshape(self) -> None:
         """Name the change after its shape once series were added to it."""
         n, m = len(self.sources), len(self.targets)
         if n > 1 or m > 1:
             self.type = "regrouped" if n > 1 and m > 1 else ("merged" if n > 1 else "split")
-            self.detail, self.needs_verification = "", True
+            self.detail = ""
 
 
 def _one_to_one(a: Series, b: Series, type_: str, rel) -> Change:
-    """A 1 -> 1 change; definite when the labels carry the same content."""
+    """A 1 -> 1 change; ``minor`` when the labels carry the same content
+    words.  The same code with the same label is a series that ends only
+    because the recall period of its section changed: ``recall_changed``."""
+    if a.code == b.code and rel.kind == "same":
+        return Change([a], [b], "recall_changed", "", rel.score)
     if rel.kind != "same" and definite(a.text, b.text):
-        return Change([a], [b], type_, "minor", rel.score, needs_verification=False)
-    return Change([a], [b], type_, DETAILS[rel.kind], rel.score, needs_verification=rel.kind != "same")
+        return Change([a], [b], type_, "minor", rel.score)
+    return Change([a], [b], type_, DETAILS[rel.kind], rel.score)
 
 
 def _consecutive(series: list[Series], years: list[int], max_gap: int):
@@ -461,6 +482,7 @@ class Decision:
     type: str
     detail: str
     note: str
+    confidence: str = ""
 
     def __str__(self) -> str:
         return f"{' '.join(sorted(self.from_series))} -> {' '.join(sorted(self.to_series))} {self.decision}"
@@ -478,9 +500,11 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
             r["type"],
             r["detail"],
             r["note"],
+            r.get("confidence", ""),
         )
         for r in csv_io.read(path)
     ]
+    has_confidence = "confidence" in csv_io.columns(path)
     for d in out:
         if d.decision not in DECISION_TYPES:
             raise ValueError(f"{path}: unknown decision {d.decision!r} ({d})")
@@ -490,6 +514,8 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
             raise ValueError(f"{path}: from_series and to_series are required ({d})")
         if d.type in ONE_TO_ONE and not len(d.from_series) == len(d.to_series) == 1:
             raise ValueError(f"{path}: {d.type} joins one series to one series ({d})")
+        if d.confidence or has_confidence:
+            check_confidence(d.confidence, f"{path} ({d})")
     return out
 
 
@@ -567,7 +593,7 @@ def apply_decisions(
             continue
         elif d.decision == "amend":
             r.type, r.detail = d.type, d.detail
-        r.needs_verification, r.verified, r.note = False, VERIFIED[d.decision], d.note
+        r.decision, r.note, r.confidence = d.decision, d.note, d.confidence
     return changes, stale
 
 
@@ -575,15 +601,20 @@ def build_changes(
     series: list[Series], decisions: list[Decision], years: list[int] = YEARS, max_gap: int = MAX_GAP
 ) -> tuple[list[Change], list[Decision]]:
     """Every change the code finds, with the curated decisions applied, in
-    order and numbered."""
+    order; the final ones are numbered."""
     changes, stale = apply_decisions(find_changes(series, years, max_gap), decisions, series)
     for r in changes:
         r.sources.sort(key=lambda c: (c.code, c.years[0]))
         r.targets.sort(key=lambda c: (c.code, c.years[0]))
     changes.sort(key=lambda r: (r.section, r.sources[0].code, r.sources[0].years[0], r.year))
-    for i, r in enumerate(changes, 1):
+    for i, r in enumerate([r for r in changes if r.final], 1):
         r.id = f"L{i:04d}"
     return changes, stale
+
+
+def undecided(changes: list[Change]) -> list[Change]:
+    """The suggestions no row of ``curated/`` decides."""
+    return [r for r in changes if not r.decision]
 
 
 # --- household evidence -------------------------------------------------------
@@ -604,11 +635,22 @@ class Evidence:
     group: float | None  # the same ratio for the other codes of the group, when there are enough
     ratio: float  # after / before, relative to the group
     verdict: str  # "fits", "does not fit" or "too few"
-    expected: tuple[float, float] | None = None  # the ratio a merge or split allows, when it has one
+    expected: tuple[float | None, float | None] | None = None  # the ratio allowed, when it is spelt out
+    recall: str = ""  # the recall periods, when the change crosses from one to the other
 
     def __str__(self) -> str:
         g = f" relative to the group (x{self.group})" if self.group is not None else ""
-        x = f" (expected x{self.expected[0]}-{self.expected[1]})" if self.expected else ""
+        x = ""
+        if self.expected:
+            lo, hi = self.expected
+            span = (
+                f"x{lo}-{hi}"
+                if lo is not None and hi is not None
+                else f"x{lo}+"
+                if lo is not None
+                else f"up to x{hi}"
+            )
+            x = f" (expected {span}" + (f", recall {self.recall}" if self.recall else "") + ")"
         return (
             f"households {self.before_year}: {self.before} -> {self.year}: {self.after}, "
             f"x{self.ratio}{g}{x}; {self.verdict}"
@@ -672,60 +714,69 @@ def evidence(
         lo = round(STEADY[0] * largest_src / before, 2)
         hi = round(STEADY[1] * after / largest_tgt, 2) if largest_tgt else STEADY[1]
         expected = (lo, hi)
+    # a longer recall period catches more households: from x1 (an item bought
+    # every month) up to its factor (bought once a year); a shorter one fewer
+    f = r.recall_factor
+    if f is not None:
+        lo = None if lo is None else round(lo * min(1.0, f), 2)
+        hi = None if hi is None else round(hi * max(1.0, f), 2)
+        expected = (lo, hi)
     if max(before, after) < FEW_HOUSEHOLDS:
         verdict = "too few"
     else:
         verdict = "fits" if (lo is None or ratio >= lo) and (hi is None or ratio <= hi) else "does not fit"
-    return Evidence(y, before_year, before, after, group, ratio, verdict, expected)
+    return Evidence(y, before_year, before, after, group, ratio, verdict, expected, r.recall if f else "")
 
 
 # --- output -------------------------------------------------------------------
 
 
 def write_changes(changes: list[Change], path: Path) -> None:
-    """The final changes among ``changes``: decided and not rejected."""
-    _write([r for r in changes if r.final], path)
-
-
-def write_suggested(changes: list[Change], folder: Path) -> None:
-    """What the code found, as it found it, in ``folder/changes.csv``, with who
-    decided each and how (``open``: not yet)."""
-    _write([r for r in changes if r.found is not None], folder / "changes.csv", suggested=True)
-
-
-def _write(rows: list[Change], path: Path, suggested: bool = False) -> None:
-    """``rows``; with ``suggested``, the type, detail and score as the
-    code found them, and no note (the note is a decision's)."""
-    head = [
+    """The results: the changes ``curated/`` confirms, amends or adds, with the
+    decision, how sure its agent is and its note."""
+    header = [
         "change_id",
         "from_series",
         "to_series",
         "type",
         "detail",
+        "recall",
         "year",
         "score",
-        "decided_by",
-        "verified",
+        "decision",
     ]
-    with csv_io.writer(path, [*head, *([] if suggested else ["note"]), "from_text", "to_text"]) as w:
-        for r in rows:
-            f = r.found if suggested and r.found is not None else r
-            w.writerow(
-                [
-                    r.id,
-                    " ".join(c.id for c in r.sources),
-                    " ".join(c.id for c in r.targets),
-                    f.type,
-                    f.detail,
-                    r.year,
-                    "" if f.score is None else f.score,
-                    r.decided_by,
-                    r.verified,
-                    *([] if suggested else [r.note]),
-                    " | ".join(c.text for c in r.sources),
-                    " | ".join(c.text for c in r.targets),
-                ]
-            )
+    with csv_io.writer(path, [*header, "confidence", "note", "from_text", "to_text"]) as w:
+        for r in changes:
+            if r.final:
+                w.writerow([r.id, *_sides(r), r.decision, r.confidence, r.note, *_texts(r)])
+
+
+def write_suggested(changes: list[Change], folder: Path) -> None:
+    """What the code found, as it found it, in ``folder/changes.csv``: no id,
+    no decision, no note."""
+    header = ["from_series", "to_series", "type", "detail", "recall", "year", "score", "from_text", "to_text"]
+    with csv_io.writer(folder / "changes.csv", header) as w:
+        for r in changes:
+            if r.found is not None:
+                w.writerow([*_sides(r.found, r), *_texts(r)])
+
+
+def _sides(r: Change, at: Change | None = None) -> list:
+    """The series of each side, the type, detail, recall periods and score of
+    ``r``, and the year of ``at`` (default ``r``)."""
+    return [
+        " ".join(c.id for c in r.sources),
+        " ".join(c.id for c in r.targets),
+        r.type,
+        r.detail,
+        r.recall,
+        (at or r).year,
+        "" if r.score is None else r.score,
+    ]
+
+
+def _texts(r: Change) -> list[str]:
+    return [" | ".join(c.text for c in r.sources), " | ".join(c.text for c in r.targets)]
 
 
 def write_code_reuse(pairs: list[tuple[Series, Series, float]], path: Path) -> None:
@@ -736,18 +787,19 @@ def write_code_reuse(pairs: list[tuple[Series, Series, float]], path: Path) -> N
 
 
 def write_evidence(changes: list[Change], series: list[Series], occ: Occurrence, path: Path) -> Counter:
-    """One row per change with its household evidence; return the verdicts
-    of the changes still to verify."""
+    """One row per change with its household evidence and its decision;
+    return the verdicts of the undecided ones."""
     todo: Counter = Counter()
     with csv_io.writer(
         path,
         [
-            "id",
+            "from_series",
+            "to_series",
             "type",
             "detail",
+            "recall",
             "year",
-            "decided_by",
-            "verified",
+            "decision",
             "before_year",
             "before",
             "after",
@@ -760,10 +812,10 @@ def write_evidence(changes: list[Change], series: list[Series], occ: Occurrence,
     ) as w:
         for r in changes:
             e = evidence(r, occ, series)
-            if r.needs_verification:
+            if not r.decision:
                 todo[e.verdict if e else "no data"] += 1
             w.writerow(
-                [r.id, r.type, r.detail, r.year, r.decided_by, r.verified]
+                [*_sides(r)[:6], r.decision]
                 + (
                     [e.before_year, e.before, e.after, "" if e.group is None else e.group, e.ratio, e.verdict]
                     if e
@@ -800,7 +852,7 @@ def main(
     reuse_report
         Codes reused for an unrelated item.
     evidence_report
-        Household evidence for the changes still to verify.
+        Household evidence for every change, with its decision.
     usage
         The code usage table (skipped when missing).
     max_gap
@@ -814,30 +866,32 @@ def main(
     reused = [p for p in code_reuse(series_list, YEARS, max_gap) if (p[0].id, p[1].id) not in linked]
     write_code_reuse(reused, reuse_report)
     for name, rs in (
-        ("1 -> 1 changes (relabeled, recoded)", [r for r in changes if r.is_one_to_one]),
+        ("1 -> 1 changes (relabeled, recoded, recall_changed)", [r for r in changes if r.is_one_to_one]),
         ("merges, splits and regroupings", [r for r in changes if not r.is_one_to_one]),
     ):
-        kinds = Counter(r.type for r in rs)
-        verified = Counter(r.verified for r in rs if r.verified)
+        kinds = Counter(r.type for r in rs if r.final)
+        how = Counter(r.decision for r in rs if r.decision)
         print(
-            f"{len(rs)} {name} ("
+            f"{name}: {sum(r.found is not None for r in rs)} suggested; in {decisions.as_posix()}: "
+            + (", ".join(f"{k} {v}" for k, v in how.most_common()) or "none")
+            + f", undecided {sum(not r.decision for r in rs)}; final {sum(r.final for r in rs)} ("
             + ", ".join(f"{k} {v}" for k, v in kinds.most_common())
-            + f"): decided by the code {sum(r.decided_by == 'code' for r in rs)}, "
-            + f"in {decisions.as_posix()}: "
-            + (", ".join(f"{k} {v}" for k, v in verified.items()) or "0")
-            + f", open: {sum(r.decided_by == 'open' for r in rs)}"
-            + f"; final {sum(r.final for r in rs)}"
+            + ")"
         )
-    print(f"the code's suggestions, before the decisions -> {suggested.as_posix()}/")
+    print(f"the code's suggestions -> {suggested.as_posix()}/changes.csv")
     print(f"code reused for an unrelated item (no change): {len(reused)} -> {reuse_report.as_posix()}")
     if usage.exists():
         # only the years compared: 1382 is no year before 1383 (other codes)
         occ = {y: v for y, v in load_occurrence(usage).items() if y in YEARS}
         todo_ev = write_evidence(changes, series_list, occ, evidence_report)
         print(
-            "household evidence for those still to verify: "
+            "household evidence for the undecided: "
             + (", ".join(f"{k} {v}" for k, v in todo_ev.most_common()) or "none")
             + f" -> {evidence_report.as_posix()}"
+        )
+    for r in undecided(changes):
+        print(
+            f"undecided: {' '.join(c.id for c in r.sources)} -> {' '.join(c.id for c in r.targets)} {r.type}"
         )
     for d in stale:
         print(f"stale decision: {d}")

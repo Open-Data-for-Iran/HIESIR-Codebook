@@ -1,9 +1,9 @@
 # Matching items across years
 
 `output/3_items/` follows each item through the 1383–1403 questionnaires as a
-*series*: one code with one label, year after year, even when it is missing
-from a year. Whatever happens to an item between two years (a new label, a
-new code, a merge, a split) is a *change*, and every change ends the series
+*series*: one code with one label and one recall period, year after year,
+even when it is missing from a year. Whatever happens to an item between two
+years (a new label, a new code, another recall period, a merge, a split) is a *change*, and every change ends the series
 on its one side and starts those on its other side.
 
 ```bash
@@ -15,16 +15,19 @@ Matching runs in two stages.
 
 ## Stage 1: series
 
-A *series* is one expenditure code with one label, followed from year to
-year while both stay the same. The label compared is the normalized one
+A *series* is one expenditure code with one label and one recall period
+(the last month or the last 12 months, printed over its section), followed
+from year to year while all three stay the same. The label compared is the normalized one
 (the corrected `description`, see [Corrections](corrections.md)), and labels
 that differ only in spacing, ZWNJ, punctuation, hamza or digit style count
-as the same. Any other label change, a new code, or the code disappearing
-for more than two questionnaires starts a new series. So every series has
-one code and one text, and every item of every year belongs to exactly one
+as the same. Any other label change, a new code, another recall period, or
+the code disappearing for more than two questionnaires starts a new series.
+A section printed with no recall period (section 10 from 1384) never breaks
+one. So every series has one code, one text and one recall period, and every item of every year belongs to exactly one
 series. `series.csv` has one row per series: `series_id` (`I-`, code and
 first year, e.g. `I-011114-1387`), `section`, `expenditure_code`,
-`first_year`, `last_year`, `missing_years`, `text`.
+`first_year`, `last_year`, `missing_years`, `recall_period` (`month`,
+`12_months`, or empty), `text`.
 
 Since normalization decides what counts as the same label, the stage lists
 the labels it folds together: `folded.csv` has every place where a series
@@ -45,6 +48,7 @@ the shape gives its `type`:
 |---|---|---|
 | `relabeled` | 1 → 1, same code | برنج چمپا و آشی → برنج آشی |
 | `recoded` | 1 → 1, new code | شیرینی خشک: 011837 → 011174 (1386) |
+| `recall_changed` | 1 → 1, same code and label, another recall period | دیالیز: the last month → the last 12 months (1395) |
 | `merged` | n → 1 | باغبانی + سرایداری + میراب → one item (1386); 21-inch + other TVs → all TVs (1390) |
 | `split` | 1 → n | خدمات آمبولانس → G / NG (1395) |
 | `regrouped` | n → m | added by hand, e.g. the 1395 dental items |
@@ -55,17 +59,29 @@ One example of each shape (codes and labels as printed):
 
 Every change ends the series on its "from" side and starts the series on
 its "to" side. For a relabel or a recode (always 1 → 1) the question to
-verify is how the item's scope changed; for a merge, split or regrouping
+verify is how the item's scope changed; for a change of recall period, only
+that it is the same item; for a merge, split or regrouping
 it is which series belong on each side. A series that goes on with its
 label unchanged can appear on both sides of a merge or split, and goes on
 through it.
 
 All changes are in one table, `changes.csv`: `change_id` (`L0001`…),
 `from_series` and `to_series` (series ids separated by spaces; one each for
-`relabeled` and `recoded`), `type`, `detail` (for `relabeled` and
-`recoded`: `minor`, `label_broadened`, `label_narrowed`, `label_reworded`,
-or empty when the label is the same), `year` (of the change), `score`,
-`decided_by`, `verified`, `note`, and both texts for reading.
+`relabeled`, `recoded` and `recall_changed`), `type`, `detail` (for
+`relabeled` and `recoded`: `minor`, `label_broadened`, `label_narrowed`,
+`label_reworded`, or empty when the label is the same), `recall` (the
+recall periods of the two sides where they differ, e.g. `month ->
+12_months`; a merge or split can change it too), `year` (of the change),
+`score`, `decision`, `confidence`, `note`, and both texts for reading.
+
+A longer recall period catches more households: an item bought once a
+year is reported by up to twelve times as many households over the last 12
+months as over the last month, one bought every month by about as many. So
+where the recall period changes, the household evidence widens its expected
+range by the factor (×12, or ÷12 the other way), and the review notebook
+draws the households before the change times the factor next to those after
+it. The share of expenditure needs no adjustment: `data/code_usage.csv`
+already gives every item's expenditure for a year.
 
 The ready-to-cook hamburger shows both at work. Its first label is printed
 only in 1383; in 1384 it adds کباب لقمه, a relabel (broadened) that ends
@@ -101,50 +117,43 @@ The results (`output/5_results/series.csv`) name, for every series, the
 changes that started and ended it (`starts`, `ends`), so a series that
 begins out of a merge is not taken for a new item.
 
-## Who decides
+## Suggestions and decisions {#who-decides}
 
-Every change and group change has a `decided_by`
-column:
+The code only suggests; every change is an explicit decision.
+`output/3_items/suggested/changes.csv` and
+`output/4_groups/suggested/changes.csv` list everything the code found, as it
+found it (its type and detail, before any `amend`), and nothing else: no
+id, no decision, no note. A suggestion is named by its two sides, as a
+decision is. `output/3_items/changes.csv` and `output/4_groups/changes.csv`
+hold the results: only the changes a row of `curated/` confirms, amends or
+adds, numbered in order (`L0001`, `GL0001`), with the `decision` and its
+`note`. The code decides none on its own: a suggestion with no row in
+`curated/` is reported by the build as undecided, and the tests fail on it.
 
-| `decided_by` | Meaning |
-|---|---|
-| `code` | the code finds it and is sure: no row in `curated/` |
-| `curated` | a row in `curated/` decided it; `verified` says how (`confirmed`, `amended`, `added`, `rejected`) |
-| `open` | the code found it but is not sure, and nobody has decided yet |
-
-## Suggestions and results
-
-The code's suggestions and the results are
-kept in separate files. `output/3_items/suggested/changes.csv` and
-`output/4_groups/suggested/changes.csv` list everything
-the code found, as it found it (its type and detail, before any
-`amend`), with `decided_by` and `verified`; the rows with `open` are the
-ones still to review. `output/3_items/changes.csv` and
-`output/4_groups/changes.csv` hold only the results: decided by the code or
-in `curated/`, not rejected, with the decision's `note`. A suggestion and
-its result share an id (`L0001`, `GL0001`); an added one is only in
-the results, a rejected one only in the suggestions.
-
-A 1 → 1 change is *definite* (`decided_by` `code`) when both labels carry the same content words, so only punctuation,
-the conjunction (`،` / `و`), word order, spacing, generic words (`انواع`)
-or "etc." markers (`و نظایر آن` / `و ...`) differ: `جگر، دل، قلوه` →
-`جگر، دل و قلوه`. Every other 1 → 1 change, and every merge, split or
-regrouping, needs a check. Everything is now settled: of {{ changes.one_to_one.total }} 1 → 1 changes, {{ changes.one_to_one.code }} are
-definite and `curated/3_items/changes.csv` decides the rest ({{ changes.one_to_one.confirmed }} confirmed, {{ changes.one_to_one.amended }}
-amended, {{ changes.one_to_one.rejected }} rejected, {{ changes.one_to_one.added }} added), and all {{ changes.many.total }}
-merges, splits and regroupings ({{ changes.many.confirmed }} confirmed, {{ changes.many.rejected }} rejected, {{ changes.many.added }} added).
+A 1 → 1 change whose labels carry the same content words, so only
+punctuation, the conjunction (`،` / `و`), word order, spacing, generic words
+(`انواع`) or "etc." markers (`و نظایر آن` / `و ...`) differ, is suggested
+with the detail `minor` (`جگر، دل، قلوه` → `جگر، دل و قلوه`), and needs its
+decision like any other. All are decided: of {{ changes.one_to_one.suggested }}
+suggested 1 → 1 changes, `curated/3_items/changes.csv` confirms
+{{ changes.one_to_one.confirm }}, amends {{ changes.one_to_one.amend }} and
+rejects {{ changes.one_to_one.reject }}, and adds {{ changes.one_to_one.add }};
+of {{ changes.many.suggested }} suggested merges, splits and regroupings it
+confirms {{ changes.many.confirm }} and rejects {{ changes.many.reject }},
+and adds {{ changes.many.add }}.
 
 Decisions go in `curated/3_items/changes.csv`, one row per change, named by
 its series:
 
 | Column | Meaning |
 |---|---|
-| `from_series`, `to_series` | the series of each side, ids separated by spaces (one each for `relabeled` and `recoded`) |
+| `from_series`, `to_series` | the series of each side, ids separated by spaces (one each for `relabeled`, `recoded` and `recall_changed`) |
 | `decision` | `confirm` (right as found), `reject` (not related this way), `amend` (right series, use `type`/`detail` instead), or `add` (a change the code missed, e.g. a regrouping) |
 | `type`, `detail` | for `amend` and `add` |
 | `note` | why |
 | `agent` | who decided: the person, or the AI model and its effort |
-| `checked` | `true` once a person has checked the decision; `false`: an AI model's decision nobody has checked yet |
+| `confidence` | how sure the agent is of its judgment, from 0 to 1: its own estimate, not a probability (the review notebook can list the least confident first) |
+| `checked` | `true` once a person has checked the decision; `false`: an AI model's decision nobody has checked yet; the review notebook (`notebooks/review_changes.py`) sets it |
 
 ## Verification
 
@@ -180,7 +189,7 @@ another item does not distort it.
 What the verification found:
 
 - **Wrong direction.** Dropping a qualifier broadens an item, adding one
-  narrows it, and compare reads both the other way round (22 of the {{ changes.one_to_one.amended }}
+  narrows it, and compare reads both the other way round (22 of the {{ changes.one_to_one.amend }}
   amended changes, see above).
 - **"Outside the home" items (1386).** 062315, 062321, 062323, 062328 and
   062331 ended when their "at home" twins dropped `در منزل`. These are
@@ -221,6 +230,17 @@ What the verification found:
   054043 `سایر انواع ظروف` was not carved out of 054028. The two "other
   ready chador" items each joined the black chador of their own group
   (1389), not one of them.
+- **Found in the review by hand.** Reading every decision again against the
+  share of expenditure (which adds up across codes) found three more
+  transfers and a missed regrouping. «برنج چمپا و آشی» became «برنج آشی» in
+  1387 as Champa rice went to 011115, which names چمپای خوزستان (011114 fell
+  from a share of 0.033 to 0.004 as 011115 rose by about as much); in 1397
+  the surgeon fees left 063147 and 063148 for the hospital bills 063143 and
+  063144; in 1395 the bone-setter item 062322 took the injections of 062319
+  (36 -> 408 households) and joins the regrouping of paramedical services.
+  The household water heaters of 0531, asked only in 1383, went into the
+  building installations 33214 and 33418, the only items that name آبگرمکن
+  from 1384; the evidence there is the household count alone.
 - **Left out of merges.** The tonsil and appendix surgeries (1386),
   hearing-aid repair (1386) and game meat 011219, which went to 011221 (it
   added `شکار`), not to the game birds.
@@ -256,16 +276,15 @@ dialysis and chemotherapy rising from 36 to 207 households in 1395.
 The rows that do what the code would not do on its own come first:
 `add`, then `reject`, then `amend`; the confirmations follow, and each
 block is in series-id order (`curated/4_groups/changes.csv` is kept the same
-way, and a test checks both). A `relabeled` or `recoded` decision joins one
-series to one; any other is an error. To correct the series of a change,
+way, and a test checks both). A `relabeled`, `recoded` or `recall_changed`
+decision joins one series to one; any other is an error. To correct the series of a change,
 reject it and add the right one; when a merge replaces a relabel (the
 "outside the home" items), reject that change. `changes.csv` records each
-decision in `verified` (`confirmed`, `rejected`, `amended`, `added`) and
-the `note`; rejected changes are left out of it and stay visible in
-`suggested/`. A decision whose change is not
-found (for example after a label correction merged two series) is reported
-as stale, and the tests fail until it is updated. The rows still to check
-are those with `decided_by` `open` in `suggested/`.
+decision it keeps in `decision` (`confirm`, `amend`, `add`) with the `note`;
+a rejected change is left out of it. A decision whose change is not found
+(for example after a label correction merged two series) is reported as
+stale, and a suggestion with no decision as undecided; the tests fail on
+both until `curated/` is updated.
 
 ## How labels are compared
 

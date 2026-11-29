@@ -13,7 +13,7 @@ holds the decisions applied to the `output/` folder of the same name.
 | `2_corrected/wordings.csv` | one normalized label for an item whose labels read differently but cover the same thing (a word that adds nothing, a generic word, the same list reordered): the years take the label of the `like` year (`code`, `years`, `like`, `reason`); applied last | `correct` |
 | `2_corrected/words.csv` | correct words that hazm's word list lacks (`word`, `reason`), so the automatic fixes leave them alone (`والک`, a plant, is not و + الک) | `autocorrect` |
 | `2_corrected/header_exceptions.csv` | items printed under a header whose code does not cover them, accepted as printed | `check-structure` (a check, it changes nothing) |
-| `3_items/changes.csv` | decisions on changes between series (`from_series` → `to_series`: relabeled, recoded, merged, split, regrouped): add, reject, amend on top, confirm below | `changes` |
+| `3_items/changes.csv` | decisions on changes between series (`from_series` → `to_series`: relabeled, recoded, recall_changed, merged, split, regrouped): add, reject, amend on top, confirm below | `changes` |
 | `4_groups/changes.csv` | decisions on changes between group headers (`from_group` → `to_group`: continued, split, merged, regrouped, moved): add, reject, amend on top, confirm below | `groups` |
 | `2_corrected/labels_en.csv` | the English label of each section wording (`section`, `label_fa` as printed, `label_en`, `note`, `source`, `checked`) | `results` |
 | `3_items/labels_en.csv` | the English label of each series (`series_id`, `label_en`, `note`: what was looked up, `source`, `checked`) | `results` |
@@ -21,9 +21,16 @@ holds the decisions applied to the `output/` folder of the same name.
 | `5_results/section_notes.csv` | what to know about a section in some years, in English and Persian (`years`: one year or a range like `1384-1403`, `section`, `note_en`, `note_fa`): section 10 emptied into section 13 from 1384, the blank page of 1383 section 2 | `results` |
 | `data/code_corrections.csv` | wrong codes in the raw data (`data/code_usage.csv`): `year`, `data_code` as the data stores it, the `expenditure_code` it stands for in the codebook (empty: noise, no item), `reason` | the household checks of `correct` (`correct --check`); nothing else yet |
 
-`checked` is `true` once a person has checked a row and `false` for an AI
+`confidence` (the decision tables) is how sure the deciding agent is of its
+judgment, from 0 to 1: its own estimate, not a probability; the build checks
+the range and carries it to the results. `checked` is `true` once a person has checked a row and `false` for an AI
 model's row nobody has checked yet (the decision tables and the label tables
-have it; the build does not read it).
+have it; the build does not read it). To review the decisions on changes,
+open the notebook `uv run marimo run notebooks/review_changes.py`: it shows
+each decision with its two sides (the words a label gained or lost marked),
+its usage by year, its neighbours, its rows as printed and its note, and its
+*Approve selected* button sets `checked` to `true` in
+`3_items/changes.csv` or `4_groups/changes.csv`, changing nothing else.
 
 After editing, run `uv run hiesir-codebook build --no-extract` and review
 the diff in `output/`. The columns are described in `docs/methods/`.

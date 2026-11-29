@@ -8,9 +8,13 @@ punctuation, hamza or digit style (``same`` in
 :func:`hiesir_codebook.linking.compare.compare`).
 
 A series ends when its code disappears for more than ``MAX_GAP``
-questionnaires in a row, or when its label or its code changes in any other
-way; what follows is a new series.  So every series has exactly one code and
-one text, and every item of every year belongs to exactly one series.  That
+questionnaires in a row, when its label or its code changes in any other
+way, or when the recall period of its section changes (the last month, the
+last 12 months: households that report an item over a year are many more
+than over a month, so the counts are not comparable); what follows is a new
+series.  So every series has exactly one code, one text and one recall
+period, and every item of every year belongs to exactly one series.  A
+section that prints no recall period (education, from 1384) changes none.  That
 needs each code printed once a year, which the structure check of
 ``output/2_corrected/`` guarantees; a code printed twice is an error.
 
@@ -47,6 +51,7 @@ class Series:
     text: str
     years: list[int] = field(default_factory=list)
     intended: dict[int, str] = field(default_factory=dict)  # the label before normalization, by year
+    recall: str = ""  # month, 12_months, or "" (its sections print none)
 
 
 def build_series(items_by_year: dict[int, list[Item]], max_gap: int = MAX_GAP) -> list[Series]:
@@ -64,11 +69,20 @@ def build_series(items_by_year: dict[int, list[Item]], max_gap: int = MAX_GAP) -
             raise ValueError(f"{year}: codes printed twice {twice}; fix them in curated/2_corrected/")
         for it in items_by_year[year]:
             s = current.get(it.code)
-            if s is not None and s.years[-1] in window and relate(s.text, it.text).kind == "same":
+            same_recall = s is not None and (not s.recall or not it.recall or s.recall == it.recall)
+            if (
+                s is not None
+                and s.years[-1] in window
+                and relate(s.text, it.text).kind == "same"
+                and same_recall
+            ):
                 s.years.append(year)
                 s.text = it.text
+                s.recall = s.recall or it.recall
             else:
-                s = current[it.code] = Series(f"I-{it.code}-{year}", it.section, it.code, it.text, [year])
+                s = current[it.code] = Series(
+                    f"I-{it.code}-{year}", it.section, it.code, it.text, [year], recall=it.recall
+                )
                 series.append(s)
             s.intended[year] = it.intended or it.text
     return series
@@ -92,11 +106,20 @@ def missing_years(s: Series, years: list[int]) -> list[int]:
 
 
 def write_series(series: list[Series], path: Path, years: list[int]) -> None:
-    header = ["series_id", "section", "expenditure_code", "first_year", "last_year", "missing_years", "text"]
+    header = [
+        "series_id",
+        "section",
+        "expenditure_code",
+        "first_year",
+        "last_year",
+        "missing_years",
+        "recall_period",
+        "text",
+    ]
     with csv_io.writer(path, header) as w:
         for s in sorted(series, key=lambda s: (s.section, s.code, s.years[0])):
             missing = " ".join(map(str, missing_years(s, years)))
-            w.writerow([s.id, s.section, s.code, s.years[0], s.years[-1], missing, s.text])
+            w.writerow([s.id, s.section, s.code, s.years[0], s.years[-1], missing, s.recall, s.text])
 
 
 def write_folds(series: list[Series], path: Path) -> None:
@@ -114,7 +137,16 @@ def read_series(path: Path, years: list[int] = YEARS) -> list[Series]:
         first, last = int(r["first_year"]), int(r["last_year"])
         missing = {int(y) for y in r["missing_years"].split()}
         ys = [y for y in years if first <= y <= last and y not in missing]
-        out.append(Series(r["series_id"], int(r["section"]), r["expenditure_code"], r["text"], ys))
+        out.append(
+            Series(
+                r["series_id"],
+                int(r["section"]),
+                r["expenditure_code"],
+                r["text"],
+                ys,
+                recall=r.get("recall_period", ""),
+            )
+        )
     return out
 
 

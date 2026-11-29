@@ -198,7 +198,7 @@ def pdf_table(found: list[pdfs.Pdf], lang: str, books: dict[int, Path] | None = 
 # scope) 1; group-heading changes and PDF corrections are left out. Ported here so
 # the home page needs no script and not the explorer's data.json.
 
-HEAT_KINDS = {"added", "dropped", "recoded", "merged", "split", "regrouped", "scope"}
+HEAT_KINDS = {"added", "dropped", "recoded", "merged", "split", "regrouped", "scope", "recall"}
 
 
 def year_changes(data: dict) -> dict:
@@ -234,6 +234,8 @@ def year_changes(data: dict) -> dict:
     for r in data["changes"]:
         if r["rel"] == "relabeled":
             kind = "scope" if r.get("detail") and r["detail"] != "minor" else None
+        elif r["rel"] == "recall_changed":
+            kind = "recall"
         else:
             kind = r["rel"]
         if not kind:

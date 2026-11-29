@@ -57,7 +57,7 @@ from . import (
     csv_io,
 )
 from .extraction.pdfs import RELEASE_URL
-from .linking.compare import YEARS
+from .linking.compare import YEARS, recall_period
 from .linking.series import read_series
 
 ITEM_COLUMNS = [
@@ -85,6 +85,7 @@ SERIES_COLUMNS = [
     "first_year",
     "last_year",
     "missing_years",
+    "recall_period",
     "starts",
     "ends",
     "label_fa",
@@ -107,12 +108,13 @@ CHANGE_COLUMNS = [
     "change_id",
     "type",
     "detail",
+    "recall",
     "year",
     "from_series",
     "to_series",
     "score",
-    "decided_by",
-    "verified",
+    "decision",
+    "confidence",
     "note",
     "from_label_fa",
     "to_label_fa",
@@ -127,8 +129,8 @@ GROUP_CHANGE_COLUMNS = [
     "items",
     "from_items",
     "to_items",
-    "decided_by",
-    "verified",
+    "decision",
+    "confidence",
     "note",
     "from_label_fa",
     "to_label_fa",
@@ -167,14 +169,6 @@ YEAR_NOTES = {
     ),
     "no_pdf": ("no questionnaire PDF in the collection", "PDF پرسشنامه‌ای در مجموعه نیست"),
 }
-
-
-def recall_period(label: str) -> str:
-    """The recall period a section's label names: ``12_months``, ``month`` or
-    empty (section 10, education, prints none from 1384 on)."""
-    if "12 ماه گذشته" in label:
-        return "12_months"
-    return "month" if "ماه گذشته" in label else ""
 
 
 def read_labels(path: Path, key: str | tuple[str, ...], ids: list) -> dict:
@@ -355,7 +349,7 @@ def build(
                 ends.setdefault(x, []).append(c["change_id"])
     out_series = [
         {
-            **{k: s[k] for k in SERIES_COLUMNS[:6]},
+            **{k: s[k] for k in SERIES_COLUMNS[:7]},
             "starts": " ".join(starts.get(s["series_id"], [])),
             "ends": " ".join(ends.get(s["series_id"], [])),
             "label_fa": s["text"],
@@ -369,7 +363,7 @@ def build(
     ]
     out_changes = [
         {
-            **{k: c[k] for k in CHANGE_COLUMNS[:10]},
+            **{k: c[k] for k in CHANGE_COLUMNS[:11]},
             "from_label_fa": c["from_text"],
             "to_label_fa": c["to_text"],
         }

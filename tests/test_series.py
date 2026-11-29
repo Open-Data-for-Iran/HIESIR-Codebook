@@ -65,13 +65,15 @@ def test_series_round_trip(tmp_path):
 
 def test_matched_is_up_to_date(tmp_path):
     """output/3_items/series.csv, folded.csv and changes.csv must match
-    output/2_corrected/; if this fails, run `uv run hiesir-codebook build --no-extract`."""
+    output/2_corrected/, and curated/ must decide every change; if this fails,
+    run `uv run hiesir-codebook build --no-extract`."""
     from pathlib import Path
 
     from hiesir_codebook.linking.changes import (
         build_changes,
         conflicts,
         load_decisions,
+        undecided,
         write_changes,
         write_suggested,
     )
@@ -88,7 +90,20 @@ def test_matched_is_up_to_date(tmp_path):
     changes, stale = build_changes(series, decisions, ALL_YEARS)
     assert not stale, [str(d) for d in stale]
     assert not conflicts(changes), conflicts(changes)
+    # every change is an explicit decision: a suggestion with no row in curated/ fails
+    assert not undecided(changes), [f"{r.sources[0].id} -> {r.targets[0].id}" for r in undecided(changes)]
     write_changes(changes, tmp_path / "changes.csv")
     write_suggested(changes, tmp_path / "suggested")
     for name in ("series.csv", "folded.csv", "changes.csv", "suggested/changes.csv"):
         assert (tmp_path / name).read_bytes() == (matched / name).read_bytes(), name
+
+
+def test_recall_period_breaks_a_series():
+    data = {
+        1: [Item(1, 1, "061", "دیالیز", "", "month")],
+        2: [Item(2, 2, "061", "دیالیز", "", "12_months")],
+        3: [Item(3, 2, "061", "دیالیز", "", "")],  # no recall printed: never breaks
+    }
+    series = {s.id: s for s in build_series(data)}
+    assert series["I-061-1"].years == [1] and series["I-061-1"].recall == "month"
+    assert series["I-061-2"].years == [2, 3] and series["I-061-2"].recall == "12_months"

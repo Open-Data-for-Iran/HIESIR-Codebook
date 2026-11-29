@@ -38,21 +38,18 @@ parts, and the items say which went where (see the `M` and `A` suffixes below):
 
 <!-- diagram: clothing-split -->
 
-The code decides a group change (`decided_by` `code`) when three things hold:
-it is not `moved`; the codes are related (one shares a code with the other,
-or starts it: `0313` → `0313 M`, `096` → `0961`); and the labels match the
-way item changes must: identical, or differing only in spacing, ZWNJ,
-punctuation, the conjunction (`،` / `و`), word order, generic words or
-"etc." markers (`روغن‌ها و چربی‌ها و کره` → `روغن‌ها، چربی‌ها و کره`). The
-others are `open` until a row in `curated/4_groups/changes.csv` decides
-them (`from_group`, `to_group`, `decision`, `type`, `note`, `agent`, `checked`; the
-decisions of `curated/3_items/changes.csv`). The 1384 split of `هزینه آموزش` into
-`هزینه آموزش ابتدایی و پیش دبستانی` and the other levels is one of them:
-the codes are related but the labels narrowed. All {{ groups.changes.curated }} such changes are
-decided ({{ groups.changes.confirmed }} confirmed; one `split` amended to `continued`, as only one of
-its items left for another group; {{ groups.changes.rejected }} rejected: a regrouping joins every
-source with every target, so the 1384 baby gear and 16-inch bicycle seemed
-to swap groups). Two more `moved` changes came from the
+As for items, the code only suggests (`4_groups/suggested/changes.csv`: what
+it found, with no id, decision or note), and every group change is an
+explicit decision: a row in `curated/4_groups/changes.csv` (`from_group`,
+`to_group`, `decision`, `type`, `note`, `agent`, `confidence`, `checked`; the decisions of
+`curated/3_items/changes.csv`). Even a header printed again under a related
+code with the same label (`0313` → `0313 M`) is confirmed there. All
+{{ groups.changes.suggested }} suggested group changes are decided
+({{ groups.changes.confirm }} confirmed; {{ groups.changes.amend }} `split`
+amended to `continued`, as only one of its items left for another group;
+{{ groups.changes.reject }} rejected: a regrouping joins every source with
+every target, so the 1384 baby gear and 16-inch bicycle seemed to swap
+groups). Two more `moved` changes came from the
 1388–1390 questionnaires, which print the level-2 header `124 M` as
 `1241 M`; `curated/2_corrected/corrections.csv` restores the code.
 A `moved` change that comes from a wrong item change is fixed in

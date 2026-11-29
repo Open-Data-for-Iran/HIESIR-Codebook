@@ -245,11 +245,31 @@ class Item:
     code: str  # expenditure code, e.g. "011111"
     text: str  # the label, normalized (``description``)
     intended: str = ""  # the label as intended, before normalization
+    recall: str = ""  # the recall period of its section: month, 12_months, or "" (not printed)
+
+
+def recall_period(label: str) -> str:
+    """The recall period a section's label names: ``12_months``, ``month`` or
+    empty (section 10, education, prints none from 1384 on)."""
+    if "12 ماه گذشته" in label:
+        return "12_months"
+    return "month" if "ماه گذشته" in label else ""
 
 
 def load_year(year: int, source: Path) -> list[Item]:
+    """The items of a corrected questionnaire, each with the recall period of
+    its section."""
+    rows = csv_io.read(source / f"questionnaire_{year}.csv")
+    recall = {r["section"]: recall_period(r["description"]) for r in rows if r["kind"] == "section"}
     return [
-        Item(year, int(r["section"]), r["expenditure_code"], r["description"], r["intended"])
-        for r in csv_io.read(source / f"questionnaire_{year}.csv")
+        Item(
+            year,
+            int(r["section"]),
+            r["expenditure_code"],
+            r["description"],
+            r["intended"],
+            recall.get(r["section"], ""),
+        )
+        for r in rows
         if r["kind"] == "item" and r["expenditure_code"]
     ]

@@ -23,7 +23,7 @@ def test_every_series_and_kept_change_is_embedded():
     assert len(ids) == len(data["series"])
     for r in data["changes"]:
         assert set(r["from"]) | set(r["to"]) <= ids, r["id"]
-        assert r["verified"] != "rejected"
+        assert r["decision"] in ("confirm", "amend", "add")
     # the group headers of an item as printed in its last year, outermost first
     rice = next(c for c in data["series"] if c["id"] == "I-011111-1383")
     assert [p[0] for p in rice["path"]] == ["011", "0111", "01111, 01112"]

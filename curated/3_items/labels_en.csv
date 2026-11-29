@@ -400,6 +400,9 @@ I-044114-1383,Purchased water and other water expenses,,,false
 I-044211-1383,Refuse collection and disposal,,,false
 I-044311-1383,Current sewerage charges,,,false
 I-044312-1383,Cesspit emptying and drain unblocking,,,false
+I-044411-1384,Shared cleaning of stairwell and garbage chute,,,false
+I-044412-1384,"Shared lighting, heating and lift maintenance",,,false
+I-044413-1384,Other shared apartment maintenance charges,,,false
 I-044414-1383,Gardening,,,false
 I-044414-1384,Gardener,,,false
 I-044414-1386,"Gardening, caretaking, mirab (water distributor) and snow clearing",,,false
@@ -1070,6 +1073,10 @@ I-125411-1383,Insurance premiums for personal vehicles,,,false
 I-125412-1383,Cargo and transport insurance,,,false
 I-125413-1383,Third-party liability insurance for transport,,,false
 I-125511-1383,Other insurance premiums paid by the household not classified elsewhere,,,false
+I-031231-1389,Fur coats,,,false
+I-031243-1389,Purchase of wedding dresses,,,false
+I-031315-1389,Safety helmets (for motorcycles and bicycles),,,false
+I-031413-1389,Hire of clothing (incl. wedding dresses and the like),,,false
 I-043111-1383,Bricks,,,false
 I-043111-1399,Bricks and other similar materials,,,false
 I-043112-1383,Cement,,,false
@@ -1243,11 +1250,16 @@ I-055114-1383,Rental of the machines above,,,false
 I-056221-1383,Hire of furniture and household equipment (other than for ceremonies and celebrations),,,false
 I-056221-1385,Hire of furniture and household equipment,,,false
 I-061211-1389,"Electric blankets and mattresses, vaporizers and the like",,,false
+I-061214-1389,Oxygen cylinders,,,false
 I-061214-1395,"Oxygen cylinders, recharging and repair",,,false
 I-062124-1395,"Visits, cosmetic surgery such as nose, cheek, jaw and the like (public)",,,false
 I-062125-1395,"Visits, cosmetic surgery such as nose, cheek, jaw and the like (non-public)",,,false
 I-062126-1395,"Visits, cosmetic services incl. hair transplant, Botox and filler injections and the like (public)",,,false
 I-062127-1395,"Visits, cosmetic services incl. hair transplant, Botox and filler injections and the like (non-public)",,,false
+I-063117-1390,Surgery (public),,,false
+I-063118-1390,Surgery (private),,,false
+I-063134-1390,Surgery fee (public),,,false
+I-063135-1390,Surgery fee (private),,,false
 I-063141-1395,Dialysis and chemotherapy (public),,,false
 I-063142-1395,Dialysis and chemotherapy (non-public),,,false
 I-063143-1395,Hospital bill for inpatients (public),,,false
@@ -1261,8 +1273,12 @@ I-063148-1397,Other payments for inpatients outside the hospital bill (non-publi
 I-063149-1395,"Visits, cosmetic surgery such as nose, cheek, jaw and the like (public)",,,false
 I-063151-1395,"Visits, cosmetic surgery such as nose, cheek, jaw and the like (non-public)",,,false
 I-063152-1395,Private nurse in hospital,,,false
+I-063418-1390,"Services in general hospitals (incl. administrative services, bed, food, emergency and the like)",,,false
 I-063418-1392,"Services in general hospitals (incl. administrative services, bed, food, emergency, natural childbirth and the like)",,,false
+I-063428-1390,"Services in specialized hospitals (incl. administrative services, bed, food, emergency and the like)",,,false
 I-063428-1392,"Services in specialized hospitals (incl. administrative services, bed, food, emergency, natural childbirth and the like)",,,false
+I-063438-1390,"Services in psychiatric hospitals (incl. administrative services, bed, food, emergency and the like)",,,false
+I-063448-1390,"Services in rehabilitation hospitals (incl. administrative services, bed, food, emergency and the like)",,,false
 I-071111-1383,"New imported car (incl. customs duties, levies paid and registration)",,,false
 I-071112-1383,"Used imported car (incl. customs duties, levies paid and registration)",,,false
 I-071113-1383,New domestic car: Peugeot 405,,,false
@@ -1537,6 +1553,8 @@ I-104113-1383,Registration and tuition at Islamic Azad University,,,false
 I-104114-1383,University and higher-education tutoring classes,,,false
 I-104115-1385,Student transfer costs from one university to another,,,false
 I-105111-1383,Registration for foreign-language classes,,,false
+I-105112-1384,"Technical and vocational classes (electronics, computers, lathe work and the like)",,,false
+I-105113-1384,Cooking classes and the like,,,false
 I-105114-1384,Quran classes,,,false
 I-105115-1387,Other classes not defined by level,,,false
 I-105215-1384,Other classes not defined by level,,,false
@@ -1553,6 +1571,9 @@ I-123134-1384,Gold coins as gifts,,,false
 I-123134-1391,"Quarter, half and gram gold coins and the like as gifts",,,false
 I-123224-1383,Funeral supplies,,,false
 I-123225-1383,Purchase of a grave,,,false
+I-124113-1384,Kindergarten and nursery fees for childcare,,,false
+I-125111-1384,Life insurance premiums,,,false
+I-125112-1384,Accident insurance premiums (student and the like),,,false
 I-125113-1383,Non-medical social security contributions (employee share),,,false
 I-125114-1383,Non-medical social security contributions (employer share),,,false
 I-125115-1383,Pension contributions of employees covered by medical services (employee share),,,false
@@ -1565,11 +1586,20 @@ I-125211-1383,"Insurance premiums for personal homes (theft, fire and the like)"
 I-125211-1388,Insurance premiums for personal homes (fire and the like),,,false
 I-125212-1383,Insurance premiums for household contents,,,false
 I-125212-1388,"Insurance premiums for household contents (theft, fire and the like)",,,false
+I-125311-1384,Sickness and health insurance premiums for medical services paid directly by the household or deducted from members' wages,,,false
+I-125312-1384,Sickness and health insurance premiums for medical services paid by the government,,,false
+I-125313-1384,Social insurance contributions for medical care (employee share),,,false
+I-125314-1384,Social insurance contributions for medical care (employer share),,,false
+I-125315-1384,"Premiums for other health insurance (Alborz, Dana, Asia and the like)",,,false
 I-125316-1384,Health insurance premiums paid by public organizations and institutions for individuals,,,false
 I-125317-1385,Rural insurance premiums (government share),,,false
 I-125317-1386,Rural and nomad insurance premiums (government share),,,false
 I-125317-1394,"Iran Health, rural and nomad insurance premiums (government share)",,,false
+I-125411-1384,Insurance premiums for personal vehicles,,,false
+I-125412-1384,Cargo and transport insurance,,,false
+I-125413-1384,Third-party liability insurance for transport,,,false
 I-125413-1389,Third-party liability insurance for personal vehicles,,,false
+I-125511-1384,Other insurance premiums paid by the household not classified elsewhere,,,false
 I-125512-1383,Other insurance premiums paid by the household not classified elsewhere,,,false
 I-126111-1383,Fees paid on loans received by the household (housing),,,false
 I-126111-1392,Fees paid on loans received and securities (housing),,,false

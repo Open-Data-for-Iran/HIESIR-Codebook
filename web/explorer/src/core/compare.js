@@ -10,7 +10,10 @@ import { is11 } from "./model.js";
    st: "ref" | 0 strictly comparable | 1 scope changed | 2 recoverable by adding
    codes | 3 not recoverable | null not asked; set: the series to add up (for 3:
    the series it is buried in). */
-const LEVEL = r => is11(r) ? (r.detail === "label_broadened" || r.detail === "label_narrowed" ? 1 : 0) : 2;
+/* a 1 -> 1 change keeps the item comparable, but a broadened or narrowed
+   label, or another recall period (the household counts differ), changes
+   its scope */
+const LEVEL = r => is11(r) ? (r.detail === "label_broadened" || r.detail === "label_narrowed" || r.recall ? 1 : 0) : 2;
 const byCodeOrder = (a, b) => a.code.localeCompare(b.code);
 /* the series ids (asked in year R) followed to every other year: for each
    year the set that covers the same ground (set), those asked that year

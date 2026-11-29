@@ -14,11 +14,13 @@ TEXT = {"code": str, "sub": str, "expenditure_code": str}
 q = pd.read_csv("output/2_corrected/questionnaire_1403.csv", dtype=TEXT)
 items = q[q.kind == "item"]
 
-series = pd.read_csv("output/3_items/series.csv", dtype={"expenditure_code": str})  # one code, one label
-changes = pd.read_csv("output/3_items/changes.csv")  # relabeled, recoded, merged, split, regrouped
+series = pd.read_csv("output/3_items/series.csv", dtype={"expenditure_code": str})  # code, label, recall
+changes = pd.read_csv("output/3_items/changes.csv")  # 1 -> 1 changes, merges, splits
 
 # or the results: one table per thing, with English labels
-crosswalk = pd.read_csv("output/5_results/items.csv", dtype={"expenditure_code": str, "code": str, "sub": str})
+crosswalk = pd.read_csv(
+    "output/5_results/items.csv", dtype={"expenditure_code": str, "code": str, "sub": str}
+)
 
 # join with the raw data, which stores codes as numbers
 items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
@@ -34,14 +36,14 @@ The same files can be downloaded from this site:
 | `2_corrected/questionnaire_<year>.csv` | section, group header or item of that year | [CSV columns](#csv-columns) |
 | `2_corrected/autocorrect/canonical.csv` | label printed in several ways, with the one wording its group gets and why | [Corrections](methods/corrections.md) |
 | `2_corrected/autocorrect/words.csv` | word fixed automatically: learned from the groups of labels, folded (ی, ک, hamza), one form of a word an item prints two ways, or found with hazm's word list, with its kind, uses and evidence | [Corrections](methods/corrections.md) |
-| `3_items/series.csv` | series: one code with one label, followed while both stay the same | [Stage 1](methods/items.md#stage-1-series) |
+| `3_items/series.csv` | series: one code with one label and one recall period (`recall_period`), followed while all stay the same | [Stage 1](methods/items.md#stage-1-series) |
 | `3_items/folded.csv` | place where a series goes on although its label as intended gained, lost or reworded a word: what normalization folded together | [Stage 1](methods/items.md#stage-1-series) |
-| `3_items/changes.csv` | change between series: relabeled or recoded (1 → 1), or a merge, split or regrouping between sets of series; every change ends the series before it and starts those after it | [Stage 2](methods/items.md#stage-2-changes) |
-| `3_items/suggested/changes.csv` | change the code found, as it found it, with who decided it and how; rejected and open ones are only here | [Who decides](methods/items.md#who-decides) |
+| `3_items/changes.csv` | change between series: relabeled, recoded or recall_changed (1 → 1), or a merge, split or regrouping between sets of series; every change ends the series before it and starts those after it | [Stage 2](methods/items.md#stage-2-changes) |
+| `3_items/suggested/changes.csv` | change the code found, as it found it: no id, no decision, no note | [Suggestions and decisions](methods/items.md#who-decides) |
 | `4_groups/groups.csv` | group header: one printed code, followed while it is printed | [Groups](methods/groups.md) |
 | `4_groups/members.csv` | item and year: its group at levels 2, 3 and 4 | [Groups](methods/groups.md) |
 | `4_groups/changes.csv` | pair of groups that items moved between: continued, split, merged, regrouped, moved | [Groups](methods/groups.md) |
-| `4_groups/suggested/changes.csv` | group change the code found, as it found it, with who decided it and how | [Groups](methods/groups.md) |
+| `4_groups/suggested/changes.csv` | group change the code found, as it found it: no id, no decision, no note | [Groups](methods/groups.md) |
 | `5_results/items.csv` | item and year: its Persian and English label, series and group at levels 2, 3 and 4, and where it is printed: the crosswalk to join with the household data | [Results](#results) |
 | `5_results/series.csv`, `groups.csv` | series or group, with `label_fa` and `label_en`; a series also with the changes that started and ended it (`starts`, `ends`) | [Results](#results) |
 | `5_results/changes.csv`, `group_changes.csv` | change between series or between groups, as in `3_items/` and `4_groups/`, text columns named `from_label_fa` / `to_label_fa` | [Results](#results) |
@@ -51,9 +53,10 @@ The same files can be downloaded from this site:
 | `5_results/sections.csv`, `headers.csv` | section or group header as printed that year; a section with its `label_en` and `recall_period` (`month`, `12_months`), a header with its `group_id`; `page` and the box are empty where nothing was printed (1383 section 2: page 14 of that PDF is blank, the section is copied from 1384); a section with a note in English and Persian (`note_en`, `note_fa`) where there is something to know, from `curated/5_results/section_notes.csv` | [Results](#results) |
 | `5_results/code_corrections.csv`, `code_usage.csv` | `curated/data/code_corrections.csv` and `data/code_usage.csv`, the raw data's code as `raw_code`, `occurrence` as `households` | [Results](#results) |
 
-The `changes.csv` files outside `suggested/` are the results: every row in them was
-decided, by the code or in `curated/`, and none is rejected. What the code
-suggested before any decision is in `suggested/`, with the same ids.
+The `changes.csv` files outside `suggested/` are the results: every row in
+them is confirmed, amended or added by a row of `curated/`, with the
+`decision` and its `note`. The code decides nothing on its own; what it
+suggested is in `suggested/`, without ids or decisions.
 
 ## Results
 
@@ -157,6 +160,11 @@ data/
 The code usage table is in long format, one row per year and code (1363–1403):
 `year`, `expenditure_code` (a number, as the raw data stores it: `11111`),
 `occurrence` (households that reported it) and `expenditure_share` (its percent
-of that year's expenditure; may be empty).
+of that year's expenditure; may be empty). It is made from the raw data by
+hbsir, which first puts every
+expenditure on a yearly basis (divided by the table's recall period, 30 or
+360 days, times 360), so a share needs no adjustment for the recall period.
+The household count does: a household is counted when it reported the code
+over the recall period, so a longer period counts more of them.
 
 Use `--data <folder>` to point the CLI somewhere else.

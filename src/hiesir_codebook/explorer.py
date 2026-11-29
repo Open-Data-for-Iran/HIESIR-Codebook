@@ -132,9 +132,9 @@ def collect(
             "to": r["to_series"].split(),
             "rel": r["type"],
             "detail": r["detail"],
+            "recall": r["recall"],
             "year": int(r["year"]),
-            "check": r["decided_by"] == "open",
-            "verified": r["verified"],
+            "decision": r["decision"],
             "note": r["note"],
         }
         for r in _read(results / "changes.csv")

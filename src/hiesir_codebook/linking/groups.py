@@ -29,17 +29,13 @@ moved       items moved between groups printed both before and after: an
             item reorganised, or a wrong item change
 =========== ===================================================================
 
-``decided_by`` says who decided a group change.  The code decides it (``code``)
-when it is not ``moved``, the codes are related (they share a code, or one
-is the start of the other: ``096`` -> ``0961``, ``0313`` -> ``0313 M``), and
-the labels match: identical, or differing only in spacing, ZWNJ,
-punctuation, the conjunction (``،`` / ``و``), word order, generic words or
-"etc." markers, as for item changes.  Every other one is ``open`` until a
-row in ``curated/4_groups/changes.csv`` decides it (``curated``), with the
-columns and decisions of ``curated/3_items/changes.csv``: ``from_group``,
-``to_group``, ``decision`` (confirm, reject, amend, add), ``type`` (for
-amend and add), ``note`` (why) and ``agent`` (who decided), with the
-additions, rejections and amendments on top, as there.
+Every group change is an explicit decision, as item changes are: a row in
+``curated/4_groups/changes.csv`` decides it, with the columns and decisions
+of ``curated/3_items/changes.csv``: ``from_group``, ``to_group``,
+``decision`` (confirm, reject, amend, add), ``type`` (for amend and add),
+``note`` (why) and ``agent`` (who decided), with the additions, rejections
+and amendments on top, as there.  The code decides none on its own, and a
+suggestion without a decision is reported as undecided.
 
 A group's id is ``G-``, its code and its first year (``G-0111-1383``,
 ``G-01121+01122-1383``, ``G-0314M-1389``); a group change's is ``GL0001``.
@@ -49,10 +45,11 @@ Output (``output/4_groups/``):
 * ``groups.csv``: one row per group;
 * ``members.csv``: for every year and item, its group at each level,
   the crosswalk for summing items into groups;
-* ``changes.csv``: the final group changes (decided by the code or in
-  ``curated/4_groups/changes.csv``, and not rejected), with their type;
+* ``changes.csv``: the group changes ``curated/4_groups/changes.csv``
+  confirms, amends or adds, with their type, the decision and its note,
+  numbered ``GL0001``... in order;
 * ``suggested/changes.csv``: every group change the code found, with the
-  type it found, and who decided it and how (``open``: not yet).
+  type it found, and nothing else: no id, no decision, no note.
 """
 
 from __future__ import annotations
@@ -63,8 +60,8 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from .. import CORRECTED, CURATED_GROUPS, GROUPS, ITEMS, csv_io
-from .changes import DECISION_TYPES, VERIFIED, decided_by
-from .compare import MAX_GAP, YEARS, compare, definite
+from .changes import DECISION_TYPES, check_confidence
+from .compare import MAX_GAP, YEARS, compare
 from .series import Series, read_series
 
 DECISIONS = CURATED_GROUPS / "changes.csv"
@@ -99,18 +96,6 @@ class Group:
 def codes_of(code: str) -> set[str]:
     """'01121, 01122' -> {'01121', '01122'}; '0314 M' -> {'0314'}."""
     return {re.sub(r"\D", "", c) for c in code.split(",")}
-
-
-def related_codes(a: str, b: str) -> bool:
-    """Do two group codes share a code, or is one the start of the other?"""
-    return any(x.startswith(y) or y.startswith(x) for x in codes_of(a) for y in codes_of(b))
-
-
-def same_labels(a: str, b: str) -> bool:
-    """Do two labels say the same thing, as far as the code can tell?
-    Identical, or differing only in spacing, ZWNJ, punctuation, hamza, the
-    conjunction, word order, generic words or "etc." markers."""
-    return a == b or compare(a, b).kind == "same" or definite(a, b)
 
 
 def _items_below(rows: list[dict[str, str]]) -> dict[int, set[str]]:
@@ -234,9 +219,9 @@ class GroupChange:
     year: int
     items: set[str]  # item series that went from source to target
     type: str = ""
-    needs_verification: bool = False
-    verified: str = ""
+    decision: str = ""  # the curated decision: confirm, amend, add, reject; "" undecided
     note: str = ""
+    confidence: str = ""  # how sure the deciding agent is, 0 to 1
     id: str = ""
     found: GroupChange | None = None  # as the code found it, before any decision (None: added)
 
@@ -259,13 +244,9 @@ class GroupChange:
         return self.target.labels.get(self.year, self.target.label)
 
     @property
-    def decided_by(self) -> str:
-        return decided_by(self.needs_verification, self.verified)
-
-    @property
     def final(self) -> bool:
-        """In the results: decided (by the code or in ``curated/``) and not rejected."""
-        return self.verified != "rejected" and self.decided_by != "open"
+        """In the results: confirmed, amended or added in ``curated/``."""
+        return self.decision in ("confirm", "amend", "add")
 
 
 def find_changes(groups: list[Group], placement: Placement, steps: list[Step]) -> list[GroupChange]:
@@ -297,11 +278,7 @@ def find_changes(groups: list[Group], placement: Placement, steps: list[Step]) -
             }[(many_out, many_in)]
         else:
             kind = "moved"
-        ch = GroupChange(src, dst, y, items, kind)
-        ch.needs_verification = not (
-            kind != "moved" and related_codes(src.code, dst.code) and same_labels(ch.from_label, ch.to_label)
-        )
-        changes.append(ch)
+        changes.append(GroupChange(src, dst, y, items, kind))
     return changes
 
 
@@ -312,6 +289,7 @@ class Decision:
     decision: str
     type: str
     note: str
+    confidence: str = ""
 
     def __str__(self) -> str:
         return f"{self.from_group} -> {self.to_group} {self.decision}"
@@ -321,9 +299,10 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
     if not path.exists():
         return []
     out = [
-        Decision(r["from_group"], r["to_group"], r["decision"], r["type"], r["note"])
+        Decision(r["from_group"], r["to_group"], r["decision"], r["type"], r["note"], r.get("confidence", ""))
         for r in csv_io.read(path)
     ]
+    has_confidence = "confidence" in csv_io.columns(path)
     for d in out:
         if d.decision not in DECISION_TYPES:
             raise ValueError(f"{path}: unknown decision {d.decision!r} ({d})")
@@ -331,6 +310,8 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
             raise ValueError(f"{path}: {d.decision} needs a type, one of {', '.join(GROUP_TYPES)} ({d})")
         if not d.note.strip():
             raise ValueError(f"{path}: every decision needs a note ({d})")
+        if d.confidence or has_confidence:
+            check_confidence(d.confidence, f"{path} ({d})")
     return out
 
 
@@ -358,17 +339,18 @@ def apply_decisions(
             continue
         elif d.decision == "amend":
             ch.type = d.type
-        ch.needs_verification, ch.verified, ch.note = False, VERIFIED[d.decision], d.note
+        ch.decision, ch.note, ch.confidence = d.decision, d.note, d.confidence
     return changes, stale
 
 
 def build_changes(
     groups: list[Group], placement: Placement, steps: list[Step], decisions: list[Decision]
 ) -> tuple[list[GroupChange], list[Decision]]:
-    """Every group change, with the decisions applied, in order and numbered."""
+    """Every group change, with the decisions applied, in order; the final
+    ones are numbered."""
     changes, stale = apply_decisions(find_changes(groups, placement, steps), decisions, groups)
     changes.sort(key=lambda ch: (ch.year, ch.source.section, ch.source.code, ch.target.code))
-    for i, ch in enumerate(changes, 1):
+    for i, ch in enumerate([ch for ch in changes if ch.final], 1):
         ch.id = f"GL{i:04d}"
     return changes, stale
 
@@ -428,34 +410,19 @@ def write_members(placement: Placement, path: Path) -> None:
 
 
 def write_changes(changes: list[GroupChange], path: Path, suggested: bool = False) -> None:
-    """The final group changes; with ``suggested``, every change the code
-    found, with its type as found and no note (the note is a decision's)."""
-    note = [] if suggested else ["note"]
-    with csv_io.writer(
-        path,
-        [
-            "change_id",
-            "from_group",
-            "to_group",
-            "type",
-            "year",
-            "items",
-            "from_items",
-            "to_items",
-            "decided_by",
-            "verified",
-            *note,
-            "from_label",
-            "to_label",
-            "item_series",
-        ],
-    ) as w:
+    """The results: the group changes ``curated/`` confirms, amends or adds,
+    with the decision and its note; with ``suggested``, every change the code
+    found, as found: no id, no decision, no note."""
+    head = [] if suggested else ["change_id"]
+    decision = [] if suggested else ["decision", "confidence", "note"]
+    columns = ["from_group", "to_group", "type", "year", "items", "from_items", "to_items"]
+    with csv_io.writer(path, [*head, *columns, *decision, "from_label", "to_label", "item_series"]) as w:
         for ch in changes:
             if not (ch.found is not None if suggested else ch.final):
                 continue
             w.writerow(
                 [
-                    ch.id,
+                    *([] if suggested else [ch.id]),
                     ch.source.id,
                     ch.target.id,
                     ch.found.type if suggested else ch.type,
@@ -463,9 +430,7 @@ def write_changes(changes: list[GroupChange], path: Path, suggested: bool = Fals
                     len(ch.items),
                     len(ch.source.items.get(ch.before, ())) if ch.before else "",
                     len(ch.target.items.get(ch.year, ())),
-                    ch.decided_by,
-                    ch.verified,
-                    *([] if suggested else [ch.note]),
+                    *([] if suggested else [ch.decision, ch.confidence, ch.note]),
                     ch.from_label,
                     ch.to_label,
                     " ".join(sorted(ch.items)),
@@ -505,17 +470,19 @@ def main(
     write_members(placement, out / "members.csv")
     write_changes(changes, out / "changes.csv")
     write_changes(changes, out / "suggested" / "changes.csv", suggested=True)
-    kinds = Counter(ch.type for ch in changes)
-    verified = Counter(ch.verified for ch in changes if ch.verified)
+    kinds = Counter(ch.type for ch in changes if ch.final)
+    how = Counter(ch.decision for ch in changes if ch.decision)
     print(
-        f"{len(groups)} groups, {len(changes)} group changes ("
-        + ", ".join(f"{k} {v}" for k, v in kinds.most_common())
-        + f"): decided by the code {sum(ch.decided_by == 'code' for ch in changes)}, "
+        f"{len(groups)} groups; group changes: {sum(ch.found is not None for ch in changes)} suggested; "
         + f"in {decisions.as_posix()}: "
-        + (", ".join(f"{k} {v}" for k, v in verified.items()) or "0")
-        + f", open: {sum(ch.decided_by == 'open' for ch in changes)}"
-        + f"; final {sum(ch.final for ch in changes)}"
+        + (", ".join(f"{k} {v}" for k, v in how.most_common()) or "none")
+        + f", undecided {sum(not ch.decision for ch in changes)}; final {sum(ch.final for ch in changes)} ("
+        + ", ".join(f"{k} {v}" for k, v in kinds.most_common())
+        + ")"
     )
-    print(f"the code's suggestions, before the decisions -> {(out / 'suggested').as_posix()}/")
+    print(f"the code's suggestions -> {(out / 'suggested').as_posix()}/changes.csv")
+    for ch in changes:
+        if not ch.decision:
+            print(f"undecided group change: {ch.source.id} -> {ch.target.id} {ch.type}")
     for d in stale:
         print(f"stale group decision: {d}")

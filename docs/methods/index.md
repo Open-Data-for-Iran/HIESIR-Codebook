@@ -56,8 +56,8 @@ before it:
 | **section** | a numbered part of the questionnaire, e.g. section 1, food bought in the past month; section 13, purchases in the past 12 months |
 | **group** | a header printed above items (levels 2–4), followed across years while its code is printed, skipping at most two questionnaires; unlike a series, a reworded label keeps the group, and only a header reused for something else starts a new one; its id is `G-`, its code and first year, e.g. `G-01124-1383` |
 | **series** | an item followed across years while its code and label stay the same (differences only in spacing, ZWNJ, punctuation, hamza or digits do not count; any other change, or a gap of more than two questionnaires, starts a new series); its id is `I-`, its code and first year, e.g. `I-011241-1384` |
-| **change** | what happened to an item between two years; its `type` says what: `relabeled` (the same code, a new label) and `recoded` (a new code) join one series to one, `merged`, `split` and `regrouped` sets of series; every change ends the series before it and starts those after it, so a long time series follows its changes |
+| **change** | what happened to an item between two years; its `type` says what: `relabeled` (the same code, a new label), `recoded` (a new code) and `recall_changed` (the same item asked over another recall period) join one series to one, `merged`, `split` and `regrouped` sets of series; every change ends the series before it and starts those after it, so a long time series follows its changes |
 | **group change** | how two groups relate, read from where their items went (`continued`, `moved`, `merged`, `split`, `regrouped`) |
-| **decision** | who settled a change or group change (`decided_by`): the code, a row in `curated/`, or nobody yet (`open`) |
+| **decision** | a row in `curated/` that settles a change or group change the code suggested (`confirm`, `amend`, `reject`) or adds one it missed (`add`); every change is decided, the code decides none |
 
 Every item belongs to exactly one series, and every item sits under one group at each level.

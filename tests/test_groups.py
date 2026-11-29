@@ -8,8 +8,6 @@ from hiesir_codebook.linking.groups import (
     build_groups,
     item_steps,
     load_decisions,
-    related_codes,
-    same_labels,
 )
 from hiesir_codebook.linking.series import Series
 
@@ -37,22 +35,6 @@ def _q(*rows):
 
 def _series(code, *years):
     return Series(f"{code}-{years[0]}", 1, code, code, list(years))
-
-
-def test_related_codes():
-    assert related_codes("0313", "0313 M")  # suffix added
-    assert related_codes("01192, 01193", "01192, 01193, 01194")  # list grew
-    assert related_codes("096", "0961")  # one level down
-    assert not related_codes("0562 M", "062 M")
-    assert not related_codes("06312 A", "06313 A")
-
-
-def test_same_labels():
-    assert same_labels("ادویه‌ها، چاشنی‌ها", "ادویه‌ها، چاشنی‌ها")  # identical
-    assert same_labels("روغن‌ها و چربی‌ها و کره", "روغن‌ها، چربی‌ها و کره")  # و / ،
-    assert same_labels("هزینه آموزشهای سطح‌بندی نشده", "هزینه آموزش‌های سطح‌بندی نشده")  # ZWNJ
-    assert not same_labels("هزینه آموزش", "هزینه آموزش تحصیلات عالی")  # narrowed
-    assert not same_labels("خدمات فرهنگی و تفریحی", "خدمات تفریحی")
 
 
 def test_a_reused_header_starts_a_new_group():
@@ -131,14 +113,25 @@ def test_group_changes_from_item_flows():
     series = [_series(c, 1, 2) for c in ("031311", "031421", "031422", "031511")]
     changes, stale = build_changes(groups, placement, item_steps(series), [])
     assert not stale
-    got = {(ch.source.id, ch.target.id): (ch.type, ch.decided_by) for ch in changes}
+    got = {(ch.source.id, ch.target.id): ch.type for ch in changes}
     assert got == {
-        ("G-0313-1", "G-0313M-2"): ("continued", "code"),
-        ("G-0314-1", "G-0314M-2"): ("split", "code"),
-        ("G-0314-1", "G-0314A-2"): ("split", "code"),
-        ("G-0315-1", "G-0316-1"): ("moved", "open"),
+        ("G-0313-1", "G-0313M-2"): "continued",
+        ("G-0314-1", "G-0314M-2"): "split",
+        ("G-0314-1", "G-0314A-2"): "split",
+        ("G-0315-1", "G-0316-1"): "moved",
     }
-    assert [ch.id for ch in changes] == ["GL0001", "GL0002", "GL0003", "GL0004"]
+    # the code decides none: every one waits for a row in curated/, and only
+    # the decided ones get an id
+    assert all(not ch.decision and not ch.final and not ch.id for ch in changes)
+    keep = [
+        Decision("G-0313-1", "G-0313M-2", "confirm", "", "x"),
+        Decision("G-0315-1", "G-0316-1", "confirm", "", "x"),
+    ]
+    changes, _ = build_changes(groups, placement, item_steps(series), keep)
+    assert [(ch.key, ch.id) for ch in changes if ch.final] == [
+        (("G-0313-1", "G-0313M-2"), "GL0001"),
+        (("G-0315-1", "G-0316-1"), "GL0002"),
+    ]
 
 
 def test_item_changes_carry_items_across_codes():
@@ -151,28 +144,25 @@ def test_item_changes_carry_items_across_codes():
     steps = item_steps(series, [(["056211-1"], ["056311-2"])])
     changes, _ = build_changes(groups, placement, steps, [])
     (ch,) = changes
-    assert (ch.key, ch.type, ch.decided_by) == (("G-0562M-1", "G-0563M-2"), "continued", "open")
+    assert (ch.key, ch.type, ch.decision) == (("G-0562M-1", "G-0563M-2"), "continued", "")
     changes, stale = build_changes(
         groups, placement, steps, [Decision("G-0562M-1", "G-0563M-2", "confirm", "", "same services")]
     )
-    assert not stale and (changes[0].verified, changes[0].decided_by) == ("confirmed", "curated")
+    assert not stale and (changes[0].decision, changes[0].final) == ("confirm", True)
 
 
-@pytest.mark.parametrize(
-    ("new_label", "decided_by"),
-    [
-        ("روغن‌ها، چربی‌ها و کره", "code"),  # only the conjunction differs
-        ("روغن‌ها و چربی‌ها", "open"),  # the label lost a word
-    ],
-)
-def test_related_codes_still_need_matching_labels(new_label, decided_by):
-    rows = {
-        1: _q(("s", 1, "x"), ("h", 1, 3, "0115", "روغن‌ها و چربی‌ها و کره"), ("i", 1, "011511")),
-        2: _q(("s", 1, "x"), ("h", 1, 3, "0115 M", new_label), ("i", 1, "011511")),
+def test_curated_decides_every_group_change():
+    """Every group change the code suggests has a row in curated/4_groups/."""
+    from hiesir_codebook import csv_io
+
+    root = Path(__file__).resolve().parents[1]
+    decided = {
+        (r["from_group"], r["to_group"]) for r in csv_io.read(root / "curated" / "4_groups" / "changes.csv")
     }
-    groups, placement = build_groups(rows)
-    changes, _ = build_changes(groups, placement, item_steps([_series("011511", 1, 2)]), [])
-    assert [(ch.type, ch.decided_by) for ch in changes] == [("continued", decided_by)]
+    suggested = csv_io.read(root / "output" / "4_groups" / "suggested" / "changes.csv")
+    assert [
+        (r["from_group"], r["to_group"]) for r in suggested if (r["from_group"], r["to_group"]) not in decided
+    ] == []
 
 
 def test_decisions_need_a_note(tmp_path):

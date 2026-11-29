@@ -14,11 +14,13 @@ TEXT = {"code": str, "sub": str, "expenditure_code": str}
 q = pd.read_csv("output/2_corrected/questionnaire_1403.csv", dtype=TEXT)
 items = q[q.kind == "item"]
 
-series = pd.read_csv("output/3_items/series.csv", dtype={"expenditure_code": str})  # one code, one label
-changes = pd.read_csv("output/3_items/changes.csv")  # relabeled, recoded, merged, split, regrouped
+series = pd.read_csv("output/3_items/series.csv", dtype={"expenditure_code": str})  # code, label, recall
+changes = pd.read_csv("output/3_items/changes.csv")  # 1 -> 1 changes, merges, splits
 
 # or the results: one table per thing, with English labels
-crosswalk = pd.read_csv("output/5_results/items.csv", dtype={"expenditure_code": str, "code": str, "sub": str})
+crosswalk = pd.read_csv(
+    "output/5_results/items.csv", dtype={"expenditure_code": str, "code": str, "sub": str}
+)
 
 # join with the raw data, which stores codes as numbers
 items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
@@ -34,14 +36,14 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | `2_corrected/questionnaire_<year>.csv` | یک بخش، سرگروه یا قلمِ پرسشنامه آن سال | [ستون‌ها](#csv-columns) |
 | `2_corrected/autocorrect/canonical.csv` | عبارتی که به چند شکل چاپ شده، با نوشتاری که گروهش می‌گیرد و دلیل آن | [اصلاحات](methods/corrections.md) |
 | `2_corrected/autocorrect/words.csv` | واژه‌ای که به‌طور خودکار اصلاح شده: آموخته از گروه‌های عبارت‌ها، یکی‌شده (ی، ک، همزه)، یک شکل برای واژه‌ای که یک قلم به دو شکل چاپ کرده، یا یافته با فهرست واژه‌های hazm، با نوع، شمار کاربرد و شاهد آن | [اصلاحات](methods/corrections.md) |
-| `3_items/series.csv` | یک سری: یک کد با یک عبارت، تا زمانی که هر دو ثابت بمانند | [مرحله ۱](methods/items.md#stage-1-series) |
+| `3_items/series.csv` | یک سری: یک کد با یک عبارت و یک دوره یادآوری (`recall_period`)، تا زمانی که هر سه ثابت بمانند | [مرحله ۱](methods/items.md#stage-1-series) |
 | `3_items/folded.csv` | جایی که سری ادامه می‌یابد با این‌که عبارت مقصودش واژه‌ای به دست آورده، از دست داده یا دگرگون کرده: آن‌چه یکدست‌سازی یکی کرده | [مرحله ۱](methods/items.md#stage-1-series) |
-| `3_items/changes.csv` | یک تغییر میان سری‌ها: تغییر عبارت یا تغییر کد (۱ ← ۱)، یا ادغام، تفکیک یا بازگروه‌بندی میان مجموعه‌هایی از سری‌ها؛ هر تغییر سری‌های پیش از خود را پایان می‌دهد و سری‌های پس از خود را آغاز می‌کند | [مرحله ۲](methods/items.md#stage-2-changes) |
-| `3_items/suggested/changes.csv` | تغییری که برنامه پیدا کرده، همان‌گونه که پیدا کرده، با این‌که چه کسی و چگونه درباره‌اش تصمیم گرفته؛ ردشده‌ها و تصمیم‌نگرفته‌ها فقط این‌جا هستند | [مرحله ۲](methods/items.md#stage-2-changes) |
+| `3_items/changes.csv` | یک تغییر میان سری‌ها: تغییر عبارت، تغییر کد یا تغییر دوره یادآوری (۱ ← ۱)، یا ادغام، تفکیک یا بازگروه‌بندی میان مجموعه‌هایی از سری‌ها؛ هر تغییر سری‌های پیش از خود را پایان می‌دهد و سری‌های پس از خود را آغاز می‌کند | [مرحله ۲](methods/items.md#stage-2-changes) |
+| `3_items/suggested/changes.csv` | تغییری که برنامه پیدا کرده، همان‌گونه که پیدا کرده: بی شناسه، تصمیم یا یادداشت | [پیشنهادها و تصمیم‌ها](methods/items.md#who-decides) |
 | `4_groups/groups.csv` | یک سرگروه: یک کد چاپی، تا زمانی که چاپ می‌شود | [سرگروه‌ها](methods/groups.md) |
 | `4_groups/members.csv` | یک قلم در یک سال: گروه آن در سطح ۲، ۳ و ۴ | [سرگروه‌ها](methods/groups.md) |
 | `4_groups/changes.csv` | دو گروهی که اقلامی میانشان جابه‌جا شده: ادامه، تفکیک، ادغام، بازگروه‌بندی، جابه‌جایی | [سرگروه‌ها](methods/groups.md) |
-| `4_groups/suggested/changes.csv` | تغییر گروهی که برنامه پیدا کرده، همان‌گونه که پیدا کرده، با این‌که چه کسی و چگونه درباره‌اش تصمیم گرفته | [سرگروه‌ها](methods/groups.md) |
+| `4_groups/suggested/changes.csv` | تغییر گروهی که برنامه پیدا کرده، همان‌گونه که پیدا کرده: بی شناسه، تصمیم یا یادداشت | [سرگروه‌ها](methods/groups.md) |
 | `5_results/items.csv` | یک قلم در یک سال: عبارت فارسی و انگلیسی، سری، گروه در سطح ۲، ۳ و ۴، و جای چاپ آن: جدول پیوند با داده‌های خانوار | [نتیجه‌ها](#results) |
 | `5_results/series.csv`، `groups.csv` | یک سری یا گروه، با `label_fa` و `label_en`؛ سری همراه با تغییرهایی که آغازش کرده و پایانش داده‌اند (`starts`، `ends`) | [نتیجه‌ها](#results) |
 | `5_results/changes.csv`، `group_changes.csv` | یک تغییر میان سری‌ها یا میان گروه‌ها، مانند `3_items/` و `4_groups/`، با ستون‌های متنی `from_label_fa` / `to_label_fa` | [نتیجه‌ها](#results) |
@@ -51,9 +53,9 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | `5_results/sections.csv`، `headers.csv` | یک بخش یا سرگروه، همان‌گونه که آن سال چاپ شده؛ بخش با `label_en` و دوره یادآوری‌اش (`recall_period`: `month`، `12_months`)، سرگروه با `group_id` آن؛ جایی که چیزی چاپ نشده `page` و کادر خالی است (بخش ۲ سال ۱۳۸۳: صفحه ۱۴ آن PDF سفید است و بخش از ۱۳۸۴ رونویسی شده)؛ بخش، جایی که نکته‌ای هست، با یادداشتی به انگلیسی و فارسی (`note_en`، `note_fa`) از `curated/5_results/section_notes.csv` | [نتیجه‌ها](#results) |
 | `5_results/code_corrections.csv`، `code_usage.csv` | `curated/data/code_corrections.csv` و `data/code_usage.csv`، با کد داده خام به نام `raw_code` و `occurrence` به نام `households` | [نتیجه‌ها](#results) |
 
-فایل‌های `changes.csv` بیرون از `suggested/` نتیجه‌اند: درباره هر سطرشان، برنامه یا `curated/`
-تصمیم گرفته و هیچ‌کدام رد نشده. پیشنهادهای برنامه پیش از هر تصمیم در `suggested/`
-هستند، با همان شناسه‌ها.
+فایل‌های `changes.csv` بیرون از `suggested/` نتیجه‌اند: هر سطرشان را سطری در
+`curated/` تأیید، اصلاح یا افزوده، با `decision` و `note` آن. برنامه خودش درباره
+چیزی تصمیم نمی‌گیرد؛ پیشنهادهایش در `suggested/` هستند، بی شناسه و تصمیم.
 
 ## نتیجه‌ها {#results}
 
@@ -156,6 +158,10 @@ data/
 جدول تعداد خانوار در قالب بلند است، یک سطر برای هر سال و کد (۱۳۶۳ تا ۱۴۰۳):
 `year`، `expenditure_code` (عدد، همان‌طور که داده‌های خام ذخیره می‌کنند: `11111`)،
 `occurrence` (تعداد خانوارهایی که آن را گزارش کرده‌اند) و `expenditure_share` (درصد آن از
-هزینه‌های آن سال؛ ممکن است خالی باشد).
+هزینه‌های آن سال؛ ممکن است خالی باشد). این جدول با hbsir از داده‌های خام ساخته
+می‌شود، که نخست هر هزینه را سالانه می‌کند (تقسیم بر دوره یادآوری جدول، ۳۰ یا ۳۶۰
+روز، ضرب در ۳۶۰)، پس سهم از هزینه نیازی به تعدیل برای دوره یادآوری ندارد. شمار
+خانوارها اما دارد: خانواری شمرده می‌شود که کد را در دوره یادآوری گزارش کرده، پس دوره
+بلندتر خانوارهای بیشتری را می‌شمارد.
 
 با `--data <folder>` می‌توانید پوشه دیگری را به برنامه معرفی کنید.

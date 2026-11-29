@@ -7,8 +7,8 @@
  */
 import { norm } from "./text.js";
 
-/* a 1 -> 1 change: the item relabeled or recoded */
-export const is11 = r => (r.rel === "relabeled" || r.rel === "recoded") && r.from.length === 1 && r.to.length === 1;
+/* a 1 -> 1 change: the item relabeled, recoded, or asked over another recall period */
+export const is11 = r => (r.rel === "relabeled" || r.rel === "recoded" || r.rel === "recall_changed") && r.from.length === 1 && r.to.length === 1;
 
 export function model(DATA) {
   const YEARS = DATA.years, LAST = YEARS[YEARS.length - 1];

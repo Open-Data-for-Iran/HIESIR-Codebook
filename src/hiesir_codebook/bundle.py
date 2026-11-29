@@ -131,9 +131,12 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
     "change_id": ("string", "A change between series. L<number>.", {"pattern": "^L[0-9]{4}$"}),
     "type": (
         "string",
-        "relabeled (the same code, a new label), recoded (a new code), merged, split or regrouped "
-        "(between sets of series).",
-        {"enum": ["relabeled", "recoded", "merged", "split", "regrouped"], "required": True},
+        "relabeled (the same code, a new label), recoded (a new code), recall_changed (the same code and "
+        "label, asked over another recall period), merged, split or regrouped (between sets of series).",
+        {
+            "enum": ["relabeled", "recoded", "recall_changed", "merged", "split", "regrouped"],
+            "required": True,
+        },
     ),
     "detail": (
         "string",
@@ -141,18 +144,27 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
         "label_reworded; empty: not at all.",
         {"enum": ["minor", "label_broadened", "label_narrowed", "label_reworded"]},
     ),
+    "recall": (
+        "string",
+        "The recall periods of the two sides when they differ, e.g. month -> 12_months: household counts "
+        "on either side are not comparable (a longer period catches more households), expenditure is; "
+        "empty: the same period.",
+        {},
+    ),
     "from_series": ("string", "The series before the change, space-separated.", {"pattern": _list(SERIES)}),
     "to_series": ("string", "The series after the change, space-separated.", {"pattern": _list(SERIES)}),
     "score": ("number", "How alike the labels are, 0 to 1, for a 1 to 1 change; empty otherwise.", {}),
-    "decided_by": (
+    "decision": (
         "string",
-        "code: found and sure without a decision; curated: decided by a row in curated/ (verified says how).",
-        {"enum": ["code", "curated"], "required": True},
+        "The decision in curated/ that keeps it: confirm (right as the code found it), amend (the code "
+        "found it, with another type or detail) or add (the code did not find it). Every change is decided.",
+        {"enum": ["confirm", "amend", "add"], "required": True},
     ),
-    "verified": (
-        "string",
-        "How curated/ decided it: confirmed, amended or added; empty: by the code alone.",
-        {"enum": ["confirmed", "amended", "added"]},
+    "confidence": (
+        "number",
+        "How sure the agent that made the decision (a person or an AI model) is of its judgment, "
+        "from 0 to 1: the agent's own estimate, not a probability.",
+        {"minimum": 0, "maximum": 1, "required": True},
     ),
     "note": ("string", "Why, in a sentence.", {}),
     "from_label_fa": ("string", "The Persian label(s) before the change.", {}),
@@ -191,6 +203,12 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
     "expenditure_share": ("number", "The code's percent of that year's expenditure; empty: unknown.", {}),
 }
 OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
+    ("series.csv", "recall_period"): (
+        "string",
+        "The period the series is asked about: month (the past month) or 12_months (the past 12 months); "
+        "a change of period starts a new series.",
+        {"enum": ["month", "12_months"]},
+    ),
     ("years.csv", "items"): ("integer", "Items in the codebook that year; empty: not covered.", {}),
     ("years.csv", "note_en"): ("string", "What the status means, in English.", {}),
     ("years.csv", "note_fa"): ("string", "What the status means, in Persian.", {}),

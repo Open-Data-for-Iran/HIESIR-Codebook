@@ -3,7 +3,7 @@
 Written at the end of every ``hiesir-codebook build``, so any change to the
 curated decisions or the code shows its effect as a diff of this file, and
 read by the documentation (``scripts/mkdocs_hooks.py``), which writes
-``{{ changes.one_to_one.confirmed }}`` for the number of confirmed 1 -> 1
+``{{ changes.one_to_one.confirm }}`` for the number of confirmed 1 -> 1
 changes, so the pages
 never quote an out-of-date figure.
 
@@ -19,7 +19,18 @@ from pathlib import Path
 
 import polars as pl
 
-from . import CORRECTED, CURATED_CORRECTED, EXTRACTED, GROUPS, ITEMS, OUTPUT, SUPPORTED_YEARS, csv_io
+from . import (
+    CORRECTED,
+    CURATED_CORRECTED,
+    CURATED_GROUPS,
+    CURATED_ITEMS,
+    EXTRACTED,
+    GROUPS,
+    ITEMS,
+    OUTPUT,
+    SUPPORTED_YEARS,
+    csv_io,
+)
 from .correction import corrections as step1
 from .correction.fixes import Fixes, read_hand
 from .correction.labels import LabelFix, read_labels
@@ -27,11 +38,12 @@ from .correction.misreads import Misread, read_misreads
 from .correction.wordings import read_wordings
 from .linking.changes import MANY, ONE_TO_ONE, code_reuse
 from .linking.compare import YEARS
+from .linking.groups import GROUP_TYPES
 from .linking.series import read_series
 
 OUT = OUTPUT / "metrics.json"
-DECIDED_BY = ("code", "curated", "open")
-VERIFIED = ("confirmed", "amended", "rejected", "added")
+SERIES_SIDES = ("from_series", "to_series")
+DECISIONS = ("confirm", "amend", "reject", "add")
 
 
 def _read(path: Path) -> list[dict[str, str]]:
@@ -43,36 +55,28 @@ def _span(years: list[int]) -> str:
     return f"{min(years)}–{max(years)}" if len(set(years)) > 1 else str(years[0])
 
 
-def _all(folder: Path, name: str) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
-    """The final rows of ``folder/name``, and every row: the final ones and
-    the suggestions that are not (rejected or still open, in ``suggested/``)."""
-    final = _read(folder / name)
-    ids = {next(iter(r.values())) for r in final}
-    rest = [r for r in _read(folder / "suggested" / name) if next(iter(r.values())) not in ids]
-    return final, final + rest
-
-
-def _kinds(
-    final: list[dict[str, str]], rows: list[dict[str, str]], kinds: tuple[str, ...]
-) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
-    """``final`` and ``rows`` (as from :func:`_all`) of the types ``kinds`` only."""
-    return [r for r in final if r["type"] in kinds], [r for r in rows if r["type"] in kinds]
+def _key(r: dict[str, str], sides: tuple[str, str]) -> tuple[frozenset[str], frozenset[str]]:
+    return frozenset(r[sides[0]].split()), frozenset(r[sides[1]].split())
 
 
 def _decisions(
-    final: list[dict[str, str]], rows: list[dict[str, str]], kinds: tuple[str, ...] = ()
+    folder: Path, decisions: Path, sides: tuple[str, str], kinds: tuple[str, ...]
 ) -> dict[str, int]:
-    """How many rows (suggested or added), how many are kept (final), who
-    decided them and how; with ``kinds``, the kept rows of each type."""
-    by = Counter(r["decided_by"] for r in rows)
-    how = Counter(r["verified"] for r in rows)
-    kept = final
-    out = {"total": len(rows), "kept": len(kept)}
-    out |= {k: by[k] for k in DECIDED_BY}
-    out |= {k: how[k] for k in VERIFIED}
-    types = Counter(r["type"] for r in kept)
-    out |= {k: types[k] for k in kinds}
-    return out
+    """For the changes of the types ``kinds``: how many the code suggested
+    (``folder/suggested/changes.csv``, by the type it found), how the
+    ``decisions`` decided them (``add``: by the type added), how many are
+    still undecided, how many are kept (``folder/changes.csv``) and how many
+    of each type."""
+    suggested = [r for r in _read(folder / "suggested" / "changes.csv") if r["type"] in kinds]
+    final = [r for r in _read(folder / "changes.csv") if r["type"] in kinds]
+    decided = {_key(r, sides): r["decision"] for r in _read(decisions)}
+    how = Counter(decided.get(_key(r, sides), "") for r in suggested)
+    how["add"] = sum(r["decision"] == "add" for r in final)
+    out = {"suggested": len(suggested), "kept": len(final)}
+    out |= {k: how[k] for k in DECISIONS}
+    out["undecided"] = how[""]
+    types = Counter(r["type"] for r in final)
+    return out | {k: types[k] for k in kinds}
 
 
 def _labels(extracted: Path, corrections: Path, fixes: Fixes, rows: list[LabelFix]) -> dict[str, int]:
@@ -117,6 +121,8 @@ def compute(
     curated: Path = CURATED_CORRECTED,
     items: Path = ITEMS,
     groups: Path = GROUPS,
+    item_decisions: Path = CURATED_ITEMS / "changes.csv",
+    group_decisions: Path = CURATED_GROUPS / "changes.csv",
 ) -> dict:
     """Every figure, as plain JSON-able data."""
     corrections = curated / "corrections.csv"
@@ -138,8 +144,8 @@ def compute(
         item_years[str(y)] = sum(r["kind"] == "item" for r in rows)
 
     series = read_series(items / "series.csv")
-    final, rows = _all(items, "changes.csv")
     # as changes.main: a pair already related by any change is no reuse
+    rows = _read(items / "changes.csv") + _read(items / "suggested" / "changes.csv")
     linked = {(a, b) for r in rows for a in r["from_series"].split() for b in r["to_series"].split()}
     reused = [p for p in code_reuse(series, YEARS) if (p[0].id, p[1].id) not in linked]
 
@@ -185,15 +191,13 @@ def compute(
             "folded": len(_read(items / "folded.csv")),
         },
         "changes": {
-            "one_to_one": _decisions(*_kinds(final, rows, ONE_TO_ONE), ONE_TO_ONE),
-            "many": _decisions(*_kinds(final, rows, MANY), MANY),
+            "one_to_one": _decisions(items, item_decisions, SERIES_SIDES, ONE_TO_ONE),
+            "many": _decisions(items, item_decisions, SERIES_SIDES, MANY),
         },
         "code_reuse": len(reused),
         "groups": {
             "total": len(_read(groups / "groups.csv")),
-            "changes": _decisions(
-                *_all(groups, "changes.csv"), ("continued", "split", "merged", "regrouped", "moved")
-            ),
+            "changes": _decisions(groups, group_decisions, ("from_group", "to_group"), GROUP_TYPES),
         },
     }
 
@@ -203,7 +207,7 @@ def to_json(metrics: dict) -> str:
 
 
 def lookup(metrics: dict, key: str):
-    """``lookup(m, "changes.one_to_one.confirmed")``: one figure by its dotted name."""
+    """``lookup(m, "changes.one_to_one.confirm")``: one figure by its dotted name."""
     value = metrics
     for part in key.split("."):
         if not isinstance(value, dict) or part not in value:

@@ -8,9 +8,11 @@
  */
 
 const isScope = r => r.rel === "relabeled" && r.detail && r.detail !== "minor";
+/* the kind of event a change is: a wording change counts only when it changes the scope */
+const kindOf = r => (r.rel === "relabeled" ? (isScope(r) ? "scope" : null) : r.rel === "recall_changed" ? "recall" : r.rel);
 const prevOf = (M, y) => M.YEARS[M.YEARS.indexOf(y) - 1];
 
-export const KINDS = ["added", "dropped", "recoded", "merged", "split", "regrouped", "scope", "groups", "corr"];
+export const KINDS = ["added", "dropped", "recoded", "merged", "split", "regrouped", "scope", "recall", "groups", "corr"];
 export const DEFAULT_KINDS = KINDS.filter(k => k !== "groups" && k !== "corr");
 
 /* the series a correction is about, in its year */
@@ -36,7 +38,7 @@ export function events(M) {
   if (M.events) return M.events;
   const EV = (M.events = []);
   for (const r of M.DATA.changes) {
-    const kind = r.rel === "relabeled" ? (isScope(r) ? "scope" : null) : r.rel;
+    const kind = kindOf(r);
     if (!kind) continue;
     const tgt = M.CH.get(r.to[0]), src = M.CH.get(r.from[0]);
     EV.push({ kind, y: r.year, sec: tgt ? tgt.secAt(r.year) : src ? src.secAt(prevOf(M, r.year)) : null, n: Math.max(r.from.length, r.to.length), r });

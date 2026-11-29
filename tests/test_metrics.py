@@ -14,6 +14,8 @@ def _compute():
         curated=ROOT / "curated" / "2_corrected",
         items=ROOT / "output" / "3_items",
         groups=ROOT / "output" / "4_groups",
+        item_decisions=ROOT / "curated" / "3_items" / "changes.csv",
+        group_decisions=ROOT / "curated" / "4_groups" / "changes.csv",
     )
 
 
@@ -27,10 +29,13 @@ def test_metrics_add_up():
     m = _compute()
     changes = m["changes"]
     for d in (changes["one_to_one"], changes["many"], m["groups"]["changes"]):
-        assert d["code"] + d["curated"] + d["open"] == d["total"]
-        assert d["total"] - d["rejected"] - d["open"] == d["kept"]
+        # every change is an explicit decision: none undecided, and what is
+        # kept is what was confirmed, amended or added
+        assert d["undecided"] == 0
+        assert d["confirm"] + d["amend"] + d["reject"] == d["suggested"]
+        assert d["confirm"] + d["amend"] + d["add"] == d["kept"]
     one, many = changes["one_to_one"], changes["many"]
-    assert one["relabeled"] + one["recoded"] == one["kept"]
+    assert one["relabeled"] + one["recoded"] + one["recall_changed"] == one["kept"]
     assert sum(many[k] for k in ("merged", "split", "regrouped")) == many["kept"]
     assert sum(m["questionnaires"]["items_by_year"].values()) == m["questionnaires"]["items"]
     assert m["labels"]["writing"] <= m["labels"]["total"]

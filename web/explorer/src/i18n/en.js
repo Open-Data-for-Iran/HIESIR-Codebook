@@ -69,14 +69,14 @@ export const en = {
   period: { m: "last month", y: "last 12 months", head: { m: "Last month", y: "Last 12 months" },
             secs: r => `sections ${r}`, moved: l => `its items are listed under section ${l}`,
             movedFrom: (l, y) => `its items as asked here until ${y}; after that they are listed under section ${l}` },
-  rel: { relabeled: "relabeled", recoded: "recoded", merged: "merged", split: "split", regrouped: "regrouped" },
+  rel: { relabeled: "relabeled", recoded: "recoded", recall_changed: "recall period changed", merged: "merged", split: "split", regrouped: "regrouped" },
   det: { minor: "minor wording", label_reworded: "reworded", label_broadened: "broadened", label_narrowed: "narrowed" },
-  v: { confirmed: "confirmed", amended: "amended by review", added: "added by review", definite: "definite", unverified: "unverified",
-       confirmedTip: "checked by hand", amendedTip: "corrected by hand", addedTip: "added by hand", definiteTip: "only wording differs" },
+  v: { confirmed: "confirmed", amended: "amended", added: "added",
+       confirmedTip: "found by the code and confirmed in curated/", amendedTip: "found by the code, its type or detail corrected in curated/", addedTip: "missed by the code, added in curated/" },
   ch: {
     cap: "Items changed per section and year: a merge or split counts its larger side (the 99 merges of 1386 took in 261 items). Click a cell, a section or a year; click it again to clear.",
     filter: "Kinds of change", reset: "default", clear: "Clear the selection", total: "Total",
-    kinds: { added: "new", dropped: "dropped", recoded: "recoded", merged: "merged", split: "split", regrouped: "regrouped", scope: "wording or scope", groups: "group headings", corr: "PDF corrections" },
+    kinds: { added: "new", dropped: "dropped", recoded: "recoded", recall: "recall period", merged: "merged", split: "split", regrouped: "regrouped", scope: "wording or scope", groups: "group headings", corr: "PDF corrections" },
     solo: "double-click to show only this kind",
     unit: { items: "items involved (a merge or split counts its larger side)", groups: "changes between group headings", corr: "corrections to the printed questionnaires" },
     base: y => `${y}: the first questionnaire, so no change; only its corrections`,
@@ -90,7 +90,7 @@ export const en = {
     grel: { continued: "continued", split: "split", merged: "merged", regrouped: "regrouped", moved: "moved" },
     moved: n => `${n} items`, groupsTitle: "Group headings: changes between the headers printed above the items",
   },
-  groups: { recoded: "Recoded: same item, new code", merged: "Merged", split: "Split", regrouped: "Regrouped", scope: "Wording or scope changed, same code", added: "New items", dropped: y => `Dropped: last asked in ${y}`, corr: "Corrections to the printed questionnaire" },
+  groups: { recoded: "Recoded: same item, new code", recall: "Recall period changed: the last month / the last 12 months", merged: "Merged", split: "Split", regrouped: "Regrouped", scope: "Wording or scope changed, same code", added: "New items", dropped: y => `Dropped: last asked in ${y}`, corr: "Corrections to the printed questionnaire" },
   about: (root, docs) => `
     <h4>What this shows</h4>
     <p>Every expenditure item of the HIES questionnaires 1383–1403, after the corrections, and how each item changed through the years.${docs ? ` The full method is in <a href="${docs}">Methods</a>.` : ""}</p>
@@ -99,7 +99,7 @@ export const en = {
       <dt>Item (series)</dt><dd>One expenditure code with one label, followed while both stay the same. Its id is the code and first year, e.g. <span class="code">I-011114-1387</span>. Spacing, ZWNJ, punctuation and digit style do not count as a change; any other change of the label or the code starts a new series.</dd>
       <dt>Changes</dt><dd>What happened between series: <span class="pill info">relabeled</span> (the same code, a new label), <span class="pill info">recoded</span> (a new code), or merged, split and regrouped (several items became one, one became several, or a group was reorganised). The timeline follows the changes, so a series can be compared with the years before and after it: a <span class="pill warn">narrowed</span> or <span class="pill warn">broadened</span> label means the scope changed, so check the evidence first; after a merge or split, sum the parts.</dd>
       <dt>Groups</dt><dd>The list follows the group headers printed above the items (levels 2 to 4), as printed in the year picked in the Year field. Some headers are printed twice: <span class="code">M</span> in the sections about the last month, <span class="code">A</span> in section 13, about the last 12 months. An item that moved between them is listed where it was printed that year.</dd>
-      <dt>Verification</dt><dd><span class="pill ok">definite</span> only the wording differs; <span class="pill ok">confirmed</span>, <span class="pill info">amended by review</span> and <span class="pill info">added by review</span> were decided by hand in <span class="code">curated/3_items/changes.csv</span>, mostly by checking how many households reported each code.</dd>
+      <dt>Decisions</dt><dd>Every change is an explicit decision in <span class="code">curated/3_items/changes.csv</span>: the code only suggests. A change is <span class="pill ok">confirmed</span> as the code found it, <span class="pill info">amended</span> (found, with another type or detail) or <span class="pill info">added</span> (missed by the code), mostly by checking how many households reported each code.</dd>
     </dl>
     <h4>Timeline colours</h4>
     <p>Every year is coloured by how it can express the item <b>as asked in the reference year</b>: the year picked in the Year field, else the item's latest year (outlined).</p>

@@ -80,57 +80,52 @@
     "variant": 34
   },
   "series": {
-    "total": 1681,
+    "total": 1711,
     "asked_last_year": 1042,
     "folded": 65
   },
   "changes": {
     "one_to_one": {
-      "total": 215,
-      "kept": 172,
-      "code": 11,
-      "curated": 204,
-      "open": 0,
-      "confirmed": 129,
-      "amended": 31,
-      "rejected": 43,
-      "added": 1,
-      "relabeled": 161,
-      "recoded": 11
+      "suggested": 244,
+      "kept": 196,
+      "confirm": 164,
+      "amend": 31,
+      "reject": 49,
+      "add": 1,
+      "undecided": 0,
+      "relabeled": 156,
+      "recoded": 11,
+      "recall_changed": 29
     },
     "many": {
-      "total": 182,
-      "kept": 161,
-      "code": 0,
-      "curated": 182,
-      "open": 0,
-      "confirmed": 88,
-      "amended": 0,
-      "rejected": 21,
-      "added": 73,
+      "suggested": 110,
+      "kept": 165,
+      "confirm": 87,
+      "amend": 0,
+      "reject": 23,
+      "add": 78,
+      "undecided": 0,
       "merged": 133,
       "split": 7,
-      "regrouped": 21
+      "regrouped": 25
     }
   },
   "code_reuse": 6,
   "groups": {
     "total": 309,
     "changes": {
-      "total": 137,
-      "kept": 122,
-      "code": 56,
-      "curated": 81,
-      "open": 0,
-      "confirmed": 65,
-      "amended": 1,
-      "rejected": 15,
-      "added": 0,
+      "suggested": 142,
+      "kept": 125,
+      "confirm": 124,
+      "amend": 1,
+      "reject": 17,
+      "add": 0,
+      "undecided": 0,
       "continued": 18,
       "split": 34,
       "merged": 13,
       "regrouped": 15,
-      "moved": 42
+      "moved": 45
     }
   }
 }
