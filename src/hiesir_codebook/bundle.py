@@ -371,6 +371,50 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
         "Item series that went from the one group to the other.",
         {},
     ),
+    ("series.csv", "alerts"): (
+        "string",
+        "The alerts (alerts.csv) about the series, space-separated: read them before comparing it "
+        "across their year.",
+        {"pattern": _list("A[0-9]{4}")},
+    ),
+    ("alerts.csv", "alert_id"): (
+        "string",
+        "An alert. A<number>.",
+        {"pattern": "^A[0-9]{4}$", "required": True},
+    ),
+    ("alerts.csv", "year"): (
+        "integer",
+        "The year the alert is about: compare the series across it with care.",
+        {"required": True},
+    ),
+    ("alerts.csv", "series"): (
+        "string",
+        "The series it concerns, space-separated.",
+        {"pattern": _list(SERIES), "required": True},
+    ),
+    ("alerts.csv", "title_en"): ("string", "The alert in a line, in English.", {"required": True}),
+    ("alerts.csv", "title_fa"): ("string", "The alert in a line, in Persian.", {"required": True}),
+    ("alerts.csv", "text_en"): (
+        "string",
+        "What happened, the evidence and what to do, in English.",
+        {"required": True},
+    ),
+    ("alerts.csv", "text_fa"): (
+        "string",
+        "What happened, the evidence and what to do, in Persian.",
+        {"required": True},
+    ),
+    ("alerts.csv", "agent"): ("string", "Who wrote it: a person or an AI model.", {"required": True}),
+    ("alerts.csv", "checked"): (
+        "boolean",
+        "true: a person has approved it; false: not yet.",
+        {"required": True},
+    ),
+    ("alert_series.csv", "alert_id"): (
+        "string",
+        "An alert. A<number>.",
+        {"pattern": "^A[0-9]{4}$", "required": True},
+    ),
     ("change_series.csv", "change_id"): FIELDS["change_id"],
     ("headers.csv", "code"): (
         "string",
@@ -448,6 +492,17 @@ RESOURCES: dict[str, tuple[str, list[str], list[tuple[list[str], str, list[str]]
             (["from_group"], "groups", ["group_id"]),
             (["to_group"], "groups", ["group_id"]),
         ],
+    ),
+    "alerts.csv": (
+        "What a data user must know before comparing series across a year, though the questionnaire's "
+        "text does not show it: a shift in reporting the codebook does not record as a change.",
+        ["alert_id"],
+        [(["year"], "years", ["year"])],
+    ),
+    "alert_series.csv": (
+        "A series an alert concerns: the series of alerts.csv in long form.",
+        ["alert_id", "series_id"],
+        [(["alert_id"], "alerts", ["alert_id"]), (["series_id"], "series", ["series_id"])],
     ),
     "code_corrections.csv": (
         "A wrong code in the raw data, and the code it stands for.",

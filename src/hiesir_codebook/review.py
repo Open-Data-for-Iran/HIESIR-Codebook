@@ -355,6 +355,16 @@ class Context:
         return {r["group_id"]: r for r in csv_io.read(self.root / GROUPS / "groups.csv")}
 
     @cached_property
+    def alerts(self) -> dict[str, list[dict[str, str]]]:
+        """series id -> the alerts of ``5_results/alerts.csv`` that name it."""
+        path = self.root / RESULTS / "alerts.csv"
+        out: dict[str, list[dict[str, str]]] = {}
+        for r in csv_io.read(path) if path.exists() else []:
+            for x in r["series"].split():
+                out.setdefault(x, []).append(r)
+        return out
+
+    @cached_property
     def flows(self) -> dict[str, list[dict[str, str]]]:
         """A header change's sides (``from -> to``, ids sorted) -> its flows
         in ``4_groups/header_change_flows.csv``."""
@@ -559,6 +569,25 @@ class Context:
         }
         out |= {"year": year, "before": before, "ratio": row.get("ratio")}
         if kind == "items":
+            # what a data user must know about these series, though the text does not show it
+            seen = {}
+            for x in a + b:
+                for r in self.alerts.get(x, []):
+                    seen[r["alert_id"]] = {
+                        k: r[k]
+                        for k in (
+                            "alert_id",
+                            "year",
+                            "title_en",
+                            "title_fa",
+                            "text_en",
+                            "text_fa",
+                            "agent",
+                            "confidence",
+                            "checked",
+                        )
+                    }
+            out["alerts"] = list(seen.values())
             out |= self._item_detail(a, b, year, before)
             out["evidence_text"] = f"x{row['ratio']}" if row.get("ratio") is not None else ""
         else:

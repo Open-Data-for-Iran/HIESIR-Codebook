@@ -229,6 +229,20 @@ function flows(c) {
     <p class="rv-hint">Each row is what went from one header to another: how much of the header before went (by its share of expenditure), and how much of the header after came from it. ≤: an item change also reaches other headers and does not say which item went where, so it is at most that.</p></section>`;
 }
 
+/* an alert: what a data user must know before comparing across its year,
+   though the questionnaire's text does not show it; loud on purpose */
+function alerts(c) {
+  return (c.alerts || []).map(a => `
+    <aside class="rv-alert" role="note">
+      <div class="rv-alert-h"><span class="rv-alert-i" aria-hidden="true">!</span><span class="rv-alert-k">Alert ${esc(a.alert_id)} · ${esc(a.year)}</span></div>
+      <div class="rv-alert-t">${esc(a.title_en)}</div>
+      <div class="rv-alert-t rv-fa" dir="rtl">${esc(a.title_fa)}</div>
+      <p>${esc(a.text_en).replace(/«([^»]*)»/g, '<bdi dir="rtl" class="rv-fa">«$1»</bdi>')}</p>
+      <details><summary>فارسی</summary><p dir="rtl" class="rv-fa">${esc(a.text_fa)}</p></details>
+      <div class="rv-alert-by">written by ${esc(a.agent)}, confidence ${esc(a.confidence)}${a.checked === "true" ? " · approved" : " · not yet approved"} · curated/5_results/alerts.csv</div>
+    </aside>`).join("");
+}
+
 function coverage(c) {
   const e = c.evidence;
   if (!e) return "";
@@ -303,6 +317,7 @@ function card(c, measure, parts) {
     <div class="rv-sides">
       <div>${side(c.from, "from")}</div><div class="rv-arrow">→</div><div>${side(c.to, "to")}</div>
     </div>
+    ${alerts(c)}
     ${coverage(c)}
     ${flows(c)}
     ${c.replaces ? `<div class="rv-replaces"><span class="rv-sub">Replaces the code's suggestions</span>${c.replaces.split("; ").map(x => `<code>${esc(x)}</code>`).join("")}</div>` : ""}

@@ -53,6 +53,7 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | `5_results/years.csv` | یک سال از ۱۳۶۳ تا ۱۴۰۳: `covered`، `old_code_scheme` (۱۳۸۲)، `scan_only` یا `no_pdf`، با شمار PDFها و اقلامش، و یادداشتی درباره وضعیتش به انگلیسی و فارسی (`note_en`، `note_fa`) | [نتیجه‌ها](#results) |
 | `5_results/pdfs.csv` | یک PDF پرسشنامه: `data/pdfs.csv` با نشانی دریافت آن (`url`) | [نتیجه‌ها](#results) |
 | `5_results/sections.csv`، `headers.csv` | یک بخش یا سرگروه، همان‌گونه که آن سال چاپ شده؛ بخش با `label_en` و دوره یادآوری‌اش (`recall_period`: `month`، `12_months`)، سرگروه با `group_id` آن؛ جایی که چیزی چاپ نشده `page` و کادر خالی است (بخش ۲ سال ۱۳۸۳: صفحه ۱۴ آن PDF سفید است و بخش از ۱۳۸۴ رونویسی شده)؛ بخش، جایی که نکته‌ای هست، با یادداشتی به انگلیسی و فارسی (`note_en`، `note_fa`) از `curated/5_results/section_notes.csv` | [نتیجه‌ها](#results) |
+| `5_results/alerts.csv`، `alert_series.csv` | هشدار: آن‌چه پیش از مقایسه سری‌ها در گذر از یک سال باید دانست، وقتی متن پرسشنامه آن را نشان نمی‌دهد، به انگلیسی و فارسی؛ `alert_series.csv` سری‌هایش را نام می‌برد و `series.csv` هشدارهای هر سری را (`alerts`). اول این‌ها را بخوانید: `A0001`، حق‌الزحمه جراحی 063147 و 063148 که از ۱۳۹۷ با صورت‌حساب بیمارستان گزارش می‌شود | [نتیجه‌ها](#results) |
 | `5_results/code_corrections.csv`، `code_usage.csv` | `curated/data/code_corrections.csv` و `data/code_usage.csv`، با کد داده خام به نام `raw_code` و `occurrence` به نام `households` | [نتیجه‌ها](#results) |
 
 فایل‌های `changes.csv` بیرون از `suggested/` نتیجه‌اند: هر سطرشان را سطری در

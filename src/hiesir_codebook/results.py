@@ -23,6 +23,12 @@ user of the codebook wants, without having to know the stages:
 - ``sections.csv`` and ``headers.csv``: the sections and group headers as
   printed each year, each section with its English label and each header
   with its group;
+- ``alerts.csv``: what a data user must know before comparing across a
+  year, though the questionnaire's text does not show it (the surgeon fees
+  of 063147 reported with the hospital bill from 1397): kept by hand in
+  ``curated/5_results/alerts.csv``, never a change the text does not state;
+  ``alert_series.csv`` names the series each concerns, and ``series.csv``
+  lists a series' alerts (``alerts``);
 - ``code_corrections.csv`` and ``code_usage.csv``: the wrong codes in the
   raw data and how many households used each code.  ``raw_code`` is the code
   as the raw data stores it, a number without its leading zero.
@@ -47,6 +53,7 @@ Output: ``output/5_results/``.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from . import (
@@ -95,9 +102,23 @@ SERIES_COLUMNS = [
     "recall_period",
     "starts",
     "ends",
+    "alerts",
     "label_fa",
     "label_en",
 ]
+ALERT_COLUMNS = [
+    "alert_id",
+    "year",
+    "series",
+    "title_en",
+    "title_fa",
+    "text_en",
+    "text_fa",
+    "agent",
+    "confidence",
+    "checked",
+]
+ALERT_SERIES_COLUMNS = ["alert_id", "series_id"]
 GROUP_COLUMNS = [
     "group_id",
     "section",
@@ -271,6 +292,36 @@ def read_section_notes(path: Path, printed: list[tuple[str, str]]) -> dict[tuple
     return notes
 
 
+def read_alerts(path: Path, series_ids: list[str], years: list[int]) -> list[dict[str, str]]:
+    """The alerts of ``path``, checked: an id ``A0001``, once; a year of the
+    codebook; at least one series, each one that exists; a title and a text
+    in both languages; an agent and a confidence.  None without the file."""
+    if not path.exists():
+        return []
+    known = set(series_ids)
+    rows = csv_io.read(path)
+    problems, seen = [], set()
+    for r in rows:
+        a = r["alert_id"]
+        if not re.fullmatch(r"A[0-9]{4}", a) or a in seen:
+            problems.append(f"{a!r}: not an id A0001 or used twice")
+        seen.add(a)
+        if not (r["year"].isdigit() and int(r["year"]) in years):
+            problems.append(f"{a}: year {r['year']!r} is not a year of the codebook")
+        ids = r["series"].split()
+        if not ids:
+            problems.append(f"{a}: names no series")
+        problems += [f"{a}: no series {x}" for x in ids if x not in known]
+        for k in ("title_en", "title_fa", "text_en", "text_fa", "agent", "confidence"):
+            if not r[k].strip():
+                problems.append(f"{a}: no {k}")
+        if r["checked"] not in ("true", "false"):
+            problems.append(f"{a}: checked is {r['checked']!r}, not true or false")
+    if problems:
+        raise ValueError(f"{path.as_posix()}: " + "; ".join(problems[:10]))
+    return rows
+
+
 def build(
     corrected: Path = CORRECTED,
     items: Path = ITEMS,
@@ -282,6 +333,7 @@ def build(
     data: Path = DATA_DIR,
     code_corrections: Path = CURATED_DATA / "code_corrections.csv",
     years: list[int] = YEARS,
+    alerts: Path = CURATED_RESULTS / "alerts.csv",
 ) -> dict[str, tuple[list[str], list[dict[str, str]]]]:
     """Every results table, by file name: (columns, rows)."""
     series = read_series(items / "series.csv", years)
@@ -388,11 +440,21 @@ def build(
         for x in before:
             if x not in after:
                 ends.setdefault(x, []).append(c["change_id"])
+    alert_rows = read_alerts(alerts, [r["series_id"] for r in series_rows], years)
+    alerts_of: dict[str, list[str]] = {}
+    for a in alert_rows:
+        for x in a["series"].split():
+            alerts_of.setdefault(x, []).append(a["alert_id"])
+    out_alerts = [{k: a[k] for k in ALERT_COLUMNS} for a in alert_rows]
+    out_alert_series = [
+        {"alert_id": a["alert_id"], "series_id": x} for a in alert_rows for x in a["series"].split()
+    ]
     out_series = [
         {
             **{k: s[k] for k in SERIES_COLUMNS[:7]},
             "starts": " ".join(starts.get(s["series_id"], [])),
             "ends": " ".join(ends.get(s["series_id"], [])),
+            "alerts": " ".join(alerts_of.get(s["series_id"], [])),
             "label_fa": s["text"],
             "label_en": en_series[s["series_id"]],
         }
@@ -511,6 +573,8 @@ def build(
             out_group_header_change_groups,
         ),
         "group_header_change_flows.csv": (GROUP_HEADER_CHANGE_FLOW_COLUMNS, out_group_header_change_flows),
+        "alerts.csv": (ALERT_COLUMNS, out_alerts),
+        "alert_series.csv": (ALERT_SERIES_COLUMNS, out_alert_series),
         "code_corrections.csv": (CODE_CORRECTION_COLUMNS, out_code_corrections),
         "code_usage.csv": (CODE_USAGE_COLUMNS, out_code_usage),
     }
@@ -546,7 +610,7 @@ def main(
     curated_groups
         The folder with labels_en.csv for the groups.
     curated_results
-        The folder with section_notes.csv.
+        The folder with section_notes.csv and alerts.csv.
     curated_data
         The folder with code_corrections.csv.
     data
@@ -564,6 +628,7 @@ def main(
         curated_results / "section_notes.csv",
         data,
         curated_data / "code_corrections.csv",
+        alerts=curated_results / "alerts.csv",
     )
     for name, (header, rows) in tables.items():
         csv_io.write(out / name, header, rows)

@@ -44,6 +44,14 @@
 .rv-side-item { padding: 6px 0; border-bottom: 1px dashed var(--rv-rule); }
 .rv-side-item:last-child { border-bottom: 0; }
 .rv-side-id { display: flex; gap: 8px; align-items: baseline; }
+.rv-alert { margin: 4px 0 14px; padding: 12px 16px 10px; border-radius: 10px; background: var(--rv-bad-soft); border: 2px solid var(--rv-bad); color: var(--rv-fg); }
+.rv-alert-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.rv-alert-i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--rv-bad); color: var(--rv-bg); font-weight: 700; }
+.rv-alert-k { font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--rv-bad); }
+.rv-alert-t { font-weight: 600; font-size: 1rem; line-height: 1.4; }
+.rv-alert p { margin: 8px 0 6px; font-size: .88rem; line-height: 1.55; }
+.rv-alert summary { cursor: pointer; font-size: .8rem; color: var(--rv-muted); }
+.rv-alert-by { font-size: .74rem; color: var(--rv-muted); margin-top: 4px; }
 .rv-fls { display: grid; gap: 2px; font-size: .86rem; }
 .rv-fl { display: grid; grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; padding: 4px 8px; border-radius: 8px; background: var(--rv-surface); }
 .rv-fl-h { background: none; font-size: .72rem; color: var(--rv-muted); padding-block: 0; }

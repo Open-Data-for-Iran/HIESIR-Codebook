@@ -180,3 +180,28 @@ def test_results_are_up_to_date(tmp_path):
     assert names == sorted(p.name for p in tmp_path.glob("*.csv"))
     for name in names:
         assert (tmp_path / name).read_bytes() == (OUT / name).read_bytes(), name
+
+
+def test_alerts_are_checked_and_reach_their_series(tmp_path):
+    from hiesir_codebook import csv_io
+    from hiesir_codebook.results import read_alerts
+
+    head = "alert_id,year,series,title_en,title_fa,text_en,text_fa,agent,confidence,checked\n"
+    good = "A0001,1397,S-1 S-2,t,ت,x,ا,me,0.9,false\n"
+    path = tmp_path / "alerts.csv"
+    path.write_text(head + good, encoding="utf-8")
+    assert [r["alert_id"] for r in read_alerts(path, ["S-1", "S-2"], [1397])] == ["A0001"]
+    for bad, why in (
+        (good.replace("S-2", "S-9"), "no series S-9"),
+        (good.replace(",ت,", ",,"), "no title_fa"),
+        (good.replace("1397", "1300"), "year"),
+        (good + good, "used twice"),
+    ):
+        path.write_text(head + bad, encoding="utf-8")
+        with pytest.raises(ValueError, match=why):
+            read_alerts(path, ["S-1", "S-2"], [1397])
+    assert read_alerts(tmp_path / "none.csv", [], [1397]) == []
+    # the surgeon fees of 1397 reach every series they concern, the bills included
+    root = Path(__file__).resolve().parents[1]
+    series = {r["series_id"]: r["alerts"] for r in csv_io.read(root / "output/5_results/series.csv")}
+    assert series["S-063147-1397"] == series["S-063143-1395"] == "A0001"
