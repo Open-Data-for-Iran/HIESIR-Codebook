@@ -13,7 +13,8 @@ user of the codebook wants, without having to know the stages:
   side of a change;
 - ``group_changes.csv`` and ``group_header_changes.csv``: the changes between
   groups, in what they hold (found by the code, with a score) and in their
-  header (stated in ``curated/``);
+  header (stated in ``curated/``); ``group_header_change_groups.csv`` is
+  ``from_group`` / ``to_group`` of the header changes in long form;
 - ``years.csv``: every year from the first questionnaire PDF to the last,
   and whether the codebook covers it; ``pdfs.csv``: the PDFs, with where to
   download them;
@@ -124,6 +125,7 @@ CHANGE_COLUMNS = [
     "to_label_fa",
 ]
 CHANGE_SERIES_COLUMNS = ["change_id", "side", "series_id"]
+GROUP_HEADER_CHANGE_GROUPS_COLUMNS = ["change_id", "side", "group_id"]
 GROUP_CHANGE_COLUMNS = [
     "change_id",
     "from_group",
@@ -413,6 +415,12 @@ def build(
         }
         for c in csv_io.read(groups / "header_changes.csv")
     ]
+    out_group_header_change_groups = [
+        {"change_id": c["change_id"], "side": side, "group_id": g}
+        for c in out_group_header_changes
+        for side in ("from", "to")
+        for g in c[f"{side}_group"].split()
+    ]
     items_of: dict[int, int] = {}
     for r in item_rows:
         items_of[int(r["year"])] = items_of.get(int(r["year"]), 0) + 1
@@ -476,6 +484,10 @@ def build(
         "change_series.csv": (CHANGE_SERIES_COLUMNS, out_change_series),
         "group_changes.csv": (GROUP_CHANGE_COLUMNS, out_group_changes),
         "group_header_changes.csv": (GROUP_HEADER_CHANGE_COLUMNS, out_group_header_changes),
+        "group_header_change_groups.csv": (
+            GROUP_HEADER_CHANGE_GROUPS_COLUMNS,
+            out_group_header_change_groups,
+        ),
         "code_corrections.csv": (CODE_CORRECTION_COLUMNS, out_code_corrections),
         "code_usage.csv": (CODE_USAGE_COLUMNS, out_code_usage),
     }

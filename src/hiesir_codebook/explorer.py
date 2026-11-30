@@ -145,10 +145,13 @@ def collect(
          float(r["score"])]
         for r in _read(results / "group_changes.csv")
     ]  # fmt: skip
-    # the header changes, as [from index, to index, type, year, detail]
+    # the header changes, as [from index, to index, type, year, detail], a
+    # split, merge or regrouping as each of its pairs
     header_changes = [
-        [index[r["from_group"]], index[r["to_group"]], r["type"], int(r["year"]), r["detail"]]
+        [index[a], index[b], r["type"], int(r["year"]), r["detail"]]
         for r in _read(results / "group_header_changes.csv")
+        for a in r["from_group"].split()
+        for b in r["to_group"].split()
     ]
     corrections = [
         {k: r[k] for k in ("year", "action", "expenditure_code", "description", "value", "reason")}

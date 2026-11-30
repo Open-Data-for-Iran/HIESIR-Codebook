@@ -119,15 +119,19 @@ def test_content_changes_are_found_and_scored():
 
 def test_header_changes_are_typed_by_their_shape():
     """0313 -> 0313 M is one to one (recoded); 0314 goes on as 0314 M and
-    0314 A, a split."""
+    0314 A, one split with both on its side."""
     groups, placement, series = _clothing()
     changes = find_changes(groups, placement, item_steps(series), [], {})
     hs, _ = build_header_changes(groups, changes, [])
     assert {h.key: h.type for h in hs} == {
         ("G-0313-1", "G-0313M-2"): "recoded",
-        ("G-0314-1", "G-0314M-2"): "split",
-        ("G-0314-1", "G-0314A-2"): "split",
+        ("G-0314-1", "G-0314A-2 G-0314M-2"): "split",
     }
+    # a curated row names the groups of a side in any order
+    hs, stale = build_header_changes(
+        groups, changes, [Decision("G-0314-1", "G-0314M-2 G-0314A-2", "split", "", "x")]
+    )
+    assert not stale and [h.decision for h in hs if h.type == "split"] == ["confirm"]
 
 
 def test_a_score_below_one_never_rounds_to_one():

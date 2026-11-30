@@ -58,9 +58,10 @@ split, such as the one item of `0313` that went to section 13 in 1389:
 
 ## Header changes
 
-The header itself changes too: its label, or its code. These are stated in
-`curated/4_groups/header_changes.csv`, as item changes are, one row per change
-(`from_group`, `to_group`, `type`, `detail`, `note`, `agent`, `confidence`,
+The header itself changes too: its label, its code, or how many headers there
+are. These are stated in `curated/4_groups/header_changes.csv`, as item changes
+are, one row per change (`from_group`, `to_group`: the groups of each side,
+space-separated, as an item merge lists its series; `type`, `detail`, `note`, `agent`, `confidence`,
 `checked`), or with type `unrelated` that a suggestion is none. The code
 suggests them (`4_groups/suggested/header_changes.csv`):
 
@@ -68,9 +69,13 @@ suggests them (`4_groups/suggested/header_changes.csv`):
 |---|---|
 | `relabeled` | the same code goes on under a new label; `detail` says how: `label_broadened`, `label_narrowed`, `label_reworded`, `minor` |
 | `recoded` | one header ends, another starts the same year and takes its items (`112` → `112 M` in 1397) |
-| `split` | one header ends and several start the same year, its items divided among them (`0313` → `0313 M` and `0313 A` in 1389; the one education header `101, 102, 103, 104` of 1383 → `101`, `102`, `103` and `104` in 1384), one row per header after |
-| `merged` | several headers end and one starts the same year with their items (`05111`, `05112`, `05113` → `05117` in 1386), one row per header before |
-| `regrouped` | several end and several start, items going across (`1255 M` and `1255 A` → `1251`, `1253`, `1255` in 1384) |
+| `split` | one header ends and several start the same year, its items divided among them (`0313` → `0313 M` and `0313 A` in 1389; the one education header `101, 102, 103, 104` of 1383 → `101`, `102`, `103` and `104` in 1384) |
+| `merged` | several headers end and one starts the same year with their items (`05111`, `05112`, `05113` → `05117` in 1386) |
+| `regrouped` | several end and several start, items going across (`1251 M`, `1251 A`, `1253`, `1255 M`, `1255 A` → `1251`, `1253`, `1255` in 1384) |
+
+A split, merge or regrouping is one change with all its headers, so its card
+sums each side: the education header of 1383 goes on whole as the four of
+1384. Only a relabel or a recode says how the label changed (`detail`).
 
 A label that differs only in how it is written is no change: it is settled in
 `curated/2_corrected/` (`writing.csv`, `labels.csv`), as item labels are. All

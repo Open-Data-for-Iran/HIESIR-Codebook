@@ -38,16 +38,17 @@ Two kinds of change join the groups, as nodes and edges:
 * **Header changes** (curated, as item changes are): where the header
   itself changed.  The code suggests ``relabeled`` where a line goes on
   under a new label, with how it changed (``detail``: ``label_broadened``,
-  ``label_narrowed``, ``label_reworded``, ``minor``).  Where a line ends,
-  another starts the same year and items go from the one to the other, it
-  suggests one row per pair, typed by the shape of the change that year, as
-  content changes are: ``recoded`` one to one, ``split`` where the header
-  goes on as several (``0313`` -> ``0313 M`` and ``0313 A`` in 1389; the
-  one education header of 1383 -> 101, 102, 103 and 104 in 1384),
-  ``merged`` where several go on as one (05111, 05112, 05113 -> 05117 in
-  1386), ``regrouped`` where it is both.
+  ``label_narrowed``, ``label_reworded``, ``minor``).  Where lines end,
+  others start the same year and items go from the ones to the others, it
+  suggests one change for all the headers so joined, its sides lists of
+  groups (as an item merge lists its series), typed by its shape:
+  ``recoded`` one to one, ``split`` one to several (``0313`` -> ``0313 M``
+  and ``0313 A`` in 1389; the one education header of 1383 -> 101, 102,
+  103 and 104 in 1384), ``merged`` several to one (05111, 05112, 05113 ->
+  05117 in 1386), ``regrouped`` several to several.  Only a relabel or a
+  recode says how the label changed (``detail``).
   ``curated/4_groups/header_changes.csv`` states what happened, one row per
-  header change (``from_group``, ``to_group``, ``type``, ``detail``,
+  header change (``from_group``, ``to_group``: ids, space-separated, ``type``, ``detail``,
   ``note``, ``agent``, ``confidence``, ``checked``), or with type
   ``unrelated`` that a suggestion is none.  The results say how each stated
   change relates to the suggestions (``decision``: confirm, amend, add).  A
@@ -357,10 +358,11 @@ def find_changes(
 
 @dataclass
 class HeaderChange:
-    """A header change: the header of ``source`` goes on as ``target``."""
+    """A header change: the headers of ``sources`` go on as ``targets``
+    (one each for a relabel or a recode)."""
 
-    source: Group
-    target: Group
+    sources: list[Group]
+    targets: list[Group]
     year: int
     type: str
     detail: str = ""
@@ -370,17 +372,37 @@ class HeaderChange:
     id: str = ""
     found: HeaderChange | None = None  # as the code found it (None: added)
 
+    def __post_init__(self) -> None:
+        self.sources = sorted(self.sources, key=lambda g: (g.section, g.code, g.id))
+        self.targets = sorted(self.targets, key=lambda g: (g.section, g.code, g.id))
+
+    @property
+    def source(self) -> Group:
+        return self.sources[0]
+
+    @property
+    def target(self) -> Group:
+        return self.targets[0]
+
     @property
     def key(self) -> tuple[str, str]:
-        return self.source.id, self.target.id
+        return _ids(self.sources), _ids(self.targets)
+
+    @property
+    def from_code(self) -> str:
+        return " | ".join(g.code for g in self.sources)
+
+    @property
+    def to_code(self) -> str:
+        return " | ".join(g.code for g in self.targets)
 
     @property
     def from_label(self) -> str:
-        return self.source.label
+        return " | ".join(g.label for g in self.sources)
 
     @property
     def to_label(self) -> str:
-        return self.target.labels[self.target.years[0]]
+        return " | ".join(g.labels[g.years[0]] for g in self.targets)
 
     @property
     def final(self) -> bool:
@@ -391,16 +413,21 @@ class HeaderChange:
         return self.decision in DROPPED
 
 
+def _ids(gs) -> str:
+    return " ".join(sorted(g if isinstance(g, str) else g.id for g in gs))
+
+
 def _detail(a: str, b: str) -> str:
     kind = compare(a, b).kind
     return DETAILS.get(kind, "label_reworded")
 
 
 def suggest_header_changes(groups: list[Group], content: list[GroupChange]) -> list[HeaderChange]:
-    """``relabeled`` where a line goes on under a new label; where a line
-    ends, another starts the same year and items go from the one to the
-    other, ``recoded`` one to one, ``split`` (one to several), ``merged``
-    (several to one) or ``regrouped`` (both)."""
+    """``relabeled`` where a line goes on under a new label; where lines
+    end, others start the same year and items go from the ones to the
+    others, one change for all the headers so joined: ``recoded`` one to
+    one, ``split`` one to several, ``merged`` several to one, ``regrouped``
+    several to several."""
     out: list[HeaderChange] = []
     by_line: dict[int, list[Group]] = defaultdict(list)
     for g in groups:
@@ -409,8 +436,9 @@ def suggest_header_changes(groups: list[Group], content: list[GroupChange]) -> l
         for a, b in itertools.pairwise(gs):
             if relate(a.label, b.labels[b.years[0]]).kind != "same":
                 out.append(
-                    HeaderChange(a, b, b.years[0], "relabeled", _detail(a.label, b.labels[b.years[0]]))
+                    HeaderChange([a], [b], b.years[0], "relabeled", _detail(a.label, b.labels[b.years[0]]))
                 )
+    pairs: list[tuple[Group, Group, int]] = []
     for ch in content:
         a, b = ch.source, ch.target
         la, lb = by_line[id(a.line)], by_line[id(b.line)]
@@ -420,20 +448,35 @@ def suggest_header_changes(groups: list[Group], content: list[GroupChange]) -> l
             and b is lb[0]
             and a.line.years[-1] < ch.year == b.line.years[0]
         ):
+            pairs.append((a, b, ch.year))
+    # the pairs of a year joined through a shared header are one change
+    up: dict[tuple[str, int], tuple[str, int]] = {}
+
+    def root(k: tuple[str, int]) -> tuple[str, int]:
+        while up.setdefault(k, k) != k:
+            k = up[k]
+        return k
+
+    for a, b, y in pairs:
+        up[root(("from " + a.id, y))] = root(("to " + b.id, y))
+    joined: dict[tuple[str, int], tuple[dict[str, Group], dict[str, Group]]] = {}
+    for a, b, y in pairs:
+        src, dst = joined.setdefault(root(("from " + a.id, y)), ({}, {}))
+        src[a.id], dst[b.id] = a, b
+    shapes = {
+        (False, False): "recoded",
+        (False, True): "split",
+        (True, False): "merged",
+        (True, True): "regrouped",
+    }
+    for (_, y), (src, dst) in joined.items():
+        kind = shapes[(len(src) > 1, len(dst) > 1)]
+        detail = ""
+        if kind == "recoded":
+            (a,), (b,) = src.values(), dst.values()
             to = b.labels[b.years[0]]
             detail = "" if relate(a.label, to).kind == "same" else _detail(a.label, to)
-            out.append(HeaderChange(a, b, ch.year, "recoded", detail))
-    ends = [h for h in out if h.type == "recoded"]
-    n_to = Counter((h.source.id, h.year) for h in ends)
-    n_from = Counter((h.target.id, h.year) for h in ends)
-    for h in ends:
-        many_to, many_from = n_to[(h.source.id, h.year)] > 1, n_from[(h.target.id, h.year)] > 1
-        h.type = {
-            (False, False): "recoded",
-            (True, False): "split",
-            (False, True): "merged",
-            (True, True): "regrouped",
-        }[(many_to, many_from)]
+        out.append(HeaderChange(list(src.values()), list(dst.values()), y, kind, detail))
     return out
 
 
@@ -489,18 +532,20 @@ def apply_decisions(
     by_id = {g.id: g for g in groups}
     stale = []
     for d in decisions:
-        ch = by_key.get((d.from_group, d.to_group))
+        a, b = d.from_group.split(), d.to_group.split()
+        ch = by_key.get((_ids(a), _ids(b)))
         if d.type == UNRELATED:
             if ch is None:
                 stale.append(d)
                 continue
             ch.decision = UNRELATED
         elif ch is None:
-            if d.from_group not in by_id or d.to_group not in by_id:
+            if not a or not b or any(g not in by_id for g in a + b):
                 stale.append(d)
                 continue
-            dst = by_id[d.to_group]
-            ch = HeaderChange(by_id[d.from_group], dst, dst.years[0], d.type, d.detail, "add")
+            dst = [by_id[g] for g in b]
+            year = min(g.years[0] for g in dst)
+            ch = HeaderChange([by_id[g] for g in a], dst, year, d.type, d.detail, "add")
             changes.append(ch)
         elif (ch.type, ch.detail) == (d.type, d.detail):
             ch.decision = "confirm"
@@ -605,10 +650,10 @@ def write_header_changes(changes: list[HeaderChange], path: Path, suggested: boo
                 continue
             shown = ch.found if suggested and ch.found is not None else ch
             w.writerow(
-                [*([] if suggested else [ch.id]), ch.source.id, ch.target.id,
+                [*([] if suggested else [ch.id]), *ch.key,
                  shown.type, shown.detail, ch.year,
                  *([] if suggested else [ch.decision, ch.confidence, ch.note]),
-                 ch.source.code, ch.target.code, ch.from_label, ch.to_label]
+                 ch.from_code, ch.to_code, ch.from_label, ch.to_label]
             )  # fmt: skip
 
 
@@ -676,6 +721,6 @@ def main(
     )
     for ch in headers:
         if not ch.decision:
-            print(f"undecided header change: {ch.source.id} -> {ch.target.id} {ch.type} {ch.detail}")
+            print(f"undecided header change: {ch.key[0]} -> {ch.key[1]} {ch.type} {ch.detail}")
     for d in stale:
         print(f"stale header decision: {d}")

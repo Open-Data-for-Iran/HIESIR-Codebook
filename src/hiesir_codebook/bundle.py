@@ -263,8 +263,41 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
         "How the label changed: minor, label_broadened, label_narrowed, label_reworded; empty: not at all.",
         {"enum": ["minor", "label_broadened", "label_narrowed", "label_reworded"]},
     ),
-    ("group_header_changes.csv", "from_label_fa"): ("string", "The Persian label of the group before.", {}),
-    ("group_header_changes.csv", "to_label_fa"): ("string", "The Persian label of the group after.", {}),
+    ("group_header_changes.csv", "from_group"): (
+        "string",
+        "The group(s) before the change, space-separated.",
+        {"pattern": _list(GROUP), "required": True},
+    ),
+    ("group_header_changes.csv", "to_group"): (
+        "string",
+        "The group(s) after the change, space-separated.",
+        {"pattern": _list(GROUP), "required": True},
+    ),
+    ("group_header_changes.csv", "from_code"): (
+        "string",
+        "The code(s) of the group header(s) before the change, as printed, separated by ' | '.",
+        {"required": True},
+    ),
+    ("group_header_changes.csv", "to_code"): (
+        "string",
+        "The code(s) of the group header(s) after the change, as printed, separated by ' | '.",
+        {"required": True},
+    ),
+    ("group_header_changes.csv", "from_label_fa"): (
+        "string",
+        "The Persian label(s) of the group(s) before, separated by ' | '.",
+        {},
+    ),
+    ("group_header_changes.csv", "to_label_fa"): (
+        "string",
+        "The Persian label(s) of the group(s) after, separated by ' | '.",
+        {},
+    ),
+    ("group_header_change_groups.csv", "change_id"): (
+        "string",
+        "A change in a group's header. GH<number>.",
+        {"pattern": "^GH[0-9]{4}$", "required": True},
+    ),
     ("change_series.csv", "change_id"): FIELDS["change_id"],
     ("headers.csv", "code"): (
         "string",
@@ -322,9 +355,15 @@ RESOURCES: dict[str, tuple[str, list[str], list[tuple[list[str], str, list[str]]
         [(["from_group"], "groups", ["group_id"]), (["to_group"], "groups", ["group_id"])],
     ),
     "group_header_changes.csv": (
-        "A change in a group's header: the same group header under a new label or code.",
+        "A change in a group's header: under a new label or code, or split, merged or regrouped.",
         ["change_id"],
-        [(["from_group"], "groups", ["group_id"]), (["to_group"], "groups", ["group_id"])],
+        [],
+    ),
+    "group_header_change_groups.csv": (
+        "A group on one side of a header change: from_group and to_group of group_header_changes.csv "
+        "in long form.",
+        ["change_id", "side", "group_id"],
+        [(["change_id"], "group_header_changes", ["change_id"]), (["group_id"], "groups", ["group_id"])],
     ),
     "code_corrections.csv": (
         "A wrong code in the raw data, and the code it stands for.",

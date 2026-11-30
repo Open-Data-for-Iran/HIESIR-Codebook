@@ -126,9 +126,9 @@
       "score_low": 97
     },
     "header_changes": {
-      "suggested": 93,
-      "kept": 93,
-      "confirm": 84,
+      "suggested": 54,
+      "kept": 54,
+      "confirm": 45,
       "amend": 9,
       "add": 0,
       "replaced": 0,
@@ -136,9 +136,9 @@
       "undecided": 0,
       "relabeled": 13,
       "recoded": 18,
-      "split": 34,
-      "merged": 14,
-      "regrouped": 14
+      "split": 15,
+      "merged": 5,
+      "regrouped": 3
     }
   }
 }
