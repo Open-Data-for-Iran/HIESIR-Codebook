@@ -42,7 +42,7 @@ The same files can be downloaded from this site:
 | `4_groups/groups.csv` | group: one printed header with its code and label, while the series under it stay the same | [Groups](methods/groups.md) |
 | `4_groups/members.csv` | item and year: its group at levels 2, 3 and 4 | [Groups](methods/groups.md) |
 | `4_groups/changes.csv` | content change: two groups that items went on between (continued, split, merged, regrouped), with a `score` of how compatible they are; found by the code | [Content changes](methods/groups.md#content-changes) |
-| `4_groups/header_changes.csv` | header change that curated/ states: relabeled or recoded | [Header changes](methods/groups.md#header-changes) |
+| `4_groups/header_changes.csv` | header change that curated/ states: relabeled, recoded (1 → 1), split, merged or regrouped | [Header changes](methods/groups.md#header-changes) |
 | `4_groups/suggested/header_changes.csv` | header change the code found, as it found it: no id, no decision, no note | [Header changes](methods/groups.md#header-changes) |
 | `5_results/items.csv` | item and year: its Persian and English label, series and group at levels 2, 3 and 4, and where it is printed: the crosswalk to join with the household data | [Results](#results) |
 | `5_results/series.csv`, `groups.csv` | series or group, with `label_fa` and `label_en`; a series also with the changes that started and ended it (`starts`, `ends`) | [Results](#results) |

@@ -67,14 +67,19 @@ suggests them (`4_groups/suggested/header_changes.csv`):
 | Type | Meaning |
 |---|---|
 | `relabeled` | the same code goes on under a new label; `detail` says how: `label_broadened`, `label_narrowed`, `label_reworded`, `minor` |
-| `recoded` | one header ends, another starts the same year and takes its items (`0313` → `0313 M` and `0313 A` in 1389; `112` → `112 M` in 1397) |
+| `recoded` | one header ends, another starts the same year and takes its items (`112` → `112 M` in 1397) |
+| `split` | one header ends and several start the same year, its items divided among them (`0313` → `0313 M` and `0313 A` in 1389; the one education header `101, 102, 103, 104` of 1383 → `101`, `102`, `103` and `104` in 1384), one row per header after |
+| `merged` | several headers end and one starts the same year with their items (`05111`, `05112`, `05113` → `05117` in 1386), one row per header before |
+| `regrouped` | several end and several start, items going across (`1255 M` and `1255 A` → `1251`, `1253`, `1255` in 1384) |
 
 A label that differs only in how it is written is no change: it is settled in
 `curated/2_corrected/` (`writing.csv`, `labels.csv`), as item labels are. All
 {{ groups.header_changes.suggested }} suggested header changes are settled
 ({{ groups.header_changes.confirm }} confirmed,
-{{ groups.header_changes.amend }} amended): {{ groups.header_changes.recoded }}
-recoded and {{ groups.header_changes.relabeled }} relabeled; six of the
+{{ groups.header_changes.amend }} amended): {{ groups.header_changes.split }}
+split, {{ groups.header_changes.merged }} merged, {{ groups.header_changes.regrouped }}
+regrouped, {{ groups.header_changes.recoded }} recoded and
+{{ groups.header_changes.relabeled }} relabeled; six of the
 relabels only drop a marker, «(خدمت)» (services) or «(کم دوام)» (semi-durable),
 in 1384 or 1387. The results are in `4_groups/header_changes.csv` (`GH0001`…).
 
@@ -93,6 +98,6 @@ The suffix does not mark durability. Both `0313 M` and `0313 A` are labelled
 driving lessons (`072414`) and nursery fees (`124113`). It holds the
 expenses households make rarely and remember over a year. The questionnaires
 print no legend for the letters, so this reading comes from where the codes
-appear. When `M` and `A` groups are first printed, the old group is
-`recoded` to both, and its content `split` (`0313` → `0313 M` and `0313 A` in
+appear. When `M` and `A` groups are first printed, the old header is
+`split` into both, and so is its content (`0313` → `0313 M` and `0313 A` in
 1389).

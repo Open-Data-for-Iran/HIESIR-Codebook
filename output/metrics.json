@@ -135,7 +135,10 @@
       "unrelated": 0,
       "undecided": 0,
       "relabeled": 13,
-      "recoded": 80
+      "recoded": 18,
+      "split": 34,
+      "merged": 14,
+      "regrouped": 14
     }
   }
 }

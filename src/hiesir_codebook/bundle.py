@@ -253,9 +253,10 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
     ),
     ("group_header_changes.csv", "type"): (
         "string",
-        "relabeled (the same code, a new label) or recoded (one header ends, another starts and "
-        "takes its items).",
-        {"enum": ["relabeled", "recoded"], "required": True},
+        "relabeled (the same code, a new label), recoded (one header ends, another starts and "
+        "takes its items), split (one ends, several start), merged (several end, one starts) or "
+        "regrouped (several to several); one row per pair.",
+        {"enum": ["relabeled", "recoded", "split", "merged", "regrouped"], "required": True},
     ),
     ("group_header_changes.csv", "detail"): (
         "string",

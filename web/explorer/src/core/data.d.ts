@@ -49,7 +49,7 @@ export type Group =
     score (0 to 1) is how compatible the two groups are, by expenditure share; 1: every series carried */
 export type GroupChange = [from: number, to: number, rel: "continued" | "merged" | "split" | "regrouped", year: Year, items: number, score: number];
 /** [from group, to group, type, year, detail]: group indexes into groups */
-export type HeaderChange = [from: number, to: number, rel: "relabeled" | "recoded", year: Year, detail: string];
+export type HeaderChange = [from: number, to: number, rel: "relabeled" | "recoded" | "split" | "merged" | "regrouped", year: Year, detail: string];
 
 export interface Series {
   id: SeriesId;

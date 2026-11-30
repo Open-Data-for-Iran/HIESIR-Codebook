@@ -38,9 +38,14 @@ Two kinds of change join the groups, as nodes and edges:
 * **Header changes** (curated, as item changes are): where the header
   itself changed.  The code suggests ``relabeled`` where a line goes on
   under a new label, with how it changed (``detail``: ``label_broadened``,
-  ``label_narrowed``, ``label_reworded``, ``minor``), and ``recoded`` where
-  a line ends, another starts the same year and items go from the one to
-  the other (``0313`` -> ``0313 M`` and ``0313 A`` in 1389).
+  ``label_narrowed``, ``label_reworded``, ``minor``).  Where a line ends,
+  another starts the same year and items go from the one to the other, it
+  suggests one row per pair, typed by the shape of the change that year, as
+  content changes are: ``recoded`` one to one, ``split`` where the header
+  goes on as several (``0313`` -> ``0313 M`` and ``0313 A`` in 1389; the
+  one education header of 1383 -> 101, 102, 103 and 104 in 1384),
+  ``merged`` where several go on as one (05111, 05112, 05113 -> 05117 in
+  1386), ``regrouped`` where it is both.
   ``curated/4_groups/header_changes.csv`` states what happened, one row per
   header change (``from_group``, ``to_group``, ``type``, ``detail``,
   ``note``, ``agent``, ``confidence``, ``checked``), or with type
@@ -80,7 +85,7 @@ from .series import Series, read_series
 
 DECISIONS = CURATED_GROUPS / "header_changes.csv"
 CONTENT_TYPES = ("continued", "split", "merged", "regrouped")
-HEADER_TYPES = ("relabeled", "recoded")
+HEADER_TYPES = ("relabeled", "recoded", "split", "merged", "regrouped")
 LEVELS = (2, 3, 4)
 
 # (year, expenditure code) -> {level: group id}
@@ -392,9 +397,10 @@ def _detail(a: str, b: str) -> str:
 
 
 def suggest_header_changes(groups: list[Group], content: list[GroupChange]) -> list[HeaderChange]:
-    """``relabeled`` where a line goes on under a new label; ``recoded``
-    where a line ends, another starts the same year and items go from the
-    one to the other."""
+    """``relabeled`` where a line goes on under a new label; where a line
+    ends, another starts the same year and items go from the one to the
+    other, ``recoded`` one to one, ``split`` (one to several), ``merged``
+    (several to one) or ``regrouped`` (both)."""
     out: list[HeaderChange] = []
     by_line: dict[int, list[Group]] = defaultdict(list)
     for g in groups:
@@ -417,6 +423,17 @@ def suggest_header_changes(groups: list[Group], content: list[GroupChange]) -> l
             to = b.labels[b.years[0]]
             detail = "" if relate(a.label, to).kind == "same" else _detail(a.label, to)
             out.append(HeaderChange(a, b, ch.year, "recoded", detail))
+    ends = [h for h in out if h.type == "recoded"]
+    n_to = Counter((h.source.id, h.year) for h in ends)
+    n_from = Counter((h.target.id, h.year) for h in ends)
+    for h in ends:
+        many_to, many_from = n_to[(h.source.id, h.year)] > 1, n_from[(h.target.id, h.year)] > 1
+        h.type = {
+            (False, False): "recoded",
+            (True, False): "split",
+            (False, True): "merged",
+            (True, True): "regrouped",
+        }[(many_to, many_from)]
     return out
 
 

@@ -59,7 +59,7 @@ export function model(DATA) {
   const up = G.map((_, i) => i), root = i => (up[i] === i ? i : (up[i] = root(up[i])));
   const join = (a, b) => { up[root(b)] = root(a); };
   for (const [a, b] of DATA.groupChanges || []) if (G[a][0] === G[b][0] && G[a][3] === G[b][3]) join(a, b);
-  const recodes = (DATA.headerChanges || []).filter(h => h[2] === "recoded"), outs = new Map(), ins = new Map();
+  const recodes = (DATA.headerChanges || []).filter(h => h[2] !== "relabeled"), outs = new Map(), ins = new Map();
   for (const [a, b] of recodes) { outs.set(a, (outs.get(a) || 0) + 1); ins.set(b, (ins.get(b) || 0) + 1); }
   for (const [a, b, rel] of DATA.headerChanges || []) if (rel === "relabeled" || (outs.get(a) === 1 && ins.get(b) === 1)) join(a, b);
   const byRoot = new Map();

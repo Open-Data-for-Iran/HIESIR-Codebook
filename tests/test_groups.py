@@ -117,6 +117,19 @@ def test_content_changes_are_found_and_scored():
     assert [ch.id for ch in changes] == ["GC0001", "GC0002", "GC0003"]
 
 
+def test_header_changes_are_typed_by_their_shape():
+    """0313 -> 0313 M is one to one (recoded); 0314 goes on as 0314 M and
+    0314 A, a split."""
+    groups, placement, series = _clothing()
+    changes = find_changes(groups, placement, item_steps(series), [], {})
+    hs, _ = build_header_changes(groups, changes, [])
+    assert {h.key: h.type for h in hs} == {
+        ("G-0313-1", "G-0313M-2"): "recoded",
+        ("G-0314-1", "G-0314M-2"): "split",
+        ("G-0314-1", "G-0314A-2"): "split",
+    }
+
+
 def test_a_score_below_one_never_rounds_to_one():
     groups, placement, series = _clothing()
     share = {1: {31421: 1e6, 31422: 1.0}, 2: {31421: 1e6}}
@@ -196,7 +209,7 @@ def test_decisions_need_a_note(tmp_path):
 
 def test_decisions_take_header_types_only(tmp_path):
     path = tmp_path / "header_changes.csv"
-    path.write_text("from_group,to_group,type,detail,note\na-1,b-2,split,,x\n", encoding="utf-8")
+    path.write_text("from_group,to_group,type,detail,note\na-1,b-2,continued,,x\n", encoding="utf-8")
     with pytest.raises(ValueError, match="type"):
         load_decisions(path)
 
