@@ -4,8 +4,8 @@ S-011122-1383,S-011122-1384,relabeled,label_broadened,"households 1383: 464 -> 1
 S-011122-1384,S-011122-1389,relabeled,label_broadened,"households 1388: 538 -> 1389: 495, x0.89 relative to the group (x1.04); fits",Claude Opus 5.5 Medium,0.90,false
 S-011125-1383,S-011125-1384,relabeled,label_narrowed,"households 1383: 77 -> 1384: 33, x0.39 relative to the group (x1.09); too few",Claude Opus 5.5 Medium,0.80,false
 S-011154-1383,S-011154-1384,relabeled,label_broadened,"households 1383: 2892 -> 1384: 2992, x0.95 relative to the group (x1.09); fits",Claude Opus 5.5 Medium,0.90,false
-S-011155-1383,S-011155-1389,relabeled,label_broadened,"households 1388: 249 -> 1389: 258, x1.0 relative to the group (x1.04); fits",Claude Opus 5.5 Medium,0.90,false
-S-011164-1383,S-011164-1384,relabeled,label_broadened,"households 1383: 17889 -> 1384: 19499, x1.0 relative to the group (x1.09); fits",Claude Opus 5.5 Medium,0.90,false
+S-011155-1383,S-011155-1389,relabeled,label_broadened,"households 1388: 249 -> 1389: 258, x1.0 relative to the group (x1.04); fits",Claude Opus 5.5 Medium,0.90,true
+S-011164-1383,S-011164-1384,relabeled,label_broadened,"households 1383: 17889 -> 1384: 19499, x1.0 relative to the group (x1.09); fits",Claude Opus 5.5 Medium,0.90,true
 S-011217-1383,S-011217-1389,relabeled,label_broadened,"households 1388: 60 -> 1389: 60, x0.97 relative to the group (x1.03); too few",Claude Opus 5.5 Medium,0.80,false
 S-011219-1383 S-011221-1383,S-011221-1386,merged,,"011221 added شکار in 1386 as 011219 گوشت شکار ended; 011221 swings widely in 1383-1387 (69, 122, 363, 79, 154 households), so one year says little; households 1385: 364 -> 1386: 79, x0.22 relative to the group (x1.0) (expected x0.6-1.67); does not fit",Claude Opus 5.5 Medium,0.70,false
 S-011219-1383 S-011235-1383,S-011235-1383,unrelated,,"011219 گوشت شکار went to 011221, which added شکار in 1386, not to the game birds; 011235 continues on its own (added below); households 1385: 61 -> 1386: 50, x0.82 relative to the group (x1.0) (expected x0.59-1.67); too few",Claude Opus 5.5 Medium,0.90,false
