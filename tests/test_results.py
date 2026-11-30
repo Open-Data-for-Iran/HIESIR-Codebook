@@ -205,3 +205,59 @@ def test_alerts_are_checked_and_reach_their_series(tmp_path):
     root = Path(__file__).resolve().parents[1]
     series = {r["series_id"]: r["alerts"] for r in csv_io.read(root / "output/5_results/series.csv")}
     assert series["S-063147-1397"] == series["S-063143-1395"] == "A0001"
+
+
+def test_bundles_nest_by_the_changes_that_widen():
+    from hiesir_codebook import bundles
+
+    years = {"A": [1], "B": [2, 3], "C": [4], "P": [1, 2], "Q": [1, 2], "M": [3, 4], "X": [3, 4], "Y": [3, 4]}
+    code = {k: k.lower() for k in years}
+    changes = [
+        {"change_id": "C0001", "year": "2", "from_series": "A", "to_series": "B"},
+        {"change_id": "C0002", "year": "4", "from_series": "B", "to_series": "C"},
+        {"change_id": "C0003", "year": "3", "from_series": "P Q", "to_series": "M"},
+    ]
+    rows, members, by_year = bundles.build(years, code, changes)
+    series = {r["bundle_id"]: {m["series_id"] for m in members if m["bundle_id"] == r["bundle_id"]} for r in rows}
+    got = {frozenset(series[r["bundle_id"]]): (r["level"], r["width"], r["changes"]) for r in rows}
+    assert got == {
+        # one to one changes carry a bundle on, one code a year
+        frozenset("ABC"): ("1", "1", "C0001 C0002"),
+        frozenset("P"): ("1", "1", ""),
+        frozenset("Q"): ("1", "1", ""),
+        frozenset("M"): ("1", "1", ""),
+        # a merge adds a level, comparable as a total
+        frozenset("PQM"): ("2", "2", "C0003"),
+        # an item untouched by any change is a bundle of its own
+        frozenset("X"): ("1", "1", ""),
+        frozenset("Y"): ("1", "1", ""),
+    }
+    top = next(r for r in rows if r["level"] == "2")
+    assert {r["parent"] for r in rows if series[r["bundle_id"]] <= set("PQM") and r is not top} == {top["bundle_id"]}
+    assert [(r["year"], r["codes"]) for r in by_year if r["bundle_id"] == top["bundle_id"]] == [
+        ("1", "p q"), ("2", "p q"), ("3", "m"), ("4", "m")
+    ]
+    # a later merge that touches a bundle takes it in whole
+    years.update(M=[3], X=[3], Z=[4])
+    later = changes[2:] + [{"change_id": "C0004", "year": "4", "from_series": "M X", "to_series": "Z"}]
+    rows, members, _ = bundles.build(years, code | {"Z": "z"}, later)
+    lv = {r["bundle_id"]: r for r in rows}
+    root = next(r for r in rows if not r["parent"] and r["level"] == "3")
+    assert {m["series_id"] for m in members if m["bundle_id"] == root["bundle_id"]} == set("PQMXZ")
+    assert all(int(lv[r["parent"]]["level"]) > int(r["level"]) for r in rows if r["parent"])
+
+
+def test_every_series_is_in_one_bundle_of_level_one():
+    rows = {r["bundle_id"]: r for r in csv_io.read(OUT / "bundles.csv")}
+    members = csv_io.read(OUT / "bundle_series.csv")
+    level_one = [m["series_id"] for m in members if rows[m["bundle_id"]]["level"] == "1"]
+    series = [s["series_id"] for s in csv_io.read(OUT / "series.csv")]
+    assert sorted(level_one) == sorted(series)
+    assert all(r["width"] == "1" for r in rows.values() if r["level"] == "1")
+    held = {}
+    for m in members:
+        held.setdefault(m["bundle_id"], set()).add(m["series_id"])
+    for bid, r in rows.items():
+        assert int(r["series"]) == len(held[bid])
+        if r["parent"]:
+            assert held[bid] < held[r["parent"]] and int(rows[r["parent"]]["level"]) > int(r["level"])

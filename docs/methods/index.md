@@ -62,5 +62,6 @@ before it:
 | **flow** | what went where inside a header change: from one header to another, how much of the one before went (by its share of expenditure) and how much of the one after came from it (`moved`, `split_off`, `merged_in`, `part`) |
 | **decision** | a row in `curated/` that states a change that happened, or (`unrelated`) that a suggestion is none; the results say how each stated change relates to the code's suggestions (`confirm`, `amend`, `add`), and a suggestion a stated change covers is replaced; every suggestion is settled, the code decides none |
 | **alert** | what a data user must know before comparing series across a year when the questionnaire's text does not show it, such as a shift in reporting; never a change, since the changes follow the text only; its id is `A` and a number, e.g. `A0001` |
+| **bundle** | a set of series whose total is comparable across their years: level 1 follows one code a year through label, code and recall changes; a merge, split or regroup makes a bundle one level up that adds up the bundles on its two sides |
 
 Every item belongs to exactly one series, and every item sits under one group at each level.

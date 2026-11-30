@@ -377,6 +377,53 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
         "across their year.",
         {"pattern": _list("A[0-9]{4}")},
     ),
+    ("bundles.csv", "bundle_id"): (
+        "string",
+        "A bundle: series whose total is comparable across their years. B<number>.",
+        {"pattern": "^B[0-9]{4}$", "required": True},
+    ),
+    ("bundles.csv", "parent"): (
+        "string",
+        "The bundle one level up, made by a later merge, split or regroup; empty: as far as the "
+        "changes reach.",
+        {"pattern": "^B[0-9]{4}$"},
+    ),
+    ("bundles.csv", "level"): (
+        "integer",
+        "1: series carried on one to one (a label, code or recall period changed), one code a year; "
+        "higher: the bundles on the two sides of a merge, split or regroup, comparable as a total.",
+        {"minimum": 1, "required": True},
+    ),
+    ("bundles.csv", "width"): (
+        "integer",
+        "The most series it holds in one year: 1, follow one code; more, add the codes up.",
+        {"minimum": 1, "required": True},
+    ),
+    ("bundles.csv", "first_year"): ("integer", "The first year one of its series is printed.", {"required": True}),
+    ("bundles.csv", "last_year"): ("integer", "The last year one of its series is printed.", {"required": True}),
+    ("bundles.csv", "year"): (
+        "integer",
+        "The year of the merges, splits or regroups that made it; empty for level 1.",
+        {},
+    ),
+    ("bundles.csv", "changes"): (
+        "string",
+        "Level 1: the one to one changes inside it; higher: the changes that made it. Space-separated.",
+        {"pattern": _list("C[0-9]{4}")},
+    ),
+    ("bundles.csv", "series"): ("integer", "Series in it, those of the bundles inside it included.", {}),
+    ("bundle_series.csv", "bundle_id"): ("string", "A bundle. B<number>.", {"pattern": "^B[0-9]{4}$", "required": True}),
+    ("bundle_years.csv", "bundle_id"): ("string", "A bundle. B<number>.", {"pattern": "^B[0-9]{4}$", "required": True}),
+    ("bundle_years.csv", "series"): (
+        "string",
+        "Its series printed that year, space-separated.",
+        {"pattern": _list(SERIES), "required": True},
+    ),
+    ("bundle_years.csv", "codes"): (
+        "string",
+        "Their codes, in the same order: add these up for the bundle's total that year.",
+        {"required": True},
+    ),
     ("alerts.csv", "alert_id"): (
         "string",
         "An alert. A<number>.",
@@ -503,6 +550,23 @@ RESOURCES: dict[str, tuple[str, list[str], list[tuple[list[str], str, list[str]]
         "A series an alert concerns: the series of alerts.csv in long form.",
         ["alert_id", "series_id"],
         [(["alert_id"], "alerts", ["alert_id"]), (["series_id"], "series", ["series_id"])],
+    ),
+    "bundles.csv": (
+        "A set of series whose total is comparable across their years, built from the changes: "
+        "level 1 follows one code a year, a higher level adds up the bundles a merge, split or "
+        "regroup joined.",
+        ["bundle_id"],
+        [(["parent"], "bundles", ["bundle_id"])],
+    ),
+    "bundle_series.csv": (
+        "A series in a bundle, those of the bundles inside it included.",
+        ["bundle_id", "series_id"],
+        [(["bundle_id"], "bundles", ["bundle_id"]), (["series_id"], "series", ["series_id"])],
+    ),
+    "bundle_years.csv": (
+        "A bundle in a year: its series printed then and their codes, to add up.",
+        ["bundle_id", "year"],
+        [(["bundle_id"], "bundles", ["bundle_id"]), (["year"], "years", ["year"])],
     ),
     "code_corrections.csv": (
         "A wrong code in the raw data, and the code it stands for.",

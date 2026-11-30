@@ -29,6 +29,10 @@ user of the codebook wants, without having to know the stages:
   ``curated/5_results/alerts.csv``, never a change the text does not state;
   ``alert_series.csv`` names the series each concerns, and ``series.csv``
   lists a series' alerts (``alerts``);
+- ``bundles.csv``, ``bundle_series.csv`` and ``bundle_years.csv``: sets of
+  series whose total is comparable across their years, nested by the merges,
+  splits and regroups that join them, with the codes to add up each year
+  (:mod:`.bundles`);
 - ``code_corrections.csv`` and ``code_usage.csv``: the wrong codes in the
   raw data and how many households used each code.  ``raw_code`` is the code
   as the raw data stores it, a number without its leading zero.
@@ -56,6 +60,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from . import bundles
 from . import (
     CORRECTED,
     CURATED_CORRECTED,
@@ -556,6 +561,9 @@ def build(
         }
         for r in csv_io.read(data / "code_usage.csv")
     ]
+    out_bundles, out_bundle_series, out_bundle_years = bundles.build(
+        {s.id: s.years for s in series}, {s.id: s.code for s in series}, item_changes
+    )
     return {
         "years.csv": (YEAR_COLUMNS, year_rows),
         "pdfs.csv": (PDF_COLUMNS, out_pdfs),
@@ -575,6 +583,9 @@ def build(
         "group_header_change_flows.csv": (GROUP_HEADER_CHANGE_FLOW_COLUMNS, out_group_header_change_flows),
         "alerts.csv": (ALERT_COLUMNS, out_alerts),
         "alert_series.csv": (ALERT_SERIES_COLUMNS, out_alert_series),
+        "bundles.csv": (bundles.COLUMNS, out_bundles),
+        "bundle_series.csv": (bundles.SERIES_COLUMNS, out_bundle_series),
+        "bundle_years.csv": (bundles.YEAR_COLUMNS, out_bundle_years),
         "code_corrections.csv": (CODE_CORRECTION_COLUMNS, out_code_corrections),
         "code_usage.csv": (CODE_USAGE_COLUMNS, out_code_usage),
     }
