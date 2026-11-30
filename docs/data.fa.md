@@ -44,7 +44,7 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | `4_groups/changes.csv` | یک تغییر محتوا: دو گروهی که اقلامی میانشان ادامه یافته (ادامه، تفکیک، ادغام، بازگروه‌بندی)، با `score` که می‌گوید چه‌قدر سازگارند؛ برنامه پیدایش می‌کند | [تغییر محتوا](methods/groups.md#content-changes) |
 | `4_groups/header_changes.csv` | یک تغییر سرگروه که curated/ بیان می‌کند: تغییر عنوان یا تغییر کد | [تغییر سرگروه](methods/groups.md#header-changes) |
 | `4_groups/suggested/header_changes.csv` | تغییر سرگروهی که برنامه پیدا کرده، همان‌گونه که پیدا کرده: بی شناسه، تصمیم یا یادداشت | [تغییر سرگروه](methods/groups.md#header-changes) |
-| `5_results/items.csv` | یک قلم در یک سال: عبارت فارسی و انگلیسی، سری، گروه در سطح ۲، ۳ و ۴، و جای چاپ آن: جدول پیوند با داده‌های خانوار | [نتیجه‌ها](#results) |
+| `5_results/items.csv` | یک قلم در یک سال: عبارت فارسی (یکدست‌شده، و چاپی و منظور) و انگلیسی، سری، گروه در سطح ۲، ۳ و ۴، و جای چاپ آن: جدول پیوند با داده‌های خانوار | [نتیجه‌ها](#results) |
 | `5_results/series.csv`، `groups.csv` | یک سری یا گروه، با `label_fa` و `label_en`؛ سری همراه با تغییرهایی که آغازش کرده و پایانش داده‌اند (`starts`، `ends`) | [نتیجه‌ها](#results) |
 | `5_results/changes.csv`، `group_changes.csv`، `group_header_changes.csv` | یک تغییر میان سری‌ها، در محتوای گروه‌ها یا در سرگروه، مانند `3_items/` و `4_groups/`، با ستون‌های متنی `from_label_fa` / `to_label_fa` | [نتیجه‌ها](#results) |
 | `5_results/change_series.csv` | سری‌ای در یک سوی یک تغییر: `from_series` / `to_series` به شکل بلند | [نتیجه‌ها](#results) |
@@ -107,8 +107,8 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | `sub` | کد فرعی دورقمی قلم |
 | `expenditure_code` | کد کامل قلم: رقم‌های `code` و سپس `sub` (`0111` + `11` ← `011111`)؛ برای بخش‌ها و سرگروه‌ها خالی |
 | `description` | شرح قلم، یا عنوان کامل بخش در سطرهای بخش؛ در `2_corrected/` شرح یکدست‌شده: هیچ دو شرحی فقط در شیوه نوشتن تفاوت ندارند |
-| `printed` | فقط در `2_corrected/`: شرح همان‌طور که در PDF چاپ شده: مانند `1_extracted/`، با اصلاح خوانش‌های نادرست `curated/2_corrected/misreads.csv`؛ خالی برای سطرهایی که در PDF چاپ نشده‌اند |
-| `intended` | فقط در `2_corrected/`: شرح همان‌طور که پرسشنامه منظور داشته: `printed` با اصلاح سطرهای `corrections.csv` و غلط‌های تایپی `typos.csv`، هنوز به نوشتار چاپی (فاصله‌گذاری، نشانه‌گذاری و املا همان‌طور که در PDF است)؛ `description` همین شرح یکدست‌شده است |
+| `printed` | در `2_corrected/` و `5_results/items.csv`: شرح همان‌طور که در PDF چاپ شده: مانند `1_extracted/`، با اصلاح خوانش‌های نادرست `curated/2_corrected/misreads.csv`؛ خالی برای سطرهایی که در PDF چاپ نشده‌اند |
+| `intended` | در `2_corrected/` و `5_results/items.csv`: شرح همان‌طور که پرسشنامه منظور داشته: `printed` با اصلاح سطرهای `corrections.csv` و غلط‌های تایپی `typos.csv`، هنوز به نوشتار چاپی (فاصله‌گذاری، نشانه‌گذاری و املا همان‌طور که در PDF است)؛ `description` (`label_fa` در `items.csv`) همین شرح یکدست‌شده است |
 | `page` | شماره صفحه PDF (از ۱) |
 | `top`، `bottom`، `left`، `right` | سطر جدولی که قلم در آن چاپ شده، در همان صفحه، بر حسب پوینت (۱/۷۲ اینچ) از گوشه بالا و چپ صفحه: میان خطوط آن سطر و تا مرزهای بیرونی جدول (جایی که سطر خط ندارد، محدوده سطر کد و سطرهای شکسته شرح)؛ برای سطرهایی که در PDF چاپ نشده‌اند (مثلاً بخشی که از سال دیگر کپی شده) خالی است. جست‌وجوی اقلام با آن‌ها سطر را روی فرم چاپی برجسته می‌کند |
 

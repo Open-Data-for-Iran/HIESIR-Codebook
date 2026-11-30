@@ -371,6 +371,18 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
         "Item series that went from the one group to the other.",
         {},
     ),
+    ("items.csv", "printed"): (
+        "string",
+        "The label as the PDF prints it, the misreads of the extraction put right; label_fa is it "
+        "corrected and normalized.",
+        {},
+    ),
+    ("items.csv", "intended"): (
+        "string",
+        "The label as the form meant it: printed with the row corrections and typos fixed, still "
+        "written as printed (spacing, punctuation and spelling).",
+        {},
+    ),
     ("series.csv", "alerts"): (
         "string",
         "The alerts (alerts.csv) about the series, space-separated: read them before comparing it "

@@ -44,7 +44,7 @@ The same files can be downloaded from this site:
 | `4_groups/changes.csv` | content change: two groups that items went on between (continued, split, merged, regrouped), with a `score` of how compatible they are; found by the code | [Content changes](methods/groups.md#content-changes) |
 | `4_groups/header_changes.csv` | header change that curated/ states: relabeled, recoded (1 → 1), split, merged or regrouped | [Header changes](methods/groups.md#header-changes) |
 | `4_groups/suggested/header_changes.csv` | header change the code found, as it found it: no id, no decision, no note | [Header changes](methods/groups.md#header-changes) |
-| `5_results/items.csv` | item and year: its Persian and English label, series and group at levels 2, 3 and 4, and where it is printed: the crosswalk to join with the household data | [Results](#results) |
+| `5_results/items.csv` | item and year: its Persian label (normalized, and as printed and intended) and English label, series and group at levels 2, 3 and 4, and where it is printed: the crosswalk to join with the household data | [Results](#results) |
 | `5_results/series.csv`, `groups.csv` | series or group, with `label_fa` and `label_en`; a series also with the changes that started and ended it (`starts`, `ends`) | [Results](#results) |
 | `5_results/changes.csv`, `group_changes.csv`, `group_header_changes.csv` | change between series, in what groups hold, or in a group's header, as in `3_items/` and `4_groups/`, text columns named `from_label_fa` / `to_label_fa` | [Results](#results) |
 | `5_results/change_series.csv` | series on one side of a change: `from_series` / `to_series` in long form | [Results](#results) |
@@ -109,8 +109,8 @@ a column.
 | `sub` | two-digit item sub-code |
 | `expenditure_code` | full code of an item: `code` digits followed by `sub` (`0111` + `11` → `011111`); empty for sections and headers |
 | `description` | item description, or the full section title for section rows; in `2_corrected/` the normalized one: no two differ only in how they are written |
-| `printed` | `2_corrected/` only: the description as the PDF prints it: as in `1_extracted/`, with the misreads of `curated/2_corrected/misreads.csv` put right; empty for rows not printed in the PDF |
-| `intended` | `2_corrected/` only: the description as the form meant it: `printed` with the row corrections of `corrections.csv` and the typos of `typos.csv` fixed, still written as printed (spacing, punctuation and spelling as the PDF has them); `description` is this label normalized |
+| `printed` | `2_corrected/` and `5_results/items.csv`: the description as the PDF prints it: as in `1_extracted/`, with the misreads of `curated/2_corrected/misreads.csv` put right; empty for rows not printed in the PDF |
+| `intended` | `2_corrected/` and `5_results/items.csv`: the description as the form meant it: `printed` with the row corrections of `corrections.csv` and the typos of `typos.csv` fixed, still written as printed (spacing, punctuation and spelling as the PDF has them); `description` (`label_fa` in `items.csv`) is this label normalized |
 | `page` | 1-based PDF page |
 | `top`, `bottom`, `left`, `right` | the table row it is printed in on that page, in points (1/72 inch) from the page's top-left corner: between the row's rules and across the table's outer borders (where a row has no rule, the extent of its code line and wrapped description lines); empty for rows not printed in the PDF, such as a section copied from another year. The explorer uses them to highlight the row on the printed form |
 
