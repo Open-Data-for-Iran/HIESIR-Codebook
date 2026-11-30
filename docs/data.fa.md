@@ -82,7 +82,7 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 
 همین فایل‌ها، بدون BOM، به شکل یک بسته داده منتشر می‌شوند: یک فایل zip با
 `datapackage.json` که نوع، معنی و مقدارهای مجاز هر ستون و کلیدهای میان
-فایل‌ها را می‌گوید. `uv run hiesir-codebook bundle` آن را در `dist/bundle/`
+فایل‌ها را می‌گوید. `uv run hiesir-codebook package` آن را در `dist/package/`
 می‌سازد و با طرح خودش بررسی می‌کند؛ برچسب انتشارش `data-v<version>` است.
 نسخه patch داده را اصلاح می‌کند، نسخه minor سال، تغییر، ستون یا فایل تازه
 می‌افزاید، و نسخه major ستونی را تغییر نام می‌دهد یا برمی‌دارد.

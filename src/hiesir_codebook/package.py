@@ -1,18 +1,18 @@
 """The data release: ``output/5_results/`` as a Frictionless data package.
 
-    uv run hiesir-codebook bundle
+    uv run hiesir-codebook package
 
-writes ``dist/bundle/hies-expenditure-codebook-v<version>/`` and its zip:
+writes ``dist/package/hies-expenditure-codebook-v<version>/`` and its zip:
 
 - every CSV of ``output/5_results/``, byte for byte but without the BOM
-  (the bundle is for programs; the Excel release is for people);
+  (the package is for programs; the Excel release is for people);
 - ``datapackage.json``: the version, the commit it was built from, the
   licence, how to cite it, and a schema for every file: each column's type,
   what it means, the values it may take, the primary key and the foreign
   keys between the files;
 - ``README.md``: a short guide.
 
-Then it checks the bundle against its own schema (:func:`check`).  Nothing
+Then it checks the package against its own schema (:func:`check`).  Nothing
 is tracked: ``dist/`` is ignored, the release is made whenever one is due.
 
 The schema is a contract.  The version says what changed:
@@ -42,7 +42,7 @@ DATA_VERSION = "0.3.0"
 SPAN = f"{SUPPORTED_YEARS[0]}-{SUPPORTED_YEARS[-1]}"  # the years in the codebook: 1383-1403
 NAME = "hies-expenditure-codebook"
 TAG = f"data-v{DATA_VERSION}"
-BUNDLE = Path("dist") / "bundle"
+PACKAGE = Path("dist") / "package"
 
 CODE = r"[0-9]{5,6}"
 SERIES = rf"S-{CODE}-[0-9]{{4}}"
@@ -693,7 +693,7 @@ def _git(*args: str) -> str:
 
 
 def write(results: Path, out: Path, commit: str, created: str) -> Path:
-    """The bundle in ``out/<name>-v<version>/`` and its zip; returns the folder."""
+    """The package in ``out/<name>-v<version>/`` and its zip; returns the folder."""
     folder = out / f"{NAME}-v{DATA_VERSION}"
     if folder.exists():
         shutil.rmtree(folder)
@@ -731,7 +731,7 @@ def _value(kind: str, text: str) -> object:
 
 
 def check(folder: Path) -> None:
-    """Every file of the bundle against datapackage.json: no BOM, the columns,
+    """Every file of the package against datapackage.json: no BOM, the columns,
     each value's type and constraints, the primary keys and the foreign keys."""
     pkg = json.loads((folder / "datapackage.json").read_text(encoding="utf-8"))
     problems: list[str] = []
@@ -788,15 +788,15 @@ def check(folder: Path) -> None:
         raise ValueError(f"{folder.as_posix()}: {len(problems)} problems:\n" + "\n".join(problems[:30]))
 
 
-def main(*, results: Path = RESULTS, out: Path = BUNDLE) -> None:
-    """The data release: output/5_results/ as a data package -> dist/bundle/.
+def main(*, results: Path = RESULTS, out: Path = PACKAGE) -> None:
+    """The data release: output/5_results/ as a data package -> dist/package/.
 
     Parameters
     ----------
     results
         The folder with the results CSVs.
     out
-        Where the bundle and its zip go.
+        Where the package and its zip go.
     """
     commit = _git("rev-parse", "HEAD")
     if _git("status", "--porcelain", "--", results.as_posix()):

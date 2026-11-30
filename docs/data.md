@@ -84,7 +84,7 @@ gone.
 The same files, without the BOM, are released as a data package: a zip
 with a `datapackage.json` that gives every column its type, meaning and
 allowed values, and the keys between the files. `uv run hiesir-codebook
-bundle` makes it in `dist/bundle/` and checks it against its own schema;
+package` makes it in `dist/package/` and checks it against its own schema;
 it is tagged `data-v<version>`. A patch version corrects data, a minor one
 adds a year, changes, columns or files, and a major one renames or removes
 a column.

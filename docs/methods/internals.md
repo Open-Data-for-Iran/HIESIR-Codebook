@@ -77,7 +77,7 @@ across years, to `output/3_items/` and `output/4_groups/`).
   and `groups.py` follows the group headers, types their changes and finds the flows inside them.
 - `results.py` joins the stages into the flat tables of `5_results/`, with the alerts of
   `curated/5_results/alerts.csv` and the bundles of `bundles.py`;
-  `bundle.py` makes them a data package.
+  `package.py` makes them a data package.
 - `pdfs.py` lists the PDFs in `data/pdfs.csv` (name, year, form, size,
   SHA-256), downloads them from the release and checks a copy against it.
 - `usage.py` reads the code usage table
