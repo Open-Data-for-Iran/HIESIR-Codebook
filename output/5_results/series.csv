@@ -894,8 +894,8 @@ S-094222-1384,9,094222,1384,1403,,month,,,,سایر خدمات فرهنگی,Othe
 S-094311-1383,9,094311,1383,1403,,month,,,,کلیه بازی‌های شانسی,All games of chance
 S-095116-1383,9,095116,1383,1403,,month,,,,کرایه کتاب,Book rental
 S-095122-1383,9,095122,1383,1388,,month,,C0176,,انواع کتاب داستان و سرگرمی,Fiction and entertainment books
-S-095122-1389,9,095122,1389,1389,,month,C0176,C0326,,انواع کتاب داستان و سرگرمی شامل کتاب‌های ادبی، نفیس، شعر و نظایر آن,"Fiction and entertainment books, incl. literary, deluxe and poetry books and the like"
-S-095122-1390,9,095122,1390,1403,,month,C0326,,,انواع کتاب داستان، علمی غیر دانشگاهی و سرگرمی شامل کتاب‌های ادبی، نفیس، شعر و نظایر آن,"Fiction, non-academic science and entertainment books, incl. literary, deluxe and poetry books and the like"
+S-095122-1389,9,095122,1389,1389,,month,C0176,C0325,,انواع کتاب داستان و سرگرمی شامل کتاب‌های ادبی، نفیس، شعر و نظایر آن,"Fiction and entertainment books, incl. literary, deluxe and poetry books and the like"
+S-095122-1390,9,095122,1390,1403,,month,C0325,,,انواع کتاب داستان، علمی غیر دانشگاهی و سرگرمی شامل کتاب‌های ادبی، نفیس، شعر و نظایر آن,"Fiction, non-academic science and entertainment books, incl. literary, deluxe and poetry books and the like"
 S-095123-1383,9,095123,1383,1385,,month,,C0177,,انواع آلبوم خاطرات بچه,Baby memory albums
 S-095123-1386,9,095123,1386,1403,,month,C0177,,,انواع آلبوم عکس و خاطرات بچه,Photo albums and baby memory albums
 S-095124-1383,9,095124,1383,1388,,month,,C0178,,صحافی کتاب,Bookbinding
@@ -915,8 +915,8 @@ S-095417-1383,9,095417,1383,1403,,month,,,,اتود، راپیدوگراف، پ�
 S-095418-1383,9,095418,1383,1403,,month,,,,مدادتراش، پاک‌کن، جامدادی، سوراخ‌کن کاغذ، منگنه، گیره، سنجاق، کاغذبر (کاتر) و نظایر آن,"Sharpeners, erasers, pencil cases, hole punches, staplers, paper clips, pins, cutters and the like"
 S-095419-1383,9,095419,1383,1403,,month,,,,انواع خط‌کش، گونیا، نقاله، شابلون و نظایر آن,"Rulers, set squares, protractors, stencils and the like"
 S-095421-1383,9,095421,1383,1385,,month,,C0179,,انواع نوار ماشین‌حساب و ماشین‌تحریر و کاربن و نظایر آن,"Calculator and typewriter ribbons, carbon paper and the like"
-S-095421-1386,9,095421,1386,1387,,month,C0179,C0309,,انواع ماشین‌حساب و ماشین‌تحریر، کاربن و نظایر آن,"Calculators and typewriters, carbon paper and the like"
-S-095421-1388,9,095421,1388,1403,,month,C0309,,,کاربن و نظایر آن,Carbon paper and the like
+S-095421-1386,9,095421,1386,1387,,month,C0179,C0308,,انواع ماشین‌حساب و ماشین‌تحریر، کاربن و نظایر آن,"Calculators and typewriters, carbon paper and the like"
+S-095421-1388,9,095421,1388,1403,,month,C0308,,,کاربن و نظایر آن,Carbon paper and the like
 S-095422-1383,9,095422,1383,1403,,month,,,,مرکب، مهر، جوهر استامپ، لاک غلط‌گیر، چسب نواری و چسب مایع,"Ink, stamps, stamp-pad ink, correction fluid, adhesive tape and liquid glue"
 S-095423-1383,9,095423,1383,1385,,month,,C0180,,انواع تخته تحریر (وایت برد و نظایر آن),Writing boards (whiteboard and the like)
 S-095423-1386,9,095423,1386,1403,,month,C0180,,,انواع تخته تحریر (وایت برد و نظایر آن)، گچ و تخته‌پاک‌کن,"Writing boards (whiteboard and the like), chalk and board erasers"
@@ -1387,49 +1387,48 @@ S-091123-1383,13,091123,1383,1385,,12_months,,,,انواع رادیو ضبط و 
 S-091124-1383,13,091124,1383,1385,,12_months,,C0298,,انواع واکمن و وسایل مشابه,Walkmans and similar devices
 S-091125-1383,13,091125,1383,1385,,12_months,,C0298,,انواع میکروفن و هدفن,Microphones and headphones
 S-091125-1386,13,091125,1386,1387,,12_months,C0298,C0299,,انواع میکروفن و هدفن، انواع واکمن و وسایل مشابه,"Microphones and headphones, Walkmans and similar devices"
-S-091125-1388,13,091125,1388,1396,,12_months,C0299,C0300,,انواع میکروفن و هدفن، انواع واکمن، mp3، mp4 player و وسایل مشابه,"Microphones and headphones, Walkmans, MP3 and MP4 players and similar devices"
-S-091125-1397,13,091125,1397,1403,,12_months,C0300,,,انواع میکروفن و هدفن، انواع واکمن، MP3، MP4 Player و وسایل مشابه,"Microphones and headphones, Walkmans, MP3 and MP4 players and similar devices"
+S-091125-1388,13,091125,1388,1403,,12_months,C0299,,,انواع میکروفن و هدفن، انواع واکمن، mp3، mp4 player و وسایل مشابه,"Microphones and headphones, Walkmans, MP3 and MP4 players and similar devices"
 S-091126-1383,13,091126,1383,1403,,12_months,,,,خرید قطعات برای تعمیر وسایل فوق,Parts bought by the household to repair the equipment above
 S-091127-1384,13,091127,1384,1403,,12_months,,,,سایر تجهیزات صوتی و تصویری,Other audio and video equipment
 S-091128-1390,13,091128,1390,1403,,12_months,C0292,,,انواع تلویزیون رنگی داخلی,Domestic colour televisions
 S-091129-1390,13,091129,1390,1403,,12_months,C0293,,,انواع تلویزیون رنگی خارجی,Imported colour televisions
-S-091211-1383,13,091211,1383,1385,,12_months,,C0301,,انواع دوربین عکاسی غیر دیجیتال,Non-digital still cameras
-S-091211-1386,13,091211,1386,1403,,12_months,C0301,,,انواع دوربین عکاسی و فیلم‌برداری غیر دیجیتال,Non-digital still and video cameras
-S-091212-1383,13,091212,1383,1385,,12_months,,C0302,,انواع دوربین عکاسی دیجیتال,Digital still cameras
-S-091212-1386,13,091212,1386,1403,,12_months,C0302,,,انواع دوربین عکاسی و فیلم‌برداری دیجیتال,Digital still and video cameras
-S-091213-1383,13,091213,1383,1385,,12_months,,C0301,,انواع دوربین فیلم‌برداری غیر دیجیتال,Non-digital video cameras
-S-091214-1383,13,091214,1383,1385,,12_months,,C0302,,انواع دوربین فیلم‌برداری دیجیتال,Digital video cameras
-S-091215-1383,13,091215,1383,1385,,12_months,,C0303,,انواع پروژکتور,Projectors
-S-091217-1383,13,091217,1383,1385,,12_months,,C0303,,انواع تجهیزات بزرگ ساز (آگران دیسمان),Enlargers
-S-091218-1383,13,091218,1383,1385,,12_months,,C0303,,انواع دستگاه نمایش اسلاید,Slide projectors
-S-091219-1383,13,091219,1383,1385,,12_months,,C0303,,خرید انواع لنز,Purchase of lenses
-S-091221-1383,13,091221,1383,1385,,12_months,,C0303,,خرید انواع فیلتر و فلاش,Purchase of filters and flashes
-S-091222-1383,13,091222,1383,1385,,12_months,,C0303,,خرید دوربین‌های صحرایی، میکروسکوپها,Purchase of binoculars and microscopes
-S-091223-1383,13,091223,1383,1385,,12_months,,C0303,,انواع قطب‌نماها,Compasses
-S-091224-1383,13,091224,1383,1385,,12_months,,C0304,,خرید قطعات برای تعمیر وسایل فوق توسط خانوار,Parts bought by the household to repair the equipment above
-S-091224-1386,13,091224,1386,1403,,12_months,C0304,,,قطعات برای تعمیر وسایل عکاسی، فیلم‌برداری و تجهیزات نور,"Parts bought to repair photographic, video and lighting equipment"
+S-091211-1383,13,091211,1383,1385,,12_months,,C0300,,انواع دوربین عکاسی غیر دیجیتال,Non-digital still cameras
+S-091211-1386,13,091211,1386,1403,,12_months,C0300,,,انواع دوربین عکاسی و فیلم‌برداری غیر دیجیتال,Non-digital still and video cameras
+S-091212-1383,13,091212,1383,1385,,12_months,,C0301,,انواع دوربین عکاسی دیجیتال,Digital still cameras
+S-091212-1386,13,091212,1386,1403,,12_months,C0301,,,انواع دوربین عکاسی و فیلم‌برداری دیجیتال,Digital still and video cameras
+S-091213-1383,13,091213,1383,1385,,12_months,,C0300,,انواع دوربین فیلم‌برداری غیر دیجیتال,Non-digital video cameras
+S-091214-1383,13,091214,1383,1385,,12_months,,C0301,,انواع دوربین فیلم‌برداری دیجیتال,Digital video cameras
+S-091215-1383,13,091215,1383,1385,,12_months,,C0302,,انواع پروژکتور,Projectors
+S-091217-1383,13,091217,1383,1385,,12_months,,C0302,,انواع تجهیزات بزرگ ساز (آگران دیسمان),Enlargers
+S-091218-1383,13,091218,1383,1385,,12_months,,C0302,,انواع دستگاه نمایش اسلاید,Slide projectors
+S-091219-1383,13,091219,1383,1385,,12_months,,C0302,,خرید انواع لنز,Purchase of lenses
+S-091221-1383,13,091221,1383,1385,,12_months,,C0302,,خرید انواع فیلتر و فلاش,Purchase of filters and flashes
+S-091222-1383,13,091222,1383,1385,,12_months,,C0302,,خرید دوربین‌های صحرایی، میکروسکوپها,Purchase of binoculars and microscopes
+S-091223-1383,13,091223,1383,1385,,12_months,,C0302,,انواع قطب‌نماها,Compasses
+S-091224-1383,13,091224,1383,1385,,12_months,,C0303,,خرید قطعات برای تعمیر وسایل فوق توسط خانوار,Parts bought by the household to repair the equipment above
+S-091224-1386,13,091224,1386,1403,,12_months,C0303,,,قطعات برای تعمیر وسایل عکاسی، فیلم‌برداری و تجهیزات نور,"Parts bought to repair photographic, video and lighting equipment"
 S-091225-1384,13,091225,1384,1403,,12_months,,,,سایر وسایل عکاسی، فیلم‌برداری و تجهیزات نور,"Other photographic, video and lighting equipment"
-S-091311-1383,13,091311,1383,1393,,12_months,,C0305,,انواع رایانه‌های شخصی (PC),Personal computers (PC)
-S-091311-1394,13,091311,1394,1403,,12_months,C0305,,,انواع رایانه‌های شخصی (PC) و تبلت,Personal computers (PC) and tablets
+S-091311-1383,13,091311,1383,1393,,12_months,,C0304,,انواع رایانه‌های شخصی (PC),Personal computers (PC)
+S-091311-1394,13,091311,1394,1403,,12_months,C0304,,,انواع رایانه‌های شخصی (PC) و تبلت,Personal computers (PC) and tablets
 S-091312-1383,13,091312,1383,1403,,12_months,,,,هزینه ارتقاء سیستم‌های رایانه شخصی,Upgrading personal computer systems
-S-091313-1383,13,091313,1383,1385,,12_months,,C0306,,انواع چاپگر,Printers
-S-091313-1386,13,091313,1386,1403,,12_months,C0306,,,انواع چاپگر و اسکنر,Printers and scanners
-S-091314-1383,13,091314,1383,1385,,12_months,,C0306,,انواع اسکنر,Scanners
-S-091315-1383,13,091315,1383,1389,,12_months,,C0307,,انواع تجهیزات پیغام‌گیر و فکس توسط رایانه‌های شخصی,PC-based answering and fax equipment
-S-091315-1390,13,091315,1390,1403,,12_months,C0307,,,انواع تجهیزات پیغام‌گیر و فکس توسط رایانه‌های شخصی و انواع تجهیزات اتصال به شبکه اینترنت (انواع Modem و نظایر آن),PC-based answering and fax equipment and internet connection equipment (modems and the like)
+S-091313-1383,13,091313,1383,1385,,12_months,,C0305,,انواع چاپگر,Printers
+S-091313-1386,13,091313,1386,1403,,12_months,C0305,,,انواع چاپگر و اسکنر,Printers and scanners
+S-091314-1383,13,091314,1383,1385,,12_months,,C0305,,انواع اسکنر,Scanners
+S-091315-1383,13,091315,1383,1389,,12_months,,C0306,,انواع تجهیزات پیغام‌گیر و فکس توسط رایانه‌های شخصی,PC-based answering and fax equipment
+S-091315-1390,13,091315,1390,1403,,12_months,C0306,,,انواع تجهیزات پیغام‌گیر و فکس توسط رایانه‌های شخصی و انواع تجهیزات اتصال به شبکه اینترنت (انواع Modem و نظایر آن),PC-based answering and fax equipment and internet connection equipment (modems and the like)
 S-091316-1383,13,091316,1383,1403,,12_months,,,,انواع نرم‌افزار,Software
-S-091317-1383,13,091317,1383,1385,,12_months,,C0308,,انواع ماشین‌حساب و واژه‌پرداز,Calculators and word processors
-S-091317-1386,13,091317,1386,1403,,12_months,C0308,,,انواع ماشین‌حساب، واژه‌پرداز و انواع ماشین‌تحریر,"Calculators, word processors and typewriters"
-S-091318-1383,13,091318,1383,1385,,12_months,,C0308,,انواع ماشین‌تحریر,Typewriters
+S-091317-1383,13,091317,1383,1385,,12_months,,C0307,,انواع ماشین‌حساب و واژه‌پرداز,Calculators and word processors
+S-091317-1386,13,091317,1386,1403,,12_months,C0307,,,انواع ماشین‌حساب، واژه‌پرداز و انواع ماشین‌تحریر,"Calculators, word processors and typewriters"
+S-091318-1383,13,091318,1383,1385,,12_months,,C0307,,انواع ماشین‌تحریر,Typewriters
 S-091319-1383,13,091319,1383,1403,,12_months,,,,قطعات برای تعمیر وسایل فوق,Parts bought by the household to repair the equipment above
-S-091325-1384,13,091325,1384,1387,,12_months,,C0310,,سایر تجهیزات رایانه,Other computer equipment
-S-091325-1388,13,091325,1388,1389,,12_months,C0310,C0311,,سایر تجهیزات رایانه از قبیل حافظه جانبی (Flash memory),Other computer equipment such as external storage (flash memory)
-S-091325-1390,13,091325,1390,1403,,12_months,C0311,,,سایر تجهیزات رایانه از قبیل حافظه جانبی و نظایر آن,Other computer equipment such as external storage and the like
-S-091511-1383,13,091511,1383,1385,,12_months,,C0312,,اجرت تعمیر و سرویس تلویزیون,Repair and servicing of televisions
-S-091511-1386,13,091511,1386,1403,,12_months,C0312,,,اجرت تعمیر و سرویس تلویزیون، رادیو ضبط، وسایل عکاسی و فیلم‌برداری و سایر وسایل صوتی و تصویری,"Repair and servicing of televisions, radio-cassette players and other audio-visual, photographic and video equipment"
-S-091512-1383,13,091512,1383,1385,,12_months,,C0312,,اجرت تعمیر و سرویس رادیو ضبط,Repair and servicing of radio-cassette players
-S-091513-1383,13,091513,1383,1385,,12_months,,C0312,,اجرت تعمیر و سرویس سایر وسایل صوتی و تصویری,Repair and servicing of other audio-visual equipment
-S-091514-1383,13,091514,1383,1385,,12_months,,C0312,,اجرت تعمیر و سرویس وسایل عکاسی و فیلم‌برداری,Repair and servicing of photographic and video equipment
+S-091325-1384,13,091325,1384,1387,,12_months,,C0309,,سایر تجهیزات رایانه,Other computer equipment
+S-091325-1388,13,091325,1388,1389,,12_months,C0309,C0310,,سایر تجهیزات رایانه از قبیل حافظه جانبی (Flash memory),Other computer equipment such as external storage (flash memory)
+S-091325-1390,13,091325,1390,1403,,12_months,C0310,,,سایر تجهیزات رایانه از قبیل حافظه جانبی و نظایر آن,Other computer equipment such as external storage and the like
+S-091511-1383,13,091511,1383,1385,,12_months,,C0311,,اجرت تعمیر و سرویس تلویزیون,Repair and servicing of televisions
+S-091511-1386,13,091511,1386,1403,,12_months,C0311,,,اجرت تعمیر و سرویس تلویزیون، رادیو ضبط، وسایل عکاسی و فیلم‌برداری و سایر وسایل صوتی و تصویری,"Repair and servicing of televisions, radio-cassette players and other audio-visual, photographic and video equipment"
+S-091512-1383,13,091512,1383,1385,,12_months,,C0311,,اجرت تعمیر و سرویس رادیو ضبط,Repair and servicing of radio-cassette players
+S-091513-1383,13,091513,1383,1385,,12_months,,C0311,,اجرت تعمیر و سرویس سایر وسایل صوتی و تصویری,Repair and servicing of other audio-visual equipment
+S-091514-1383,13,091514,1383,1385,,12_months,,C0311,,اجرت تعمیر و سرویس وسایل عکاسی و فیلم‌برداری,Repair and servicing of photographic and video equipment
 S-091515-1383,13,091515,1383,1403,,12_months,,,,اجرت تعمیر و سرویس لوازم رایانه,Repair and servicing of computer equipment
 S-091516-1384,13,091516,1384,1403,,12_months,,,,سایر تعمیرات تجهیزات صوتی و تصویری و رایانه‌ای,Other repairs of audio-visual and computer equipment
 S-092111-1383,13,092111,1383,1385,,12_months,,C0270,,واگن اردونشینان کاروان‌ها وتریلرها,"Camping wagons, caravans and trailers"
@@ -1441,14 +1440,14 @@ S-092116-1383,13,092116,1383,1385,,12_months,,C0270,,تجهیزات مربوط �
 S-092117-1383,13,092117,1383,1385,,12_months,,C0270,,انواع بلم، قایق پارویی، تخته‌های بادبان دار موج‌سواری,"Canoes, rowing boats, sailboards and surfboards"
 S-092118-1383,13,092118,1383,1385,,12_months,,C0270,,تجهیزات غواصی,Diving equipment
 S-092119-1383,13,092119,1383,1385,,12_months,,C0270,,ارابه‌های بازی گلف,Golf carts
-S-092121-1383,13,092121,1383,1385,,12_months,,C0313,,خرید مواد و لوازم جهت نگهداری و تعمیر وسایل فوق توسط خودخانوار,Materials and parts bought by the household itself for maintenance and repair of the items above
+S-092121-1383,13,092121,1383,1385,,12_months,,C0312,,خرید مواد و لوازم جهت نگهداری و تعمیر وسایل فوق توسط خودخانوار,Materials and parts bought by the household itself for maintenance and repair of the items above
 S-092122-1386,13,092122,1386,1403,,12_months,C0270,,,وسایل عمده بادوام برای تفریح و فرهنگ (شامل: انواع قایق‌های موتوری و غیر موتوری، انواع اسب، تجهیزات غواصی و نظایر آن),"Major durables for recreation and culture (incl. motor and non-motor boats, horses, diving equipment and the like)"
 S-092211-1383,13,092211,1383,1403,,12_months,,,,انواع آلات و لوازم موسیقی,Musical instruments and accessories
-S-092212-1383,13,092212,1383,1385,,12_months,,C0314,,میزهای بیلیارد و پینگ‌پونگ,Billiard and table-tennis tables
-S-092213-1383,13,092213,1383,1385,,12_months,,C0314,,فوتبال دستی و سایر دستگاه‌های بازی غیرکامپیوتری,Table football and other non-computer game machines
-S-092213-1386,13,092213,1386,1403,,12_months,C0314,,,میزهای بیلیارد و پینگ‌پونگ، فوتبال‌دستی و سایر دستگاه‌های بازی غیرکامپیوتری,"Billiard and table-tennis tables, table football and other non-computer game machines"
-S-092214-1383,13,092214,1383,1385,,12_months,,C0313,,خرید مواد و لوازم جهت نگهداری و تعمیر وسایل فوق توسط خودخانوار,Materials and parts bought by the household itself for maintenance and repair of the items above
-S-092214-1386,13,092214,1386,1403,,12_months,C0313,,,مواد و لوازم جهت نگهداری و تعمیر وسایل فوق توسط خانوار,Materials and parts bought by the household for maintenance and repair of the items above
+S-092212-1383,13,092212,1383,1385,,12_months,,C0313,,میزهای بیلیارد و پینگ‌پونگ,Billiard and table-tennis tables
+S-092213-1383,13,092213,1383,1385,,12_months,,C0313,,فوتبال دستی و سایر دستگاه‌های بازی غیرکامپیوتری,Table football and other non-computer game machines
+S-092213-1386,13,092213,1386,1403,,12_months,C0313,,,میزهای بیلیارد و پینگ‌پونگ، فوتبال‌دستی و سایر دستگاه‌های بازی غیرکامپیوتری,"Billiard and table-tennis tables, table football and other non-computer game machines"
+S-092214-1383,13,092214,1383,1385,,12_months,,C0312,,خرید مواد و لوازم جهت نگهداری و تعمیر وسایل فوق توسط خودخانوار,Materials and parts bought by the household itself for maintenance and repair of the items above
+S-092214-1386,13,092214,1386,1403,,12_months,C0312,,,مواد و لوازم جهت نگهداری و تعمیر وسایل فوق توسط خانوار,Materials and parts bought by the household for maintenance and repair of the items above
 S-092311-1383,13,092311,1383,1403,,12_months,,,,تعمیر و نگهداری وسایل عمده بادوام تفریح و فرهنگ,Maintenance and repair of major durables for recreation and culture
 S-092312-1383,13,092312,1383,1385,,12_months,,,,خدمات لنگرگاه (برای مقاصد تفریحی),Marina services (for recreation)
 S-092313-1383,13,092313,1383,1403,,12_months,,,,ویزیت دامپزشک، دارو، عمل جراحی و سایر هزینه‌های پرداختی برای اسب‌های مسابقه (برای مقاصد تفریحی),"Veterinary visits, drugs, surgery and other payments for racing horses (for recreation)"
@@ -1458,61 +1457,61 @@ S-093118-1383,13,093118,1383,1403,,12_months,,,,انواع وسایل بازی �
 S-093119-1383,13,093119,1383,1403,,12_months,,,,تعمیر وسایل فوق,Repair of the items above
 S-093121-1383,13,093121,1383,1403,,12_months,,,,انواع ماسک، لباس‌های مبدل و وسایل خنده‌آور,"Masks, costumes and joke items"
 S-093122-1383,13,093122,1383,1403,,12_months,,,,وسایل آتش‌بازی، آذین‌بندی، تزئینات سفره هفت‌سین و درخت کریسمس,"Fireworks, festive decorations, haft-sin table decorations and Christmas trees"
-S-093123-1383,13,093123,1383,1385,,12_months,,C0315,,ملزومات جمع‌آوری تمبر (شامل تمبرهای پستی مستعمل یا باطل شده، آلبوم تمبر و اقلام دیگر),"Stamp-collecting supplies (incl. used or cancelled postage stamps, stamp albums and other items)"
-S-093124-1383,13,093124,1383,1385,,12_months,,C0315,,سایر اقلام برای کلکسیون (شامل سکه، مدال، سنگ‌های معدنی، نمونه‌های مربوط به جانور شناسی و نظایر آن),"Other collectibles (incl. coins, medals, minerals, zoological specimens and the like)"
-S-093124-1386,13,093124,1386,1403,,12_months,C0315,,,اقلام و ملزومات مورد نیاز برای کلکسیون (شامل: سکه، مدال، سنگ‌های معدنی، نمونه‌های مربوط به جانورشناسی، تمبرهای پستی مستعمل یا باطل‌شده، آلبوم تمبر و نظایر آن),"Collectibles and collecting supplies (incl. coins, medals, minerals, zoological specimens, used or cancelled postage stamps, stamp albums and the like)"
+S-093123-1383,13,093123,1383,1385,,12_months,,C0314,,ملزومات جمع‌آوری تمبر (شامل تمبرهای پستی مستعمل یا باطل شده، آلبوم تمبر و اقلام دیگر),"Stamp-collecting supplies (incl. used or cancelled postage stamps, stamp albums and other items)"
+S-093124-1383,13,093124,1383,1385,,12_months,,C0314,,سایر اقلام برای کلکسیون (شامل سکه، مدال، سنگ‌های معدنی، نمونه‌های مربوط به جانور شناسی و نظایر آن),"Other collectibles (incl. coins, medals, minerals, zoological specimens and the like)"
+S-093124-1386,13,093124,1386,1403,,12_months,C0314,,,اقلام و ملزومات مورد نیاز برای کلکسیون (شامل: سکه، مدال، سنگ‌های معدنی، نمونه‌های مربوط به جانورشناسی، تمبرهای پستی مستعمل یا باطل‌شده، آلبوم تمبر و نظایر آن),"Collectibles and collecting supplies (incl. coins, medals, minerals, zoological specimens, used or cancelled postage stamps, stamp albums and the like)"
 S-093125-1383,13,093125,1383,1403,,12_months,,,,انواع نرم‌افزارهای بازی,Game software
 S-093126-1383,13,093126,1383,1403,,12_months,,,,سایر اقلام و ابزار طبقه‌بندی نشده برای سرگرمی در جای دیگر,Other hobby items and tools not classified elsewhere
-S-093127-1384,13,093127,1384,1385,,12_months,,C0316,,خرید لوازم سفره عقد,Purchase of wedding-ceremony spread (sofreh aghd) items
-S-093127-1386,13,093127,1386,1403,,12_months,C0316,,,خرید و کرایه لوازم سفره عقد,Purchase and hire of wedding-ceremony spread (sofreh aghd) items
-S-093128-1384,13,093128,1384,1385,,12_months,,C0316,,کرایه لوازم سفره عقد,Hire of wedding-ceremony spread (sofreh aghd) items
+S-093127-1384,13,093127,1384,1385,,12_months,,C0315,,خرید لوازم سفره عقد,Purchase of wedding-ceremony spread (sofreh aghd) items
+S-093127-1386,13,093127,1386,1403,,12_months,C0315,,,خرید و کرایه لوازم سفره عقد,Purchase and hire of wedding-ceremony spread (sofreh aghd) items
+S-093128-1384,13,093128,1384,1385,,12_months,,C0315,,کرایه لوازم سفره عقد,Hire of wedding-ceremony spread (sofreh aghd) items
 S-093129-1384,13,093129,1384,1403,,12_months,,,,کرایه لوازم بالا به غیر از سفره عقد,Hire of the items above other than the wedding-ceremony spread
 S-093212-1383,13,093212,1383,1403,,12_months,,,,انواع توپ والیبال، فوتبال، بسکتبال و نظایر آن,"Volleyballs, footballs, basketballs and the like"
-S-093213-1383,13,093213,1383,1385,,12_months,,C0317,,لوازم اسکی، بدن‌سازی و انواع راکت,Ski and bodybuilding equipment and rackets
-S-093213-1386,13,093213,1386,1403,,12_months,C0317,,,لوازم اسکی، بدن‌سازی، انواع راکت و انواع کیسه‌بوکس,"Ski and bodybuilding equipment, rackets and punching bags"
+S-093213-1383,13,093213,1383,1385,,12_months,,C0316,,لوازم اسکی، بدن‌سازی و انواع راکت,Ski and bodybuilding equipment and rackets
+S-093213-1386,13,093213,1386,1403,,12_months,C0316,,,لوازم اسکی، بدن‌سازی، انواع راکت و انواع کیسه‌بوکس,"Ski and bodybuilding equipment, rackets and punching bags"
 S-093214-1383,13,093214,1383,1403,,12_months,,,,انواع کلاه‌های ایمنی و ورزشی,Safety and sports helmets
-S-093215-1383,13,093215,1383,1385,,12_months,,C0317,,انواع کیسه بوکس,Punching bags
-S-093216-1383,13,093216,1383,1385,,12_months,,C0318,,انواع دستکش‌های ورزشی، جلیقه نجات، مچ بند، ساق‌بند، زانوبند کمربندهای محافظ و سایر محافظ‌ها,"Sports gloves, life jackets, wrist guards, shin guards, knee pads, protective belts and other protectors"
-S-093216-1386,13,093216,1386,1403,,12_months,C0318,,,انواع دستکش‌های ورزشی، جلیقه نجات، مچ بند، ساق‌بند، زانوبند، کمربندهای محافظ، انواع عینک‌های ورزشی و ایمنی و سایر محافظ‌ها,"Sports gloves, life jackets, wrist guards, shin guards, knee pads, protective belts, sports safety goggles and other protectors"
-S-093217-1383,13,093217,1383,1385,,12_months,,C0318,,انواع عینک‌های ورزشی ایمنی,Sports safety goggles
+S-093215-1383,13,093215,1383,1385,,12_months,,C0316,,انواع کیسه بوکس,Punching bags
+S-093216-1383,13,093216,1383,1385,,12_months,,C0317,,انواع دستکش‌های ورزشی، جلیقه نجات، مچ بند، ساق‌بند، زانوبند کمربندهای محافظ و سایر محافظ‌ها,"Sports gloves, life jackets, wrist guards, shin guards, knee pads, protective belts and other protectors"
+S-093216-1386,13,093216,1386,1403,,12_months,C0317,,,انواع دستکش‌های ورزشی، جلیقه نجات، مچ بند، ساق‌بند، زانوبند، کمربندهای محافظ، انواع عینک‌های ورزشی و ایمنی و سایر محافظ‌ها,"Sports gloves, life jackets, wrist guards, shin guards, knee pads, protective belts, sports safety goggles and other protectors"
+S-093217-1383,13,093217,1383,1385,,12_months,,C0317,,انواع عینک‌های ورزشی ایمنی,Sports safety goggles
 S-093218-1383,13,093218,1383,1403,,12_months,,,,چادر و کیسه‌خواب,Tents and sleeping bags
-S-093219-1383,13,093219,1383,1385,,12_months,,C0319,,تفنگ و مهمات شکاری,Hunting guns and ammunition
-S-093219-1386,13,093219,1386,1403,,12_months,C0319,,,تفنگ و مهمات، دوربین شکاری و کوله‌پشتی,"Guns and ammunition, binoculars and backpacks"
-S-093221-1383,13,093221,1383,1385,,12_months,,C0319,,دوربین شکاری,Binoculars
-S-093222-1383,13,093222,1383,1385,,12_months,,C0319,,کوله‌پشتی,Backpacks
+S-093219-1383,13,093219,1383,1385,,12_months,,C0318,,تفنگ و مهمات شکاری,Hunting guns and ammunition
+S-093219-1386,13,093219,1386,1403,,12_months,C0318,,,تفنگ و مهمات، دوربین شکاری و کوله‌پشتی,"Guns and ammunition, binoculars and backpacks"
+S-093221-1383,13,093221,1383,1385,,12_months,,C0318,,دوربین شکاری,Binoculars
+S-093222-1383,13,093222,1383,1385,,12_months,,C0318,,کوله‌پشتی,Backpacks
 S-093223-1383,13,093223,1383,1403,,12_months,,,,انواع اجاق پیک‌نیکی، کباب‌پز و نظایر آن,"Camping stoves, barbecues and the like"
 S-093224-1383,13,093224,1383,1403,,12_months,,,,انواع کفش‌های ورزشی (اسکی، اسکیت، فوتبال و نظایر آن),"Sports shoes (ski, skating, football and the like)"
-S-093225-1383,13,093225,1383,1385,,12_months,,C0320,,انواع لوازم چوگان، چوب‌های گلف,"Polo equipment, golf clubs"
+S-093225-1383,13,093225,1383,1385,,12_months,,C0319,,انواع لوازم چوگان، چوب‌های گلف,"Polo equipment, golf clubs"
 S-093226-1383,13,093226,1383,1403,,12_months,,,,انواع شمشیرهای بازی، وزنه‌های ورزشی، نیزه، دیسک‌های ورزشی، دمبل و سایر وسایل بدنسازی,"Fencing swords, weights, discuses, javelins, dumbbells and other bodybuilding equipment"
-S-093227-1383,13,093227,1383,1385,,12_months,,C0320,,چتر نجات و سایر تجهیزات فرود هوایی,Parachutes and other skydiving equipment
+S-093227-1383,13,093227,1383,1385,,12_months,,C0319,,چتر نجات و سایر تجهیزات فرود هوایی,Parachutes and other skydiving equipment
 S-093228-1383,13,093228,1383,1403,,12_months,,,,انواع وسایل ماهیگیری (چوب، قلاب و تور),"Fishing equipment (rods, hooks and nets)"
 S-093229-1383,13,093229,1383,1403,,12_months,,,,انواع تلمبه‌های باد,Air pumps
-S-093231-1383,13,093231,1383,1385,,12_months,,C0320,,انواع تشک بادی,Air mattresses
-S-093232-1383,13,093232,1383,1385,,12_months,,C0320,,انواع وسایل دفاع شخصی,Self-defence equipment
-S-093233-1383,13,093233,1383,1383,,12_months,,C0321,,سایر لوازم برای انواع آموزش‌های ورزشی,Other equipment for sports training
-S-093233-1384,13,093233,1384,1403,,12_months,C0321,,,سایر لوازم ورزشی و تفریحی,Other sports and recreational equipment
-S-093234-1383,13,093234,1383,1385,,12_months,,C0320,,فریزبی (انواع بشقاب بازی)، کریکت و سایر بازی‌های ساحلی و استخر شنای بادی,"Frisbees, cricket and other beach games and inflatable swimming pools"
+S-093231-1383,13,093231,1383,1385,,12_months,,C0319,,انواع تشک بادی,Air mattresses
+S-093232-1383,13,093232,1383,1385,,12_months,,C0319,,انواع وسایل دفاع شخصی,Self-defence equipment
+S-093233-1383,13,093233,1383,1383,,12_months,,C0320,,سایر لوازم برای انواع آموزش‌های ورزشی,Other equipment for sports training
+S-093233-1384,13,093233,1384,1403,,12_months,C0320,,,سایر لوازم ورزشی و تفریحی,Other sports and recreational equipment
+S-093234-1383,13,093234,1383,1385,,12_months,,C0319,,فریزبی (انواع بشقاب بازی)، کریکت و سایر بازی‌های ساحلی و استخر شنای بادی,"Frisbees, cricket and other beach games and inflatable swimming pools"
 S-093235-1383,13,093235,1383,1403,,12_months,,,,تعمیر انواع وسایل فوق,Repair of the items above
 S-093315-1383,13,093315,1383,1403,,12_months,,,,انواع گل مصنوعی، سبدگل و شاخ و برگ مصنوعی,"Artificial flowers, flower baskets and artificial foliage"
 S-093316-1383,13,093316,1383,1403,,12_months,,,,انواع درخت، درختچه، بوته و چمن (مصنوعی),"Trees, shrubs, bushes and grass (artificial)"
 S-093411-1383,13,093411,1383,1403,,12_months,,,,پرندگان، ماهی‌های تزئینی و حیوان‌های خانگی,"Birds, ornamental fish and pets"
-S-093412-1383,13,093412,1383,1385,,12_months,,C0322,,انواع قفس چوبی حیوان‌ها,Wooden animal cages
-S-093412-1386,13,093412,1386,1403,,12_months,C0322,,,انواع قفس چوبی و فلزی حیوان‌ها، قلاده، انواع ریسمان و حلقه‌گردن,"Wooden and metal animal cages, collars, leashes and neck rings"
-S-093413-1383,13,093413,1383,1385,,12_months,,C0322,,انواع قفس فلزی حیوان‌ها,Metal animal cages
+S-093412-1383,13,093412,1383,1385,,12_months,,C0321,,انواع قفس چوبی حیوان‌ها,Wooden animal cages
+S-093412-1386,13,093412,1386,1403,,12_months,C0321,,,انواع قفس چوبی و فلزی حیوان‌ها، قلاده، انواع ریسمان و حلقه‌گردن,"Wooden and metal animal cages, collars, leashes and neck rings"
+S-093413-1383,13,093413,1383,1385,,12_months,,C0321,,انواع قفس فلزی حیوان‌ها,Metal animal cages
 S-093414-1383,13,093414,1383,1403,,12_months,,,,انواع آکواریوم,Aquariums
-S-093415-1383,13,093415,1383,1385,,12_months,,C0322,,قلاده، انواع ریسمان و حلقه گردن,"Collars, leashes and neck rings"
-S-093416-1383,13,093416,1383,1391,,12_months,,C0323,,غذای حیوان‌های خانگی,Pet food
-S-093416-1392,13,093416,1392,1403,,12_months,C0323,,,غذای حیوان‌های خانگی و انواع دام‌های غیر شغلی,Food for pets and non-business livestock
+S-093415-1383,13,093415,1383,1385,,12_months,,C0321,,قلاده، انواع ریسمان و حلقه گردن,"Collars, leashes and neck rings"
+S-093416-1383,13,093416,1383,1391,,12_months,,C0322,,غذای حیوان‌های خانگی,Pet food
+S-093416-1392,13,093416,1392,1403,,12_months,C0322,,,غذای حیوان‌های خانگی و انواع دام‌های غیر شغلی,Food for pets and non-business livestock
 S-093417-1383,13,093417,1383,1403,,12_months,,,,انواع محصولات دامپزشکی و ابزار تیمار حیوان‌ها (نظیر دارو، سرنگ و نظایر آن),"Veterinary products and animal care tools (such as drugs, syringes and the like)"
 S-095111-1383,13,095111,1383,1403,,12_months,,,,کتاب‌های دوره دبستانی و پیش‌دبستانی,Primary and pre-primary school books
-S-095112-1383,13,095112,1383,1400,,12_months,,C0324,,کتاب‌های دوره راهنمایی,Middle-school (rahnamaei) books
-S-095112-1401,13,095112,1401,1403,,12_months,C0324,,,کتاب‌های دوره راهنمایی / متوسطه 1,Middle-school / lower secondary books
-S-095113-1383,13,095113,1383,1400,,12_months,,C0325,,کتاب‌های دوره دبیرستانی و پیش‌دانشگاهی,High-school and pre-university books
-S-095113-1401,13,095113,1401,1403,,12_months,C0325,,,کتاب‌های دوره دبیرستانی و پیش‌دانشگاهی / متوسطه 2,High-school and pre-university / upper secondary books
+S-095112-1383,13,095112,1383,1400,,12_months,,C0323,,کتاب‌های دوره راهنمایی,Middle-school (rahnamaei) books
+S-095112-1401,13,095112,1401,1403,,12_months,C0323,,,کتاب‌های دوره راهنمایی / متوسطه 1,Middle-school / lower secondary books
+S-095113-1383,13,095113,1383,1400,,12_months,,C0324,,کتاب‌های دوره دبیرستانی و پیش‌دانشگاهی,High-school and pre-university books
+S-095113-1401,13,095113,1401,1403,,12_months,C0324,,,کتاب‌های دوره دبیرستانی و پیش‌دانشگاهی / متوسطه 2,High-school and pre-university / upper secondary books
 S-095114-1383,13,095114,1383,1403,,12_months,,,,کتاب‌های دوره دانشگاهی,University books
 S-095115-1383,13,095115,1383,1403,,12_months,,,,انواع کتاب‌های کمک‌درسی,Supplementary study books
-S-095121-1383,13,095121,1383,1389,,12_months,,C0326,,انواع کتاب‌های علمی غیر دانشگاهی شامل دایره‌المعارف، فرهنگ لغت و اطلس‌ها,"Non-academic science books incl. encyclopedias, dictionaries and atlases"
-S-095121-1390,13,095121,1390,1403,,12_months,C0326,,,انواع کتاب‌های مرجع شامل دایره‌المعارف، فرهنگ لغت و اطلس‌ها,"Reference books incl. encyclopedias, dictionaries and atlases"
+S-095121-1383,13,095121,1383,1389,,12_months,,C0325,,انواع کتاب‌های علمی غیر دانشگاهی شامل دایره‌المعارف، فرهنگ لغت و اطلس‌ها,"Non-academic science books incl. encyclopedias, dictionaries and atlases"
+S-095121-1390,13,095121,1390,1403,,12_months,C0325,,,انواع کتاب‌های مرجع شامل دایره‌المعارف، فرهنگ لغت و اطلس‌ها,"Reference books incl. encyclopedias, dictionaries and atlases"
 S-095125-1389,13,095125,1389,1403,,12_months,,,,انواع کتاب‌های مذهبی شامل قرآن، نهج‌البلاغه، مفاتیح‌الجنان و نظایر آن,"Religious books incl. the Quran, Nahj al-Balagha, Mafatih al-Jinan and the like"
 S-096111-1383,13,096111,1383,1403,,12_months,,,,هزینه مسافرت‌های مذهبی دستجمعی در داخل کشور (شامل: مسکن، غذا، حمل و نقل و راهنما),"Domestic group religious trips (incl. accommodation, food, transport and guide)"
 S-096112-1383,13,096112,1383,1403,,12_months,,,,هزینه مسافرت‌های تفریحی دستجمعی در داخل کشور (شامل: مسکن، غذا، حمل و نقل و راهنما),"Domestic group leisure trips (incl. accommodation, food, transport and guide)"
@@ -1523,24 +1522,24 @@ S-101112-1383,13,101112,1383,1403,,12_months,,,,هزینه ثبت‌نام و ش
 S-101113-1383,13,101113,1383,1403,,12_months,,,,هزینه ثبت‌نام و شهریه برای بزرگسالان در سطح ابتدایی (نهضت سوادآموزی),Registration and tuition for adults at primary level (literacy movement)
 S-101114-1383,13,101114,1383,1403,,12_months,,,,هزینه کلاس‌های تقویتی دوره ابتدایی,Primary-level tutoring classes
 S-101115-1384,13,101115,1384,1403,,12_months,,,,کمک‌های نقدی به مدرسه ابتدایی (انجمن اولیا و مربیان و نظایر آن),Cash contributions to primary schools (parent-teacher association and the like)
-S-102111-1383,13,102111,1383,1400,,12_months,,C0327,,هزینه ثبت‌نام و شهریه مدارس راهنمایی دولتی,Registration and tuition in public middle schools
-S-102111-1401,13,102111,1401,1403,,12_months,C0327,,,هزینه ثبت‌نام و شهریه مدارس راهنمایی / متوسطه 1 دولتی,Registration and tuition in public middle / lower secondary schools
-S-102112-1383,13,102112,1383,1400,,12_months,,C0328,,هزینه ثبت‌نام و شهریه مدارس راهنمایی خصوصی,Registration and tuition in private middle schools
-S-102112-1401,13,102112,1401,1403,,12_months,C0328,,,هزینه ثبت‌نام و شهریه مدارس راهنمایی / متوسطه 1 خصوصی,Registration and tuition in private middle / lower secondary schools
-S-102113-1383,13,102113,1383,1400,,12_months,,C0329,,هزینه ثبت‌نام و شهریه مدارس راهنمایی دوره‌های شبانه,Registration and tuition in evening middle schools
-S-102113-1401,13,102113,1401,1403,,12_months,C0329,,,هزینه ثبت‌نام و شهریه مدارس راهنمایی / متوسطه 1 دوره‌های شبانه,Registration and tuition in evening middle / lower secondary schools
-S-102114-1383,13,102114,1383,1400,,12_months,,C0330,,هزینه کلاس‌های تقویتی دوره راهنمایی,Middle-school tutoring classes
-S-102114-1401,13,102114,1401,1403,,12_months,C0330,,,هزینه کلاس‌های تقویتی دوره راهنمایی / متوسطه 1,Middle / lower secondary tutoring classes
-S-102211-1383,13,102211,1383,1400,,12_months,,C0331,,هزینه ثبت‌نام و شهریه دبیرستان دولتی,Registration and tuition in public high schools
-S-102211-1401,13,102211,1401,1403,,12_months,C0331,,,هزینه ثبت‌نام و شهریه دبیرستان / متوسطه 2 دولتی,Registration and tuition in public high / upper secondary schools
-S-102212-1383,13,102212,1383,1400,,12_months,,C0332,,هزینه ثبت‌نام و شهریه دبیرستان خصوصی,Registration and tuition in private high schools
-S-102212-1401,13,102212,1401,1403,,12_months,C0332,,,هزینه ثبت‌نام و شهریه دبیرستان / متوسطه 2 خصوصی,Registration and tuition in private high / upper secondary schools
-S-102213-1383,13,102213,1383,1400,,12_months,,C0333,,هزینه ثبت‌نام و شهریه دبیرستان دوره‌های شبانه,Registration and tuition in evening high schools
-S-102213-1401,13,102213,1401,1403,,12_months,C0333,,,هزینه ثبت‌نام و شهریه دبیرستان / متوسطه 2 دوره‌های شبانه,Registration and tuition in evening high / upper secondary schools
-S-102214-1383,13,102214,1383,1400,,12_months,,C0334,,هزینه کلاس‌های تقویتی دوره دبیرستان,High-school tutoring classes
-S-102214-1401,13,102214,1401,1403,,12_months,C0334,,,هزینه کلاس‌های تقویتی دوره دبیرستان / متوسطه 2,High / upper secondary tutoring classes
-S-102215-1384,13,102215,1384,1400,,12_months,,C0335,,کمک‌های نقدی به مدرسه راهنمایی و دبیرستان (انجمن اولیا و مربیان و نظایر آن),Cash contributions to middle and high schools (parent-teacher association and the like)
-S-102215-1401,13,102215,1401,1403,,12_months,C0335,,,کمک‌های نقدی به مدرسه راهنمایی / متوسطه 1 و دبیرستان / متوسطه 2 (انجمن اولیا و مربیان و نظایر آن),Cash contributions to middle / lower secondary and high / upper secondary schools (parent-teacher association and the like)
+S-102111-1383,13,102111,1383,1400,,12_months,,C0326,,هزینه ثبت‌نام و شهریه مدارس راهنمایی دولتی,Registration and tuition in public middle schools
+S-102111-1401,13,102111,1401,1403,,12_months,C0326,,,هزینه ثبت‌نام و شهریه مدارس راهنمایی / متوسطه 1 دولتی,Registration and tuition in public middle / lower secondary schools
+S-102112-1383,13,102112,1383,1400,,12_months,,C0327,,هزینه ثبت‌نام و شهریه مدارس راهنمایی خصوصی,Registration and tuition in private middle schools
+S-102112-1401,13,102112,1401,1403,,12_months,C0327,,,هزینه ثبت‌نام و شهریه مدارس راهنمایی / متوسطه 1 خصوصی,Registration and tuition in private middle / lower secondary schools
+S-102113-1383,13,102113,1383,1400,,12_months,,C0328,,هزینه ثبت‌نام و شهریه مدارس راهنمایی دوره‌های شبانه,Registration and tuition in evening middle schools
+S-102113-1401,13,102113,1401,1403,,12_months,C0328,,,هزینه ثبت‌نام و شهریه مدارس راهنمایی / متوسطه 1 دوره‌های شبانه,Registration and tuition in evening middle / lower secondary schools
+S-102114-1383,13,102114,1383,1400,,12_months,,C0329,,هزینه کلاس‌های تقویتی دوره راهنمایی,Middle-school tutoring classes
+S-102114-1401,13,102114,1401,1403,,12_months,C0329,,,هزینه کلاس‌های تقویتی دوره راهنمایی / متوسطه 1,Middle / lower secondary tutoring classes
+S-102211-1383,13,102211,1383,1400,,12_months,,C0330,,هزینه ثبت‌نام و شهریه دبیرستان دولتی,Registration and tuition in public high schools
+S-102211-1401,13,102211,1401,1403,,12_months,C0330,,,هزینه ثبت‌نام و شهریه دبیرستان / متوسطه 2 دولتی,Registration and tuition in public high / upper secondary schools
+S-102212-1383,13,102212,1383,1400,,12_months,,C0331,,هزینه ثبت‌نام و شهریه دبیرستان خصوصی,Registration and tuition in private high schools
+S-102212-1401,13,102212,1401,1403,,12_months,C0331,,,هزینه ثبت‌نام و شهریه دبیرستان / متوسطه 2 خصوصی,Registration and tuition in private high / upper secondary schools
+S-102213-1383,13,102213,1383,1400,,12_months,,C0332,,هزینه ثبت‌نام و شهریه دبیرستان دوره‌های شبانه,Registration and tuition in evening high schools
+S-102213-1401,13,102213,1401,1403,,12_months,C0332,,,هزینه ثبت‌نام و شهریه دبیرستان / متوسطه 2 دوره‌های شبانه,Registration and tuition in evening high / upper secondary schools
+S-102214-1383,13,102214,1383,1400,,12_months,,C0333,,هزینه کلاس‌های تقویتی دوره دبیرستان,High-school tutoring classes
+S-102214-1401,13,102214,1401,1403,,12_months,C0333,,,هزینه کلاس‌های تقویتی دوره دبیرستان / متوسطه 2,High / upper secondary tutoring classes
+S-102215-1384,13,102215,1384,1400,,12_months,,C0334,,کمک‌های نقدی به مدرسه راهنمایی و دبیرستان (انجمن اولیا و مربیان و نظایر آن),Cash contributions to middle and high schools (parent-teacher association and the like)
+S-102215-1401,13,102215,1401,1403,,12_months,C0334,,,کمک‌های نقدی به مدرسه راهنمایی / متوسطه 1 و دبیرستان / متوسطه 2 (انجمن اولیا و مربیان و نظایر آن),Cash contributions to middle / lower secondary and high / upper secondary schools (parent-teacher association and the like)
 S-103111-1383,13,103111,1383,1403,,12_months,,,,هزینه ثبت‌نام و شهریه آموزش پیش‌دانشگاهی دولتی,Registration and tuition for public pre-university education
 S-103112-1383,13,103112,1383,1403,,12_months,,,,هزینه ثبت‌نام و شهریه آموزش پیش‌دانشگاهی خصوصی,Registration and tuition for private pre-university education
 S-103113-1383,13,103113,1383,1403,,12_months,,,,هزینه ثبت‌نام و شهریه آموزش پیش‌دانشگاهی دوره‌های شبانه,Registration and tuition for evening pre-university education
@@ -1556,19 +1555,19 @@ S-105111-1383,13,105111,1383,1403,,12_months,,,,هزینه ثبت‌نام کل�
 S-105112-1384,13,105112,1384,1403,,12_months,C0182,,,هزینه آموزش کلاس‌های فنی و حرفه‌ای (الکترونیک، کامپیوتر، تراشکاری و نظایر آن),"Technical and vocational classes (electronics, computers, lathe work and the like)"
 S-105113-1384,13,105113,1384,1403,,12_months,C0183,,,هزینه آموزش کلاس‌های آشپزی و نظایر آن,Cooking classes and the like
 S-105114-1384,13,105114,1384,1403,,12_months,,,,هزینه آموزش کلاس‌های قرآن,Quran classes
-S-105115-1387,13,105115,1387,1403,,12_months,C0336,,,هزینه آموزش سایر کلاس‌های سطح‌بندی نشده,Other classes not defined by level
-S-105215-1384,13,105215,1384,1386,,12_months,,C0336,,هزینه آموزش سایر کلاس‌های سطح‌بندی نشده,Other classes not defined by level
+S-105115-1387,13,105115,1387,1403,,12_months,C0335,,,هزینه آموزش سایر کلاس‌های سطح‌بندی نشده,Other classes not defined by level
+S-105215-1384,13,105215,1384,1386,,12_months,,C0335,,هزینه آموزش سایر کلاس‌های سطح‌بندی نشده,Other classes not defined by level
 S-123111-1383,13,123111,1383,1403,,12_months,,,,گردنبند، گوشواره، دستبند، النگو، انگشتری و نظایر آن (طلا),"Necklaces, earrings, bracelets, bangles, rings and the like (gold)"
 S-123112-1383,13,123112,1383,1403,,12_months,,,,گردنبند، گوشواره، دستبند، النگو، انگشتری و نظایر آن (نقره و سایر فلزات گران‌بها),"Necklaces, earrings, bracelets, bangles, rings and the like (silver and other precious metals)"
 S-123113-1383,13,123113,1383,1403,,12_months,,,,گردنبند، گوشواره، دستبند، النگو، انگشتری و نظایر آن (بدل),"Necklaces, earrings, bracelets, bangles, rings and the like (imitation)"
 S-123121-1383,13,123121,1383,1403,,12_months,,,,انواع ساعت دیواری و رومیزی به غیر از ساعت‌های عتیقه,Wall and table clocks other than antiques
 S-123122-1383,13,123122,1383,1403,,12_months,,,,انواع ساعت مچی به غیر از ساعت‌های عتیقه,Wristwatches other than antiques
-S-123131-1383,13,123131,1383,1385,,12_months,,C0337,,دکمه سردست و گیره کراوات (قیمتی),Cufflinks and tie clips (precious)
-S-123131-1386,13,123131,1386,1403,,12_months,C0337,,,دکمه سردست و گیره کراوات,Cufflinks and tie clips
-S-123132-1383,13,123132,1383,1385,,12_months,,C0337,,دکمه سردست و گیره کراوات (معمولی),Cufflinks and tie clips (ordinary)
+S-123131-1383,13,123131,1383,1385,,12_months,,C0336,,دکمه سردست و گیره کراوات (قیمتی),Cufflinks and tie clips (precious)
+S-123131-1386,13,123131,1386,1403,,12_months,C0336,,,دکمه سردست و گیره کراوات,Cufflinks and tie clips
+S-123132-1383,13,123132,1383,1385,,12_months,,C0336,,دکمه سردست و گیره کراوات (معمولی),Cufflinks and tie clips (ordinary)
 S-123133-1383,13,123133,1383,1403,,12_months,,,,تعمیر کلیه لوازم فوق و تعویض بند ساعت,Repair of all the items above and replacement of watch straps
-S-123134-1384,13,123134,1384,1390,,12_months,,C0338,,سکه (طلا) به منظور هدیه,Gold coins as gifts
-S-123134-1391,13,123134,1391,1403,,12_months,C0338,,,انواع ربع‌سکه، نیم‌سکه و سکه‌های گرمی و نظایر آن به منظور هدیه,"Quarter, half and gram gold coins and the like as gifts"
+S-123134-1384,13,123134,1384,1390,,12_months,,C0337,,سکه (طلا) به منظور هدیه,Gold coins as gifts
+S-123134-1391,13,123134,1391,1403,,12_months,C0337,,,انواع ربع‌سکه، نیم‌سکه و سکه‌های گرمی و نظایر آن به منظور هدیه,"Quarter, half and gram gold coins and the like as gifts"
 S-123224-1383,13,123224,1383,1403,,12_months,,,,لوازم تدفین,Funeral supplies
 S-123225-1383,13,123225,1383,1403,,12_months,,,,هزینه آرامگاه,Purchase of a grave
 S-124113-1384,13,124113,1384,1403,,12_months,C0205,,,هزینه مهدکودک و شیرخوارگاه جهت نگهداری اطفال,Kindergarten and nursery fees for childcare
@@ -1582,66 +1581,66 @@ S-125117-1384,13,125117,1384,1403,,12_months,C0216,,,حق بیمه‌های غی
 S-125118-1386,13,125118,1386,1403,,12_months,,,,حق بازنشستگی بیمه اجتماعی روستاییان و عشایر (سهم خانوار),Pension contributions to rural and nomad social insurance (household share)
 S-125119-1386,13,125119,1386,1403,,12_months,,,,حق بازنشستگی بیمه اجتماعی روستاییان و عشایر (سهم دولت),Pension contributions to rural and nomad social insurance (government share)
 S-125121-1390,13,125121,1390,1403,,12_months,,,,حق بازنشستگی سایر دستگاه‌ها نظیر بانک‌ها، شرکت نفت و نظایر آن (سهم خانوار),"Pension contributions to other bodies such as banks, the oil company and the like (household share)"
-S-125211-1383,13,125211,1383,1387,,12_months,,C0339,,حق بیمه پرداخت شده برای منازل شخصی (سرقت، آتش‌سوزی و نظایر آن),"Insurance premiums for personal homes (theft, fire and the like)"
-S-125211-1388,13,125211,1388,1403,,12_months,C0339,,,حق بیمه پرداخت شده برای منازل شخصی (آتش‌سوزی و نظایر آن),Insurance premiums for personal homes (fire and the like)
-S-125212-1383,13,125212,1383,1387,,12_months,,C0340,,حق بیمه پرداختی بابت اثاث منزل,Insurance premiums for household contents
-S-125212-1388,13,125212,1388,1403,,12_months,C0340,,,حق بیمه پرداختی بابت اثاث منزل (سرقت، آتش‌سوزی و نظایر آن),"Insurance premiums for household contents (theft, fire and the like)"
+S-125211-1383,13,125211,1383,1387,,12_months,,C0338,,حق بیمه پرداخت شده برای منازل شخصی (سرقت، آتش‌سوزی و نظایر آن),"Insurance premiums for personal homes (theft, fire and the like)"
+S-125211-1388,13,125211,1388,1403,,12_months,C0338,,,حق بیمه پرداخت شده برای منازل شخصی (آتش‌سوزی و نظایر آن),Insurance premiums for personal homes (fire and the like)
+S-125212-1383,13,125212,1383,1387,,12_months,,C0339,,حق بیمه پرداختی بابت اثاث منزل,Insurance premiums for household contents
+S-125212-1388,13,125212,1388,1403,,12_months,C0339,,,حق بیمه پرداختی بابت اثاث منزل (سرقت، آتش‌سوزی و نظایر آن),"Insurance premiums for household contents (theft, fire and the like)"
 S-125311-1384,13,125311,1384,1403,,12_months,C0208,,,حق بیمه استعلاجی و بهداشتی مربوط به خدمات درمانی که بوسیله خانوار مستقیماً پرداخت شده و یا از حقوق اعضای خانوار کسر شده باشد,Sickness and health insurance premiums for medical services paid directly by the household or deducted from members' wages
 S-125312-1384,13,125312,1384,1403,,12_months,C0209,,,حق بیمه استعلاجی و بهداشتی مربوط به خدمات درمانی که بوسیله دولت پرداخت شده باشد,Sickness and health insurance premiums for medical services paid by the government
 S-125313-1384,13,125313,1384,1403,,12_months,C0210,,,حق بیمه‌های اجتماعی مربوط به درمان (سهم مستخدم),Social insurance contributions for medical care (employee share)
 S-125314-1384,13,125314,1384,1403,,12_months,C0211,,,حق بیمه‌های اجتماعی مربوط به درمان (سهم کارفرما),Social insurance contributions for medical care (employer share)
 S-125315-1384,13,125315,1384,1403,,12_months,C0212,,,حق بیمه برای سایر انواع بیمه درمانی (البرز، دانا، آسیا و نظایر آن),"Premiums for other health insurance (Alborz, Dana, Asia and the like)"
 S-125316-1384,13,125316,1384,1403,,12_months,C0216,,,حق بیمه‌های درمانی پرداختی توسط سازمان‌های عمومی و نهادها برای اشخاص,Health insurance premiums paid by public organizations and institutions for individuals
-S-125317-1385,13,125317,1385,1385,,12_months,,C0341,,حق بیمه روستایی (سهم دولت),Rural insurance premiums (government share)
-S-125317-1386,13,125317,1386,1393,,12_months,C0341,C0342,,حق بیمه روستایی و عشایر (سهم دولت),Rural and nomad insurance premiums (government share)
-S-125317-1394,13,125317,1394,1403,,12_months,C0342,,,حق بیمه سلامت ایران، روستایی و عشایر (سهم دولت),"Iran Health, rural and nomad insurance premiums (government share)"
+S-125317-1385,13,125317,1385,1385,,12_months,,C0340,,حق بیمه روستایی (سهم دولت),Rural insurance premiums (government share)
+S-125317-1386,13,125317,1386,1393,,12_months,C0340,C0341,,حق بیمه روستایی و عشایر (سهم دولت),Rural and nomad insurance premiums (government share)
+S-125317-1394,13,125317,1394,1403,,12_months,C0341,,,حق بیمه سلامت ایران، روستایی و عشایر (سهم دولت),"Iran Health, rural and nomad insurance premiums (government share)"
 S-125411-1384,13,125411,1384,1403,,12_months,C0213,,,حق بیمه وسایل نقلیه شخصی,Insurance premiums for personal vehicles
 S-125412-1384,13,125412,1384,1403,,12_months,C0214,,,هزینه بیمه بار و حمل و نقل,Cargo and transport insurance
-S-125413-1384,13,125413,1384,1388,,12_months,C0215,C0343,,حق بیمه شخص ثالث مربوط به حمل و نقل,Third-party liability insurance for transport
-S-125413-1389,13,125413,1389,1403,,12_months,C0343,,,حق بیمه شخص ثالث وسایل نقلیه شخصی,Third-party liability insurance for personal vehicles
+S-125413-1384,13,125413,1384,1388,,12_months,C0215,C0342,,حق بیمه شخص ثالث مربوط به حمل و نقل,Third-party liability insurance for transport
+S-125413-1389,13,125413,1389,1403,,12_months,C0342,,,حق بیمه شخص ثالث وسایل نقلیه شخصی,Third-party liability insurance for personal vehicles
 S-125511-1384,13,125511,1384,1403,,12_months,C0216,,,سایر حق بیمه پرداختی توسط خانوار که در جای دیگر طبقه‌بندی نشده است,Other insurance premiums paid by the household not classified elsewhere
 S-125512-1383,13,125512,1383,1383,,12_months,,C0216,,سایر حق بیمه پرداختی توسط خانوار که در جای دیگر طبقه‌بندی نشده است,Other insurance premiums paid by the household not classified elsewhere
-S-126111-1383,13,126111,1383,1391,,12_months,,C0344,,کارمزد پرداختی بابت وام‌های دریافتی (مسکن),Fees paid on loans received by the household (housing)
-S-126111-1392,13,126111,1392,1403,,12_months,C0344,,,کارمزد پرداختی بابت وام‌های دریافتی و اوراق بهادار (مسکن),Fees paid on loans received and securities (housing)
+S-126111-1383,13,126111,1383,1391,,12_months,,C0343,,کارمزد پرداختی بابت وام‌های دریافتی (مسکن),Fees paid on loans received by the household (housing)
+S-126111-1392,13,126111,1392,1403,,12_months,C0343,,,کارمزد پرداختی بابت وام‌های دریافتی و اوراق بهادار (مسکن),Fees paid on loans received and securities (housing)
 S-126112-1383,13,126112,1383,1403,,12_months,,,,کارمزد پرداختی بابت وام‌های دریافتی (غیر مسکن),Fees paid on loans received by the household (non-housing)
-S-126211-1383,13,126211,1383,1383,,12_months,,C0345,,هزینه‌های واقعی خدمات مالی بانک‌ها، ادارات پست، بانک‌های پس‌انداز، صرافی‌ها، و مؤسسات مالی مشابه,"Actual charges for financial services of banks, post offices, savings banks, exchange offices and similar financial institutions"
-S-126211-1384,13,126211,1384,1403,,12_months,C0345,,,هزینه‌های واقعی خدمات مالی بانک‌ها، اداره‌های پست، بانک‌های پس‌انداز، صرافی‌ها و موسسه‌های مالی مشابه,"Actual charges for financial services of banks, post offices, savings banks, exchange offices and similar financial institutions"
+S-126211-1383,13,126211,1383,1383,,12_months,,C0344,,هزینه‌های واقعی خدمات مالی بانک‌ها، ادارات پست، بانک‌های پس‌انداز، صرافی‌ها، و مؤسسات مالی مشابه,"Actual charges for financial services of banks, post offices, savings banks, exchange offices and similar financial institutions"
+S-126211-1384,13,126211,1384,1403,,12_months,C0344,,,هزینه‌های واقعی خدمات مالی بانک‌ها، اداره‌های پست، بانک‌های پس‌انداز، صرافی‌ها و موسسه‌های مالی مشابه,"Actual charges for financial services of banks, post offices, savings banks, exchange offices and similar financial institutions"
 S-126212-1383,13,126212,1383,1403,,12_months,,,,هزینه خدمات حق‌العمل کاری مشاوره‌های سرمایه‌گذاری، مشاوران مالیاتی و خدمات مؤسسات مالی مشابه,"Brokerage, investment advice, tax adviser and similar financial institution services"
 S-127111-1383,13,127111,1383,1403,,12_months,,,,حق‌الوکاله مشاوره حقوقی و خدمات مشاوره‌ای,"Legal fees, legal advice and consulting services"
-S-127112-1383,13,127112,1383,1385,,12_months,,C0346,,هزینه‌های مربوط به خط‌شناسی و جعل سند و نظایر آن,"Handwriting analysis, document forgery examination and the like"
+S-127112-1383,13,127112,1383,1385,,12_months,,C0345,,هزینه‌های مربوط به خط‌شناسی و جعل سند و نظایر آن,"Handwriting analysis, document forgery examination and the like"
 S-127113-1383,13,127113,1383,1403,,12_months,,,,سایر هزینه‌های خدمات حقوقی,Other legal services
 S-127114-1383,13,127114,1383,1403,,12_months,,,,هزینه خدمات مؤسسات کاریابی,Employment agency services
 S-127115-1383,13,127115,1383,1403,,12_months,,,,هزینه خدمات کفن و دفن و تشیع جنازه,"Shrouding, burial and funeral services"
-S-127116-1383,13,127116,1383,1383,,12_months,,C0347,,هزینه دلالی و محضر جهت اجاره زمین و مسکن شخصی,Brokerage and notary fees for renting land and personal housing
-S-127116-1384,13,127116,1384,1403,,12_months,C0347,,,هزینه دلالی و محضر جهت اجاره مسکن شخصی,Brokerage and notary fees for renting personal housing
-S-127117-1383,13,127117,1383,1383,,12_months,,C0348,,هزینه دلالی و محضر جهت خرید و فروش اتومبیل,Brokerage and notary fees for buying and selling cars
-S-127117-1384,13,127117,1384,1403,,12_months,C0348,,,هزینه دلالی و محضر جهت خرید و فروش اتومبیل و انواع موتور,Brokerage and notary fees for buying and selling cars and motorcycles
+S-127116-1383,13,127116,1383,1383,,12_months,,C0346,,هزینه دلالی و محضر جهت اجاره زمین و مسکن شخصی,Brokerage and notary fees for renting land and personal housing
+S-127116-1384,13,127116,1384,1403,,12_months,C0346,,,هزینه دلالی و محضر جهت اجاره مسکن شخصی,Brokerage and notary fees for renting personal housing
+S-127117-1383,13,127117,1383,1383,,12_months,,C0347,,هزینه دلالی و محضر جهت خرید و فروش اتومبیل,Brokerage and notary fees for buying and selling cars
+S-127117-1384,13,127117,1384,1403,,12_months,C0347,,,هزینه دلالی و محضر جهت خرید و فروش اتومبیل و انواع موتور,Brokerage and notary fees for buying and selling cars and motorcycles
 S-127118-1383,13,127118,1383,1403,,12_months,,,,عوارض شهرداری و نوسازی و هزینه‌های مشابه,Municipal and renovation levies and similar charges
 S-127119-1383,13,127119,1383,1403,,12_months,,,,تهیه شناسنامه، کارت ملی، ارزش تحصیلی، کوپن و گواهی مرگ,"Obtaining birth certificates, national ID cards, educational credential evaluation, death certificates, ration coupons"
-S-127121-1383,13,127121,1383,1388,,12_months,,C0349,,تهیه کارت پایان خدمت، گذرنامه,"Obtaining military service cards, passports"
-S-127121-1389,13,127121,1389,1403,,12_months,C0349,,,تهیه کارت پایان خدمت، گذرنامه و کارت کار برای اتباع خارجی,"Obtaining military service cards, passports and work permits for foreign nationals"
+S-127121-1383,13,127121,1383,1388,,12_months,,C0348,,تهیه کارت پایان خدمت، گذرنامه,"Obtaining military service cards, passports"
+S-127121-1389,13,127121,1389,1403,,12_months,C0348,,,تهیه کارت پایان خدمت، گذرنامه و کارت کار برای اتباع خارجی,"Obtaining military service cards, passports and work permits for foreign nationals"
 S-127122-1383,13,127122,1383,1403,,12_months,,,,تهیه دفترچه بیمه,Obtaining insurance booklets
-S-127123-1383,13,127123,1383,1384,,12_months,,C0350,,اخذ ویزا,Obtaining visas
-S-127123-1385,13,127123,1385,1403,,12_months,C0350,,,اخذ ویزا و عوارض خروج از کشور,Obtaining visas and exit fees
-S-127124-1383,13,127124,1383,1384,,12_months,,C0351,,هزینه‌های فتوکپی,Photocopying
-S-127124-1385,13,127124,1385,1403,,12_months,C0351,,,هزینه‌های فتوکپی، پرس کارت و نظایر آن,"Photocopying, card laminating and the like"
+S-127123-1383,13,127123,1383,1384,,12_months,,C0349,,اخذ ویزا,Obtaining visas
+S-127123-1385,13,127123,1385,1403,,12_months,C0349,,,اخذ ویزا و عوارض خروج از کشور,Obtaining visas and exit fees
+S-127124-1383,13,127124,1383,1384,,12_months,,C0350,,هزینه‌های فتوکپی,Photocopying
+S-127124-1385,13,127124,1385,1403,,12_months,C0350,,,هزینه‌های فتوکپی، پرس کارت و نظایر آن,"Photocopying, card laminating and the like"
 S-127125-1383,13,127125,1383,1403,,12_months,,,,تهیه اسناد ازدواج و طلاق,Marriage and divorce documents
 S-127126-1383,13,127126,1383,1403,,12_months,,,,تهیه پروانه شکار، صید و نظایر آن (به منظور سرگرمی),"Hunting, fishing and similar licences (for recreation)"
 S-127127-1383,13,127127,1383,1403,,12_months,,,,هزینه آگهی و تبلیغات غیر شغلی خانوار و پارچه‌نویسی,Non-business household advertisements and banner writing
 S-127128-1383,13,127128,1383,1403,,12_months,,,,هزینه پرداخت شده برای امتحانات ورودی و استخدامی,Entrance and recruitment exam fees
-S-127129-1383,13,127129,1383,1385,,12_months,,C0346,,هزینه خرید خدمت سربازی,Military service buyout
-S-127131-1383,13,127131,1383,1385,,12_months,,C0346,,پرداختی بابت کاراگاهان خصوصی، محافظان شخصی,"Payments for private detectives, bodyguards"
+S-127129-1383,13,127129,1383,1385,,12_months,,C0345,,هزینه خرید خدمت سربازی,Military service buyout
+S-127131-1383,13,127131,1383,1385,,12_months,,C0345,,پرداختی بابت کاراگاهان خصوصی، محافظان شخصی,"Payments for private detectives, bodyguards"
 S-127132-1383,13,127132,1383,1403,,12_months,,,,هزینه‌های مربوط به طالع‌بینی، پیشگویی و نظایر آن,"Astrology, fortune-telling and the like"
-S-127134-1383,13,127134,1383,1385,,12_months,,C0352,,هزینه خدمات نویسندگان عمومی، مشاوره پایان‌نامه,"Public scribe services, thesis consulting"
-S-127134-1386,13,127134,1386,1403,,12_months,C0352,,,هزینه خدمات نویسندگان عمومی، مشاوره پایان‌نامه و هزینه خدمات دارالترجمه‌ها,"Public scribe services, thesis consulting and translation office services"
-S-127135-1383,13,127135,1383,1385,,12_months,,C0352,,هزینه خدمات دارالترجمه‌ها,Translation office services
-S-127136-1383,13,127136,1383,1385,,12_months,,C0346,,هزینه خدمات متفرقه (نشیمن گاه‌ها، توالت‌ها، رختکن‌ها و نظایر آن),"Miscellaneous services (seating areas, toilets, cloakrooms and the like)"
-S-127136-1386,13,127136,1386,1403,,12_months,C0346,,,هزینه خدمات متفرقه,Miscellaneous services
+S-127134-1383,13,127134,1383,1385,,12_months,,C0351,,هزینه خدمات نویسندگان عمومی، مشاوره پایان‌نامه,"Public scribe services, thesis consulting"
+S-127134-1386,13,127134,1386,1403,,12_months,C0351,,,هزینه خدمات نویسندگان عمومی، مشاوره پایان‌نامه و هزینه خدمات دارالترجمه‌ها,"Public scribe services, thesis consulting and translation office services"
+S-127135-1383,13,127135,1383,1385,,12_months,,C0351,,هزینه خدمات دارالترجمه‌ها,Translation office services
+S-127136-1383,13,127136,1383,1385,,12_months,,C0345,,هزینه خدمات متفرقه (نشیمن گاه‌ها، توالت‌ها، رختکن‌ها و نظایر آن),"Miscellaneous services (seating areas, toilets, cloakrooms and the like)"
+S-127136-1386,13,127136,1386,1403,,12_months,C0345,,,هزینه خدمات متفرقه,Miscellaneous services
 S-127137-1384,13,127137,1384,1403,,12_months,,,,هزینه دلالی خرید و انتقال سیم‌کارت تلفن همراه و تلفن ثابت,Brokerage for buying and transferring mobile and fixed-line SIM cards
 S-139111-1383,13,139111,1383,1403,,12_months,,,,خمس,Khums
 S-139112-1383,13,139112,1383,1403,,12_months,,,,زکات,Zakat
-S-139113-1383,13,139113,1383,1383,,12_months,,C0353,,فطریه، کفاره و ردمظالم,"Fitriyeh, kaffareh and radd-e mazalem"
-S-139113-1384,13,139113,1384,1403,,12_months,C0353,,,فطریه، کفاره، ردمظالم، نذر و نظایر آن,"Fitriyeh, kaffareh, radd-e mazalem, nazr (votive offerings) and the like"
+S-139113-1383,13,139113,1383,1383,,12_months,,C0352,,فطریه، کفاره و ردمظالم,"Fitriyeh, kaffareh and radd-e mazalem"
+S-139113-1384,13,139113,1384,1403,,12_months,C0352,,,فطریه، کفاره، ردمظالم، نذر و نظایر آن,"Fitriyeh, kaffareh, radd-e mazalem, nazr (votive offerings) and the like"
 S-139114-1383,13,139114,1383,1403,,12_months,,,,کمک به مساجد، کلیسا، کنیسه، تکایا، نهادهای انقلاب و ستادهای نمازجمعه، اماکن متبرکه و نظایر آن,"Donations to mosques, churches, synagogues, tekyehs, revolutionary institutions and Friday prayer headquarters, shrines and the like"
 S-139115-1384,13,139115,1384,1403,,12_months,,,,هزینه روضه‌خوان، مداح، مولودی خوان و نظایر آن,"Fees for rowzeh reciters, eulogists (maddah), mowludi singers and the like"
 S-139116-1385,13,139116,1385,1403,,12_months,,,,پرداخت به صندوق صدقات,Payments to charity (sadaghat) boxes
@@ -1662,12 +1661,12 @@ S-33178-1383,14,33178,1383,1403,,12_months,,,,هزینه تهیه سند مال�
 S-33179-1383,14,33179,1383,1403,,12_months,,,,مالیات مربوط به خرید منزل شخصی,Tax on purchase of a personal home
 S-33189-1383,14,33189,1383,1403,,12_months,,,,عوارض پرداختی برای ایجاد ساختمان و جریمه پرداختی بابت اضافه بنا,Levies for construction and fines for excess building
 S-33190-1383,14,33190,1383,1403,,12_months,,,,تغییرات و اضافات اساسی در ساختمان، تاسیسات و محوطه,"Major alterations and additions to the building, installations and grounds"
-S-33214-1383,14,33214,1383,1388,,12_months,,C0354,,انواع کولرآبی ثابت و آبگرمکن، درب بازکن، دزدگیر ساختمان، تانکر آب و گازوییل و هزینه نصب آن‌ها برای ساختمان (اقامتگاه اصلی و اقامتگاه دوم),"Fixed evaporative coolers and water heaters, door openers, building alarms, water and diesel tanks and their installation for the building (main and second residence)"
-S-33214-1389,14,33214,1389,1391,,12_months,C0354,C0355,,انواع کولرآبی ثابت، آبگرمکن، درب بازکن، دزدگیر ساختمان، تانکر آب و گازوییل، کابینت آشپزخانه، پکیج و هزینه نصب آن‌ها برای ساختمان (اقامتگاه اصلی و اقامتگاه دوم),"Fixed evaporative coolers, water heaters, door openers, building alarms, water and diesel tanks, kitchen cabinets, combi boilers and their installation for the building (main and second residence)"
-S-33214-1392,14,33214,1392,1396,,12_months,C0355,C0356,,انواع کولرآبی ثابت، آبگرمکن، درب بازکن، دزدگیر ساختمان، تانکر آب و گازوییل، کابینت آشپزخانه، کمد دیواری، پکیج و هزینه نصب آن‌ها برای ساختمان (اقامتگاه اصلی و اقامتگاه دوم),"Fixed evaporative coolers, water heaters, door openers, building alarms, water and diesel tanks, kitchen cabinets, built-in wardrobes, combi boilers and their installation for the building (main and second residence)"
-S-33214-1397,14,33214,1397,1403,,12_months,C0356,,,انواع کولرآبی و گازی ثابت، آبگرمکن، درب بازکن، دزدگیر ساختمان، تانکر آب و گازوییل، کابینت آشپزخانه، کمد دیواری، پکیج و هزینه نصب آن‌ها برای ساختمان (اقامتگاه اصلی و اقامتگاه دوم),"Fixed evaporative coolers and air conditioners, water heaters, door openers, building alarms, water and diesel tanks, kitchen cabinets, built-in wardrobes, combi boilers and their installation for the building (main and second residence)"
-S-33225-1383,14,33225,1383,1386,,12_months,,C0357,,هزینه نصب تلفن,Telephone installation
-S-33225-1387,14,33225,1387,1403,,12_months,C0357,,,هزینه نصب تلفن ثابت,Fixed telephone installation
+S-33214-1383,14,33214,1383,1388,,12_months,,C0353,,انواع کولرآبی ثابت و آبگرمکن، درب بازکن، دزدگیر ساختمان، تانکر آب و گازوییل و هزینه نصب آن‌ها برای ساختمان (اقامتگاه اصلی و اقامتگاه دوم),"Fixed evaporative coolers and water heaters, door openers, building alarms, water and diesel tanks and their installation for the building (main and second residence)"
+S-33214-1389,14,33214,1389,1391,,12_months,C0353,C0354,,انواع کولرآبی ثابت، آبگرمکن، درب بازکن، دزدگیر ساختمان، تانکر آب و گازوییل، کابینت آشپزخانه، پکیج و هزینه نصب آن‌ها برای ساختمان (اقامتگاه اصلی و اقامتگاه دوم),"Fixed evaporative coolers, water heaters, door openers, building alarms, water and diesel tanks, kitchen cabinets, combi boilers and their installation for the building (main and second residence)"
+S-33214-1392,14,33214,1392,1396,,12_months,C0354,C0355,,انواع کولرآبی ثابت، آبگرمکن، درب بازکن، دزدگیر ساختمان، تانکر آب و گازوییل، کابینت آشپزخانه، کمد دیواری، پکیج و هزینه نصب آن‌ها برای ساختمان (اقامتگاه اصلی و اقامتگاه دوم),"Fixed evaporative coolers, water heaters, door openers, building alarms, water and diesel tanks, kitchen cabinets, built-in wardrobes, combi boilers and their installation for the building (main and second residence)"
+S-33214-1397,14,33214,1397,1403,,12_months,C0355,,,انواع کولرآبی و گازی ثابت، آبگرمکن، درب بازکن، دزدگیر ساختمان، تانکر آب و گازوییل، کابینت آشپزخانه، کمد دیواری، پکیج و هزینه نصب آن‌ها برای ساختمان (اقامتگاه اصلی و اقامتگاه دوم),"Fixed evaporative coolers and air conditioners, water heaters, door openers, building alarms, water and diesel tanks, kitchen cabinets, built-in wardrobes, combi boilers and their installation for the building (main and second residence)"
+S-33225-1383,14,33225,1383,1386,,12_months,,C0356,,هزینه نصب تلفن,Telephone installation
+S-33225-1387,14,33225,1387,1403,,12_months,C0356,,,هزینه نصب تلفن ثابت,Fixed telephone installation
 S-33236-1383,14,33236,1383,1403,,12_months,,,,هزینه لوله‌کشی آب، نصب کنتور و سایر هزینه‌های مربوط به آن,"Water piping, meter installation and related costs"
 S-33247-1383,14,33247,1383,1403,,12_months,,,,هزینه نصب کنتور برق و سایر هزینه‌های مربوط به آن,Electricity meter installation and related costs
 S-33258-1383,14,33258,1383,1403,,12_months,,,,هزینه نصب کنتور و لوله‌کشی گاز,Gas meter installation and gas piping
@@ -1683,8 +1682,8 @@ S-33362-1383,14,33362,1383,1403,,12_months,,,,عوارض پرداختی برای
 S-33371-1383,14,33371,1383,1403,,12_months,,,,هزینه تهیه سند مالکیت,Obtaining a title deed
 S-33382-1383,14,33382,1383,1403,,12_months,,,,مالیات مربوط به ایجاد ساختمان,Tax on construction
 S-33393-1383,14,33393,1383,1403,,12_months,,,,تغییرات و اضافات در ساختمان,Alterations and additions to the building
-S-33418-1383,14,33418,1383,1396,,12_months,,C0358,,انواع کولرآبی ثابت، آبگرمکن، درب بازکن، دزدگیر، تانکر آب و گازوییل و هزینه نصب آن‌ها برای ساختمان,"Fixed evaporative coolers, water heaters, door openers, alarms, water and diesel tanks and their installation for the building"
-S-33418-1397,14,33418,1397,1403,,12_months,C0358,,,انواع کولرآبی و گازی ثابت، آبگرمکن، درب بازکن، دزدگیر، تانکر آب و گازوییل و هزینه نصب آن‌ها برای ساختمان,"Fixed evaporative coolers and air conditioners, water heaters, door openers, alarms, water and diesel tanks and their installation for the building"
+S-33418-1383,14,33418,1383,1396,,12_months,,C0357,,انواع کولرآبی ثابت، آبگرمکن، درب بازکن، دزدگیر، تانکر آب و گازوییل و هزینه نصب آن‌ها برای ساختمان,"Fixed evaporative coolers, water heaters, door openers, alarms, water and diesel tanks and their installation for the building"
+S-33418-1397,14,33418,1397,1403,,12_months,C0357,,,انواع کولرآبی و گازی ثابت، آبگرمکن، درب بازکن، دزدگیر، تانکر آب و گازوییل و هزینه نصب آن‌ها برای ساختمان,"Fixed evaporative coolers and air conditioners, water heaters, door openers, alarms, water and diesel tanks and their installation for the building"
 S-33420-1383,14,33420,1383,1403,,12_months,,,,هزینه نصب کنتور برق و سایر هزینه‌های مربوط به آن,Electricity meter installation and related costs
 S-33429-1383,14,33429,1383,1403,,12_months,,,,هزینه نصب تلفن ثابت,Fixed telephone installation
 S-33440-1383,14,33440,1383,1403,,12_months,,,,هزینه لوله‌کشی آب، نصب کنتور و سایر هزینه‌های مربوط به آن,"Water piping, meter installation and related costs"
@@ -1700,12 +1699,12 @@ S-34161-1392,14,34161,1392,1403,,12_months,,,,خرید یا فروش مرغ تخ
 S-34170-1383,14,34170,1383,1403,,12_months,,,,ارزش خودیاری خانوار در طرح‌های آبادانی و عمرانی و مؤسسات عمومی (کمک‌های نقدی، ارزش کالاهای پرداخت شده و برآورد ارزش خدمت ارائه شده توسط خانوار),"Value of household self-help contributions to development projects and public institutions (cash, value of goods given and estimated value of services provided by the household)"
 S-34181-1383,14,34181,1383,1403,,12_months,,,,هزینه ایجاد ساختمان غیر مسکونی کشاورزی (طویله، انباری، کاهدان و نظایر آن),"Construction of non-residential farm buildings (stables, storerooms, straw barns and the like)"
 S-34192-1383,14,34192,1383,1403,,12_months,,,,هزینه خرید یا فروش ماشین‌آلات عمده و لوازم بادوام کشاورزی از قبیل تراکتور، کمباین، وسیله نقلیه، موتورآب، بذرپاش، کودپاش، گاوآهن، دیسک و خرمنکوب,"Purchase or sale of major farm machinery and durables such as tractors, combines, vehicles, water pumps, seeders, fertilizer spreaders, ploughs, disc harrows and threshers"
-S-34217-1383,14,34217,1383,1385,,12_months,,C0359,,هزینه دلالی و محضر برای خرید یا فروش وسایل نقلیه (غیر از سواری و شغلی),Brokerage and notary fees for buying or selling vehicles (other than cars and business vehicles)
-S-34217-1386,14,34217,1386,1403,,12_months,C0359,,,هزینه دلالی و محضر برای خرید یا فروش وسایل نقلیه (شغلی),Brokerage and notary fees for buying or selling vehicles (business)
+S-34217-1383,14,34217,1383,1385,,12_months,,C0358,,هزینه دلالی و محضر برای خرید یا فروش وسایل نقلیه (غیر از سواری و شغلی),Brokerage and notary fees for buying or selling vehicles (other than cars and business vehicles)
+S-34217-1386,14,34217,1386,1403,,12_months,C0358,,,هزینه دلالی و محضر برای خرید یا فروش وسایل نقلیه (شغلی),Brokerage and notary fees for buying or selling vehicles (business)
 S-34228-1383,14,34228,1383,1403,,12_months,,,,هزینه تعمیرات اساسی تراکتور، کمباین، تیلر، خرمنکوب، بذرپاش، کودپاش، گاوآهن، دیسک، وسایل نقلیه، موتور آب و نظایر آن,"Major repairs of tractors, combines, tillers, threshers, seeders, fertilizer spreaders, ploughs, disc harrows, vehicles, water pumps and the like"
 S-34239-1383,14,34239,1383,1403,,12_months,,,,هزینه خرید یا فروش ابزار کشاورزی نظیر بیل، بیلچه، کلنگ، تیشه، اره، داس، قیچی و سطل,"Purchase or sale of farm tools such as spades, trowels, picks, adzes, saws, sickles, shears and buckets"
-S-34240-1383,14,34240,1383,1391,,12_months,,C0360,,هزینه خرید یا فروش کندو,Purchase or sale of beehives
-S-34240-1392,14,34240,1392,1403,,12_months,C0360,,,هزینه خرید یا فروش کندو و ملکه زنبور عسل,Purchase or sale of beehives and queen bees
+S-34240-1383,14,34240,1383,1391,,12_months,,C0359,,هزینه خرید یا فروش کندو,Purchase or sale of beehives
+S-34240-1392,14,34240,1392,1403,,12_months,C0359,,,هزینه خرید یا فروش کندو و ملکه زنبور عسل,Purchase or sale of beehives and queen bees
 S-34250-1383,14,34250,1383,1403,,12_months,,,,ارزش کالاهایی که خانوار در 12 ماه گذشته به خارج از کشور ارسال داشته است,Value of goods the household sent abroad in the past 12 months
 S-34261-1383,14,34261,1383,1403,,12_months,,,,برآورد ارزش کالاهایی که خانوار در 12 ماه گذشته از خارج کشور دریافت داشته است,Estimated value of goods the household received from abroad in the past 12 months
 S-34272-1383,14,34272,1383,1403,,12_months,,,,خرید سهام، اوراق قرضه و نظایر آن,"Purchase of shares, bonds and the like"

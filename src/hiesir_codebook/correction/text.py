@@ -12,7 +12,8 @@ fold            what it makes one
 ``letters``     the Arabic forms of ی and ک, and hamza (ئ أ إ ؤ ء): وسائل /
                 وسایل, موسسات / مؤسسات; ZWNJs stay
 ``word_key``    that, and ZWNJs: the key of a word in hazm's list
-``label_key``   that, and spaces, tatweel, tanwin, ة, the Latin comma, an ellipsis of
+``label_key``   that, and spaces, tatweel, tanwin, ة, the case of Latin letters
+                (``mp3 player`` / ``MP3 Player``), the Latin comma, an ellipsis of
                 any length, the separator of a list (``،`` or ``و``, as ``و``) and "and
                 so on" (``و ...``, ``غیره``): the key of a group of labels
                 (:mod:`.canonical`)
@@ -70,6 +71,7 @@ class Fold:
 letters = Fold({"ي": "ی", "ك": "ک", "ئ": "ی", "أ": "ا", "إ": "ا", "ؤ": "و", "ء": ""})
 word_key = letters | {ZWNJ: ""}
 _label = word_key | {" ": "", " ": "", "ـ": "", "ة": "ه", ",": "،", "ً": ""}
+_label |= {chr(c): chr(c).lower() for c in range(ord("A"), ord("Z") + 1)}  # mp3 / MP3
 _DOTS = r"\.+"
 
 # what a label may write in more than one way without saying anything else,

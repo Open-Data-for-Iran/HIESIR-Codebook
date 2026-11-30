@@ -44,7 +44,7 @@
   },
   "labels": {
     "total": 28261,
-    "canonical": 2927,
+    "canonical": 2934,
     "punctuation": 3533,
     "typos": 126,
     "intended": 235,
@@ -66,7 +66,7 @@
     "total": 43
   },
   "canonical": {
-    "total": 1118
+    "total": 1119
   },
   "autocorrect": {
     "total": 367,
@@ -80,20 +80,20 @@
     "variant": 34
   },
   "series": {
-    "total": 1711,
+    "total": 1710,
     "asked_last_year": 1042
   },
   "changes": {
     "one_to_one": {
-      "suggested": 244,
-      "kept": 196,
-      "confirm": 165,
+      "suggested": 243,
+      "kept": 195,
+      "confirm": 164,
       "amend": 30,
       "add": 1,
       "replaced": 49,
       "unrelated": 0,
       "undecided": 0,
-      "relabeled": 156,
+      "relabeled": 155,
       "recoded": 11,
       "recall_changed": 29
     },
@@ -113,8 +113,8 @@
   },
   "code_reuse": 6,
   "groups": {
-    "total": 1077,
-    "made": 314,
+    "total": 1074,
+    "made": 313,
     "flows": {
       "total": 186,
       "moved": 40,
@@ -124,12 +124,12 @@
       "not_exact": 80
     },
     "changes": {
-      "total": 829,
-      "continued": 569,
+      "total": 826,
+      "continued": 566,
       "split": 86,
       "merged": 58,
       "regrouped": 116,
-      "score_1": 428,
+      "score_1": 425,
       "score_95": 174,
       "score_50": 80,
       "score_low": 147
