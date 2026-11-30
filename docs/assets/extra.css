@@ -1,3 +1,7 @@
+/* Space Grotesk, the brand's face for English headings, labels and numbers
+   (VisualProfile: --od-font-display); from Google Fonts, like the theme's Roboto */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap");
+
 /* Persian script: Vazirmatn, served from this site and cut down to the Arabic-script
    characters (assets/fonts/vazirmatn.txt), so it can be listed before the theme's
    Latin font: Persian letters come from Vazirmatn, Latin ones still from Roboto.
@@ -329,3 +333,245 @@ body {
 .md-typeset a.download-excel { --download-color: #107c41; }
 [data-md-color-scheme="slate"] .md-typeset a.download-pdf { --download-color: #ff7b72; }
 [data-md-color-scheme="slate"] .md-typeset a.download-excel { --download-color: #3fbf7f; }
+
+/* ------------------------------------------------------------------------
+   Polish: type, the hover and press layer, focus. Motion follows one scale:
+   150ms in, 120ms out, 90ms press, one ease-out; it moves only transform,
+   never size, and rests under reduced motion (the end of this file). */
+:root {
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+}
+
+/* headings, the site's name, the tabs and buttons in the brand's display
+   face; Persian still comes from Vazirmatn, listed first */
+body {
+  --od-display: "Vazirmatn FA", "Space Grotesk", var(--md-text-font, _), "Segoe UI", system-ui, sans-serif;
+}
+[dir="rtl"] body {
+  --od-display: "Vazirmatn FA text", "Space Grotesk", var(--md-text-font, _), "Segoe UI", system-ui, sans-serif;
+}
+.md-typeset :is(h1, h2, h3, h4),
+.md-header__topic,
+.md-tabs__link,
+.md-typeset .md-button,
+.md-footer__title,
+.md-typeset .grid.cards > ul > li > p:first-child strong {
+  font-family: var(--od-display);
+}
+.md-header__topic:first-child { font-weight: 700; letter-spacing: -.01em; }
+.md-typeset h1 {
+  font-size: 2.3em;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+.md-typeset h2 { letter-spacing: -.02em; }
+.md-typeset h3 { font-weight: 600; letter-spacing: -.01em; }
+
+/* each page's opening paragraph is its summary: a step larger */
+.md-content__inner > h1:first-of-type + p {
+  font-size: 1.12em;
+  line-height: 1.65;
+  color: var(--md-default-fg-color);
+}
+[dir="rtl"] .md-content__inner > h1:first-of-type + p { line-height: 1.95; }
+
+/* numbers line up in every table */
+.md-typeset table:not([class]) { font-variant-numeric: tabular-nums; }
+.md-typeset table:not([class]) th { font-weight: 600; }
+
+/* links in running text: a faint hairline at rest; on hover an ink line draws
+   along it from the start of the line (from the right on Farsi pages) */
+.md-typeset :is(p, li, dd, td, figcaption) > a:not(.md-button, .headerlink, .footnote-ref, .download) {
+  text-decoration: none;
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(color-mix(in srgb, currentColor 32%, transparent), color-mix(in srgb, currentColor 32%, transparent));
+  background-size: 0 1px, 100% 1px;
+  background-position: left 100%, left 100%;
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-bottom: .05em;
+  transition: background-size var(--m-out) var(--ease), color var(--m-out) var(--ease);
+}
+[dir="rtl"] .md-typeset :is(p, li, dd, td, figcaption) > a:not(.md-button, .headerlink, .footnote-ref, .download) {
+  background-position: right 100%, right 100%;
+}
+.md-typeset :is(p, li, dd, td, figcaption) > a:not(.md-button, .headerlink, .footnote-ref, .download):is(:hover, :focus-visible) {
+  background-size: 100% 1px, 100% 1px;
+  transition-duration: var(--m-in);
+}
+/* the heatmap's cells are links with no text: they keep their own look */
+.md-typeset .heatmap-table td > a { background: none; padding: 0; }
+
+/* buttons: the fill steps on hover and the box rises 1px; a press sinks it */
+.md-typeset .md-button {
+  border-radius: .4rem;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  transition:
+    transform var(--m-out) var(--ease),
+    background-color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease),
+    box-shadow var(--m-out) var(--ease);
+}
+[data-md-color-scheme="default"] .md-typeset .md-button--primary:is(:hover, :focus-visible) {
+  background-color: var(--od-navy-600);
+  border-color: var(--od-navy-600);
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .md-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--od-navy) 45%, transparent);
+    transition-duration: var(--m-in);
+  }
+}
+.md-typeset .md-button:active {
+  transform: translateY(1px) scale(.985);
+  box-shadow: none;
+  transition-duration: var(--m-press);
+}
+
+/* cards: the whole card is its link (the last line); on hover it lifts 2px,
+   its border darkens a step and the arrow after the link moves on */
+.md-typeset .grid.cards > ul > li {
+  position: relative;
+  border-radius: .5rem;
+  border-color: var(--md-default-fg-color--lightest);
+  transition:
+    transform var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    box-shadow var(--m-out) var(--ease);
+}
+.md-typeset .grid.cards > ul > li > p:first-child strong {
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.md-typeset .grid.cards > ul > li > hr {
+  border-bottom-color: var(--md-default-fg-color--lightest);
+}
+.md-typeset .grid.cards > ul > li > p:last-child > a:only-child {
+  font-weight: 600;
+  background: none;
+  padding: 0;
+}
+.md-typeset .grid.cards > ul > li > p:last-child > a:only-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.md-typeset .grid.cards > ul > li > p:last-child:has(> a:only-child)::after {
+  content: "→";
+  display: inline-block;
+  margin-inline-start: .35em;
+  color: var(--md-typeset-a-color);
+  font-weight: 600;
+  transition: transform var(--m-out) var(--ease);
+}
+[dir="rtl"] .md-typeset .grid.cards > ul > li > p:last-child:has(> a:only-child)::after { content: "←"; }
+.md-typeset .grid.cards > ul > li:has(> p:last-child > a:only-child):is(:hover, :focus-within) {
+  border-color: var(--md-default-fg-color--lighter);
+  box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--od-navy) 24%, transparent);
+  transition-duration: 180ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .grid.cards > ul > li:has(> p:last-child > a:only-child):hover {
+    transform: translateY(-2px);
+  }
+  .md-typeset .grid.cards > ul > li:hover > p:last-child::after {
+    transform: translateX(3px);
+    transition-duration: var(--m-in);
+  }
+  [dir="rtl"] .md-typeset .grid.cards > ul > li:hover > p:last-child::after {
+    transform: translateX(-3px);
+  }
+}
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li {
+  background: color-mix(in srgb, var(--od-navy-700) 45%, transparent);
+}
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li:hover {
+  box-shadow: 0 12px 24px -14px #000a;
+}
+
+/* tabs: the current section carries a 2px bar; the others draw a fainter one
+   on hover */
+.md-tabs__link {
+  position: relative;
+  font-weight: 500;
+}
+.md-tabs__link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -.55rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--od-turquoise-bright);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: .55;
+  transition: transform var(--m-out) var(--ease), opacity var(--m-out) var(--ease);
+}
+[dir="rtl"] .md-tabs__link::after { transform-origin: right; }
+.md-tabs__link:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transition-duration: var(--m-in);
+}
+.md-tabs__item--active .md-tabs__link::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+.md-tabs__item--active .md-tabs__link { font-weight: 600; }
+
+/* keyboard focus: one 2px ring in the accent, 2px off the control, at once */
+.md-typeset a:focus-visible,
+.md-typeset .md-button:focus-visible,
+.md-tabs__link:focus-visible,
+.md-nav__link:focus-visible,
+.md-header__button:focus-visible,
+.md-footer__link:focus-visible,
+.md-source:focus-visible {
+  outline: 2px solid var(--od-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+  transition: none;
+}
+.md-typeset .grid.cards > ul > li > p:last-child > a:only-child:focus-visible { outline: none; }
+.md-typeset .grid.cards > ul > li:has(> p:last-child > a:only-child:focus-visible) {
+  outline: 2px solid var(--od-accent);
+  outline-offset: 2px;
+}
+
+/* the footer's next and previous pages: the arrow leads */
+.md-footer__button { transition: transform var(--m-out) var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .md-footer__link--next:hover .md-footer__button { transform: translateX(3px); }
+  .md-footer__link--prev:hover .md-footer__button { transform: translateX(-3px); }
+  [dir="rtl"] .md-footer__link--next:hover .md-footer__button { transform: translateX(-3px); }
+  [dir="rtl"] .md-footer__link--prev:hover .md-footer__button { transform: translateX(3px); }
+}
+
+/* reduced motion: colours still change, nothing travels */
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .md-button,
+  .md-typeset .grid.cards > ul > li,
+  .md-typeset .grid.cards > ul > li > p:last-child::after,
+  .md-tabs__link::after,
+  .md-footer__button,
+  .md-typeset a {
+    transition-property: color, background-color, border-color, opacity;
+  }
+  .md-typeset .md-button:is(:hover, :active),
+  .md-typeset .grid.cards > ul > li:hover,
+  .md-typeset .grid.cards > ul > li:hover > p:last-child::after,
+  .md-footer__link:hover .md-footer__button {
+    transform: none !important;
+  }
+}
