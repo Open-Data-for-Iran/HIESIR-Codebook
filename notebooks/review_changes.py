@@ -42,23 +42,38 @@ def _(mo):
     it, `amend`ed, or `add`ed where the code missed it), or `unrelated`, a
     suggestion that is none. A suggestion a change replaces has no row: it is
     listed under *replaces* with that change. Select decisions in the table
-    to judge them below:
+    to judge them below, one card each:
     the usage of each side year by year, the items around them before and
-    after the change, and the rows as printed. Approve the ones you agree
-    with: their `checked` becomes `true` in `curated/3_items/changes.csv` or
-    `curated/4_groups/header_changes.csv`, and nothing else in the file changes.
-    *Take back* sets it to `false` again. A decision you disagree with stays
-    unapproved; change it in the curated file (or ask Claude) and rebuild.
+    after the change, and the rows as printed. Approve on its card each one
+    you agree with, one at a time: its `checked` becomes `true` in
+    `curated/3_items/changes.csv` or `curated/4_groups/header_changes.csv`,
+    and nothing else in the file changes. *Take back* sets it to `false`
+    again. A decision you disagree with stays unapproved; change it in the
+    curated file (or ask Claude) and rebuild.
     """)
     return
 
 
 @app.cell
-def _(mo):
-    # bumped after every write, so the data below is read again
-    get_version, set_version = mo.state(0)
-    get_message, set_message = mo.state("")
-    return get_message, get_version, set_message, set_version
+def _(mo, pl):
+    # the approvals made on the cards since the data was read, per kind:
+    # key -> checked. Applied over the data where it is shown, so the table
+    # is not rebuilt (and its selection kept) after each approval
+    decided = {"items": {}, "groups": {}}
+    # bumped after every approval, so the progress bar counts again
+    get_tally, set_tally = mo.state(0)
+
+    def patched(df, kind):
+        d = decided[kind]
+        if not d:
+            return df
+        return df.with_columns(
+            checked=pl.when(pl.col("key").is_in(list(d)))
+            .then(pl.col("key").replace_strict(d, default=None, return_dtype=pl.Boolean))
+            .otherwise(pl.col("checked"))
+        )
+
+    return decided, get_tally, patched, set_tally
 
 
 @app.cell
@@ -69,13 +84,21 @@ def _(mo):
         inline=True,
         label="Decisions on",
     )
-    return (kind,)
+    # one decision at a time, or several cards side by side
+    pick = mo.ui.radio(
+        options={"one": "single", "several": "multi"},
+        value="one",
+        inline=True,
+        label="Select",
+    )
+    return kind, pick
 
 
 @app.cell
-def _(ROOT, get_version, kind, review_rows):
-    get_version()
+def _(ROOT, decided, kind, review_rows):
     data = review_rows(kind.value, ROOT)
+    # read again: the approvals made so far are in it
+    decided[kind.value].clear()
     return (data,)
 
 
@@ -96,8 +119,10 @@ def _(VERDICTS, data, kind, mo):
 
 
 @app.cell
-def _(data, html, mo):
-    done, total = int(data["checked"].sum()), data.height
+def _(data, get_tally, html, kind, mo, patched):
+    get_tally()
+    _now = patched(data, kind.value)
+    done, total = int(_now["checked"].sum()), _now.height
     share = 100 * done / total if total else 0
     mo.Html(
         f"""
@@ -122,15 +147,16 @@ def _(data, html, mo):
 
 
 @app.cell
-def _(decisions, kind, mo, order, show, types, verdicts):
-    _controls = [kind, show, decisions, types] + ([verdicts] if kind.value == "items" else []) + [order]
+def _(decisions, kind, mo, order, pick, show, types, verdicts):
+    _controls = [kind, show, decisions, types] + ([verdicts] if kind.value == "items" else []) + [order, pick]
     mo.hstack(_controls, justify="start", gap=1.5, align="end", wrap=True)
     return
 
 
 @app.cell
-def _(data, decisions, order, pl, show, types, verdicts):
-    view = data
+def _(data, decisions, kind, order, patched, pl, show, types, verdicts):
+    # the approvals on the cards count when a filter changes, not at once
+    view = patched(data, kind.value)
     if show.value == "To review":
         view = view.filter(~pl.col("checked"))
     elif show.value == "Approved":
@@ -168,7 +194,7 @@ def _(data, decisions, order, pl, show, types, verdicts):
 
 
 @app.cell
-def _(kind, mo, pl, view):
+def _(kind, mo, pick, pl, view):
     _evidence = (
         [
             pl.concat_str(
@@ -197,12 +223,17 @@ def _(kind, mo, pl, view):
             "note",
             "key",
         ),
-        selection="multi",
+        selection=pick.value,
         page_size=15,
         show_column_summaries=False,
         label=(
-            f"{view.height:,} decisions: tick the ones to judge, approve or take back "
-            "(the search box finds codes, labels and notes)"
+            f"{view.height:,} decisions: "
+            + (
+                "pick one to judge on its card below "
+                if pick.value == "single"
+                else "tick the ones to judge, each on its card below "
+            )
+            + "(the search box finds codes, labels and notes)"
         ),
     )
     table
@@ -210,54 +241,41 @@ def _(kind, mo, pl, view):
 
 
 @app.cell
-def _(mo):
-    approve = mo.ui.run_button(label="Approve selected", kind="success")
-    take_back = mo.ui.run_button(label="Take back", kind="neutral")
-    return approve, take_back
-
-
-@app.cell
-def _(approve, get_message, mo, table, take_back):
-    picked = table.value.height if table.value is not None else 0
-    mo.vstack(
-        [
-            mo.hstack(
-                [approve, take_back, mo.md(f"{picked} selected")], justify="start", gap=1, align="center"
-            ),
-            mo.callout(mo.md(get_message()), kind="success") if get_message() else mo.md(""),
-        ]
-    )
-    return
-
-
-@app.cell
 def _(
+    DecisionCards,
     ROOT,
-    approve,
+    context,
+    data,
+    decided,
     kind,
+    mo,
+    patched,
     set_checked,
-    set_message,
-    set_version,
+    set_tally,
     table,
-    take_back,
 ):
-    if (approve.value or take_back.value) and table.value is not None and table.value.height:
-        _keys = table.value["key"].to_list()
-        _n = set_checked(kind.value, _keys, bool(approve.value), ROOT)
-        _what = "approved" if approve.value else "taken back"
-        set_message(f"{_n} of {len(_keys)} decisions {_what} in `curated/` ({len(_keys) - _n} already were).")
-        set_version(lambda v: v + 1)
-    return
-
-
-@app.cell
-def _(DecisionCards, context, data, kind, mo, table):
     # the decision cards of the rows selected: at most six at a time, they carry images
     MAX_CARDS = 6
     _picked = table.value["key"].to_list() if table.value is not None and table.value.height else []
-    _rows = data.filter(data["key"].is_in(_picked[:MAX_CARDS])).to_dicts()
+    _now = patched(data, kind.value)
+    _rows = _now.filter(_now["key"].is_in(_picked[:MAX_CARDS])).to_dicts()
     _rows.sort(key=lambda r: _picked.index(r["key"]))
-    cards = mo.ui.anywidget(DecisionCards(cards=[context.detail(kind.value, r) for r in _rows]))
+    _widget = DecisionCards(cards=[context.detail(kind.value, r) for r in _rows])
+    _kind = kind.value
+
+    # a card's Approve or Take back: one decision, written at once
+    def _decide(change):
+        d = change["new"]
+        if not d or "key" not in d:
+            return
+        key, checked = d["key"], bool(d["checked"])
+        set_checked(_kind, [key], checked, ROOT)
+        decided[_kind][key] = checked
+        _widget.cards = [c | {"checked": checked} if c["key"] == key else c for c in _widget.cards]
+        set_tally(lambda v: v + 1)
+
+    _widget.observe(_decide, names="decision")
+    cards = mo.ui.anywidget(_widget)
     _more = len(_picked) - len(_rows)
     mo.vstack(
         [
@@ -266,6 +284,126 @@ def _(DecisionCards, context, data, kind, mo, table):
             if _more > 0
             else mo.md(""),
         ]
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    from hiesir_codebook.linking.compare import YEARS
+
+    search_intro = mo.md("""
+    ## Search the questionnaires
+
+    To learn more about a subject while judging: every row printed in the
+    questionnaires, items and group headers. Type a code or its start
+    (`0631`), Persian words (`جراحی`) or the start of English ones
+    (`surg`); every word must match. A row printed alike over several years
+    is one row, with its years; select rows to see them as printed, with the
+    rows around them, in their first and last year.
+    """)
+    query = mo.ui.text(placeholder="0631, جراحی, surg …", label="Search", full_width=True)
+    _years = [str(y) for y in YEARS]
+    year_from = mo.ui.dropdown(options=_years, value=_years[0], label="Years from")
+    year_to = mo.ui.dropdown(options=_years, value=_years[-1], label="to")
+    with_headers = mo.ui.checkbox(value=True, label="group headers too")
+    by_year = mo.ui.checkbox(value=False, label="a row per year")
+    return by_year, query, search_intro, with_headers, year_from, year_to
+
+
+@app.cell
+def _(by_year, mo, query, search_intro, with_headers, year_from, year_to):
+    mo.vstack(
+        [
+            search_intro,
+            query,
+            mo.hstack([year_from, year_to, with_headers, by_year], justify="start", gap=1.5, align="center"),
+        ],
+        gap=0.75,
+    )
+    return
+
+
+@app.cell
+def _(by_year, context, mo, pl, query, with_headers, year_from, year_to):
+    PERIODS = {"month": "last month", "12_months": "last 12 months"}
+    _lo, _hi = sorted((int(year_from.value), int(year_to.value)))
+    _found = context.search(query.value, (_lo, _hi), with_headers.value)
+    if _found.height:
+        _found = (
+            _found.with_columns(
+                years=pl.col("year").cast(pl.String), first=pl.col("year"), last=pl.col("year")
+            )
+            if by_year.value
+            else context.collapse(_found)
+        ).with_columns(recall=pl.col("recall").replace(PERIODS))
+    found_table = (
+        mo.ui.table(
+            _found.select(
+                "years", "code", "label", "under", "recall", "label_en", "kind", "id", "first", "last"
+            ),
+            selection="multi",
+            page_size=15,
+            show_column_summaries=False,
+            label=f"{_found.height:,} rows printed: select some to see them on the page",
+        )
+        if _found.height
+        else None
+    )
+    (
+        found_table
+        if found_table is not None
+        else mo.md("*Nothing printed matches.*" if query.value.strip() else "")
+    )
+    return (found_table,)
+
+
+@app.cell
+def _(context, found_table, html, mo):
+    # the rows selected as printed, in their first and last year: at most
+    # eight images, each a page
+    MAX_PRINTED = 8
+    _sel = found_table.value.to_dicts() if found_table is not None and found_table.value is not None else []
+    _shots = [(r, y) for r in _sel for y in sorted({r["first"], r["last"]})]
+
+    def _shot(r, y):
+        img = context.printed(r["kind"], y, r["code"], r["id"])
+        cap = f"<b><code>{html.escape(r['code'])}</code> · {y}</b>"
+        return (
+            f'<figure><img src="{img}" alt="{html.escape(r["code"])} as printed in {y}">'
+            f'<figcaption>{cap}<span dir="rtl">{html.escape(r["label"])}</span></figcaption></figure>'
+            if img
+            else f'<div class="qs-none">{cap}: no printed page (data/pdf/)</div>'
+        )
+
+    _more = len(_shots) - MAX_PRINTED
+    (
+        mo.Html(
+            '<div class="qs-grid">'
+            + "".join(_shot(r, y) for r, y in _shots[:MAX_PRINTED])
+            + "</div>"
+            + (
+                f'<p class="qs-more">and {_more} more pages: the first {MAX_PRINTED} are shown</p>'
+                if _more > 0
+                else ""
+            )
+            + """<style>
+              .qs-grid { color-scheme: light dark; display: grid; gap: 14px;
+                         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+              .qs-grid figure { margin: 0; border: 1px solid light-dark(#E2E8EC, #2A3F54);
+                                border-radius: 10px; overflow: hidden; background: #fff; }
+              .qs-grid img { display: block; width: 100%; height: auto; }
+              .qs-grid figcaption { display: flex; justify-content: space-between; gap: 10px;
+                                    font-size: .8rem; padding: 6px 10px;
+                                    color: light-dark(#51606E, #A9B8C4);
+                                    background: light-dark(#F4F7F8, #1B2E40); }
+              .qs-grid figcaption b { font-weight: 600; white-space: nowrap; }
+              .qs-grid figcaption span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+              .qs-none, .qs-more { font-size: .85rem; color: light-dark(#51606E, #A9B8C4); }
+            </style>"""
+        )
+        if _shots
+        else mo.md("")
     )
     return
 

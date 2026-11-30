@@ -108,20 +108,36 @@ gets a card with what it takes to judge it:
 - the usage of each side by year (`data/code_usage.csv`): households, shown
   first, or share of expenditure, which adds up across codes (after a merge
   the share after should come near the sum before), where households do not;
-  the change marked, and the rest of the code group as a trend line; where
-  the recall period changes, each side shows its period and the households
-  before, times the factor (×12 from the last month to the last 12 months),
-  are drawn as a dashed line to compare with those after;
+  a side of several codes drawn as their sum, which **parts** breaks into one
+  line per code (a sum of households counts some twice); the change marked
+  in the colour of the household evidence (fits, does not fit, too few), a
+  dotted line across it, and the rest of the code group as a trend line;
+  where the recall period changes, each side shows its period and the card
+  opens on shares: households move with how often an item is bought (×1 for
+  one paid every month, up to ×12 for one bought once a year), shares are
+  yearly whatever the period. A table lists the other codes of the group
+  whose recall period changed that year, their share and households after
+  over before, to show how items next to it took the new period;
 - the neighbours: the items under the same headers in the year before and
   the year of the change, those that end or start marked;
 - the rows as printed, cropped from the questionnaire PDFs (when they are in
   `data/pdf/`);
 - the note.
 
-*Approve selected* sets `checked` to `true` in `curated/3_items/changes.csv`
-or `curated/4_groups/header_changes.csv`, *Take back* to `false`; nothing else in
-the file changes. A decision you disagree with stays unapproved: change the
-row and rebuild.
+The table selects one decision at a time; *Select: several* lets you tick
+more, a card each. Each is approved on its own card: *Approve*, at the top of the card, sets its `checked` to `true` in
+`curated/3_items/changes.csv` or `curated/4_groups/header_changes.csv`, *Take
+back* to `false`; nothing else in the file changes. The table and its
+selection stay as they are; the approval shows in it when a filter changes.
+A decision you disagree with stays unapproved: change the row and rebuild.
+
+To learn more about a subject, *Search the questionnaires* at the bottom
+finds every printed row, items and group headers: a code or its start
+(`0631`), Persian words (`جراحی`, spaces and letter forms ignored) or the
+start of English ones (`surg`), every word matching, between two years. A
+row printed alike over several years is one row with its years (or one row
+per year); selected rows show as printed, with the rows around them, in
+their first and last year.
 
 Open the notebook in one browser tab while it starts: `marimo run` gives
 each tab its own session, and two sessions starting at once can fail on

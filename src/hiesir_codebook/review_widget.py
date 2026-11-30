@@ -24,3 +24,6 @@ class DecisionCards(anywidget.AnyWidget):
     _esm = WEB / "card.js"
     _css = WEB / "card.css"
     cards = traitlets.List([]).tag(sync=True)
+    # set by a card's Approve or Take back: {"key", "checked", "at"}; the
+    # notebook observes it, writes the curated file and updates ``cards``
+    decision = traitlets.Dict({}).tag(sync=True)
