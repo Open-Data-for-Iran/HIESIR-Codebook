@@ -1,0 +1,14 @@
+﻿series_id,year,reason,agent,confidence,checked
+S-044415-1383,1384,until 1383 the caretaker (سرایدار) was also asked in 056211; from 1384 only here,Claude Opus 5.5,0.85,false
+S-044416-1383,1384,1383 printed the water warden twice (056213 in section 5); from 1384 only here,Claude Opus 5.5,0.80,false
+S-044417-1383,1384,1383 printed the snow clearer twice (056216 in section 5); from 1384 only here,Claude Opus 5.5,0.80,false
+S-055213-1383,1384,until 1383 metal dustpans were also asked in 054028; from 1384 only here,Claude Opus 5.5,0.85,false
+S-055214-1383,1384,until 1383 non-metal dustpans were also asked in 054032; from 1384 only here,Claude Opus 5.5,0.85,false
+S-095422-1383,1384,until 1383 stationery glue and tape were also asked in 056147 and 056148; from 1384 only here,Claude Opus 5.5,0.85,false
+S-093315-1383,1384,1383 also asked artificial flowers and plants as 051152 (section 5); from 1384 only here,Claude Opus 5.5,0.90,false
+S-33214-1383,1384,until 1383 water heaters were also asked as household appliances (053124-053127); from 1384 only here,Claude Opus 5.5,0.60,false
+S-33418-1383,1384,until 1383 water heaters were also asked as household appliances (053124-053127); from 1384 only here,Claude Opus 5.5,0.60,false
+S-082115-1383,1384,from 1384 'other telephone and fax equipment' (082117) takes the 'other similar equipment' this label still names,Claude Opus 5.5,0.65,false
+S-091225-1384,1386,"'other photographic and optical equipment' takes in projectors, enlargers, lenses and the like, which end in 1385",Claude Opus 5.5,0.80,false
+S-091317-1386,1388,in 1386-1387 calculators and typewriters were also asked in 095421; from 1388 only here,Claude Opus 5.5,0.65,false
+S-093233-1384,1386,"'other sports and recreation equipment' takes in polo and golf gear, parachutes and the like, which end in 1385",Claude Opus 5.5,0.90,false

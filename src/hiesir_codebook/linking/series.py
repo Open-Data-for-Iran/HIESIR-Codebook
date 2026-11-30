@@ -13,7 +13,18 @@ way, or when the recall period of its section changes (the last month, the
 last 12 months: households that report an item over a year are many more
 than over a month, so the counts are not comparable); what follows is a new
 series.  So every series has exactly one code, one text and one recall
-period, and every item of every year belongs to exactly one series.  A
+period, and every item of every year belongs to exactly one series.
+
+A label can keep its words and still change its meaning: an "other X" item
+(«سایر ...») takes in what its siblings drop, and an item takes in what
+another item stops asking (dustpans, asked in 054028 and 055213 in 1383,
+are only in 055213 from 1384).  The text shows it in the other item, not in
+this one.  ``curated/3_items/breaks.csv`` states such a break, one row each:
+the series cut (``series_id``) and the first year of the series after it
+(``year``), with ``reason``, ``agent``, ``confidence`` and ``checked``; the
+new series has the same code and label and its own id
+(``S-093233-1386``).  A break must cut a series: one that names no series,
+or a year the series does not reach, is an error.  A
 section that prints no recall period (education, from 1384) changes none.  That
 needs each code printed once a year, which the structure check of
 ``output/2_corrected/`` guarantees; a code printed twice is an error.
@@ -34,8 +45,26 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .. import CORRECTED, ITEMS, csv_io
+from .. import CORRECTED, CURATED_ITEMS, ITEMS, csv_io
 from .compare import MAX_GAP, YEARS, Item, load_year, relate
+
+
+BREAKS = CURATED_ITEMS / "breaks.csv"
+BREAK_COLUMNS = ["series_id", "year", "reason", "agent", "confidence", "checked"]
+
+
+def load_breaks(path: Path = BREAKS) -> list[dict[str, str]]:
+    """The rows of ``curated/3_items/breaks.csv`` (none: no file)."""
+    if not path.exists():
+        return []
+    rows = csv_io.read(path)
+    missing = set(BREAK_COLUMNS) - set(csv_io.columns(path))
+    if missing:
+        raise ValueError(f"{path}: no column {', '.join(sorted(missing))}")
+    for r in rows:
+        if not r["series_id"].startswith("S-") or not r["year"].isdigit() or not r["reason"]:
+            raise ValueError(f"{path}: a break needs a series, a year and a reason ({r})")
+    return rows
 
 
 @dataclass
@@ -48,10 +77,14 @@ class Series:
     recall: str = ""  # month, 12_months, or "" (its sections print none)
 
 
-def build_series(items_by_year: dict[int, list[Item]], max_gap: int = MAX_GAP) -> list[Series]:
-    """Series of the items of every year.  Each code is printed once a year:
-    the structure check of ``output/2_corrected/`` guarantees it (``duplicate``)."""
+def build_series(
+    items_by_year: dict[int, list[Item]], max_gap: int = MAX_GAP, breaks: list[dict[str, str]] = ()
+) -> list[Series]:
+    """Series of the items of every year, cut where ``breaks`` say.  Each
+    code is printed once a year: the structure check of
+    ``output/2_corrected/`` guarantees it (``duplicate``)."""
     years = sorted(items_by_year)
+    cut = {(r["series_id"].split("-")[1], int(r["year"])) for r in breaks}
     series: list[Series] = []
     current: dict[str, Series] = {}  # code -> its latest series
 
@@ -69,6 +102,7 @@ def build_series(items_by_year: dict[int, list[Item]], max_gap: int = MAX_GAP) -
                 and s.years[-1] in window
                 and relate(s.text, it.text).kind == "same"
                 and same_recall
+                and (it.code, year) not in cut
             ):
                 s.years.append(year)
                 s.text = it.text
@@ -78,6 +112,15 @@ def build_series(items_by_year: dict[int, list[Item]], max_gap: int = MAX_GAP) -
                     f"S-{it.code}-{year}", it.section, it.code, it.text, [year], recall=it.recall
                 )
                 series.append(s)
+    ids = {s.id: s for s in series}
+    for r in breaks:
+        code, y = r["series_id"].split("-")[1], int(r["year"])
+        before, after = ids.get(r["series_id"]), ids.get(f"S-{code}-{y}")
+        if before is None or after is None or not before.years[-1] < y or before.years[0] >= y:
+            raise ValueError(
+                f"curated/3_items/breaks.csv: {r['series_id']} at {y} cuts no series; "
+                "name the series before the break and the first year after it"
+            )
     return series
 
 
@@ -123,7 +166,7 @@ def read_series(path: Path, years: list[int] = YEARS) -> list[Series]:
     return out
 
 
-def main(*, source: Path = CORRECTED, out: Path = ITEMS, max_gap: int = MAX_GAP) -> None:
+def main(*, source: Path = CORRECTED, out: Path = ITEMS, max_gap: int = MAX_GAP, breaks: Path = BREAKS) -> None:
     """Matching stage 1: series, output/2_corrected/ -> output/3_items/series.csv.
 
     Parameters
@@ -134,8 +177,10 @@ def main(*, source: Path = CORRECTED, out: Path = ITEMS, max_gap: int = MAX_GAP)
         Where series.csv goes.
     max_gap
         Questionnaires a series may skip.
+    breaks
+        The curated breaks of series whose label stays.
     """
-    series = build_series({y: load_year(y, source) for y in YEARS}, max_gap)
+    series = build_series({y: load_year(y, source) for y in YEARS}, max_gap, load_breaks(breaks))
     write_series(series, out / "series.csv", YEARS)
     print(
         f"{len(series)} series, {sum(s.years[-1] == YEARS[-1] for s in series)} still asked in {YEARS[-1]} "

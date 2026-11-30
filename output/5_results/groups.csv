@@ -780,8 +780,10 @@ G-0932A-1386,13,3,0932 A,G-093A-1392,1386,1403,,13,true,لوازم ورزشی و
 G-09321A+09322A+09323A-1383,13,4,"09321 A, 09322 A, 09323 A",G-0932A-1383,1383,1383,,22,false,لوازم ورزشی و تفریحی در اردوگاه‌ها و فضاهای باز,"Equipment for sport, camping and open-air recreation"
 G-09321A+09322A+09323A-1384,13,4,"09321 A, 09322 A, 09323 A",G-0932A-1384,1384,1385,,22,false,لوازم ورزشی و تفریحی در اردوگاه‌ها و فضاهای باز,"Equipment for sport, camping and open-air recreation"
 G-09321A+09322A+09323A-1386,13,4,"09321 A, 09322 A, 09323 A",G-0932A-1386,1386,1403,,13,false,لوازم ورزشی و تفریحی در اردوگاه‌ها و فضاهای باز,"Equipment for sport, camping and open-air recreation"
-G-0933A-1383,13,3,0933 A,G-093A-1392,1383,1403,,2,true,باغ گیاهان و گل‌ها,"Gardens, plants and flowers"
-G-09331A-1383,13,4,09331 A,G-0933A-1383,1383,1403,,2,false,باغ گیاهان و گل‌ها,"Gardens, plants and flowers"
+G-0933A-1383,13,3,0933 A,G-093A-1383,1383,1383,,2,true,باغ گیاهان و گل‌ها,"Gardens, plants and flowers"
+G-0933A-1384,13,3,0933 A,G-093A-1392,1384,1403,,2,true,باغ گیاهان و گل‌ها,"Gardens, plants and flowers"
+G-09331A-1383,13,4,09331 A,G-0933A-1383,1383,1383,,2,false,باغ گیاهان و گل‌ها,"Gardens, plants and flowers"
+G-09331A-1384,13,4,09331 A,G-0933A-1384,1384,1403,,2,false,باغ گیاهان و گل‌ها,"Gardens, plants and flowers"
 G-0934-1383,13,3,0934,G-093A-1384,1383,1385,,7,true,حیوان‌های خانگی و لوازم مربوط,Pets and related products
 G-0934-1386,13,3,0934,G-093A-1386,1386,1391,,5,true,حیوان‌های خانگی و لوازم مربوط,Pets and related products
 G-0934-1392,13,3,0934,G-093A-1392,1392,1403,,5,true,حیوان‌های خانگی و لوازم مربوط,Pets and related products
@@ -875,17 +877,20 @@ G-1392-1383,13,3,1392,G-139-1385,1383,1388,,6,true,خسارت و دیه,Compensa
 G-1392-1389,13,3,1392,G-139-1389,1389,1403,,7,true,خسارت و دیه,Compensation and blood money (diyeh)
 G-13921-1383,13,4,13921,G-1392-1383,1383,1388,,6,false,خسارت و دیه,Compensation and blood money (diyeh)
 G-13921-1389,13,4,13921,G-1392-1389,1389,1403,,7,false,خسارت و دیه,Compensation and blood money (diyeh)
-G-33-1383,14,2,33,,1383,1386,,32,true,سرمایه‌گذاری خانوار در ساختمان,Household investment in buildings
+G-33-1383,14,2,33,,1383,1383,,32,true,سرمایه‌گذاری خانوار در ساختمان,Household investment in buildings
+G-33-1384,14,2,33,,1384,1386,,32,true,سرمایه‌گذاری خانوار در ساختمان,Household investment in buildings
 G-33-1387,14,2,33,,1387,1388,,32,true,سرمایه‌گذاری خانوار در ساختمان,Household investment in buildings
 G-33-1389,14,2,33,,1389,1391,,33,true,سرمایه‌گذاری خانوار در ساختمان,Household investment in buildings
 G-33-1392,14,2,33,,1392,1396,,33,true,سرمایه‌گذاری خانوار در ساختمان,Household investment in buildings
 G-33-1397,14,2,33,,1397,1403,,33,true,سرمایه‌گذاری خانوار در ساختمان,Household investment in buildings
-G-331+332-1383,14,3,"331, 332",G-33-1383,1383,1386,,16,true,سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),Household investment in buildings for own residence (main and second residence)
+G-331+332-1383,14,3,"331, 332",G-33-1383,1383,1383,,16,true,سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),Household investment in buildings for own residence (main and second residence)
+G-331+332-1384,14,3,"331, 332",G-33-1384,1384,1386,,16,true,سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),Household investment in buildings for own residence (main and second residence)
 G-331+332-1387,14,3,"331, 332",G-33-1387,1387,1388,,16,true,سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),Household investment in buildings for own residence (main and second residence)
 G-331+332-1389,14,3,"331, 332",G-33-1389,1389,1391,,17,true,سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),Household investment in buildings for own residence (main and second residence)
 G-331+332-1392,14,3,"331, 332",G-33-1392,1392,1396,,17,true,سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),Household investment in buildings for own residence (main and second residence)
 G-331+332-1397,14,3,"331, 332",G-33-1397,1397,1403,,17,true,سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),Household investment in buildings for own residence (main and second residence)
-G-333+334-1383,14,3,"333, 334",G-33-1392,1383,1396,,16,true,سرمایه‌گذاری خانوار در ساختمان به منظور کسب درامد,Household investment in buildings for earning income
+G-333+334-1383,14,3,"333, 334",G-33-1383,1383,1383,,16,true,سرمایه‌گذاری خانوار در ساختمان به منظور کسب درامد,Household investment in buildings for earning income
+G-333+334-1384,14,3,"333, 334",G-33-1392,1384,1396,,16,true,سرمایه‌گذاری خانوار در ساختمان به منظور کسب درامد,Household investment in buildings for earning income
 G-333+334-1397,14,3,"333, 334",G-33-1397,1397,1403,,16,true,سرمایه‌گذاری خانوار در ساختمان به منظور کسب درامد,Household investment in buildings for earning income
 G-34-1383,14,2,34,,1383,1385,,16,true,سرمایه‌گذاری خانوار در بخش کشاورزی و طرح‌های آبادانی و عمرانی,Household investment in agriculture and development projects
 G-34-1386,14,2,34,,1386,1391,,16,true,سرمایه‌گذاری خانوار در بخش کشاورزی و طرح‌های آبادانی و عمرانی,Household investment in agriculture and development projects

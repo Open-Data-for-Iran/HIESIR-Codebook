@@ -71,7 +71,10 @@ def test_matched_is_up_to_date(tmp_path):
 
     root = Path(__file__).resolve().parents[1]
     matched = root / "output" / "3_items"
-    series = build_series({y: load_year(y, root / "output" / "2_corrected") for y in ALL_YEARS})
+    from hiesir_codebook.linking.series import load_breaks
+
+    breaks = load_breaks(root / "curated" / "3_items" / "breaks.csv")
+    series = build_series({y: load_year(y, root / "output" / "2_corrected") for y in ALL_YEARS}, breaks=breaks)
     write_series(series, tmp_path / "series.csv", ALL_YEARS)
     decisions = load_decisions(root / "curated" / "3_items" / "changes.csv")
     changes, stale = build_changes(series, decisions, ALL_YEARS)
@@ -94,3 +97,26 @@ def test_recall_period_breaks_a_series():
     series = {s.id: s for s in build_series(data)}
     assert series["S-061-1"].years == [1] and series["S-061-1"].recall == "month"
     assert series["S-061-2"].years == [2, 3] and series["S-061-2"].recall == "12_months"
+
+
+def test_a_break_cuts_a_series_with_the_same_label():
+    from hiesir_codebook.linking.series import build_series
+
+    years = {y: [Item(y, 9, "093233", "سایر لوازم ورزشی", "")] for y in (1, 2, 3)}
+    ids = [s.id for s in build_series(years, breaks=[{"series_id": "S-093233-1", "year": "3"}])]
+    assert ids == ["S-093233-1", "S-093233-3"]
+    with pytest.raises(ValueError, match="cuts no series"):
+        build_series(years, breaks=[{"series_id": "S-093233-2", "year": "3"}])
+
+
+def test_a_change_with_a_series_on_both_sides_is_an_error(tmp_path):
+    from hiesir_codebook.linking.changes import load_decisions
+
+    path = tmp_path / "changes.csv"
+    path.write_text(
+        "from_series,to_series,type,detail,note,agent,confidence,checked\n"
+        "S-1 S-2,S-2,merged,,x,me,0.9,true\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="breaks.csv"):
+        load_decisions(path)

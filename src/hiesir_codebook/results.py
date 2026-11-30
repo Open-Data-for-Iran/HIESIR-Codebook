@@ -428,8 +428,8 @@ def build(
         r["note_en"], r["note_fa"] = notes.get((r["year"], r["section"]), ("", ""))
 
     item_changes = csv_io.read(items / "changes.csv")
-    # the changes that started and ended each series: a series on both sides
-    # of a merge or split goes on through it
+    # the changes that started and ended each series (a change breaks every
+    # series it names)
     starts: dict[str, list[str]] = {}
     ends: dict[str, list[str]] = {}
     for c in item_changes:

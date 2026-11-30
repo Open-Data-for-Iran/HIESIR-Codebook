@@ -407,8 +407,11 @@ S-044414-1383,Gardening,,,false
 S-044414-1384,Gardener,,,false
 S-044414-1386,"Gardening, caretaking, mirab (water distributor) and snow clearing",,,false
 S-044415-1383,Caretaking (janitor),,,false
+S-044415-1384,Caretaking (janitor),,,false
 S-044416-1383,Mirab (water distributor),,,false
+S-044416-1384,Mirab (water distributor),,,false
 S-044417-1383,Snow clearing,,,false
+S-044417-1384,Snow clearing,,,false
 S-044418-1384,Street sweeper,,,false
 S-045111-1383,Electricity charges,,,false
 S-045112-1383,Lighting supply charges,,,false
@@ -481,7 +484,9 @@ S-054043-1384,Other dishes and utensils,,,false
 S-055211-1383,Measuring tapes,,,false
 S-055212-1383,"Non-electric garden tools: spades, picks, sickles, wheelbarrows, rakes, forks, pruning shears, sprayers and estanbuli shovels",,,false
 S-055213-1383,Watering cans and dustpans (metal),,,false
+S-055213-1384,Watering cans and dustpans (metal),,,false
 S-055214-1383,Watering cans and dustpans (non-metal) and hoses,,,false
+S-055214-1384,Watering cans and dustpans (non-metal) and hoses,,,false
 S-055214-1386,"Watering cans, metal and non-metal dustpans and hoses",,,false
 S-055215-1383,"Saws, hammers, screwdrivers, spanners, adjustable wrenches, voltage testers, pliers, serrated knives, files and planes, toolboxes",,,false
 S-055215-1384,"Saws, hammers, screwdrivers, spanners, adjustable wrenches, voltage testers, pliers, serrated knives, sewing scissors, files and planes, toolboxes and the like",,,false
@@ -918,6 +923,7 @@ S-095421-1383,"Calculator and typewriter ribbons, carbon paper and the like",,,f
 S-095421-1386,"Calculators and typewriters, carbon paper and the like",,,false
 S-095421-1388,Carbon paper and the like,,,false
 S-095422-1383,"Ink, stamps, stamp-pad ink, correction fluid, adhesive tape and liquid glue",,,false
+S-095422-1384,"Ink, stamps, stamp-pad ink, correction fluid, adhesive tape and liquid glue",,,false
 S-095423-1383,Writing boards (whiteboard and the like),,,false
 S-095423-1386,"Writing boards (whiteboard and the like), chalk and board erasers",,,false
 S-095424-1383,Chalk and board erasers,,,false
@@ -1366,6 +1372,7 @@ S-082112-1399,"Fax and telefax machines, modems, pagers, answering machines and 
 S-082113-1383,Purchase of mobile phones,,,false
 S-082114-1383,Purchase of pagers,,,false
 S-082115-1383,Purchase of answering machines and other similar equipment,,,false
+S-082115-1384,Purchase of answering machines and other similar equipment,,,false
 S-082117-1384,Other telephone and telefax equipment,,,false
 S-082117-1385,"Installation of mobile phone software, other telephone, mobile and telefax equipment",,,false
 S-091111-1383,Black-and-white televisions,,,false
@@ -1408,6 +1415,7 @@ S-091223-1383,Compasses,,,false
 S-091224-1383,Parts bought by the household to repair the equipment above,,,false
 S-091224-1386,"Parts bought to repair photographic, video and lighting equipment",,,false
 S-091225-1384,"Other photographic, video and lighting equipment",,,false
+S-091225-1386,"Other photographic, video and lighting equipment",,,false
 S-091311-1383,Personal computers (PC),,,false
 S-091311-1394,Personal computers (PC) and tablets,,,false
 S-091312-1383,Upgrading personal computer systems,,,false
@@ -1419,6 +1427,7 @@ S-091315-1390,PC-based answering and fax equipment and internet connection equip
 S-091316-1383,Software,,,false
 S-091317-1383,Calculators and word processors,,,false
 S-091317-1386,"Calculators, word processors and typewriters",,,false
+S-091317-1388,"Calculators, word processors and typewriters",,,false
 S-091318-1383,Typewriters,,,false
 S-091319-1383,Parts bought by the household to repair the equipment above,,,false
 S-091325-1384,Other computer equipment,,,false
@@ -1490,9 +1499,11 @@ S-093231-1383,Air mattresses,,,false
 S-093232-1383,Self-defence equipment,,,false
 S-093233-1383,Other equipment for sports training,,,false
 S-093233-1384,Other sports and recreational equipment,,,false
+S-093233-1386,Other sports and recreational equipment,,,false
 S-093234-1383,"Frisbees, cricket and other beach games and inflatable swimming pools",,,false
 S-093235-1383,Repair of the items above,,,false
 S-093315-1383,"Artificial flowers, flower baskets and artificial foliage",,,false
+S-093315-1384,"Artificial flowers, flower baskets and artificial foliage",,,false
 S-093316-1383,"Trees, shrubs, bushes and grass (artificial)",,,false
 S-093411-1383,"Birds, ornamental fish and pets",,,false
 S-093412-1383,Wooden animal cages,,,false
@@ -1662,6 +1673,7 @@ S-33179-1383,Tax on purchase of a personal home,,,false
 S-33189-1383,Levies for construction and fines for excess building,,,false
 S-33190-1383,"Major alterations and additions to the building, installations and grounds",,,false
 S-33214-1383,"Fixed evaporative coolers and water heaters, door openers, building alarms, water and diesel tanks and their installation for the building (main and second residence)",,,false
+S-33214-1384,"Fixed evaporative coolers and water heaters, door openers, building alarms, water and diesel tanks and their installation for the building (main and second residence)",,,false
 S-33214-1389,"Fixed evaporative coolers, water heaters, door openers, building alarms, water and diesel tanks, kitchen cabinets, combi boilers and their installation for the building (main and second residence)",,,false
 S-33214-1392,"Fixed evaporative coolers, water heaters, door openers, building alarms, water and diesel tanks, kitchen cabinets, built-in wardrobes, combi boilers and their installation for the building (main and second residence)",,,false
 S-33214-1397,"Fixed evaporative coolers and air conditioners, water heaters, door openers, building alarms, water and diesel tanks, kitchen cabinets, built-in wardrobes, combi boilers and their installation for the building (main and second residence)",,,false
@@ -1683,6 +1695,7 @@ S-33371-1383,Obtaining a title deed,,,false
 S-33382-1383,Tax on construction,,,false
 S-33393-1383,Alterations and additions to the building,,,false
 S-33418-1383,"Fixed evaporative coolers, water heaters, door openers, alarms, water and diesel tanks and their installation for the building",,,false
+S-33418-1384,"Fixed evaporative coolers, water heaters, door openers, alarms, water and diesel tanks and their installation for the building",,,false
 S-33418-1397,"Fixed evaporative coolers and air conditioners, water heaters, door openers, alarms, water and diesel tanks and their installation for the building",,,false
 S-33420-1383,Electricity meter installation and related costs,,,false
 S-33429-1383,Fixed telephone installation,,,false

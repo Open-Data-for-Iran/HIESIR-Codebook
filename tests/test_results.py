@@ -109,8 +109,8 @@ def test_every_item_has_one_series_and_group():
 
 
 def test_a_series_starts_and_ends_with_its_changes():
-    """starts and ends name the changes on each side of a series; one on both
-    sides of a merge or split goes on through it."""
+    """starts and ends name the changes on each side of a series (a change
+    breaks every series it names)."""
     changes = csv_io.read(OUT / "changes.csv")
     for s in csv_io.read(OUT / "series.csv"):
         sid = s["series_id"]

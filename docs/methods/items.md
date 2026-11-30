@@ -29,6 +29,17 @@ first year, e.g. `S-011114-1387`), `section`, `expenditure_code`,
 `first_year`, `last_year`, `missing_years`, `recall_period` (`month`,
 `12_months`, or empty), `text`.
 
+A label can keep its words and still mean more, or less. An "other X" item
+takes in what its siblings stop asking: polo gear and parachutes end in 1385,
+so from 1386 «سایر لوازم ورزشی» (093233) covers them too. And an item takes in
+what another stops asking: in 1383 dustpans are asked in the kitchenware
+054028 and in 055213, from 1384 only in 055213. The text shows it, in the other
+item. Such a series is cut by a **break**, one row of
+`curated/3_items/breaks.csv` (`series_id`, the series cut; `year`, the first
+year after the break; `reason`, `agent`, `confidence`, `checked`); the series
+after it has the same code and label and its own id (`S-093233-1386`). A
+break that cuts no series is an error.
+
 Normalization decides what counts as the same label: a fold that is more than
 how a word is written is a row of `curated/2_corrected/wordings.csv` or
 `writing.csv`, and a fold that would join two different things is corrected
@@ -57,9 +68,10 @@ Every change ends the series on its "from" side and starts the series on
 its "to" side. For a relabel or a recode (always 1 → 1) the question to
 verify is how the item's scope changed; for a change of recall period, only
 that it is the same item; for a merge, split or regrouping
-it is which series belong on each side. A series that goes on with its
-label unchanged can appear on both sides of a merge or split, and goes on
-through it.
+it is which series belong on each side. A change breaks every series it
+names: those before end before its year, those after start in it, and none is
+on both sides. An item that takes in what another drops, its label unchanged,
+is cut by a break, and the change names the series after it.
 
 All changes are in one table, `changes.csv`: `change_id` (`C0001`…),
 `from_series` and `to_series` (series ids separated by spaces; one each for
@@ -92,8 +104,9 @@ no match in 1388, while the sum of the three does.
 All changes are found in one pass, because a merge is found by extending a
 relabel. They must agree: a series has at most one 1 → 1 change onward and
 one into it, and a series that a merge, split or regrouping ends (or
-starts) has no 1 → 1 change onward from it (or into it), unless it appears
-on both sides. The build reports any breach, and a test fails on it.
+starts) has no 1 → 1 change onward from it (or into it). The build reports
+any breach, and a test fails on it; a stated change with a series on both
+sides is an error.
 
 The code finds the relabels within a code, recodings (a series that
 ends and a similar one that starts the next year under a new code, in the same
@@ -226,9 +239,9 @@ What the verification found:
 - **Narrowings that were transfers.** A label that drops a word another
   item lists is a transfer only when the item lost part of what it is, not
   an example on its list: then it is not comparable across the change, and
-  the change is `regrouped`, with the receiving item on both sides when its
-  label did not change (it goes on; the item that lost the part starts a
-  new series). In 1384 the metal and plastic kitchenware (054028, 054032)
+  the change is `regrouped`. The receiving item breaks there even when its
+  label did not change, since it now covers more (a break in
+  `curated/3_items/breaks.csv`). In 1384 the metal and plastic kitchenware (054028, 054032)
   left dustpans to 055213 and 055214, the two glue items became `غیر
   تحریری` and left stationery glue to 095422 (both halved), and the
   household staff item 056211 lost gardeners and caretakers, two of its six

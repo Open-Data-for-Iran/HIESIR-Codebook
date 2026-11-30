@@ -32,8 +32,16 @@ settles is reported as undecided (a test fails on it).
 
 They are found together, since a merge is found by extending a 1 -> 1
 change.  A series has at most one 1 -> 1 change each way, and a series that
-goes into a merge, split or regrouping (without also going on on its other
-side) has no 1 -> 1 change onward from it; ``conflicts`` reports any breach.
+goes into a merge, split or regrouping has no 1 -> 1 change onward from it.
+
+A change breaks every series it names: the series before it end before its
+year and the series after it start in it, and none is on both sides.  An item
+that takes in what another drops, with its label unchanged, is cut by a
+break (``curated/3_items/breaks.csv``, :mod:`.series`) and the change names
+the series after the break.  The code may still suggest a change with a
+series on both sides (a merge into an item that goes on); it is settled as
+``unrelated`` or by a break and a stated change.  ``conflicts`` reports any
+breach.
 
 How changes are found, year by year
 -----------------------------------
@@ -528,15 +536,22 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
             raise ValueError(f"{path}: from_series and to_series are required ({d})")
         if d.type in ONE_TO_ONE and not len(d.from_series) == len(d.to_series) == 1:
             raise ValueError(f"{path}: {d.type} joins one series to one series ({d})")
+        if not d.unrelated and d.from_series & d.to_series:
+            raise ValueError(
+                f"{path}: a change breaks its series, so none is on both sides; "
+                f"break {' '.join(sorted(d.from_series & d.to_series))} in curated/3_items/breaks.csv ({d})"
+            )
         if d.confidence or has_confidence:
             check_confidence(d.confidence, f"{path} ({d})")
     return out
 
 
 def conflicts(changes: list[Change]) -> list[str]:
-    """Breaches of the rule that keeps the changes consistent: a series
-    has at most one 1 -> 1 change each way, and none goes on from (or into) a series
-    that a merge, split or regrouping ends (or starts)."""
+    """Breaches of the rules that keep the changes consistent: a stated
+    change breaks its series (those before end before its year, those after
+    start in it), a series has at most one 1 -> 1 change each way, and none
+    goes on from (or into) a series that a merge, split or regrouping ends (or
+    starts)."""
     live = [r for r in changes if not r.rejected]
     onward: dict[str, list[Change]] = {}
     into: dict[str, list[Change]] = {}
@@ -554,15 +569,24 @@ def conflicts(changes: list[Change]) -> list[str]:
         for c, rs in into.items()
         if len(rs) > 1
     ]
+    for r in changes:
+        if not r.final:
+            continue
+        y = r.year
+        for c in r.sources:
+            if c.years[-1] >= y:
+                problems.append(f"{c.id} goes on into {y}, so {r.id or " ".join(sorted(r.key[0]))} ({r.type}) does not break it")
+        for c in r.targets:
+            if c.years[0] != y:
+                problems.append(f"{c.id} does not start in {y}, so {r.id or " ".join(sorted(r.key[0]))} ({r.type}) does not break it")
     for r in live:
         if r.is_one_to_one:
             continue
-        both = {c.id for c in r.sources} & {c.id for c in r.targets}
         for c in r.sources:
-            if c.id not in both and c.id in onward:
+            if c.id in onward:
                 problems.append(f"{c.id} ends in {r.id} ({r.type}) but also goes on in {onward[c.id][0].id}")
         for c in r.targets:
-            if c.id not in both and c.id in into:
+            if c.id in into:
                 problems.append(
                     f"{c.id} starts in {r.id} ({r.type}) but also goes on from {into[c.id][0].id}"
                 )
@@ -597,16 +621,6 @@ def apply_decisions(
                 [by_id[i] for i in sorted(d.from_series)], [by_id[i] for i in sorted(d.to_series)], d.type
             )
             r.detail = d.detail
-            # a series on both sides goes on: the change is when the new series
-            # start, or else the year after the others end
-            starting = [c for c in r.targets if c not in r.sources]
-            ending = [c for c in r.sources if c not in r.targets] or r.sources
-            last = max(c.years[-1] for c in ending)
-            after = [y for c in r.targets for y in c.years if y > last]
-            if starting:
-                r.at = min(c.years[0] for c in starting)
-            elif after:
-                r.at = min(after)
             changes.append(r)
             by_key[key] = r
             r.decision = "add"

@@ -366,9 +366,9 @@ def test_conflicts_between_one_to_one_changes():
     assert len(conflicts([relabel, merge])) == 2
     relabel.decision = "replaced"
     assert conflicts([relabel, merge]) == []
-    # a series that goes on with its label on both sides of a merge keeps its 1 -> 1 change
-    keep = Change([a, b], [a], "merged", id="C0003")
-    assert conflicts([Change([a], [c], "relabeled", id="C0004"), keep]) == []
+    # a stated change breaks its series: one on both sides does not
+    keep = Change([a, b], [a], "merged", id="C0003", decision="add")
+    assert any("does not break" in p for p in conflicts([keep]))
 
 
 def test_recall_change_breaks_the_series():
