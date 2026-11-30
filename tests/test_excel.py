@@ -95,4 +95,6 @@ def test_groups_reset_with_the_level_above():
     )
     first, second = items_table(rows)
     assert (first["level_2"], first["level_3"], first["section_title"]) == ("a", "b", "s")
-    assert (second["level_2"], second["level_3"], second["level_3_code"]) == ("c", "", "")
+    # 012 has an item right under it: levels 3 and 4 are made from its prefix, with its label
+    assert (second["level_2"], second["level_3"], second["level_3_code"]) == ("c", "c", "0121")
+    assert second["level_4_code"] == "01211"

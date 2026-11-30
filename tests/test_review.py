@@ -119,3 +119,65 @@ def test_approval_keeps_the_build_cached():
     first = _stamp("items", ROOT, rows)
     assert _stamp("items", ROOT, [rows[0] | {"checked": "true"}]) == first
     assert _stamp("items", ROOT, [rows[0] | {"note": "y"}]) != first
+
+
+def test_group_evidence_reads_each_direction():
+    """A header change is judged on how much of each side the other
+    carries: the one education header of 1383 split into 101, 102, 103 and
+    104 in 1384, one change, nearly all of either side; every curated header
+    change has a verdict, and every item of its two sides what became of it."""
+    from hiesir_codebook.review import Context
+
+    rows = review_rows("groups", ROOT)
+    assert rows.filter(rows["verdict"] == "").height == 0
+    ctx = Context(ROOT)
+    row = rows.filter(rows["key"].str.starts_with("G-101+102+103+104-1383 -> ")).row(0, named=True)
+    assert row["key"].split(" -> ")[1].split() == ["G-101-1384", "G-102-1384", "G-103-1384", "G-104-1384"]
+    card = ctx.detail("groups", row)
+    e = card["evidence"]
+    assert e["from_cover"] >= 0.9 and e["to_cover"] >= 0.9
+    assert card["verdict"] == "fits"
+    tags = {i["tag"] for side in ("before", "after") for b in card["neighbours"][side] for i in b["items"]}
+    assert tags <= {"", "ends", "new"} | {t for t in tags if t[:2] in ("→ ", "← ")}
+    # the chart: a side as its items, the sum the header's share
+    assert {line["role"] for line in card["usage"]["lines"]} == {"from", "to"}
+
+
+def test_search_the_questionnaires():
+    from hiesir_codebook.review import Context
+
+    ctx = Context(ROOT)
+    found = ctx.collapse(ctx.search("0631 surg"))
+    assert found.height and all(c.startswith("0631") for c in found["code"])
+    assert ctx.search("car").filter(ctx.search("car")["label_en"].str.contains("(?i)macaroni")).height == 0
+    life = ctx.collapse(ctx.search("بیمه عمر", headers=False))
+    assert life.filter(life["code"] == "125111")["years"].to_list() == ["1383", "1384–1403"]
+
+
+def test_carried_items_say_where_they_go_only_when_it_tells():
+    """In the 1384 education split each item of the one header before says
+    which header after it goes to; the items after, all from that one
+    header, say nothing, and neither does a one to one change."""
+    from hiesir_codebook.review import Context
+
+    rows = review_rows("groups", ROOT)
+    ctx = Context(ROOT)
+
+    def tags(prefix: str) -> dict[str, dict[str, str]]:
+        row = rows.filter(rows["key"].str.starts_with(prefix)).row(0, named=True)
+        card = ctx.detail("groups", row)
+        return {
+            side: {
+                i["code"]: i["tag"]
+                for b in card["neighbours"][side]
+                for i in b["items"]
+                if i["status"] == "part"
+            }
+            for side in ("before", "after")
+        }
+
+    split = tags("G-101+102+103+104-1383 -> ")
+    assert split["before"]["101111"] == "→ 101" and split["before"]["104111"] == "→ 104"
+    assert split["after"] == {}
+    recoded = rows.filter(rows["type"] == "recoded").row(0, named=True)["key"]
+    assert tags(recoded) == {"before": {}, "after": {}}

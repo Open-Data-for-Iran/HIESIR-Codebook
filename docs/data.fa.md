@@ -39,7 +39,7 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | `3_items/series.csv` | یک سری: یک کد با یک عبارت و یک دوره یادآوری (`recall_period`)، تا زمانی که هر سه ثابت بمانند | [مرحله ۱](methods/items.md#stage-1-series) |
 | `3_items/changes.csv` | یک تغییر میان سری‌ها: تغییر عبارت، تغییر کد یا تغییر دوره یادآوری (۱ ← ۱)، یا ادغام، تفکیک یا بازگروه‌بندی میان مجموعه‌هایی از سری‌ها؛ هر تغییر سری‌های پیش از خود را پایان می‌دهد و سری‌های پس از خود را آغاز می‌کند | [مرحله ۲](methods/items.md#stage-2-changes) |
 | `3_items/suggested/changes.csv` | تغییری که برنامه پیدا کرده، همان‌گونه که پیدا کرده: بی شناسه، تصمیم یا یادداشت | [پیشنهادها و تصمیم‌ها](methods/items.md#who-decides) |
-| `4_groups/groups.csv` | یک گروه: یک سرگروه چاپی با کد و عنوانش، تا زمانی که سری‌های زیر آن همان بمانند | [سرگروه‌ها](methods/groups.md) |
+| `4_groups/groups.csv` | یک گروه: یک سرگروه با کد و عنوانش، تا زمانی که سری‌های زیر آن همان بمانند؛ `printed` برابر false جایی که پرسشنامه آن را چاپ نمی‌کند و از پیشوند اقلامش ساخته شده | [سرگروه‌ها](methods/groups.md) |
 | `4_groups/members.csv` | یک قلم در یک سال: گروه آن در سطح ۲، ۳ و ۴ | [سرگروه‌ها](methods/groups.md) |
 | `4_groups/changes.csv` | یک تغییر محتوا: دو گروهی که اقلامی میانشان ادامه یافته (ادامه، تفکیک، ادغام، بازگروه‌بندی)، با `score` که می‌گوید چه‌قدر سازگارند؛ برنامه پیدایش می‌کند | [تغییر محتوا](methods/groups.md#content-changes) |
 | `4_groups/header_changes.csv` | یک تغییر سرگروه که curated/ بیان می‌کند: تغییر عنوان یا تغییر کد | [تغییر سرگروه](methods/groups.md#header-changes) |

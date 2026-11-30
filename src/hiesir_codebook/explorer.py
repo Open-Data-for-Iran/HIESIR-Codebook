@@ -81,7 +81,7 @@ def collect(
         if len(set(worded.values())) > 1:
             group_list[gi].append(_runs(worded))
     # for every (year, expenditure code): the indexes of its groups, outermost
-    # first (level 2, 3, 4 when printed), their headers, its page and its box
+    # first (level 2, 3, 4), their headers, its page and its box
     members: dict[tuple[int, str], list[int]] = {}
     paths: dict[tuple[int, str], list[list[str]]] = {}
     pages: dict[tuple[int, str], int] = {}
@@ -90,7 +90,8 @@ def collect(
         key = (int(r["year"]), r["expenditure_code"])
         ids = [r[k] for k in ("group_l2", "group_l3", "group_l4") if r[k]]
         members[key] = [index[g] for g in ids]
-        paths[key] = [header[key[0], g] for g in ids]
+        # a made header (not printed, groups.csv printed) shows its group's code and label
+        paths[key] = [header.get((key[0], g)) or group_list[index[g]][:2] for g in ids]
         if r["page"]:  # items added by corrections.csv have no printed page
             pages[key] = int(r["page"])
         box = _box(r)

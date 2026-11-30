@@ -226,6 +226,7 @@ def compute(
         "code_reuse": len(reused),
         "groups": {
             "total": len(_read(groups / "groups.csv")),
+            "made": sum(g["printed"] == "false" for g in _read(groups / "groups.csv")),
             "changes": _content(_read(groups / "changes.csv")),
             "header_changes": _decisions(
                 groups, group_decisions, ("from_group", "to_group"), HEADER_TYPES, "header_changes.csv"

@@ -35,6 +35,7 @@ from typing import Any
 import polars as pl
 
 from . import CORRECTED, SUPPORTED_YEARS, csv_io
+from .linking.groups import complete_levels
 
 EXCEL = Path("dist") / "excel"
 SITE = "https://open-data-for-iran.github.io/HIESIR-Codebook/"
@@ -125,12 +126,13 @@ def read_year(year: int, source: Path = CORRECTED) -> pl.DataFrame:
 
 def items_table(rows: pl.DataFrame) -> list[dict[str, Any]]:
     """The items of a questionnaire, each with the section and the group
-    headers it is printed under: a header holds until the next one of its
-    level or of a level above it."""
+    headers it is under: a header holds until the next one of its level or
+    of a level above it.  The headers the form does not print are made as
+    the groups stage makes them (``complete_levels``)."""
     out: list[dict[str, Any]] = []
     title = ""
     groups: dict[int, tuple[str, str]] = {}
-    for r in rows.iter_rows(named=True):
+    for r in complete_levels(list(rows.iter_rows(named=True))):
         if r["kind"] == "section":
             title, groups = r["description"], {}
         elif r["kind"] == "header":

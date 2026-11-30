@@ -336,10 +336,21 @@ The structure check (`hiesir-codebook check-structure`) needs
 no data: from the CSVs alone it finds codes printed twice, sub-codes or
 sections out of order, headers or items without text, malformed codes, and
 items that their header's code does not cover. The corrected questionnaires
-have none. Some headers are printed that way: under `06312` (specialist
-hospitals) the items run on as `0631 21`–`0631 36` with no header of their own.
-`curated/2_corrected/header_exceptions.csv` accepts these (header, item code,
-years, reason: what the PDF shows); a row that no longer accepts anything is
-reported as stale. In `output/1_extracted/` the check finds exactly the print
-errors that `corrections.csv` fixes (1386: 041211–041213 and 073611 printed
-twice, the header 062 M; 1384: 102216).
+have none. A header's code lists the 5-digit prefixes of its items (1,020 of
+the 1,027 level-4 headers printed). One whose list is printed otherwise, while
+another year prints the same header, label and items by the rule, is a
+misprint that `corrections.csv` puts right (`recode_header`): `01192` (1383,
+items to `0119 3x`: `01192, 01193`) and `01192, 01193` (1384–1390, items to
+`0119 4x`: `01192, 01193, 01194` as from 1391), `05114` (1383–1390;
+`05114, 05115, 05116` from 1391), `06312` (1383–1390, items to `0631 3x`;
+`06312, 06313 M` from 1391), `06312 A` (1390) and `06312, 06313 A` (1394) over
+items `0631 3x` only (`06313 A`, as 1391–1393), and `1021` (1383–1386, item
+`1022 11`; `1021, 1022` from 1387). Left as printed, each made a recode of its
+header that never happened.
+The rest are accepted as printed in `curated/2_corrected/header_exceptions.csv`
+(header, item code, years, reason: what the PDF shows): `09111` (televisions,
+1383 only, a level-4 header no later year prints) and the item `1052 15` under
+`1051` (1384–1386, the code the raw data uses). A row that no longer accepts
+anything is reported as stale. In `output/1_extracted/` the check finds exactly
+the print errors that `corrections.csv` fixes (1386: 041211–041213 and 073611
+printed twice, the header 062 M; 1384: 102216; and the short header codes).

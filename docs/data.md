@@ -39,7 +39,7 @@ The same files can be downloaded from this site:
 | `3_items/series.csv` | series: one code with one label and one recall period (`recall_period`), followed while all stay the same | [Stage 1](methods/items.md#stage-1-series) |
 | `3_items/changes.csv` | change between series: relabeled, recoded or recall_changed (1 → 1), or a merge, split or regrouping between sets of series; every change ends the series before it and starts those after it | [Stage 2](methods/items.md#stage-2-changes) |
 | `3_items/suggested/changes.csv` | change the code found, as it found it: no id, no decision, no note | [Suggestions and decisions](methods/items.md#who-decides) |
-| `4_groups/groups.csv` | group: one printed header with its code and label, while the series under it stay the same | [Groups](methods/groups.md) |
+| `4_groups/groups.csv` | group: one header with its code and label, while the series under it stay the same; `printed` false where the questionnaire does not print it and it is made from its items' prefixes | [Groups](methods/groups.md) |
 | `4_groups/members.csv` | item and year: its group at levels 2, 3 and 4 | [Groups](methods/groups.md) |
 | `4_groups/changes.csv` | content change: two groups that items went on between (continued, split, merged, regrouped), with a `score` of how compatible they are; found by the code | [Content changes](methods/groups.md#content-changes) |
 | `4_groups/header_changes.csv` | header change that curated/ states: relabeled, recoded (1 → 1), split, merged or regrouped | [Header changes](methods/groups.md#header-changes) |

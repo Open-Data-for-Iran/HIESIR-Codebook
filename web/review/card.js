@@ -14,7 +14,9 @@ const MEASURES = {
 };
 const PERIOD = { month: "last month", "12_months": "last 12 months" };
 const times = f => (f >= 1 ? `×${f}` : `÷${Math.round(1 / f)}`);
-const VERDICT = { "fits": "ok", "does not fit": "bad", "too few": "warn", "no data": "warn" };
+const VERDICT = { "fits": "ok", "does not fit": "bad", "too few": "warn", "no data": "warn", "partly": "warn" };
+// what the verdict judges: the households (an item change) or the content (a group header change)
+const EVIDENCE = c => (c.siblings ? "how much of the one header goes on under the other" : "the household evidence");
 
 /* the label with the words it gained or lost marked; a run of marked words
    (a phrase: «نظایر آن») is one mark */
@@ -32,7 +34,7 @@ function words(ws, role) {
 function side(list, role) {
   return list.map(s => `
     <div class="rv-side-item">
-      <div class="rv-side-id"><code>${esc(s.code)}</code><span class="rv-yrs">${esc(s.years)}</span>${s.recall ? `<span class="rv-recall" title="the recall period printed over its section">${esc(PERIOD[s.recall] || s.recall)}</span>` : ""}</div>
+      <div class="rv-side-id"><code>${esc(s.code)}</code><span class="rv-yrs">${esc(s.years)}</span>${s.recall ? `<span class="rv-recall" title="the recall period printed over its section">${esc(PERIOD[s.recall] || s.recall)}</span>` : ""}${s.printed && s.printed !== "true" ? `<span class="rv-made" title="the questionnaire does not print this header: it is made from its items' prefixes, with the label of the header above">${s.printed === "false" ? "made" : `printed ${esc(s.printed)}`}</span>` : ""}</div>
       <div class="rv-fa" dir="rtl">${words(s.words || [], role)}</div>
     </div>`).join("");
 }
@@ -77,7 +79,7 @@ function chart(card, measure, parts) {
   // the change: the band between the year before and the year of it
   // coloured by the household evidence: fits, does not fit, too few to tell
   const fit = VERDICT[card.verdict] || "";
-  const fitTip = card.verdict ? `the household evidence: ${card.verdict}${card.ratio != null ? ` (x${card.ratio})` : ""}` : "the change";
+  const fitTip = card.verdict ? `${EVIDENCE(card)}: ${card.verdict}${card.evidence_text ? ` (${card.evidence_text})` : ""}` : "the change";
   if (bi >= 0 && ci >= 0) svg += `<rect class="rv-band${fit ? " rv-band-" + fit : ""}" x="${x(bi)}" y="${T}" width="${Math.max(2, x(ci) - x(bi))}" height="${H - T - B}"><title>${esc(fitTip)}</title></rect><text class="rv-band-t${fit ? " rv-band-" + fit : ""}" x="${(x(bi) + x(ci)) / 2}" y="${T + 11}" text-anchor="middle">change</text>`;
   for (let k = 0; k <= 4; k++) {
     const v = (top / 1.1) * (k / 4), yy = y(v);
@@ -102,7 +104,7 @@ function chart(card, measure, parts) {
       };
       upper.forEach((v, i) => { if (v == null) close(); else run.push(i); });
       close();
-      svg += `<path class="rv-area rv-${role} rv-area${Math.min(k, 3)}" d="${d}"><title>${esc(l.name)}</title></path>`;
+      svg += `<path class="rv-area rv-${role} rv-area${Math.min(k, 7)}" d="${d}"><title>${esc(l.name)}</title></path>`;
       base = upper;
     });
   }
@@ -139,30 +141,58 @@ function chart(card, measure, parts) {
   for (const role of ["from", "to"]) {
     const ls = lines.filter(l => l.role === role);
     if (!sums[role]) ls.forEach(l => chips.push(`<span class="rv-chip"><i class="rv-sw rv-${role}"></i>${esc(l.name)}</span>`));
-    if (sums[role]) chips.push(`<span class="rv-chip"><i class="rv-sw rv-${role}"></i>sum ${role === "from" ? "before" : "after"}${parts ? "" : `: ${esc(ls.map(l => l.name).join(" + "))}`}</span>`);
-    if (sums[role] && parts) ls.forEach((l, k) => chips.push(`<span class="rv-chip"><i class="rv-swb rv-${role} rv-area${Math.min(k, 3)}"></i>${esc(l.name)}</span>`));
+    if (sums[role]) chips.push(`<span class="rv-chip"><i class="rv-sw rv-${role}"></i>sum ${role === "from" ? "before" : "after"}${parts ? "" : `: ${ls.length > 3 ? `${esc(card[role].map(s => s.code).join(", "))}, its items` : esc(ls.map(l => l.name).join(" + "))}`}</span>`);
+    if (sums[role] && parts) ls.forEach((l, k) => chips.push(`<span class="rv-chip"><i class="rv-swb rv-${role} rv-area${Math.min(k, 7)}"></i>${esc(l.name)}</span>`));
   }
-  if (group) chips.push(`<span class="rv-chip"><i class="rv-sw rv-group"></i>rest of the code group, scaled</span>`);
+  if (group) chips.push(`<span class="rv-chip"><i class="rv-sw rv-group"></i>rest of the ${card.siblings ? "header above" : "code group"}, scaled</span>`);
   return svg + `<div class="rv-legend">${chips.join("")}</div>`;
 }
 
 /* the neighbours in blocks, each under the headers printed above it that
    year (levels 2, 3, 4), so the reader sees where on the form they are */
 function neighbours(card) {
+  // a header of a side with several, and the items that go to or come from
+  // it, share a colour (hue): a dot in the badge, an edge on the row
+  const hue = k => `--h: var(--rv-hue${k % 6})`;
+  const dots = r => (r.hues || []).map(k => `<i class="rv-dot" style="${hue(k)}"></i>`).join("");
+  const row = (r, k) => {
+    const own = r.hues?.length === 1 ? r.hues[0] : r.side ? k : null;
+    return `
+        <div class="rv-nb rv-nb-${esc(r.side || "none")}${own == null ? "" : " rv-nb-hue"}"${own == null ? "" : ` style="${hue(own)}"`}>
+          <code>${esc(r.code)}</code>
+          <span class="rv-fa" dir="rtl">${esc(r.label)}</span>
+          ${r.status ? `<span class="rv-tag rv-tag-${esc(r.status)}">${dots(r)}${esc(r.tag || r.status)}</span>` : ""}
+        </div>`;
+  };
+  const head = (path, k) => `
+        <div class="rv-blk-h${k == null ? "" : " rv-blk-hue"}" dir="rtl"${k == null ? "" : ` style="${hue(k)}"`}>${k == null ? "" : `<i class="rv-dot rv-dot-lg" style="${hue(k)}"></i>`}${path.map(([code, label], i) =>
+          `<span class="rv-crumb${i === path.length - 1 ? " rv-crumb-last" : ""}"><code>${esc(code)}</code> <span class="rv-fa">${esc(label)}</span></span>`).join('<span class="rv-sep">/</span>')}</div>`;
+  const col = (title, blocks) => `
+    <div><div class="rv-sub">${esc(title)}</div>
+      ${blocks.length ? blocks.map(b => `<div class="rv-blk">${head(b.path, b.hue)}${b.items.map(r => row(r, b.hue)).join("")}</div>`).join("") : `<div class="rv-empty">none</div>`}
+    </div>`;
+  return `<div class="rv-nbs">${col(`${card.before}, the year before`, card.neighbours.before)}${col(`${card.year}, the year of the change`, card.neighbours.after)}</div>`;
+}
+
+/* a group header change: the other headers of its level under the same
+   header one level up, the year before and the year of it, the sides marked */
+function siblings(card) {
   const row = r => `
         <div class="rv-nb rv-nb-${esc(r.side || "none")}">
           <code>${esc(r.code)}</code>
           <span class="rv-fa" dir="rtl">${esc(r.label)}</span>
-          ${r.status ? `<span class="rv-tag rv-tag-${esc(r.status)}">${esc(r.status)}</span>` : ""}
+          <span></span>
         </div>`;
-  const head = path => `
-        <div class="rv-blk-h" dir="rtl">${path.map(([code, label], i) =>
-          `<span class="rv-crumb${i === path.length - 1 ? " rv-crumb-last" : ""}"><code>${esc(code)}</code> <span class="rv-fa">${esc(label)}</span></span>`).join('<span class="rv-sep">/</span>')}</div>`;
-  const col = (title, blocks) => `
-    <div><div class="rv-sub">${esc(title)}</div>
-      ${blocks.length ? blocks.map(b => `<div class="rv-blk">${head(b.path)}${b.items.map(row).join("")}</div>`).join("") : `<div class="rv-empty">none</div>`}
-    </div>`;
-  return `<div class="rv-nbs">${col(`${card.before}, the year before`, card.neighbours.before)}${col(`${card.year}, the year of the change`, card.neighbours.after)}</div>`;
+  const col = (title, rows) => `<div><div class="rv-sub">${esc(title)}</div>${rows.length ? rows.map(row).join("") : `<div class="rv-empty">none</div>`}</div>`;
+  return `<div class="rv-nbs">${col(`${card.before}, the year before`, card.siblings.before)}${col(`${card.year}, the year of the change`, card.siblings.after)}</div>`;
+}
+
+/* a group header change: how much of each header the other covers */
+function coverage(c) {
+  const e = c.evidence;
+  if (!e) return "";
+  const pct = v => (v == null ? "–" : `${Math.round(100 * v)}%`);
+  return `<p class="rv-hint rv-cover">Of the header before, <b>${pct(e.from_cover)}</b> of its share goes on under the header after; of the header after, <b>${pct(e.to_cover)}</b> came from the header before (items carried as they are or through an item change, each side in its own year). One line going on: one side at least should be mostly the other; a part split off is all of the side after, a part merged in all of the side before.</p>`;
 }
 
 /* the rows as printed: before the change on the left, after it on the
@@ -178,7 +208,9 @@ function printed(card) {
 
 /* what to read in the chart for a measure */
 const hint = (c, measure) => (measure === "share"
-  ? "Shares add up: after a merge the share after should come near the sum before; a broadened label steps up, a narrowed one down."
+  ? (c.siblings
+    ? "A header's share is that of its items; parts shows them, the largest seven each. A header going on as it is keeps its level; one that takes or gives items steps up or down by their share."
+    : "Shares add up: after a merge the share after should come near the sum before; a broadened label steps up, a narrowed one down.")
   : "Households do not add up: one household reports several codes, so the sum of several codes counts some households twice, and a merged item has fewer than the sum of its parts.")
   + (c.recall_factor ? (measure === "households"
     ? ` The recall period changes here: households move with how often the item is bought, from ×1 for one paid every month to ${times(c.recall_factor)} for one bought once a year, so they say little; the share is the better guide.`
@@ -208,7 +240,7 @@ function peers(c) {
 const several = c => ["from", "to"].some(role => c.usage.lines.filter(l => l.role === role).length > 1);
 
 function card(c, measure, parts) {
-  const v = c.verdict ? `<span class="rv-pill rv-${VERDICT[c.verdict] || "warn"}" title="the household evidence">${esc(c.verdict)}${c.ratio != null ? ` · x${c.ratio}` : ""}</span>` : "";
+  const v = c.verdict ? `<span class="rv-pill rv-${VERDICT[c.verdict] || "warn"}" title="${esc(EVIDENCE(c))}">${esc(c.verdict)}${c.siblings ? (c.ratio != null ? ` · ${Math.round(100 * c.ratio)}%` : "") : c.evidence_text ? ` · ${esc(c.evidence_text)}` : ""}</span>` : "";
   const hasHH = c.usage.lines.some(l => l.households.some(v => v != null));
   return `
   <article class="rv-card" data-key="${esc(c.key)}">
@@ -230,6 +262,7 @@ function card(c, measure, parts) {
     <div class="rv-sides">
       <div>${side(c.from, "from")}</div><div class="rv-arrow">→</div><div>${side(c.to, "to")}</div>
     </div>
+    ${coverage(c)}
     ${c.replaces ? `<div class="rv-replaces"><span class="rv-sub">Replaces the code's suggestions</span>${c.replaces.split("; ").map(x => `<code>${esc(x)}</code>`).join("")}</div>` : ""}
     <section>
       <div class="rv-sec-h"><span class="rv-sub">Usage by year</span>
@@ -244,7 +277,10 @@ function card(c, measure, parts) {
       <p class="rv-hint">${hint(c, measure)}</p>
       ${peers(c)}
     </section>
-    <section><div class="rv-sub rv-sec-t">Neighbours under the same headers</div>${neighbours(c)}</section>
+    ${c.siblings
+      ? `<section><div class="rv-sub rv-sec-t">Its items, and what became of them</div>${neighbours(c)}</section>
+    <section><div class="rv-sub rv-sec-t">The headers next to it</div>${siblings(c)}</section>`
+      : `<section><div class="rv-sub rv-sec-t">Neighbours under the same headers</div>${neighbours(c)}</section>`}
     <section><div class="rv-sub rv-sec-t">As printed</div>${printed(c)}</section>
     <div class="rv-note" dir="ltr">${esc(c.note)}</div>
     <div class="rv-agent">decided by ${esc(c.agent)}${c.confidence != null ? `, confidence ${Number(c.confidence).toFixed(2)}` : ""}</div>  </article>`;

@@ -144,6 +144,7 @@ def _stamp(kind: str, root: Path, rows: list[dict[str, str]]) -> tuple:
         root / folder / path.name,
         root / folder / "suggested" / path.name,
         root / DATA_DIR / "code_usage.csv",
+        root / ITEMS / "changes.csv",
     ]
     times = tuple(f.stat().st_mtime_ns if f.exists() else 0 for f in files)
     h = hashlib.sha1()
@@ -165,6 +166,17 @@ def _built(kind: str, root: Path, stamp: tuple) -> tuple[dict, dict, dict, dict]
     for name in (path.name, f"suggested/{path.name}"):
         for r in csv_io.read(root / folder / name):
             found.setdefault(key_of(r, kind), r)
+    if kind == "groups":
+        # how much of the one header goes on under the other (Context.group_evidence)
+        ctx = Context(root)
+        for k, r in found.items():
+            if not r.get("year"):
+                continue
+            a, b = (x.split() for x in k.split(" -> "))
+            if all(g in ctx.groups for g in a + b):
+                y = int(r["year"])
+                e = ctx.group_evidence(a, b, y, ctx._group_before(a, y))
+                verdicts[k] = (e["verdict"], e["ratio"])
     return sides, verdicts, replaces, found
 
 
@@ -172,8 +184,9 @@ def review_rows(kind: str, root: Path = Path()) -> pl.DataFrame:
     """One row per decision of ``kind`` (``items`` or ``groups``), in the
     order of the curated file: the decision with its type, detail and year as
     the build has them (from the results, or for an unrelated row from the
-    suggestions), the verdict and ratio of its household evidence (item
-    changes), the two sides, the note, who decided and ``checked``.
+    suggestions), its evidence (item changes: the household verdict and
+    ratio; group header changes: how much of the one header goes on under
+    the other, :meth:`Context.group_evidence`), the two sides, the note, who decided and ``checked``.
 
     The part from the build is kept between calls (see :func:`_stamp`), so
     after an approval only the curated file is read again."""
@@ -527,8 +540,11 @@ class Context:
         out |= {"year": year, "before": before, "ratio": row.get("ratio")}
         if kind == "items":
             out |= self._item_detail(a, b, year, before)
+            out["evidence_text"] = f"x{row['ratio']}" if row.get("ratio") is not None else ""
         else:
-            out |= self._group_detail(a, b, year, before)
+            before = self._group_before(a, year)
+            out |= {"before": before} | self._group_detail(a, b, year, before)
+            out["evidence_text"] = out["evidence"]["text"]
         labels_a = [s["label"] for s in out["from"]]
         labels_b = [s["label"] for s in out["to"]]
         for s, words in zip(out["from"], marked_words(labels_a, labels_b), strict=True):
@@ -655,6 +671,123 @@ class Context:
                 )
         return out
 
+    # --- group header changes -------------------------------------------
+
+    @cached_property
+    def item_links(self) -> tuple[dict[str, set[tuple[str, int]]], dict[str, set[tuple[str, int]]]]:
+        """The item changes the build keeps, as links between series: each
+        series -> {(series it goes on as, year)}, and each series ->
+        {(series it comes from, year)}."""
+        succ: dict[str, set[tuple[str, int]]] = {}
+        pred: dict[str, set[tuple[str, int]]] = {}
+        for r in csv_io.read(self.root / ITEMS / "changes.csv"):
+            y = int(r["year"])
+            for s in r["from_series"].split():
+                for t in r["to_series"].split():
+                    succ.setdefault(s, set()).add((t, y))
+                    pred.setdefault(t, set()).add((s, y))
+        return succ, pred
+
+    def _group_before(self, a: list[str], year: int) -> int:
+        """The last year the groups ``a`` are printed before ``year``."""
+        ys = [y for g in a for y in self._group_years(g) if y < year]
+        return max(ys) if ys else max((y for y in YEARS if y < year), default=year)
+
+    def _level(self, gid: str) -> int:
+        return int(self.groups[gid]["level"])
+
+    def _share(self, y: int, code: str) -> float:
+        return self.usage.get(y, {}).get(int(code), (None, None))[1] or 0.0
+
+    def group_evidence(self, a: list[str], b: list[str], year: int, before: int) -> dict:
+        """How much of the groups ``a`` (in ``before``) goes on under the
+        groups ``b`` (in ``year``), and how much of ``b`` comes from ``a``:
+        the expenditure share of the items carried, each side in its own
+        year (by the number of items when no share is known).  An item is
+        carried when its series is on both sides, or goes on through an item
+        change from the one to the other.  A header change is one line going
+        on, so one side at least should be mostly the other: a part split
+        off is all of the after side, a part merged in all of the before
+        side.  The verdict is on the larger of the two: fits from 0.8,
+        partly from 0.4, else does not fit.
+
+        Also, per item, where it goes (an item of ``a``) or comes from (of
+        ``b``): ``carried``, the header code it moved to or from, ``ends`` or
+        ``new``; and for an item carried, the header(s) of the other side it
+        goes to or comes from (``part_from``, ``part_to``)."""
+        succ, pred = self.item_links
+        level = self._level(a[0]) if a else 2
+        src = {
+            c: self.items[(before, c)]["series_id"]
+            for g in a
+            for c in self.members.get(g, {}).get(before, [])
+        }
+        dst = {
+            c: self.items[(year, c)]["series_id"] for g in b for c in self.members.get(g, {}).get(year, [])
+        }
+        src_s, dst_s = set(src.values()), set(dst.values())
+        code_at = {(y, r["series_id"]): c for (y, c), r in self.items.items() if y in (before, year)}
+
+        def forward(s: str) -> set[str]:
+            out = {s} if (year, s) in code_at else set()
+            return out | {t for t, y in succ.get(s, ()) if before < y <= year}
+
+        def backward(t: str) -> set[str]:
+            out = {t} if (before, t) in code_at else set()
+            return out | {s for s, y in pred.get(t, ()) if before < y <= year}
+
+        def header(y: int, s: str) -> str:
+            r = self.items.get((y, code_at.get((y, s), "")))
+            gid = r.get(f"group_l{level}") if r else None
+            return self.groups[gid]["code"] if gid in self.groups else ""
+
+        fate_src, fate_dst = {}, {}
+        part_src: dict[str, list[str]] = {}
+        part_dst: dict[str, list[str]] = {}
+        for c, s in src.items():
+            nxt = forward(s)
+            if nxt & dst_s:
+                fate_src[c] = "carried"
+                part_src[c] = sorted({header(year, t) for t in nxt & dst_s} - {""})
+            else:
+                where = sorted({header(year, t) for t in nxt} - {""})
+                fate_src[c] = ("→ " + ", ".join(where)) if where else "ends"
+        for c, t in dst.items():
+            prv = backward(t)
+            if prv & src_s:
+                fate_dst[c] = "carried"
+                part_dst[c] = sorted({header(before, s) for s in prv & src_s} - {""})
+            else:
+                where = sorted({header(before, s) for s in prv} - {""})
+                fate_dst[c] = ("← " + ", ".join(where)) if where else "new"
+
+        def cover(codes: dict[str, str], fate: dict[str, str], y: int) -> float | None:
+            if not codes:
+                return None
+            total = sum(self._share(y, c) for c in codes)
+            if total > 0:
+                return sum(self._share(y, c) for c in codes if fate[c] == "carried") / total
+            return sum(fate[c] == "carried" for c in codes) / len(codes)
+
+        cf, ct = cover(src, fate_src, before), cover(dst, fate_dst, year)
+        if cf is None or ct is None:
+            verdict, best = "no data", None
+        else:
+            best = max(cf, ct)
+            verdict = "fits" if best >= 0.8 else "partly" if best >= 0.4 else "does not fit"
+        pct = lambda v: "–" if v is None else f"{round(100 * v)}%"  # noqa: E731
+        return {
+            "verdict": verdict,
+            "ratio": None if best is None else round(best, 2),
+            "from_cover": None if cf is None else round(cf, 3),
+            "to_cover": None if ct is None else round(ct, 3),
+            "text": f"{pct(cf)} goes on · {pct(ct)} came from it",
+            "fate_from": fate_src,
+            "fate_to": fate_dst,
+            "part_from": part_src,
+            "part_to": part_dst,
+        }
+
     def _group_detail(self, a: list[str], b: list[str], year: int, before: int) -> dict:
         def side(gid: str, at: int) -> dict:
             g, ys = self.groups[gid], self._group_years(gid)
@@ -665,48 +798,160 @@ class Context:
                 "code": g["code"],
                 "years": _years(g),
                 "label": g["label"],
+                "printed": g.get("printed", "true"),
                 "crop_year": y,
                 "crop": self._crop(y, self.headers.get((y, gid))),
             }
 
-        def share(gid: str) -> list[float | None]:
-            out = []
-            for y in YEARS:
-                codes = self.members.get(gid, {}).get(y)
+        ev = self.group_evidence(a, b, year, before)
+        level = self._level(a[0]) if a else 2
+        n = len(YEARS)
+
+        # each side as its items, a line per series in the years it is under
+        # the side's groups: the chart sums them, and parts stacks them; the
+        # smallest beyond seven go together, so the stack stays readable
+        MAX_PARTS = 7
+
+        def parts(gids: list[str], role: str) -> list[dict]:
+            by: dict[str, list[float | None]] = {}
+            for g in gids:
+                for y, codes in self.members.get(g, {}).items():
+                    for c in codes:
+                        s = self.items[(y, c)]["series_id"]
+                        by.setdefault(s, [None] * n)[YEARS.index(y)] = self._share(y, c)
+            ranked = sorted(by, key=lambda s: -sum(v or 0 for v in by[s]))
+            out = [
+                {
+                    "name": self.series[s]["expenditure_code"] if s in self.series else s,
+                    "role": role,
+                    "households": [None] * n,
+                    "share": by[s],
+                }
+                for s in ranked[:MAX_PARTS]
+            ]
+            rest = ranked[MAX_PARTS:]
+            if rest:
+                vals = [
+                    (sum(by[s][i] or 0 for s in rest) if any(by[s][i] is not None for s in rest) else None)
+                    for i in range(n)
+                ]
                 out.append(
-                    sum((self.usage.get(y, {}).get(int(c), (0, 0))[1] or 0) for c in codes) if codes else None
+                    {
+                        "name": f"{len(rest)} other items",
+                        "role": role,
+                        "households": [None] * n,
+                        "share": vals,
+                    }
                 )
             return out
 
-        lines = [
-            {
-                "name": self.groups[g]["code"],
-                "role": role,
-                "households": [None] * len(YEARS),
-                "share": share(g),
-            }
-            for role, ids in (("from", a), ("to", b))
-            for g in ids
-        ]
+        lines = parts(a, "from") + parts(b, "to")
 
+        # the rest of the group one level up: the header the side is printed
+        # under, without the side, scaled on the chart like the code group
+        rest = None
+        if level > 2:
+            rest = []
+            for y in YEARS:
+                gids = [g for g in a + b if y in self.members.get(g, {})]
+                mine = {c for g in gids for c in self.members[g][y]}
+                ups = {self.items[(y, c)].get(f"group_l{level - 1}") for c in mine} - {None, ""}
+                around = {c for u in ups for c in self.members.get(u, {}).get(y, [])} - mine
+                rest.append(sum(self._share(y, c) for c in around) or None if gids else None)
+
+        # its items, under the headers printed above them, with what became of each
         def under(gids: list[str], y: int, role: str) -> list[dict]:
             codes = {c for g in gids for c in self.members.get(g, {}).get(y, [])}
             rows = [self.items[(y, c)] for c in codes if (y, c) in self.items]
+            fate = ev["fate_from"] if role == "from" else ev["fate_to"]
+            # where a carried item goes or comes from, when the other side
+            # has several headers (a split, merge or regrouping): a one to
+            # one change says nothing new by it
+            part = ev["part_from"] if role == "from" else ev["part_to"]
+            several = len(b if role == "from" else a) > 1
+            arrow = "→ " if role == "from" else "← "
 
             def entry(r: dict[str, str]) -> dict:
-                s = self.series.get(r["series_id"], {})
-                status = ""
-                if s and role == "from" and int(s["last_year"]) == y:
-                    status = "ends"
-                if s and role == "to" and int(s["first_year"]) == y:
-                    status = "starts"
-                return {"code": r["expenditure_code"], "label": r["label_fa"], "side": role, "status": status}
+                c = r["expenditure_code"]
+                f = fate.get(c, "")
+                carried = f == "carried"
+                status = "" if carried else "ends" if f == "ends" else "starts" if f == "new" else "moved"
+                tag = "" if carried else f
+                hues = []
+                if carried and several and part.get(c):
+                    status, tag = "part", arrow + " | ".join(part[c])
+                    hues = [hue[h] for h in part[c] if h in hue]
+                return {
+                    "code": c,
+                    "label": r["label_fa"],
+                    "side": role if carried else "",
+                    "status": status,
+                    "tag": tag,
+                    "hues": hues,
+                }
 
-            return self._blocks(y, rows, entry)
+            blocks = self._blocks(y, rows, entry)
+            # a header of a side with several takes its colour, as the
+            # badges that point to it do
+            for blk in blocks:
+                ks = [hue[code] for code, _ in blk["path"] if code in hue]
+                blk["hue"] = ks[-1] if ks and len(gids) > 1 else None
+            return blocks
+
+        # one colour for each header of a side that has several, so an item's
+        # badge, its row and the header it goes to or comes from match at a
+        # glance; a header on both sides of a regrouping keeps one colour
+        hue: dict[str, int] = {}
+        for gids in (b, a):
+            if len(gids) > 1:
+                for g in sorted(gids, key=lambda g: (int(self.groups[g]["section"]), self.groups[g]["code"])):
+                    hue.setdefault(self.groups[g]["code"], len(hue))
+
+        # the headers next to it: the others of its level under the same
+        # header one level up, in printed order, the sides marked (no ends or
+        # starts: a group is new whenever one of its series is)
+        def siblings(gids: list[str], y: int, role: str) -> list[dict]:
+            mine = {c for g in gids for c in self.members.get(g, {}).get(y, [])}
+            ups = (
+                {self.items[(y, c)].get(f"group_l{level - 1}") for c in mine} - {None, ""}
+                if level > 2
+                else set()
+            )
+            rows = []
+            for (yy, gid), h in self.headers.items():
+                if yy != y or int(h["level"]) != level:
+                    continue
+                if level > 2:
+                    codes = self.members.get(gid, {}).get(y, [])
+                    if not codes or self.items[(y, codes[0])].get(f"group_l{level - 1}") not in ups:
+                        continue
+                elif h["section"] != self.headers.get((y, gids[0]), {}).get("section", h["section"]):
+                    continue
+                page, top = h.get("page") or "", h.get("top") or ""
+                rows.append(
+                    (
+                        (int(page) if page else 10**6, float(top) if top else 0.0),
+                        {
+                            "code": h["code"],
+                            "label": h["label_fa"],
+                            "side": role if gid in gids else "",
+                            "status": "",
+                        },
+                    )
+                )
+            return [r for _, r in sorted(rows, key=lambda t: t[0])]
 
         return {
             "from": [side(g, before) for g in a],
             "to": [side(g, year) for g in b],
-            "usage": {"years": YEARS, "lines": lines, "group": None},
+            "evidence": {k: ev[k] for k in ("verdict", "ratio", "from_cover", "to_cover", "text")},
+            "verdict": ev["verdict"],
+            "ratio": ev["ratio"],
+            "usage": {
+                "years": YEARS,
+                "lines": lines,
+                "group": {"share": rest, "households": None} if rest else None,
+            },
             "neighbours": {"before": under(a, before, "from"), "after": under(b, year, "to")},
+            "siblings": {"before": siblings(a, before, "from"), "after": siblings(b, year, "to")},
         }

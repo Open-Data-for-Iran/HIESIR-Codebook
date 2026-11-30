@@ -96,7 +96,7 @@ uv run marimo run notebooks/review_changes.py
 ```
 
 It lists the item or group decisions still to review (or the approved ones),
-filtered by decision, type and household evidence. *Riskiest first* puts on
+each column filtered in the table itself. *Riskiest first* puts on
 top the decisions the evidence disagrees with: a change kept although its
 households do not fit, or called unrelated although they do. A suggestion
 that a stated change replaces has no row: the change lists it under
@@ -124,11 +124,32 @@ gets a card with what it takes to judge it:
   `data/pdf/`);
 - the note.
 
+A group header change gets a card of its own kind. Its evidence is how much
+of the one header goes on under the other, by share of expenditure, each side
+in its own year: of the header before, the share of the items still under the
+header after (as they are, or through an item change), and of the header
+after, the share that came from the header before. A header change is one
+line going on, so one side at least should be mostly the other: a part split
+off is all of the header after, a part merged in all of the header before.
+The larger of the two decides: *fits* from 80%, *partly* from 40%, else *does
+not fit*; *Riskiest first* puts the lowest on top. The card shows:
+
+- the two headers, codes, years, labels and the two shares in words;
+- the share of each header by year, the sum of its items, which **parts**
+  stacks item by item (the seven largest, the others together), with the rest
+  of the header above it as a trend line;
+- its items under the headers printed above them, in the year before and the
+  year of the change, each that does not go on tagged with what became of it:
+  the header it moved to or came from, *ends* or *new*;
+- the headers next to it, under the same header above, in printed order;
+- the headers as printed, and the note.
+
 The table selects one decision at a time; *Select: several* lets you tick
 more, a card each. Each is approved on its own card: *Approve*, at the top of the card, sets its `checked` to `true` in
 `curated/3_items/changes.csv` or `curated/4_groups/header_changes.csv`, *Take
 back* to `false`; nothing else in the file changes. The table and its
-selection stay as they are; the approval shows in it when a filter changes.
+selection stay as they are; the approval shows in it when a filter changes, or on *Refresh*, which
+reads the curated file again (an edit made outside the notebook too).
 A decision you disagree with stays unapproved: change the row and rebuild.
 
 To learn more about a subject, *Search the questionnaires* at the bottom

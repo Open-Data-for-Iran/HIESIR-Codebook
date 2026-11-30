@@ -12,24 +12,14 @@ def _():
     import marimo as mo
     import polars as pl
 
-    from hiesir_codebook.review import VERDICTS, Context, review_rows, set_checked
+    from hiesir_codebook.review import Context, review_rows, set_checked
     from hiesir_codebook.review_widget import DecisionCards
 
     # the repository: this notebook lives in notebooks/
     ROOT = Path(__file__).resolve().parents[1]
     # the tables a decision is judged against: read once, kept while the notebook runs
     context = Context(ROOT)
-    return (
-        DecisionCards,
-        ROOT,
-        VERDICTS,
-        context,
-        html,
-        mo,
-        pl,
-        review_rows,
-        set_checked,
-    )
+    return DecisionCards, ROOT, context, html, mo, pl, review_rows, set_checked
 
 
 @app.cell
@@ -91,11 +81,17 @@ def _(mo):
         inline=True,
         label="Select",
     )
-    return kind, pick
+    # reads the curated file again: the approvals on the cards, and any
+    # edit made outside the notebook, show in the table
+    refresh = mo.ui.run_button(
+        label="Refresh", kind="neutral", tooltip="read curated/ again and rebuild the table"
+    )
+    return kind, pick, refresh
 
 
 @app.cell
-def _(ROOT, decided, kind, review_rows):
+def _(ROOT, decided, kind, refresh, review_rows):
+    refresh.value
     data = review_rows(kind.value, ROOT)
     # read again: the approvals made so far are in it
     decided[kind.value].clear()
@@ -103,19 +99,16 @@ def _(ROOT, decided, kind, review_rows):
 
 
 @app.cell
-def _(VERDICTS, data, kind, mo):
+def _(mo):
+    # decision, type and evidence are filtered in the table itself (the
+    # filter on each column); what to review and the order are kept here
     show = mo.ui.dropdown(options=["To review", "Approved", "All"], value="To review", label="Show")
-    decisions = mo.ui.multiselect(options=sorted(data["decision"].unique().to_list()), label="Decision")
-    types = mo.ui.multiselect(options=sorted(data["type"].unique().to_list()), label="Type")
-    present = [v for v in VERDICTS if v and v in set(data["verdict"].to_list())]
-    verdicts = mo.ui.multiselect(options=present, label="Evidence")
     order = mo.ui.dropdown(
-        options=(["Riskiest first"] if kind.value == "items" else [])
-        + ["Least confident first", "As in the file"],
-        value="Riskiest first" if kind.value == "items" else "Least confident first",
+        options=["Riskiest first", "Least confident first", "As in the file"],
+        value="Riskiest first",
         label="Order",
     )
-    return decisions, order, show, types, verdicts
+    return order, show
 
 
 @app.cell
@@ -147,42 +140,36 @@ def _(data, get_tally, html, kind, mo, patched):
 
 
 @app.cell
-def _(decisions, kind, mo, order, pick, show, types, verdicts):
-    _controls = [kind, show, decisions, types] + ([verdicts] if kind.value == "items" else []) + [order, pick]
-    mo.hstack(_controls, justify="start", gap=1.5, align="end", wrap=True)
+def _(kind, mo, order, pick, refresh, show):
+    mo.hstack([kind, show, order, pick, refresh], justify="start", gap=1.5, align="end", wrap=True)
     return
 
 
 @app.cell
-def _(data, decisions, kind, order, patched, pl, show, types, verdicts):
+def _(data, kind, order, patched, pl, show):
     # the approvals on the cards count when a filter changes, not at once
     view = patched(data, kind.value)
     if show.value == "To review":
         view = view.filter(~pl.col("checked"))
     elif show.value == "Approved":
         view = view.filter(pl.col("checked"))
-    if decisions.value:
-        view = view.filter(pl.col("decision").is_in(decisions.value))
-    if types.value:
-        view = view.filter(pl.col("type").is_in(types.value))
-    if verdicts.value:
-        view = view.filter(pl.col("verdict").is_in(verdicts.value))
     if order.value == "Riskiest first":
-        # first the decisions the household evidence disagrees with: a change
-        # kept although it does not fit, or called unrelated although it
-        # fits; then the kept ones with too few households to tell; inside
-        # each, the furthest from x1 first
+        # first the decisions the evidence disagrees with: a change kept
+        # although it does not fit, or called unrelated although it fits;
+        # then the kept ones it cannot tell (too few households, no data) or
+        # only partly backs; inside each, the furthest off first (items: from
+        # x1; groups: the least of the one header carried by the other)
         kept = pl.col("decision") != "unrelated"
         rank = (
             pl.when(kept & (pl.col("verdict") == "does not fit"))
             .then(0)
             .when(~kept & (pl.col("verdict") == "fits"))
             .then(1)
-            .when(kept & pl.col("verdict").is_in(["too few", "no data"]))
+            .when(kept & pl.col("verdict").is_in(["too few", "no data", "partly"]))
             .then(2)
             .otherwise(3)
         )
-        off = pl.col("ratio").log().abs().fill_null(0)
+        off = (pl.col("ratio").log().abs() if kind.value == "items" else 1 - pl.col("ratio")).fill_null(0)
         view = (
             view.with_columns(_rank=rank, _off=off)
             .sort(["_rank", "_off"], descending=[False, True])
@@ -195,17 +182,20 @@ def _(data, decisions, kind, order, patched, pl, show, types, verdicts):
 
 @app.cell
 def _(kind, mo, pick, pl, view):
-    _evidence = (
-        [
-            pl.concat_str(
-                [pl.col("verdict"), pl.col("ratio").round(2).cast(pl.String)],
-                separator=" x",
-                ignore_nulls=True,
-            ).alias("evidence")
-        ]
-        if kind.value == "items"
-        else []
-    )
+    # the evidence: item changes, the households after / before; group header
+    # changes, the larger share of the one header carried by the other
+    _evidence = [
+        pl.concat_str(
+            [
+                pl.col("verdict"),
+                pl.col("ratio").round(2).cast(pl.String)
+                if kind.value == "items"
+                else ((pl.col("ratio") * 100).round(0).cast(pl.Int64).cast(pl.String) + "%"),
+            ],
+            separator=" x" if kind.value == "items" else " ",
+            ignore_nulls=True,
+        ).alias("evidence")
+    ]
     table = mo.ui.table(
         view.select(
             "decision",

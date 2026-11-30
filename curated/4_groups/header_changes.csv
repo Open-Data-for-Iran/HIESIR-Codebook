@@ -1,28 +1,37 @@
 ﻿from_group,to_group,type,detail,note,agent,confidence,checked
+G-01192+01193-1383,G-01192+01193+01194-1384,recoded,,"the same condiments header, its label unchanged: 1384 adds items in 0119 4x, so its code lists 01192, 01193, 01194",Claude Opus 5.5,0.9,false
 G-031-1387,G-031A-1389 G-031M-1389,split,,"031 is printed in parts from 1389, its label unchanged: 68 items of its 72 go to 031 M, 4 to 031 A",Claude Opus 5.5,0.95,false
 G-0312-1387,G-0312A-1389 G-0312M-1389,split,,"0312 is printed in parts from 1389, its label unchanged: 42 items of its 44 go to 0312 M, 2 to 0312 A",Claude Opus 5.5,0.95,false
 G-03123+03124-1387,G-03123A+03124A-1389 G-03123M+03124M-1389,split,,"03123, 03124 is printed in parts from 1389, its label unchanged: 11 items of its 13 go to 03123 M, 03124 M, 2 to 03123 A, 03124 A",Claude Opus 5.5,0.95,false
 G-0313-1384,G-0313A-1389 G-0313M-1389,split,,"0313 is printed in parts from 1389, its label unchanged: 11 items of its 12 go to 0313 M, 1 to 0313 A",Claude Opus 5.5,0.95,false
+G-03131+03132-1384,G-03131A-1389 G-03131M+03132M-1389,split,,"the level-4 side, made (not printed) where the questionnaire has no level 4, of the 1389 split of 0313 -> 0313 A | 0313 M",Claude Opus 5.5,0.9,false
 G-0314-1383,G-0314A-1389 G-0314M-1389,split,,"0314 is printed in parts from 1389, its label unchanged: 5 items of its 6 go to 0314 M, 1 to 0314 A",Claude Opus 5.5,0.95,false
+G-03141-1383,G-03141A-1389 G-03141M-1389,split,,"the level-4 side, made (not printed) where the questionnaire has no level 4, of the 1389 split of 0314 -> 0314 A | 0314 M",Claude Opus 5.5,0.9,false
+G-04441A-1383 G-04441M-1383,G-04441-1384,merged,,"the level-4 side, made (not printed) where the questionnaire has no level 4, of the 1384 merged of 0444 A | 0444 M -> 0444",Claude Opus 5.5,0.9,false
 G-0444A-1383 G-0444M-1383,G-0444-1384,merged,,"0444 M and 0444 A are printed as one 0444 from 1384, the label unchanged (4 and 3 items)",Claude Opus 5.5,0.85,false
 G-044M-1384,G-044-1385,recoded,,"the same header, its label unchanged, printed as 044 from 1385 (14 items)",Claude Opus 5.5,0.95,false
 G-05111-1384 G-05112-1384 G-05113-1384,G-05117-1386,merged,,"1386 drops the material: wooden, metal and plastic furniture became one furniture group",Claude Opus 5.5,0.85,false
-G-05114-1386,G-05114+05115+05116-1391,recoded,,"the same header, its label unchanged, printed as 05114, 05115, 05116 from 1391 (9 items)",Claude Opus 5.5,0.95,false
+G-05321-1383,G-05321+05322-1384,recoded,,"the level-4 header made under 0532 (not printed): its items' prefixes go from 05321 to 05321, 05322 in 1384, its label unchanged",Claude Opus 5.5,0.9,false
+G-05402A-1383,G-05402A+05404A-1384,recoded,,"the level-4 header made under 0540 A (not printed): its items' prefixes go from 05402 A to 05402 A, 05404 A in 1384, its label unchanged",Claude Opus 5.5,0.9,false
+G-05621M-1386,G-05621M-1387,relabeled,label_narrowed,the level-4 header made under 0562 M (not printed) takes the new label of the header above it in 1387,Claude Opus 5.5,0.9,false
 G-0562M-1386,G-0562M-1387,relabeled,label_reworded,"only the «(خدمت)» marker is gone, which said the group is services; the same two items",Claude Opus 5.5,0.9,false
 G-056A-1383,G-056A-1384,relabeled,label_reworded,"the same single item; the header now prints the title of 056, as 056 M does",Claude Opus 5.5,0.8,false
 G-056M-1383,G-056M-1384,relabeled,label_reworded,the same goods and services for the household; «امور جاری» (routine upkeep) adds nothing to what 056 covers. What its items did in 1384 is in its content changes,Claude Opus 5.5,0.85,false
 G-061-1386,G-061A-1389 G-061M-1389,split,,"061 is printed in parts from 1389, its label unchanged: 22 items of its 23 go to 061 M, 2 to 061 A",Claude Opus 5.5,0.95,false
+G-06111-1386,G-06111+06112-1395,recoded,,"the level-4 header made under 0611 (not printed): its items' prefixes go from 06111 to 06111, 06112 in 1395, its label unchanged",Claude Opus 5.5,0.9,false
 G-0612-1386,G-0612A-1389 G-0612M-1389,split,,"0612 is printed in parts from 1389, its label unchanged: 5 items of its 6 go to 0612 M, 2 to 0612 A",Claude Opus 5.5,0.95,false
+G-06121-1386,G-06121A-1389 G-06121M-1389,split,,"the level-4 side, made (not printed) where the questionnaire has no level 4, of the 1389 split of 0612 -> 0612 A | 0612 M",Claude Opus 5.5,0.9,false
+G-06121M-1389,G-06121M+06122M-1395,recoded,,"the level-4 header made under 0612 M (not printed): its items' prefixes go from 06121 M to 06121 M, 06122 M in 1395, its label unchanged",Claude Opus 5.5,0.9,false
+G-06131+06132+06133-1386,G-06131+06133-1395,recoded,,"the level-4 header made under 0613 (not printed): its items' prefixes go from 06131, 06132, 06133 to 06131, 06133 in 1395, its label unchanged",Claude Opus 5.5,0.9,false
 G-061M-1389,G-061M-1395,relabeled,label_reworded,"the 1395 health redesign: «لوازم کمک پزشکی» (medical aids) in place of «لوازم پزشکی»; the medicines stay under it, re-cut by prescription",Claude Opus 5.5,0.7,false
 G-062-1392 G-063M-1390,G-062A-1395 G-062M-1395,regrouped,,"the 1395 health redesign: the doctor visits and paramedical services asked for the last month (063 M) moved into outpatient services (062 M), and the cosmetic surgery and beauty rows 062124-062127 are printed in section 13 (062 A); the inpatient items went to 063 A",Claude Opus 5.5,0.85,false
 G-0621-1392 G-0631M-1390,G-0621A-1395 G-0621M-1395,regrouped,,"the level-4 side of the 1395 health redesign: the hospital doctor visits asked for the last month (0631 M) moved into medical services (0621 M), the cosmetic surgery and beauty rows 062124-062127 to 0621 A",Claude Opus 5.5,0.85,false
+G-06211-1392 G-06221+06222-1389 G-06231+06232+06233-1386 G-06311A-1390 G-06311M-1390 G-06312+06313M-1390 G-06313A-1390 G-06331+06332-1384 G-06341-1392 G-06342-1392 G-06343-1390 G-06344-1390,G-06211M+06212M-1395 G-06212A-1395 G-06222-1395 G-06232+06233+06234-1395 G-06314A+06315A-1395,regrouped,,"the level-4 side, made (not printed) where the questionnaire has no level 4, of the 1395 regrouped of 0621 | 0622 | 0623 | 0631 A | 0631 M | 0633 | 0634 -> 0621 M | 0621 A | 0622 | 0623 | 0631 A; some of its headers are printed",Claude Opus 5.5,0.9,false
 G-063-1389,G-063A-1390 G-063M-1390,split,,"063 is printed in parts from 1390, its label unchanged: 27 items of its 35 go to 063 M, 8 to 063 A",Claude Opus 5.5,0.95,false
 G-0631-1389,G-0631A-1390 G-0631M-1390,split,,"0631 is printed in parts from 1390, its label unchanged: 16 items of its 20 go to 0631 M, 4 to 0631 A",Claude Opus 5.5,0.95,false
 G-06311-1389,G-06311A-1390 G-06311M-1390,split,,"06311 is printed in parts from 1390, its label unchanged: 7 items of its 9 go to 06311 M, 2 to 06311 A",Claude Opus 5.5,0.95,false
-G-06312-1389,G-06312A-1390 G-06312M-1390,split,,"06312 is printed in parts from 1390, its label unchanged: 9 items of its 11 go to 06312 M, 2 to 06312 A",Claude Opus 5.5,0.95,false
-G-06312A-1390,G-06313A-1391,recoded,,"the same specialised-hospital group: 1391 prints the monthly header as 06312 and 06313 M and the annual one as 06313 A, with the same label and the same two items",Claude Opus 5.5 Medium,0.85,false
-G-06312M-1390,G-06312+06313M-1391,recoded,,"the same header, its label unchanged, printed as 06312, 06313 M from 1391 (9 items)",Claude Opus 5.5,0.95,false
-G-06313A-1391,G-06312+06313A-1394,recoded,,"the same header, its label unchanged, printed as 06312, 06313 A from 1394 (2 items)",Claude Opus 5.5,0.95,false
+G-06312+06313-1389,G-06312+06313M-1390 G-06313A-1390,split,,"06312, 06313 is printed in parts from 1390, its label unchanged: 9 items of its 11 go to 06312, 06313 M, the 2 of 0631 3x asked for the last 12 months to 06313 A",Claude Opus 5.5,0.95,false
+G-06314A+06315A-1395,G-06314+06315-1396,recoded,,"the level-4 header made under 0631 A (not printed): its items' prefixes go from 06314 A, 06315 A to 06314, 06315 in 1396, its label unchanged",Claude Opus 5.5,0.9,false
 G-0631A-1390,G-0631A-1395,relabeled,label_reworded,"the 1395 health redesign: the 12-month part of 0631 holds the inpatient hospital services, and its surgery items go on in the hospital bills through a regrouping",Claude Opus 5.5,0.7,false
 G-0631A-1395,G-0631-1396,recoded,,"the same header, its label unchanged, printed as 0631 from 1396 (11 items)",Claude Opus 5.5,0.95,false
 G-0634-1386,G-0634-1390,recoded,,"the same header, its label unchanged, printed as 0634 from 1390 (4 items)",Claude Opus 5.5,0.95,false
@@ -31,23 +40,46 @@ G-06342-1386,G-06342-1390,recoded,,"the same header, its label unchanged, printe
 G-06343-1386,G-06343-1390,recoded,,"the same header, its label unchanged, printed as 06343 from 1390 (1 item)",Claude Opus 5.5,0.95,false
 G-06344-1386,G-06344-1390,recoded,,"the same header, its label unchanged, printed as 06344 from 1390 (1 item)",Claude Opus 5.5,0.95,false
 G-063A-1395,G-063-1396,recoded,,"the same header, its label unchanged, printed as 063 from 1396 (11 items)",Claude Opus 5.5,0.95,false
+G-07211+07212+07213-1383,G-07211+07212+07213+07214-1384,recoded,,"the level-4 header made under 0721 (not printed): its items' prefixes go from 07211, 07212, 07213 to 07211, 07212, 07213, 07214 in 1384, its label unchanged",Claude Opus 5.5,0.9,false
+G-07231A-1383,G-07231A+07232A-1384,recoded,,"the level-4 header made under 0723 A (not printed): its items' prefixes go from 07231 A to 07231 A, 07232 A in 1384, its label unchanged",Claude Opus 5.5,0.9,false
+G-07231M-1383,G-07231M+07232M-1384,recoded,,"the level-4 header made under 0723 M (not printed): its items' prefixes go from 07231 M to 07231 M, 07232 M in 1384, its label unchanged",Claude Opus 5.5,0.9,false
+G-07241A+07242A-1386,G-07241A+07242A-1387,relabeled,label_narrowed,the level-4 header made under 0724 A (not printed) takes the new label of the header above it in 1387,Claude Opus 5.5,0.9,false
+G-07241A-1383,G-07241A+07242A-1384,recoded,,"the level-4 header made under 0724 A (not printed): its items' prefixes go from 07241 A to 07241 A, 07242 A in 1384, its label unchanged",Claude Opus 5.5,0.9,false
 G-0724A-1386,G-0724A-1387,relabeled,label_reworded,"the same services for personal transport equipment, the words in another order; the same seven items",Claude Opus 5.5,0.9,false
+G-09111-1383,G-09111+09112-1384,recoded,label_reworded,"the level-4 header made under 0911 (not printed): its items' prefixes go from 09111 to 09111, 09112 in 1384; it takes the label of the level-3 header above it; some of its headers are printed",Claude Opus 5.5,0.9,false
+G-09131-1383,G-09131+09132-1384,recoded,,"the level-4 header made under 0913 (not printed): its items' prefixes go from 09131 to 09131, 09132 in 1384, its label unchanged",Claude Opus 5.5,0.9,false
+G-09211+09212-1383,G-09212-1386,recoded,,"the level-4 header made under 0921 (not printed): its items' prefixes go from 09211, 09212 to 09212 in 1386, its label unchanged",Claude Opus 5.5,0.9,false
 G-0941-1386,G-0941-1387,relabeled,label_reworded,"the same recreational services (score 1); the label no longer says cultural, which 0942 holds, and drops the «(خدمت)» marker",Claude Opus 5.5,0.85,false
+G-09411-1386,G-09411-1387,relabeled,label_narrowed,the level-4 header made under 0941 (not printed) takes the new label of the header above it in 1387,Claude Opus 5.5,0.9,false
 G-0942-1386,G-0942-1387,relabeled,label_reworded,only the «(خدمت)» marker is gone; the same cultural services,Claude Opus 5.5,0.9,false
+G-09421+09422-1386,G-09421+09422-1387,relabeled,label_narrowed,the level-4 header made under 0942 (not printed) takes the new label of the header above it in 1387,Claude Opus 5.5,0.9,false
+G-09541+09542-1383,G-09541+09542+09543-1384,recoded,,"the level-4 header made under 0954 (not printed): its items' prefixes go from 09541, 09542 to 09541, 09542, 09543 in 1384, its label unchanged",Claude Opus 5.5,0.9,false
 G-101+102+103+104-1383,G-101-1384 G-102-1384 G-103-1384 G-104-1384,split,,"1383 prints education as one group (101, 102, 103, 104); 1384 splits it by level: primary and pre-school (101), lower and upper secondary (102), pre-university and tutoring (103), higher education (104)",Claude Opus 5.5,0.85,false
-G-1011+1021+1031+1041-1383,G-1011-1384 G-1021-1384 G-1031-1384 G-1041-1384,split,,"the level-3 side of the 1384 education split by level: 1011, 1021, 1031, 1041",Claude Opus 5.5,0.85,false
+G-1011+1021+1022+1031+1041-1383,G-1011-1384 G-1021+1022-1384 G-1031-1384 G-1041-1384,split,,"the level-3 side of the 1384 education split by level: 1011, 1021, 1022, 1031, 1041",Claude Opus 5.5,0.85,false
+G-10111+10211+10221+10311+10411-1383,G-10111-1384 G-10211+10221-1384 G-10311-1384 G-10411-1384,split,,"the level-4 side, made (not printed) where the questionnaire has no level 4, of the 1384 split of 1011, 1021, 1022, 1031, 1041 -> 1011 | 1021, 1022 | 1031 | 1041",Claude Opus 5.5,0.9,false
 G-102-1384,G-102-1401,relabeled,label_broadened,"the label adds the new names of the school levels, «متوسطه 1 و 2», as its items do in 1401 (relabeled, label_broadened)",Claude Opus 5.5,0.9,false
-G-1021+1022-1387,G-1021+1022-1401,relabeled,label_broadened,"the label adds the new names of the school levels, «متوسطه 1 و 2», as its items do in 1401 (relabeled, label_broadened)",Claude Opus 5.5,0.9,false
-G-1021-1384,G-1021+1022-1387,recoded,,"the same header, its label unchanged, printed as 1021, 1022 from 1387 (9 items)",Claude Opus 5.5,0.95,false
+G-1021+1022-1384,G-1021+1022-1401,relabeled,label_broadened,"the label adds the new names of the school levels, «متوسطه 1 و 2», as its items do in 1401 (relabeled, label_broadened)",Claude Opus 5.5,0.9,false
+G-10211+10221-1384,G-10211+10221-1401,relabeled,label_broadened,"the level-4 header made under 1021, 1022 (not printed) takes the new label of the header above it in 1401",Claude Opus 5.5,0.9,false
+G-10511+10521-1384,G-10511-1387,recoded,,"the level-4 header made under 1051 (not printed): its items' prefixes go from 10511, 10521 to 10511 in 1387, its label unchanged",Claude Opus 5.5,0.9,false
+G-10511A-1383 G-10511M-1383,G-10511+10521-1384,merged,,"the level-4 side, made (not printed) where the questionnaire has no level 4, of the 1384 merged of 1051 A | 1051 M -> 1051",Claude Opus 5.5,0.9,false
 G-1051A-1383 G-1051M-1383,G-1051-1384,merged,,"1051 M and 1051 A are printed as one 1051 from 1384, the label unchanged (2 and 1 items)",Claude Opus 5.5,0.95,false
 G-105A-1383 G-105M-1383,G-105-1384,merged,,"105 M and 105 A are printed as one 105 from 1384, the label unchanged (2 and 1 items)",Claude Opus 5.5,0.95,false
 G-112-1383,G-112M-1397,recoded,,"the same header, its label unchanged, printed as 112 M from 1397 (6 items)",Claude Opus 5.5,0.95,false
 G-1120-1383,G-1120M-1397,recoded,,"the same header, its label unchanged, printed as 1120 M from 1397 (6 items)",Claude Opus 5.5,0.95,false
+G-11201-1383,G-11201M-1397,recoded,,"the level-4 header made under 1120 (not printed): its items' prefixes go from 11201 to 11201 M in 1397, its label unchanged",Claude Opus 5.5,0.9,false
+G-12321M+12322M-1383,G-12321M+12322M-1384,relabeled,label_narrowed,the level-4 header made under 1232 M (not printed) takes the new label of the header above it in 1384,Claude Opus 5.5,0.9,false
+G-12321M+12322M-1386,G-12321M+12322M+12323M-1388,recoded,,"the level-4 header made under 1232 M (not printed): its items' prefixes go from 12321 M, 12322 M to 12321 M, 12322 M, 12323 M in 1388, its label unchanged",Claude Opus 5.5,0.9,false
+G-12322A-1383,G-12322A-1384,relabeled,label_narrowed,the level-4 header made under 1232 A (not printed) takes the new label of the header above it in 1384,Claude Opus 5.5,0.9,false
 G-1232A-1383,G-1232A-1384,relabeled,label_reworded,only the «(کم دوام)» marker is gone; the same two items,Claude Opus 5.5,0.9,false
 G-1232M-1383,G-1232M-1384,relabeled,label_reworded,"only the «(کم دوام)» marker is gone, which said the goods are semi-durable; the same personal goods",Claude Opus 5.5,0.9,false
 G-124-1383,G-124A-1384 G-124M-1384,split,,"1384 splits social protection by period: kindergartens (124113) go to section 13 (124 A), the other five items stay monthly (124 M)",Claude Opus 5.5,0.85,false
 G-1241-1383,G-1241A-1384 G-1241M-1384,split,,"the level-4 side of the 1384 split of social protection by period: 5 items of its 6 go to 1241 M, kindergartens (124113) to 1241 A",Claude Opus 5.5,0.95,false
+G-12411-1383,G-12411A-1384 G-12411M-1384,split,,"the level-4 side, made (not printed) where the questionnaire has no level 4, of the 1384 split of 1241 -> 1241 A | 1241 M",Claude Opus 5.5,0.9,false
+G-12511-1386,G-12511+12512-1390,recoded,,"the level-4 header made under 1251 (not printed): its items' prefixes go from 12511 to 12511, 12512 in 1390, its label unchanged",Claude Opus 5.5,0.9,false
+G-12511A-1383 G-12511M-1383 G-12531-1383 G-12551A-1383 G-12551M-1383,G-12511-1384 G-12531-1384 G-12551-1384,regrouped,,"the level-4 side, made (not printed) where the questionnaire has no level 4, of the 1384 regrouped of 1251 A | 1251 M | 1253 | 1255 A | 1255 M -> 1251 | 1253 | 1255",Claude Opus 5.5,0.9,false
 G-1251A-1383 G-1251M-1383 G-1253-1383 G-1255A-1383 G-1255M-1383,G-1251-1384 G-1253-1384 G-1255-1384,regrouped,,"1384 prints insurance once, in section 13: the monthly and annual life insurance (1251 M, 1251 A) became one group of non-medical insurance 1251; health insurance goes on as 1253; «سایر حق بیمه» (125511, 125512 of 1255 M and A) is regrouped with the new premiums paid by public bodies for persons, 125117 (non-health) and 125316 (health), and the rest of 1255 M and A is printed as one 1255",Claude Opus 5.5,0.85,false
 G-1253-1386,G-1253-1387,relabeled,label_reworded,only the «(خدمت)» marker is gone; the same health insurance items,Claude Opus 5.5,0.9,false
+G-12531-1386,G-12531-1387,relabeled,label_narrowed,the level-4 header made under 1253 (not printed) takes the new label of the header above it in 1387,Claude Opus 5.5,0.9,false
 G-1254-1383,G-1254-1384,recoded,,"the same header, its label unchanged, printed as 1254 from 1384 (3 items)",Claude Opus 5.5,0.95,false
+G-12541-1383,G-12541-1384,recoded,,"the level-4 header made under 1254 (not printed): its items' prefixes go from 12541 to 12541 in 1384, its label unchanged",Claude Opus 5.5,0.9,false
 G-125A-1383 G-125M-1383,G-125-1384,merged,,"125 M and 125 A are printed as one 125 from 1384, the label unchanged (11 and 7 items)",Claude Opus 5.5,0.95,false

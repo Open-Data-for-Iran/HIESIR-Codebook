@@ -35,6 +35,7 @@
 1,"01182, 01183, 01184",مرباها و شیرینی‌ها,Jams and confectionery,,,false
 1,0119,ادویه‌ها، چاشنی‌ها و سایر ترکیب‌های خوراکی,"Spices, condiments and other food preparations",,,false
 1,01191,انواع ادویه,Spices,,,false
+1,"01192, 01193",چاشنی‌ها و سایر ترکیب‌های خوراکی,Condiments and other food preparations,,,false
 1,"01192, 01193, 01194",چاشنی‌ها و سایر ترکیب‌های خوراکی,Condiments and other food preparations,,,false
 1,012,چای، قهوه، کاکائو و نوشابه‌ها,"Tea, coffee, cocoa and soft drinks",,,false
 1,0121,چای، قهوه، کاکائو (خشک),"Tea, coffee, cocoa (dry)",,,false
@@ -117,8 +118,7 @@
 6,0631 M,خدمات پزشکی,Medical services,,,false
 6,06311,خدمات پزشکی بیمارستان‌های عمومی,Medical services of general hospitals,,,false
 6,06311 M,خدمات پزشکی بیمارستان‌های عمومی,Medical services of general hospitals,,,false
-6,06312,خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
-6,06312 M,خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
+6,"06312, 06313",خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
 6,"06312, 06313 M",خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
 6,0633,خدمات پیراپزشکی,Paramedical services,,,false
 6,0634,خدمات اصلی,Core hospital services,,,false
@@ -206,7 +206,6 @@
 13,05111,مبلمان و اثاث چوبی,Wooden furniture and furnishings,,,false
 13,05112,مبلمان و اثاث فلزی,Metal furniture and furnishings,,,false
 13,05113,مبلمان و اثاث پلاستیکی (فایبر گلاس),Plastic (fibreglass) furniture and furnishings,,,false
-13,05114,سایر اثاث,Other furnishings,,,false
 13,"05114, 05115, 05116",سایر اثاث,Other furnishings,,,false
 13,05117,مبلمان و اثاث,Furniture and furnishings,,,false
 13,0512,فرش و سایر کفپوش‌ها,Carpets and other floor coverings,,,false
@@ -232,8 +231,6 @@
 13,0631 A,خدمات بیمارستانی,Hospital services,,,false
 13,0631 A,خدمات پزشکی,Medical services,,,false
 13,06311 A,خدمات پزشکی بیمارستان‌های عمومی,Medical services of general hospitals,,,false
-13,06312 A,خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
-13,"06312, 06313 A",خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
 13,06313 A,خدمات بیمارستان‌های تخصصی,Services of specialized hospitals,,,false
 13,0634,خدمات اصلی,Core hospital services,,,false
 13,06341,خدمات اصلی بیمارستان‌های عمومی,Core services of general hospitals,,,false
@@ -276,10 +273,9 @@
 13,101,هزینه آموزش ابتدایی و پیش‌دبستانی,Primary and pre-primary education,,,false
 13,"101, 102, 103, 104",هزینه آموزش,Education,,,false
 13,1011,هزینه آموزش ابتدایی و پیش‌دبستانی,Primary and pre-primary education,,,false
-13,"1011, 1021, 1031, 1041",هزینه آموزش,Education,,,false
+13,"1011, 1021, 1022, 1031, 1041",هزینه آموزش,Education,,,false
 13,102,هزینه آموزش راهنمایی و دبیرستان,Middle and high school education,,,false
 13,102,هزینه آموزش راهنمایی و دبیرستان / متوسطه 1 و 2,Middle and high school / lower and upper secondary education,,,false
-13,1021,هزینه آموزش راهنمایی و دبیرستان,Middle and high school education,,,false
 13,"1021, 1022",هزینه آموزش راهنمایی و دبیرستان,Middle and high school education,,,false
 13,"1021, 1022",هزینه آموزش راهنمایی و دبیرستان / متوسطه 1 و 2,Middle and high school / lower and upper secondary education,,,false
 13,103,هزینه آموزش پیش‌دانشگاهی و تقویتی,Pre-university and tutoring education,,,false
@@ -319,3 +315,163 @@
 14,"333, 334",سرمایه‌گذاری خانوار در ساختمان به منظور کسب درامد,Household investment in buildings for earning income,,,false
 14,34,سرمایه‌گذاری خانوار در بخش کشاورزی و طرح‌های آبادانی و عمرانی,Household investment in agriculture and development projects,,,false
 14,"341, 342",سرمایه‌گذاری خانوار در بخش کشاورزی و طرح‌های آبادانی و عمرانی,Household investment in agriculture and development projects,,,false
+1,01211,چای، قهوه، کاکائو (خشک),"Tea, coffee, cocoa (dry)",a made header (not printed): the label of 0121 above it,the header above,false
+1,01221,نوشابه‌ها,Soft drinks,a made header (not printed): the label of 0122 above it,the header above,false
+2,02111,نوشیدنی‌های طبقه‌بندی نشده,Beverages not classified elsewhere,a made header (not printed): the label of 0211 above it,the header above,false
+2,02211,انواع دخانیات,Tobacco,a made header (not printed): the label of 0221 above it,the header above,false
+2,02311,سایر انواع مواد دخانی که در بالا اشاره نشده,Other tobacco products not mentioned above,a made header (not printed): the label of 0231 above it,the header above,false
+3,"03131, 03132",سایر انواع پوشاک و لوازم پوشاکی (کم دوام),Other clothing and clothing accessories (semi-durable),a made header (not printed): the label of 0313 above it,the header above,false
+3,03141,هزینه شستشو، اجرت دوخت، تعمیر و کرایه پوشاک (خدمت),"Cleaning, tailoring, repair and hire of clothing (services)",a made header (not printed): the label of 0314 above it,the header above,false
+4,04111,اجاره‌بهای محل سکونت (اقامتگاه اصلی),Rent of dwelling (main residence),a made header (not printed): the label of 0411 above it,the header above,false
+4,04121,اجاره‌بهای محل سکونت (اقامتگاه‌های بعدی),Rent of dwelling (secondary residences),a made header (not printed): the label of 0412 above it,the header above,false
+4,04211,برآورد اجاره‌بهای مسکن شخصی برای اقامتگاه اصلی,Imputed rent of owner-occupied main residence,a made header (not printed): the label of 0421 above it,the header above,false
+4,04221,سایر اجاره‌های احتسابی,Other imputed rentals,a made header (not printed): the label of 0422 above it,the header above,false
+4,04411,هزینه آب,Water supply,a made header (not printed): the label of 0441 above it,the header above,false
+4,04421,هزینه‌های دفع زباله,Refuse collection,a made header (not printed): the label of 0442 above it,the header above,false
+4,04431,هزینه‌های جمع‌آوری فاضلاب,Sewage collection,a made header (not printed): the label of 0443 above it,the header above,false
+4,04441 M,سایر خدمات مربوط به واحد مسکونی,Other services relating to the dwelling,a made header (not printed): the label of 0444 M above it,the header above,false
+4,04511,برق,Electricity,a made header (not printed): the label of 0451 above it,the header above,false
+4,04521,گاز,Gas,a made header (not printed): the label of 0452 above it,the header above,false
+4,04531,سوخت مایع,Liquid fuels,a made header (not printed): the label of 0453 above it,the header above,false
+4,04541,سوخت‌های جامد,Solid fuels,a made header (not printed): the label of 0454 above it,the header above,false
+5,"05211, 05212",لوازم پارچه‌ای خانگی,Household textiles,a made header (not printed): the label of 0521 above it,the header above,false
+5,"05401 M, 05402 M, 05403 M, 05404 M",انواع ظروف غذاخوری و سایر لوازم خانگی,"Glassware, tableware and household utensils",a made header (not printed): the label of 0540 M above it,the header above,false
+5,"05521, 05522",ابزار و تجهیزات کم دوام منزل و باغ,Semi-durable tools and equipment for house and garden,a made header (not printed): the label of 0552 above it,the header above,false
+5,"05611, 05612, 05613, 05614, 05615",کالاهای بی‌دوام خانگی,Non-durable household goods,a made header (not printed): the label of 0561 above it,the header above,false
+5,05621 M,خدمات خانگی و مراقبت از منزل (خدمت),Domestic services and household services (service),a made header (not printed): the label of 0562 M above it,the header above,false
+5,05621 M,خدمات خانگی و مراقبت از منزل,Domestic services and household services,a made header (not printed): the label of 0562 M above it,the header above,false
+6,06111,محصولات دارویی و درمانی,Pharmaceutical products,a made header (not printed): the label of 0611 above it,the header above,false
+6,06121,محصولات پزشکی,Medical products,a made header (not printed): the label of 0612 above it,the header above,false
+6,"06131, 06132, 06133",وسایل و تجهیزات درمانی,Therapeutic appliances and equipment,a made header (not printed): the label of 0613 above it,the header above,false
+6,06211,خدمات پزشکی,Medical services,a made header (not printed): the label of 0621 above it,the header above,false
+6,"06221, 06222",خدمات دندان‌پزشکی,Dental services,a made header (not printed): the label of 0622 above it,the header above,false
+6,"06231, 06232, 06233",خدمات پیراپزشکی,Paramedical services,a made header (not printed): the label of 0623 above it,the header above,false
+6,"06331, 06332",خدمات پیراپزشکی,Paramedical services,a made header (not printed): the label of 0633 above it,the header above,false
+7,07221,انواع سوخت و روان‌ساز برای وسایل حمل و نقل شخصی,Fuels and lubricants for personal transport equipment,a made header (not printed): the label of 0722 above it,the header above,false
+7,07231 M,نگهداری و تعمیر وسایل نقلیه شخصی,Maintenance and repair of personal vehicles,a made header (not printed): the label of 0723 M above it,the header above,false
+7,07241 M,سایر خدمات مربوط به وسایل و تجهیزات حمل و نقل شخصی,Other services relating to personal transport equipment,a made header (not printed): the label of 0724 M above it,the header above,false
+7,07311,هزینه خدمات حمل و نقل ریلی,Rail transport services,a made header (not printed): the label of 0731 above it,the header above,false
+7,"07321, 07322",هزینه خدمات حمل و نقل جاده‌ای,Road transport services,a made header (not printed): the label of 0732 above it,the header above,false
+7,07331,هزینه خدمات حمل و نقل هوایی,Air transport services,a made header (not printed): the label of 0733 above it,the header above,false
+7,07341,هزینه خدمات حمل و نقل دریایی و راه آبی داخلی,Sea and inland waterway transport services,a made header (not printed): the label of 0734 above it,the header above,false
+7,07351,هزینه خدمات حمل و نقل مختلط,Combined transport services,a made header (not printed): the label of 0735 above it,the header above,false
+7,07361,سایر خدمات خریداری شده حمل و نقل,Other purchased transport services,a made header (not printed): the label of 0736 above it,the header above,false
+8,08111,خدمات پستی,Postal services,a made header (not printed): the label of 0811 above it,the header above,false
+8,08211 M,تجهیزات تلفن و تلفکس,Telephone and telefax equipment,a made header (not printed): the label of 0821 M above it,the header above,false
+8,"08311, 08312",خدمات تلفن و فکس,Telephone and fax services,a made header (not printed): the label of 0831 above it,the header above,false
+9,09121 M,وسایل عکاسی، فیلم‌برداری و تجهیزات نور,"Photographic, video and lighting equipment",a made header (not printed): the label of 0912 M above it,the header above,false
+9,09141,وسایل ضبط تصویر و صدا (کم دوام),Recording media (semi-durable),a made header (not printed): the label of 0914 above it,the header above,false
+9,09311 M,لوازم بازی، انواع اسباب‌بازی و وسایل سرگرمی,"Games, toys and hobbies",a made header (not printed): the label of 0931 M above it,the header above,false
+9,09321 M,لوازم ورزشی و تفریحی در اردوگاه‌ها و فضاهای باز,"Equipment for sport, camping and open-air recreation",a made header (not printed): the label of 0932 M above it,the header above,false
+9,09331 M,باغ گیاهان و گل‌ها,"Gardens, plants and flowers",a made header (not printed): the label of 0933 M above it,the header above,false
+9,09351,دامپزشکی و سایر خدمات برای حیوان‌های خانگی (خدمت),Veterinary and other services for pets (services),a made header (not printed): the label of 0935 above it,the header above,false
+9,09411,خدمات فرهنگی و تفریحی (خدمت),Recreational and cultural services (service),a made header (not printed): the label of 0941 above it,the header above,false
+9,09411,خدمات تفریحی,Recreational services,a made header (not printed): the label of 0941 above it,the header above,false
+9,"09421, 09422",خدمات فرهنگی (خدمت),Cultural services (service),a made header (not printed): the label of 0942 above it,the header above,false
+9,"09421, 09422",خدمات فرهنگی,Cultural services,a made header (not printed): the label of 0942 above it,the header above,false
+9,09431,کلیه بازی‌های شانسی,All games of chance,a made header (not printed): the label of 0943 above it,the header above,false
+9,09521,روزنامه‌ها، مجلات و سایر نشریات ادواری,"Newspapers, magazines and other periodicals",a made header (not printed): the label of 0952 above it,the header above,false
+9,09531,موضوعات چاپ شده متفرقه,Miscellaneous printed matter,a made header (not printed): the label of 0953 above it,the header above,false
+9,"09541, 09542",لوازم‌التحریر، لوازم رسم، نقاشی و لوازم هنری,"Stationery, drawing, painting and art supplies",a made header (not printed): the label of 0954 above it,the header above,false
+10,10511 M,هزینه آموزش‌های سطح‌بندی نشده,Education not definable by level,a made header (not printed): the label of 1051 M above it,the header above,false
+11,"11111, 11112, 11113, 11114",هزینه غذا در رستوران‌ها، کافه‌ها و نظایر آن,"Food in restaurants, cafés and the like",a made header (not printed): the label of 1111 above it,the header above,false
+11,11121,غذا خوری‌ها و سلف‌سرویس,Canteens and self-service eateries,a made header (not printed): the label of 1112 above it,the header above,false
+11,11201,خدمات تامین جا (مهمانسراها، هتل و مسافرخانه و نظایر آن),"Accommodation services (guesthouses, hotels, inns and the like)",a made header (not printed): the label of 1120 above it,the header above,false
+12,"12111, 12112",خدمات آرایش و پیرایش شخصی,Hairdressing and personal grooming services,a made header (not printed): the label of 1211 above it,the header above,false
+12,12121,لوازم برقی برای خدمات شخصی (کم دوام),Electric appliances for personal care (semi-durable),a made header (not printed): the label of 1212 above it,the header above,false
+12,"12131, 12132, 12133, 12134, 12135",لوازم و کالاهای شخصی بی‌دوام,Other articles and products for personal care (non-durable),a made header (not printed): the label of 1213 above it,the header above,false
+12,"12321 M, 12322 M",سایر لوازم شخصی (کم دوام),Other personal effects (semi-durable),a made header (not printed): the label of 1232 M above it,the header above,false
+12,"12321 M, 12322 M",سایر لوازم شخصی,Other personal effects,a made header (not printed): the label of 1232 M above it,the header above,false
+12,12411,حمایت اجتماعی,Social protection,a made header (not printed): the label of 1241 above it,the header above,false
+12,12511 M,بیمه عمر (خدمت),Life insurance (services),a made header (not printed): the label of 1251 M above it,the header above,false
+12,12531,بیمه‌های مربوط به بهداشت و درمان (خدمت),Insurance connected with health (services),a made header (not printed): the label of 1253 above it,the header above,false
+12,12541,بیمه مرتبط با حمل و نقل,Insurance connected with transport,a made header (not printed): the label of 1254 above it,the header above,false
+12,12551 M,سایر انواع بیمه (خدمت),Other insurance (services),a made header (not printed): the label of 1255 M above it,the header above,false
+13,"04311, 04312, 04313",مواد و مصالح برای نگهداری و تعمیر واحد مسکونی,Materials for the maintenance and repair of the dwelling,a made header (not printed): the label of 0431 above it,the header above,false
+13,"04321, 04322",خدمات نگهداری و تعمیر واحد مسکونی,Services for the maintenance and repair of the dwelling,a made header (not printed): the label of 0432 above it,the header above,false
+13,04441 A,سایر خدمات مربوط به واحد مسکونی,Other services relating to the dwelling,a made header (not printed): the label of 0444 A above it,the header above,false
+13,05121,فرش و سایر کفپوش‌ها,Carpets and other floor coverings,a made header (not printed): the label of 0512 above it,the header above,false
+13,05131,تعمیر مبلمان، اثاث و کفپوش‌ها,"Repair of furniture, furnishings and floor coverings",a made header (not printed): the label of 0513 above it,the header above,false
+13,"05311, 05312, 05313, 05314",وسایل اصلی برقی و غیر برقی (بادوام),"Major household appliances, electric or not (durable)",a made header (not printed): the label of 0531 above it,the header above,false
+13,05321,وسایل کوچک برقی (کم دوام),Small electric appliances (semi-durable),a made header (not printed): the label of 0532 above it,the header above,false
+13,05331,هزینه تعمیر، نصب و اجاره وسایل اصلی برقی و غیر برقی,"Repair, installation and hire of major household appliances",a made header (not printed): the label of 0533 above it,the header above,false
+13,05402 A,انواع ظروف غذاخوری و سایر لوازم خانگی,"Glassware, tableware and household utensils",a made header (not printed): the label of 0540 A above it,the header above,false
+13,05511,ابزار و تجهیزات بادوام,Durable tools and equipment,a made header (not printed): the label of 0551 above it,the header above,false
+13,05622 A,خدمات خانگی و مراقبت از منزل,Domestic services and household services,a made header (not printed): the label of 0562 A above it,the header above,false
+13,07111,خرید انواع خودرو,Purchase of motor cars,a made header (not printed): the label of 0711 above it,the header above,false
+13,07121,انواع موتور,Motorcycles,a made header (not printed): the label of 0712 above it,the header above,false
+13,07131,انواع دوچرخه,Bicycles,a made header (not printed): the label of 0713 above it,the header above,false
+13,07141,وسایل نقلیه که توسط چهارپایان کشیده می‌شود,Animal-drawn vehicles,a made header (not printed): the label of 0714 above it,the header above,false
+13,"07211, 07212, 07213",لوازم و قطعات یدکی,Accessories and spare parts,a made header (not printed): the label of 0721 above it,the header above,false
+13,07231 A,نگهداری و تعمیر وسایل نقلیه شخصی,Maintenance and repair of personal vehicles,a made header (not printed): the label of 0723 A above it,the header above,false
+13,07241 A,سایر خدمات مربوط به وسایل حمل و نقل تجهیزات شخصی,Other services relating to personal transport equipment,a made header (not printed): the label of 0724 A above it,the header above,false
+13,08211 A,تجهیزات تلفن و تلفکس,Telephone and telefax equipment,a made header (not printed): the label of 0821 A above it,the header above,false
+13,"09121 A, 09122 A",وسایل عکاسی، فیلم‌برداری و تجهیزات نور,"Photographic, video and lighting equipment",a made header (not printed): the label of 0912 A above it,the header above,false
+13,09131,تجهیزات رایانه,Computer equipment,a made header (not printed): the label of 0913 above it,the header above,false
+13,09151,اجرت تعمیر تجهیزات صوتی و تصویری، عکاسی، رایانه‌ای و لوازم آن,"Repair of audio-visual, photographic and computer equipment and accessories",a made header (not printed): the label of 0915 above it,the header above,false
+13,"09211, 09212",سایر وسایل عمده بادوام برای تفریح و فرهنگ,Other major durables for recreation and culture,a made header (not printed): the label of 0921 above it,the header above,false
+13,09221,آلات موسیقی و لوازم عمده بادوام برای تفریح و فرهنگ,Musical instruments and major durables for recreation and culture,a made header (not printed): the label of 0922 above it,the header above,false
+13,09231,تعمیر و نگهداری وسایل عمده بادوام تفریح و فرهنگ,Maintenance and repair of major durables for recreation and culture,a made header (not printed): the label of 0923 above it,the header above,false
+13,"09311 A, 09312 A",لوازم بازی، انواع اسباب‌بازی و وسایل سرگرمی,"Games, toys and hobbies",a made header (not printed): the label of 0931 A above it,the header above,false
+13,"09321 A, 09322 A, 09323 A",لوازم ورزشی و تفریحی در اردوگاه‌ها و فضاهای باز,"Equipment for sport, camping and open-air recreation",a made header (not printed): the label of 0932 A above it,the header above,false
+13,09331 A,باغ گیاهان و گل‌ها,"Gardens, plants and flowers",a made header (not printed): the label of 0933 A above it,the header above,false
+13,09341,حیوان‌های خانگی و لوازم مربوط,Pets and related products,a made header (not printed): the label of 0934 above it,the header above,false
+13,09611,هزینه مسافرت‌های دستجمعی (همراه تور),Package holidays (group tours),a made header (not printed): the label of 0961 above it,the header above,false
+13,"10111, 10211, 10221, 10311, 10411",هزینه آموزش,Education,"a made header (not printed): the label of 1011, 1021, 1022, 1031, 1041 above it",the header above,false
+13,10511 A,هزینه آموزش‌های سطح‌بندی نشده,Education not definable by level,a made header (not printed): the label of 1051 A above it,the header above,false
+13,"12311, 12312, 12313",جواهرات، ساعت‌های دیواری و مچی بادوام,"Jewellery, clocks and watches (durable)",a made header (not printed): the label of 1231 above it,the header above,false
+13,12322 A,سایر لوازم شخصی (کم دوام),Other personal effects (semi-durable),a made header (not printed): the label of 1232 A above it,the header above,false
+13,12322 A,سایر لوازم شخصی,Other personal effects,a made header (not printed): the label of 1232 A above it,the header above,false
+13,12511 A,بیمه عمر (خدمت),Life insurance (services),a made header (not printed): the label of 1251 A above it,the header above,false
+13,12521,بیمه‌های مربوط به مسکن (خدمت),Insurance connected with the dwelling (services),a made header (not printed): the label of 1252 above it,the header above,false
+13,12551 A,سایر انواع بیمه (خدمت),Other insurance (services),a made header (not printed): the label of 1255 A above it,the header above,false
+13,12611,خدمات واسطه‌گری‌های مالی که غیر مستقیم اندازه‌گیری می‌شوند (خدمت),Financial intermediation services indirectly measured (FISIM),a made header (not printed): the label of 1261 above it,the header above,false
+13,12621,سایر خدمات مالی طبقه‌بندی نشده در جای دیگر,Other financial services not classified elsewhere,a made header (not printed): the label of 1262 above it,the header above,false
+13,"12711, 12712, 12713",سایر خدمات طبقه‌بندی نشده در جای دیگر,Other services not classified elsewhere,a made header (not printed): the label of 1271 above it,the header above,false
+13,13911,هزینه‌های مذهبی,Religious expenditures,a made header (not printed): the label of 1391 above it,the header above,false
+13,13921,خسارت و دیه,Compensation and blood money (diyeh),a made header (not printed): the label of 1392 above it,the header above,false
+4,04441,سایر خدمات مربوط به واحد مسکونی,Other services relating to the dwelling,a made header (not printed): the label of 0444 above it,the header above,false
+6,06411,هزینه ترک اعتیاد,Addiction treatment,a made header (not printed): the label of 0641 above it,the header above,false
+7,"07231 M, 07232 M",نگهداری و تعمیر وسایل نقلیه شخصی,Maintenance and repair of personal vehicles,a made header (not printed): the label of 0723 M above it,the header above,false
+9,"09541, 09542, 09543",لوازم‌التحریر، لوازم رسم، نقاشی و لوازم هنری,"Stationery, drawing, painting and art supplies",a made header (not printed): the label of 0954 above it,the header above,false
+12,12411 M,حمایت اجتماعی,Social protection,a made header (not printed): the label of 1241 M above it,the header above,false
+13,"05321, 05322",وسایل کوچک برقی (کم دوام),Small electric appliances (semi-durable),a made header (not printed): the label of 0532 above it,the header above,false
+13,"05402 A, 05404 A",انواع ظروف غذاخوری و سایر لوازم خانگی,"Glassware, tableware and household utensils",a made header (not printed): the label of 0540 A above it,the header above,false
+13,"07211, 07212, 07213, 07214",لوازم و قطعات یدکی,Accessories and spare parts,a made header (not printed): the label of 0721 above it,the header above,false
+13,"07231 A, 07232 A",نگهداری و تعمیر وسایل نقلیه شخصی,Maintenance and repair of personal vehicles,a made header (not printed): the label of 0723 A above it,the header above,false
+13,"07241 A, 07242 A",سایر خدمات مربوط به وسایل حمل و نقل تجهیزات شخصی,Other services relating to personal transport equipment,a made header (not printed): the label of 0724 A above it,the header above,false
+13,"07241 A, 07242 A",سایر خدمات مربوط به تجهیزات حمل و نقل شخصی,Other services relating to personal transport equipment,a made header (not printed): the label of 0724 A above it,the header above,false
+13,"09111, 09112",تجهیزات ویژه دریافت، ضبط و تکثیر صدا و تصویر,"Equipment for the reception, recording and reproduction of sound and pictures",a made header (not printed): the label of 0911 above it,the header above,false
+13,"09131, 09132",تجهیزات رایانه,Computer equipment,a made header (not printed): the label of 0913 above it,the header above,false
+13,10111,هزینه آموزش ابتدایی و پیش‌دبستانی,Primary and pre-primary education,a made header (not printed): the label of 1011 above it,the header above,false
+13,"10211, 10221",هزینه آموزش راهنمایی و دبیرستان,Middle and high school education,"a made header (not printed): the label of 1021, 1022 above it",the header above,false
+13,"10211, 10221",هزینه آموزش راهنمایی و دبیرستان / متوسطه 1 و 2,Middle and high school / lower and upper secondary education,"a made header (not printed): the label of 1021, 1022 above it",the header above,false
+13,10311,هزینه آموزش پیش‌دانشگاهی و تقویتی,Pre-university and tutoring education,a made header (not printed): the label of 1031 above it,the header above,false
+13,10411,هزینه آموزش تحصیلات عالی,Higher education,a made header (not printed): the label of 1041 above it,the header above,false
+13,"10511, 10521",هزینه آموزش‌های سطح‌بندی نشده,Education not definable by level,a made header (not printed): the label of 1051 above it,the header above,false
+13,12411 A,حمایت اجتماعی,Social protection,a made header (not printed): the label of 1241 A above it,the header above,false
+13,12511,بیمه غیر درمانی (بازنشستگی و نظایر آن),Non-health insurance (pension and the like),a made header (not printed): the label of 1251 above it,the header above,false
+13,12531,بیمه‌های مربوط به بهداشت و درمان (خدمت),Insurance connected with health (service),a made header (not printed): the label of 1253 above it,the header above,false
+13,12531,بیمه‌های مربوط به بهداشت و درمان,Insurance connected with health,a made header (not printed): the label of 1253 above it,the header above,false
+13,12541,بیمه مرتبط با حمل و نقل,Insurance connected with transport,a made header (not printed): the label of 1254 above it,the header above,false
+13,12551,سایر انواع بیمه (خدمت),Other insurance (services),a made header (not printed): the label of 1255 above it,the header above,false
+13,09212,سایر وسایل عمده بادوام برای تفریح و فرهنگ,Other major durables for recreation and culture,a made header (not printed): the label of 0921 above it,the header above,false
+13,10511,هزینه آموزش‌های سطح‌بندی نشده,Education not definable by level,a made header (not printed): the label of 1051 above it,the header above,false
+12,"12321 M, 12322 M, 12323 M",سایر لوازم شخصی,Other personal effects,a made header (not printed): the label of 1232 M above it,the header above,false
+3,"03131 M, 03132 M",سایر انواع پوشاک و لوازم پوشاکی (کم دوام),Other clothing and clothing accessories (semi-durable),a made header (not printed): the label of 0313 M above it,the header above,false
+3,03141 M,هزینه شستشو، اجرت دوخت، تعمیر و کرایه پوشاک (خدمت),"Cleaning, tailoring, repair and hire of clothing (services)",a made header (not printed): the label of 0314 M above it,the header above,false
+6,06121 M,محصولات پزشکی,Medical products,a made header (not printed): the label of 0612 M above it,the header above,false
+13,03131 A,سایر انواع پوشاک و لوازم پوشاکی (کم دوام),Other clothing and clothing accessories (semi-durable),a made header (not printed): the label of 0313 A above it,the header above,false
+13,03141 A,هزینه شستشو، اجرت دوخت، تعمیر و کرایه پوشاک (خدمت),"Cleaning, tailoring, repair and hire of clothing (services)",a made header (not printed): the label of 0314 A above it,the header above,false
+13,06121 A,محصولات پزشکی,Medical products,a made header (not printed): the label of 0612 A above it,the header above,false
+13,"12511, 12512",بیمه غیر درمانی (بازنشستگی و نظایر آن),Non-health insurance (pension and the like),a made header (not printed): the label of 1251 above it,the header above,false
+6,"06111, 06112",محصولات دارویی و درمانی,Pharmaceutical products,a made header (not printed): the label of 0611 above it,the header above,false
+6,"06121 M, 06122 M",محصولات پزشکی,Medical products,a made header (not printed): the label of 0612 M above it,the header above,false
+6,"06131, 06133",وسایل و تجهیزات درمانی,Therapeutic appliances and equipment,a made header (not printed): the label of 0613 above it,the header above,false
+6,"06211 M, 06212 M",خدمات پزشکی,Medical services,a made header (not printed): the label of 0621 M above it,the header above,false
+6,06222,خدمات دندان‌پزشکی,Dental services,a made header (not printed): the label of 0622 above it,the header above,false
+6,"06232, 06233, 06234",خدمات پیراپزشکی,Paramedical services,a made header (not printed): the label of 0623 above it,the header above,false
+13,06212 A,خدمات پزشکی,Medical services,a made header (not printed): the label of 0621 A above it,the header above,false
+13,"06314 A, 06315 A",خدمات بیمارستانی,Hospital services,a made header (not printed): the label of 0631 A above it,the header above,false
+13,"06314, 06315",خدمات بیمارستانی,Hospital services,a made header (not printed): the label of 0631 above it,the header above,false
+11,11201 M,خدمات تامین جا (مهمانسراها، هتل و مسافرخانه و نظایر آن),"Accommodation services (guesthouses, hotels, inns and the like)",a made header (not printed): the label of 1120 M above it,the header above,false

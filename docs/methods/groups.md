@@ -20,6 +20,18 @@ way the series follow items, as nodes and edges:
 - Every item of every year sits under one group per level.
   `4_groups/members.csv` (`year`, `expenditure_code`, `level_2`, `level_3`,
   `level_4`) is the crosswalk for summing items into groups.
+- **Made headers.** The questionnaire prints a level-4 header only where it
+  divides a level-3 group. A header's code lists the five-digit (level 4) or
+  four-digit (level 3) prefixes of its items, as all but a handful of the
+  printed ones do (those are misprints, corrected in [stage 2](corrections.md)). So where a header has items right under it and no
+  header below, the levels below are made by that rule: under `0721`
+  (spare parts and accessories), level 4 is `07211, 07212, 07213, 07214`, with
+  the label of `0721`; there are {{ groups.made }} made groups. A made group has `printed` false in `groups.csv` (or the years it is
+  printed, where it is printed in some years only), and every item with a
+  six-digit code has a group at every level, whose code says its level. The
+  investments of section 14, five-digit items in a scheme one digit shorter,
+  print no level 4 in any year and get none. `2_corrected` and the results'
+  `headers.csv` stay as printed.
 
 Two kinds of change join the groups.
 

@@ -54,6 +54,19 @@ Two kinds of change join the groups, as nodes and edges:
   change relates to the suggestions (``decision``: confirm, amend, add).  A
   suggestion no row settles is reported as undecided.
 
+* **Made headers**: the questionnaire prints a level-4 header only where it
+  divides a level-3 group (and one level-2 group, 096, has no level 3).  A
+  header's code lists the 5-digit (level 4) or 4-digit (level 3) prefixes
+  of its items, as 1,020 of the 1,027 level-4 headers printed do; so where a
+  header has items right under it and no header below, the levels below it
+  are made by that rule: the code of its items' prefixes (its M or A on
+  each), its own label, ``printed`` false (or the years a header is
+  printed, when it is made in others: 0961 is printed in 1399-1401 only).
+  The investments of section 14, five-digit items in a scheme one digit
+  shorter, print no level 4 in any year and get none.  Every item then has a group at
+  every level, and a group's code says its level.  ``output/2_corrected/``
+  and the results' ``headers.csv`` stay as printed.
+
 A group's id is ``G-``, its code and its first year (``G-0111-1383``,
 ``G-01121+01122-1383``, ``G-0314M-1389``); a content change's is
 ``GC0001``, a header change's ``GH0001``.
@@ -107,6 +120,7 @@ class Line:
     labels: dict[int, str] = field(default_factory=dict)  # year -> label
     parents: dict[int, Line] = field(default_factory=dict)  # year -> the line above
     items: dict[int, set[str]] = field(default_factory=dict)  # year -> item codes under it, at any depth
+    printed: set[int] = field(default_factory=set)  # the years it is printed (others: made, complete_levels)
 
     @property
     def years(self) -> list[int]:
@@ -137,6 +151,13 @@ class Group:
         return self.line.level
 
     @property
+    def printed(self) -> str:
+        """``true`` printed every year, ``false`` made every year, or the
+        years it is printed."""
+        ys = [y for y in self.years if y in self.line.printed]
+        return "true" if len(ys) == len(self.years) else "false" if not ys else " ".join(map(str, ys))
+
+    @property
     def years(self) -> list[int]:
         return sorted(self.labels)
 
@@ -153,6 +174,36 @@ def codes_of(code: str) -> set[str]:
 def _slug(code: str) -> str:
     """'01121, 01122' -> '01121+01122'; '0314 M' -> '0314M'."""
     return "+".join(c.replace(" ", "") for c in code.split(", "))
+
+
+def complete_levels(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    """One questionnaire with the headers it does not print made: below a
+    header of level 2 or 3 with items right under it and no header below,
+    a header of each level down to 4, its code the prefixes of its items
+    (4 digits at level 3, 5 at level 4, with the header's M or A on each),
+    its label the header's, ``made`` set."""
+    out: list[dict[str, str]] = []
+    i = 0
+    while i < len(rows):
+        r = rows[i]
+        out.append(r)
+        i += 1
+        if r["kind"] != "header" or int(r["level"]) >= max(LEVELS):
+            continue
+        level = int(r["level"])
+        j = i
+        while j < len(rows) and rows[j]["kind"] == "item":
+            j += 1
+        under = [x["expenditure_code"] for x in rows[i:j] if x["expenditure_code"]]
+        deeper = j < len(rows) and rows[j]["kind"] == "header" and int(rows[j]["level"]) > level
+        if not under or deeper or any(len(c) != 6 for c in under):
+            continue
+        suffix = re.sub(r"[\d,\s]", "", r["code"].split(",")[-1])
+        for lv in range(level + 1, max(LEVELS) + 1):
+            prefixes = sorted({c[: lv + 1] for c in under})
+            code = ", ".join(f"{p} {suffix}" if suffix else p for p in prefixes)
+            out.append({**r, "level": str(lv), "code": code, "made": "1"})
+    return out
 
 
 def build_lines(rows_by_year: dict[int, list[dict[str, str]]], max_gap: int = MAX_GAP) -> list[Line]:
@@ -173,6 +224,8 @@ def build_lines(rows_by_year: dict[int, list[dict[str, str]]], max_gap: int = MA
                 if ln is None or ln.years[-1] not in window:
                     ln = current[key] = Line(key[0], r["code"], level)
                     lines.append(ln)
+                if r.get("made") != "1":
+                    ln.printed.add(year)
                 ln.labels.setdefault(year, r["description"])
                 ln.level = level
                 stack = {k: v for k, v in stack.items() if k < level}
@@ -595,6 +648,7 @@ def write_groups(groups: list[Group], path: Path, years: list[int] = YEARS) -> N
         "last_year",
         "missing_years",
         "items",
+        "printed",
         "label",
     ]
     with csv_io.writer(path, columns) as w:
@@ -603,7 +657,7 @@ def write_groups(groups: list[Group], path: Path, years: list[int] = YEARS) -> N
             missing = " ".join(str(y) for y in years if ys[0] <= y <= ys[-1] and y not in g.labels)
             w.writerow(
                 [g.id, g.section, g.level, g.code, g.parents.get(ys[-1], ""), ys[0], ys[-1], missing,
-                 len(g.items[ys[-1]]), g.label]
+                 len(g.items[ys[-1]]), g.printed, g.label]
             )  # fmt: skip
 
 
@@ -690,7 +744,7 @@ def main(
     max_gap
         Questionnaires a group may skip.
     """
-    rows = {y: csv_io.read(source / f"questionnaire_{y}.csv") for y in YEARS}
+    rows = {y: complete_levels(csv_io.read(source / f"questionnaire_{y}.csv")) for y in YEARS}
     series = read_series(items / "series.csv")
     item_changes = read_changes(items / "changes.csv")
     steps = item_steps(series, item_changes)

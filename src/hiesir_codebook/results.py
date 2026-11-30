@@ -106,6 +106,7 @@ GROUP_COLUMNS = [
     "last_year",
     "missing_years",
     "items",
+    "printed",
     "label_fa",
     "label_en",
 ]
@@ -381,7 +382,7 @@ def build(
         for s in series_rows
     ]
     out_groups = [
-        {**{k: g[k] for k in GROUP_COLUMNS[:9]}, "label_fa": g["label"], "label_en": en_group[g["group_id"]]}
+        {**{k: g[k] for k in GROUP_COLUMNS[:10]}, "label_fa": g["label"], "label_en": en_group[g["group_id"]]}
         for g in group_rows
     ]
     out_changes = [

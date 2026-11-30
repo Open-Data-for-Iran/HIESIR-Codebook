@@ -233,3 +233,44 @@ def test_groups_are_up_to_date(tmp_path):
     names = ("groups.csv", "members.csv", "changes.csv", "header_changes.csv", "suggested/header_changes.csv")
     for name in names:
         assert (tmp_path / name).read_bytes() == (ROOT / "output" / "4_groups" / name).read_bytes(), name
+
+
+def test_complete_levels_makes_the_headers_the_questionnaire_does_not_print():
+    from hiesir_codebook.linking.groups import complete_levels
+
+    rows = complete_levels(
+        _q(
+            ("s", 13, "section"),
+            ("h", 13, 2, "07 A", "transport"),
+            ("h", 13, 3, "0721 A", "spare parts"),
+            ("i", 13, "072111"),
+            ("i", 13, "072131"),
+            ("h", 13, 3, "0722 A", "fuel"),
+            ("h", 13, 4, "07221 A", "petrol"),
+            ("i", 13, "072211"),
+        )
+    )
+    made = [r for r in rows if r.get("made") == "1"]
+    assert [(r["level"], r["code"], r["description"]) for r in made] == [
+        ("4", "07211 A, 07213 A", "spare parts")
+    ]
+    assert rows.index(made[0]) == 3  # right below its header, above its items
+
+
+def test_complete_levels_leaves_five_digit_items_alone():
+    from hiesir_codebook.linking.groups import complete_levels
+
+    rows = _q(("s", 14, "investments"), ("h", 14, 2, "33", "x"), ("h", 14, 3, "331", "y"), ("i", 14, "33111"))
+    assert complete_levels(rows) == rows
+
+
+def test_every_six_digit_item_has_a_group_at_every_level_and_made_ones_say_so():
+    from hiesir_codebook import csv_io
+
+    members = csv_io.read(ROOT / "output/4_groups/members.csv")
+    six = [m for m in members if len(m["expenditure_code"]) == 6]
+    assert six and all(m["level_2"] and m["level_3"] and m["level_4"] for m in six)
+    groups = {g["group_id"]: g for g in csv_io.read(ROOT / "output/4_groups/groups.csv")}
+    assert groups["G-07211+07212+07213+07214-1400"]["printed"] == "false"
+    assert groups["G-0721-1400"]["printed"] == "true"
+    assert groups["G-0961-1383"]["printed"] == "1399 1400 1401 1402 1403"

@@ -129,6 +129,13 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
         {"pattern": _list("C[0-9]{4}")},
     ),
     "items": ("integer", "Items under the group, at any depth, in its last year.", {}),
+    "printed": (
+        "string",
+        "true: the questionnaire prints the header every year of the group; false: it prints it in none, "
+        "the header is made (its code the prefixes of its items, its label the header's above); or the "
+        "years it is printed, space-separated, when it is made in the others.",
+        {"pattern": "^(true|false|1[34][0-9]{2}( 1[34][0-9]{2})*)$"},
+    ),
     "change_id": ("string", "A change between series. C<number>.", {"pattern": "^C[0-9]{4}$"}),
     "type": (
         "string",
