@@ -79,15 +79,23 @@ suggests them (`4_groups/suggested/header_changes.csv`):
 
 | Type | Meaning |
 |---|---|
-| `relabeled` | the same code goes on under a new label; `detail` says how: `label_broadened`, `label_narrowed`, `label_reworded`, `minor` |
-| `recoded` | one header ends, another starts the same year and takes its items (`112` → `112 M` in 1397) |
+| `relabeled` | the header goes on under a new label; `detail` says how: `label_broadened`, `label_narrowed`, `label_reworded`, `minor` |
+| `continued` | the same header and label under another code: items joined or left and the code, the prefixes of its items, follows them (`detail` `items_added`, `items_dropped`, `items_added_dropped`: condiments `01192, 01193` → `01192, 01193, 01194` in 1384), or only its `M` or `A` came or went, as its other part in another section did (`suffix_changed`: `112` → `112 M` in 1397) |
+| `recall_changed` | the same digits in another section, so asked over another recall period (`1254` from section 12 to section 13 in 1384) |
+| `recoded` | every item carried, under new codes (`06111` → `06111, 06112` in 1395) |
 | `split` | one header ends and several start the same year, its items divided among them (`0313` → `0313 M` and `0313 A` in 1389; the one education header `101, 102, 103, 104` of 1383 → `101`, `102`, `103` and `104` in 1384) |
 | `merged` | several headers end and one starts the same year with their items (`05111`, `05112`, `05113` → `05117` in 1386) |
 | `regrouped` | several end and several start, items going across (`1251 M`, `1251 A`, `1253`, `1255 M`, `1255 A` → `1251`, `1253`, `1255` in 1384) |
 
 A split, merge or regrouping is one change with all its headers, so its card
 sums each side: the education header of 1383 goes on whole as the four of
-1384. Only a relabel or a recode says how the label changed (`detail`).
+1384.
+
+A header's code lists the prefixes of its items, so a new code is news only
+as what happened to its items: one header to one is typed by rule. A new
+label makes it `relabeled`; the same digits in another section
+`recall_changed`; every item carried under new codes `recoded`; anything else
+`continued`, the same header whose items changed.
 
 A label that differs only in how it is written is no change: it is settled in
 `curated/2_corrected/` (`writing.csv`, `labels.csv`), as item labels are. All
@@ -95,10 +103,42 @@ A label that differs only in how it is written is no change: it is settled in
 ({{ groups.header_changes.confirm }} confirmed,
 {{ groups.header_changes.amend }} amended): {{ groups.header_changes.split }}
 split, {{ groups.header_changes.merged }} merged, {{ groups.header_changes.regrouped }}
-regrouped, {{ groups.header_changes.recoded }} recoded and
+regrouped, {{ groups.header_changes.continued }} continued,
+{{ groups.header_changes.recall_changed }} with another recall period,
+{{ groups.header_changes.recoded }} recoded and
 {{ groups.header_changes.relabeled }} relabeled; six of the
 relabels only drop a marker, «(خدمت)» (services) or «(کم دوام)» (semi-durable),
 in 1384 or 1387. The results are in `4_groups/header_changes.csv` (`GH0001`…).
+
+### What went where
+
+A header change says only its shape: `regrouped` does not say that 0631 M
+split, its doctor visits joining 0621 M while its dialysis went to 0631 A.
+That is in its flows, `4_groups/header_change_flows.csv`: the content changes
+from a group on its one side, to one on its other. Each flow says how much
+of the group before went (`from_share`) and how much of the group after came
+from it (`to_share`), by expenditure share, and is typed by the two:
+
+| Type | Of the group before | Of the group after | Example |
+|---|---|---|---|
+| `moved` | all | all | a relabel |
+| `split_off` | part | all | 124 → 124 A in 1384 |
+| `merged_in` | all | part | 0444 A → 0444 in 1384 |
+| `part` | part | part | the one education header of 1383 → 101 in 1384 |
+
+A flow can leave the change for a group on neither of its sides
+(`outside` `to`: the dialysis of 0631 M goes to 0631 A, whose header is
+another change) or come into it from one (`from`: orthodontics from 0622
+into 0621 M). It is `exact` when every item change it goes through starts in
+its one group and ends in its other. An item change that reaches other groups
+too (15 doctor visits regrouped into 9 in 1395) does not say which item went
+where, so its series count on every flow it touches and the shares are at
+most these. No one decides the flows: they follow the item changes, and an
+item change put right puts them right. Of the {{ groups.flows.total }}
+flows, {{ groups.flows.moved }} are moved, {{ groups.flows.split_off }} split off,
+{{ groups.flows.merged_in }} merged in and {{ groups.flows.part }} part;
+{{ groups.flows.not_exact }} are not exact. Each review card of a header
+change shows them under "What went where".
 
 ## The `M` and `A` suffixes
 

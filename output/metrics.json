@@ -115,6 +115,14 @@
   "groups": {
     "total": 1077,
     "made": 314,
+    "flows": {
+      "total": 186,
+      "moved": 40,
+      "split_off": 48,
+      "merged_in": 49,
+      "part": 49,
+      "not_exact": 80
+    },
     "changes": {
       "total": 829,
       "continued": 569,
@@ -135,8 +143,10 @@
       "replaced": 0,
       "unrelated": 0,
       "undecided": 0,
-      "relabeled": 21,
-      "recoded": 31,
+      "relabeled": 22,
+      "continued": 20,
+      "recall_changed": 7,
+      "recoded": 3,
       "split": 20,
       "merged": 7,
       "regrouped": 5

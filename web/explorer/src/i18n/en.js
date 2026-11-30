@@ -89,7 +89,7 @@ export const en = {
     count: (n, e) => `${n} items, ${e} changes`,
     droppedAny: "Dropped: not asked again",
     grel: { continued: "continued", split: "split", merged: "merged", regrouped: "regrouped" },
-    hrel: { relabeled: "heading reworded", recoded: "heading recoded" },
+    hrel: { relabeled: "heading reworded", continued: "heading continued", recall_changed: "heading's recall period changed", recoded: "heading recoded", split: "heading split", merged: "headings merged", regrouped: "headings regrouped" },
     detail: { minor: "minor", label_broadened: "broadened", label_narrowed: "narrowed", label_reworded: "reworded" },
     moved: n => `${n} items`, score: p => `${p}% compatible`,
     groupsTitle: "Group headings: changes between the headers printed above the items",

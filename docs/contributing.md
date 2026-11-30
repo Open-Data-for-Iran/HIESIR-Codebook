@@ -41,7 +41,7 @@ each with its reason:
 | `2_corrected/words.csv` | correct words that hazm's word list lacks, so the automatic fixes leave them alone | `autocorrect` |
 | `2_corrected/header_exceptions.csv` | items printed under a header whose code does not cover them, accepted as printed (a check, it changes nothing) | `check-structure` |
 | `3_items/changes.csv` | the changes between series that happened, one row each (`from_series` → `to_series`, `type`: relabeled, recoded, recall_changed, merged, split, regrouped), or `unrelated` for a suggestion that is none; a suggestion a stated change covers needs no row | `changes` |
-| `4_groups/header_changes.csv` | the changes of group headers that happened, one row each (`from_group` → `to_group`, `type`: relabeled, recoded, split, merged, regrouped, `detail`), or `unrelated` for a suggestion that is none | `groups` |
+| `4_groups/header_changes.csv` | the changes of group headers that happened, one row each (`from_group` → `to_group`, `type`: relabeled, continued, recall_changed, recoded, split, merged, regrouped, `detail`), or `unrelated` for a suggestion that is none | `groups` |
 
 The columns of each are described in [Methods](methods/index.md): [corrections](methods/corrections.md)
 and [matching decisions](methods/items.md). After editing,

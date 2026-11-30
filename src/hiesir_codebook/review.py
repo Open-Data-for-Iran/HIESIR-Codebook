@@ -66,6 +66,7 @@ COLUMNS = [
     "type",
     "detail",
     "year",
+    "level",
     "verdict",
     "ratio",
     "from_codes",
@@ -90,13 +91,14 @@ def _years(r: dict[str, str]) -> str:
     return a if a == b else f"{a}–{b}"
 
 
-def _sides(kind: str, root: Path) -> dict[str, tuple[str, str, str]]:
-    """Each series or group id -> (code, years, label)."""
+def _sides(kind: str, root: Path) -> dict[str, tuple[str, str, str, str]]:
+    """Each series or group id -> (code, years, label, level: a group's 2-4,
+    empty for a series)."""
     if kind == "items":
         rows = csv_io.read(root / ITEMS / "series.csv")
-        return {r["series_id"]: (r["expenditure_code"], _years(r), r["text"]) for r in rows}
+        return {r["series_id"]: (r["expenditure_code"], _years(r), r["text"], "") for r in rows}
     rows = csv_io.read(root / GROUPS / "groups.csv")
-    return {r["group_id"]: (r["code"], _years(r), r["label"]) for r in rows}
+    return {r["group_id"]: (r["code"], _years(r), r["label"], r["level"]) for r in rows}
 
 
 def key_of(row: dict[str, str], kind: str) -> str:
@@ -212,6 +214,8 @@ def review_rows(kind: str, root: Path = Path()) -> pl.DataFrame:
                 "type": f.get("type", "") if unrelated else r["type"],
                 "detail": f.get("detail", "") if unrelated else r.get("detail", ""),
                 "year": f.get("year", ""),
+                # a group header change: the level of its headers (both sides share it)
+                "level": next((int(sides[x][3]) for x in r[a].split() if x in sides and sides[x][3]), None),
                 "verdict": verdict,
                 "ratio": ratio,
                 "from_codes": side(r[a], 0),
@@ -227,7 +231,7 @@ def review_rows(kind: str, root: Path = Path()) -> pl.DataFrame:
                 "checked": r["checked"] == "true",
             }
         )
-    numbers = {"checked": pl.Boolean, "ratio": pl.Float64, "confidence": pl.Float64}
+    numbers = {"checked": pl.Boolean, "ratio": pl.Float64, "confidence": pl.Float64, "level": pl.Int64}
     types = dict.fromkeys(COLUMNS, pl.String) | numbers
     return pl.DataFrame(out, schema=types)
 
@@ -349,6 +353,22 @@ class Context:
     @cached_property
     def groups(self) -> dict[str, dict[str, str]]:
         return {r["group_id"]: r for r in csv_io.read(self.root / GROUPS / "groups.csv")}
+
+    @cached_property
+    def flows(self) -> dict[str, list[dict[str, str]]]:
+        """A header change's sides (``from -> to``, ids sorted) -> its flows
+        in ``4_groups/header_change_flows.csv``."""
+        path = self.root / GROUPS / "header_change_flows.csv"
+        if not path.exists():
+            return {}
+        sides = {
+            r["change_id"]: key_of(r, "groups")
+            for r in csv_io.read(self.root / GROUPS / "header_changes.csv")
+        }
+        out: dict[str, list[dict[str, str]]] = {}
+        for r in csv_io.read(path):
+            out.setdefault(sides[r["change_id"]], []).append(r)
+        return out
 
     @cached_property
     def items(self) -> dict[tuple[int, str], dict[str, str]]:
@@ -941,7 +961,30 @@ class Context:
                 )
             return [r for _, r in sorted(rows, key=lambda t: t[0])]
 
+        # what went where: the flows, the biggest part of the side before
+        # first, each group with its colour (none outside the change)
+        def flow(r: dict[str, str]) -> dict:
+            return {
+                "from": r["from_code"],
+                "to": r["to_code"],
+                "from_hue": hue.get(r["from_code"]) if r["outside"] != "from" else None,
+                "to_hue": hue.get(r["to_code"]) if r["outside"] != "to" else None,
+                "type": r["type"],
+                "from_share": float(r["from_share"]),
+                "to_share": float(r["to_share"]),
+                "exact": r["exact"] == "true",
+                "outside": r["outside"],
+                "items": int(r["items"]),
+            }
+
+        key = f"{' '.join(sorted(a))} -> {' '.join(sorted(b))}"
+        flows = sorted(
+            (flow(r) for r in self.flows.get(key, [])),
+            key=lambda f: (f["outside"] == "from", f["outside"] == "to", f["from"], -f["from_share"]),
+        )
+
         return {
+            "flows": flows,
             "from": [side(g, before) for g in a],
             "to": [side(g, year) for g in b],
             "evidence": {k: ev[k] for k in ("verdict", "ratio", "from_cover", "to_cover", "text")},

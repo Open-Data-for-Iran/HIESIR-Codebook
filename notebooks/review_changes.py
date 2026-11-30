@@ -202,6 +202,7 @@ def _(kind, mo, pick, pl, view):
             "type",
             "detail",
             "year",
+            *(["level"] if kind.value == "groups" else []),
             *_evidence,
             pl.col("from_codes").alias("from"),
             "from_label",

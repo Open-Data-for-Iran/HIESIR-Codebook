@@ -87,7 +87,7 @@ export const fa = {
     count: (n, e) => `${n} قلم، ${e} تغییر`,
     droppedAny: "حذف‌شده: دیگر پرسیده نشده",
     grel: { continued: "ادامه", split: "تفکیک", merged: "ادغام", regrouped: "بازگروه‌بندی" },
-    hrel: { relabeled: "تغییر عنوان سرگروه", recoded: "تغییر کد سرگروه" },
+    hrel: { relabeled: "تغییر عنوان سرگروه", continued: "ادامه سرگروه", recall_changed: "تغییر دوره یادآوری سرگروه", recoded: "تغییر کد سرگروه", split: "تقسیم سرگروه", merged: "ادغام سرگروه‌ها", regrouped: "بازگروه‌بندی سرگروه‌ها" },
     detail: { minor: "جزئی", label_broadened: "گسترده‌تر", label_narrowed: "محدودتر", label_reworded: "بازنویسی" },
     moved: n => `${n} قلم`, score: p => `${p}٪ سازگار`,
     groupsTitle: "سرگروه‌ها: تغییر میان عنوان‌هایی که بالای اقلام چاپ شده‌اند",

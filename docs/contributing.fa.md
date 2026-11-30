@@ -41,7 +41,7 @@ uv run hiesir-codebook check-structure       # check the corrected CSVs from the
 | `2_corrected/words.csv` | واژه‌های درستی که در فهرست hazm نیستند، تا اصلاح خودکار به آن‌ها دست نزند | `autocorrect` |
 | `2_corrected/header_exceptions.csv` | اقلامی که زیر سرگروهی چاپ شده‌اند که کدش آن‌ها را در بر نمی‌گیرد، پذیرفته همان‌طور که چاپ شده‌اند (فقط بررسی، چیزی را تغییر نمی‌دهد) | `check-structure` |
 | `3_items/changes.csv` | تغییرهایی که میان سری‌ها رخ داده، هر کدام یک سطر (`from_series` ← `to_series`، `type`: تغییر عبارت، تغییر کد، تغییر دوره یادآوری، ادغام، تفکیک، بازگروه‌بندی)، یا `unrelated` برای پیشنهادی که تغییری نیست؛ پیشنهادی که تغییری ثبت‌شده آن را در بر می‌گیرد سطری لازم ندارد | `changes` |
-| `4_groups/header_changes.csv` | تغییرهایی که در سرگروه‌ها رخ داده، هر کدام یک سطر (`from_group` ← `to_group`، `type`: تغییر عنوان، تغییر کد، تقسیم، ادغام یا بازگروه‌بندی، `detail`)، یا `unrelated` برای پیشنهادی که تغییری نیست | `groups` |
+| `4_groups/header_changes.csv` | تغییرهایی که در سرگروه‌ها رخ داده، هر کدام یک سطر (`from_group` ← `to_group`، `type`: تغییر عنوان، ادامه، تغییر دوره یادآوری، تغییر کد، تقسیم، ادغام یا بازگروه‌بندی، `detail`)، یا `unrelated` برای پیشنهادی که تغییری نیست | `groups` |
 
 ستون‌های هر فایل در [روش کار](methods/index.md) آمده‌اند: [اصلاحات](methods/corrections.md)
 و [تصمیم‌های تغییر](methods/items.md). پس از ویرایش،

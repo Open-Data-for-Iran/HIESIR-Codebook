@@ -94,6 +94,17 @@ def _decisions(
     return out | {k: types[k] for k in kinds}
 
 
+def _flows(rows: list[dict[str, str]]) -> dict[str, int]:
+    """The flows of the header changes: how many, by type, and how many
+    are not exact."""
+    kinds = Counter(r["type"] for r in rows)
+    return {
+        "total": len(rows),
+        **{k: kinds.get(k, 0) for k in ("moved", "split_off", "merged_in", "part")},
+        "not_exact": sum(r["exact"] != "true" for r in rows),
+    }
+
+
 def _content(rows: list[dict[str, str]]) -> dict[str, int]:
     """The content changes between groups: how many, of each type, and by
     score (1: every series carried; at least 0.95; at least 0.5; below)."""
@@ -227,6 +238,7 @@ def compute(
         "groups": {
             "total": len(_read(groups / "groups.csv")),
             "made": sum(g["printed"] == "false" for g in _read(groups / "groups.csv")),
+            "flows": _flows(_read(groups / "header_change_flows.csv")),
             "changes": _content(_read(groups / "changes.csv")),
             "header_changes": _decisions(
                 groups, group_decisions, ("from_group", "to_group"), HEADER_TYPES, "header_changes.csv"

@@ -44,6 +44,20 @@
 .rv-side-item { padding: 6px 0; border-bottom: 1px dashed var(--rv-rule); }
 .rv-side-item:last-child { border-bottom: 0; }
 .rv-side-id { display: flex; gap: 8px; align-items: baseline; }
+.rv-fls { display: grid; gap: 2px; font-size: .86rem; }
+.rv-fl { display: grid; grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; padding: 4px 8px; border-radius: 8px; background: var(--rv-surface); }
+.rv-fl-h { background: none; font-size: .72rem; color: var(--rv-muted); padding-block: 0; }
+.rv-fl-out { background: none; border: 1px dashed var(--rv-rule); }
+.rv-fl-g { display: flex; align-items: baseline; gap: 2px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-fl-arrow { color: var(--rv-muted); }
+.rv-fl-t { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.rv-fl-o { font-size: .72rem; color: var(--rv-muted); font-style: italic; }
+.rv-fl-s { display: flex; align-items: center; gap: 6px; }
+.rv-fl-bar { flex: 1; height: 6px; border-radius: 3px; background: var(--rv-rule); overflow: hidden; }
+.rv-fl-bar i { display: block; height: 100%; background: var(--rv-muted); }
+.rv-fl-pct { font-size: .76rem; color: var(--rv-muted); min-width: 3.2em; text-align: end; font-variant-numeric: tabular-nums; }
+.rv-dot-none { background: none; border: 1px solid var(--rv-muted); box-sizing: border-box; }
+@media (max-width: 640px) { .rv-fl { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } .rv-fl-h { display: none; } .rv-fl-t, .rv-fl-s { grid-column: span 1; } }
 .rv-made { font-size: .75rem; padding: 0 7px; border-radius: 999px; border: 1px dashed var(--rv-muted); color: var(--rv-muted); font-style: italic; }
 .rv-recall { font-size: .75rem; padding: 0 7px; border-radius: 999px; border: 1px solid var(--rv-rule); color: var(--rv-muted); }
 .rv-yrs { font-size: .8rem; color: var(--rv-muted); }
@@ -133,7 +147,8 @@ mark.gained { background: var(--rv-ok-soft); color: var(--rv-ok); border-radius:
 .rv-tag-part { background: var(--rv-bg); color: var(--rv-fg); box-shadow: inset 0 0 0 1px var(--rv-rule); white-space: nowrap; }
 .rv-dot { display: inline-block; width: .62em; height: .62em; border-radius: 50%; background: var(--h); margin-inline-end: 4px; vertical-align: baseline; }
 .rv-dot-lg { width: .75em; height: .75em; align-self: center; margin-inline-end: 2px; }
-.rv-nb-hue { box-shadow: inset 4px 0 0 var(--h); }
+.rv-nb-hue { position: relative; overflow: hidden; }
+.rv-nb-hue::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--edge); }
 .rv-blk-hue { border-right-color: var(--h); }
 .rv-cover b { color: var(--rv-fg); }
 

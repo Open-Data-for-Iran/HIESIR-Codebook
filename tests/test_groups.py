@@ -118,13 +118,14 @@ def test_content_changes_are_found_and_scored():
 
 
 def test_header_changes_are_typed_by_their_shape():
-    """0313 -> 0313 M is one to one (recoded); 0314 goes on as 0314 M and
-    0314 A, one split with both on its side."""
+    """0313 -> 0313 M is one to one (the same header, only its M came as
+    0314 got an A part); 0314 goes on as 0314 M and 0314 A, one split with
+    both on its side."""
     groups, placement, series = _clothing()
     changes = find_changes(groups, placement, item_steps(series), [], {})
     hs, _ = build_header_changes(groups, changes, [])
     assert {h.key: h.type for h in hs} == {
-        ("G-0313-1", "G-0313M-2"): "recoded",
+        ("G-0313-1", "G-0313M-2"): "continued",
         ("G-0314-1", "G-0314A-2 G-0314M-2"): "split",
     }
     # a curated row names the groups of a side in any order
@@ -155,7 +156,7 @@ def test_an_item_change_carries_its_items():
     (ch,) = find_changes(groups, placement, item_steps(series, item_changes), item_changes, {})
     assert (ch.key, ch.type, ch.score) == (("G-0562M-1", "G-0563M-2"), "continued", 1.0)
     # and the header change is suggested as recoded, the label the same
-    hs, stale = build_header_changes(groups, [ch], [])
+    hs, stale = build_header_changes(groups, [ch], [], item_changes)
     assert not stale
     assert [(h.key, h.type, h.detail, h.decision) for h in hs] == [
         (("G-0562M-1", "G-0563M-2"), "recoded", "", "")
@@ -213,7 +214,7 @@ def test_decisions_need_a_note(tmp_path):
 
 def test_decisions_take_header_types_only(tmp_path):
     path = tmp_path / "header_changes.csv"
-    path.write_text("from_group,to_group,type,detail,note\na-1,b-2,continued,,x\n", encoding="utf-8")
+    path.write_text("from_group,to_group,type,detail,note\na-1,b-2,renamed,,x\n", encoding="utf-8")
     with pytest.raises(ValueError, match="type"):
         load_decisions(path)
 
@@ -274,3 +275,63 @@ def test_every_six_digit_item_has_a_group_at_every_level_and_made_ones_say_so():
     assert groups["G-07211+07212+07213+07214-1400"]["printed"] == "false"
     assert groups["G-0721-1400"]["printed"] == "true"
     assert groups["G-0961-1383"]["printed"] == "1399 1400 1401 1402 1403"
+
+
+def test_flows_say_how_much_of_each_group_went_and_which_leave_the_change():
+    from hiesir_codebook import csv_io
+
+    flows = {
+        (f["change_id"], f["from_code"], f["to_code"]): f
+        for f in csv_io.read(ROOT / "output/4_groups/header_change_flows.csv")
+    }
+    assert {f["type"] for f in flows.values()} <= {"moved", "split_off", "merged_in", "part"}
+    # 124 splits by recall period in 1384: each part is all of the header after
+    split = flows["GH0012", "124", "124 A"]
+    assert (split["type"], split["to_share"], split["exact"]) == ("split_off", "1.000", "true")
+    assert float(split["from_share"]) < 1
+    # the 1395 health change: dialysis leaves 0631 M for 0631 A, a header of another change
+    out = [f for k, f in flows.items() if k[0] == "GH0073" and f["outside"] == "to"]
+    assert [(f["from_code"], f["to_code"]) for f in out] == [("0631 M", "0631 A")]
+    # its doctor visits go through a regrouping that reaches several headers
+    assert flows["GH0073", "0631 M", "0621 M"]["exact"] == "false"
+    # a share is 1 only when it is all of the group
+    for f in flows.values():
+        for side, whole in (("from_share", ("moved", "merged_in")), ("to_share", ("moved", "split_off"))):
+            assert (f[side] == "1.000") == (f["type"] in whole), f
+
+
+def test_a_header_whose_items_change_goes_on_under_the_code_they_give():
+    """0119 condiments keep their label in 1384 while items join under 0119 4x:
+    the code follows them, so the header continued, items added; the same
+    digits in another section is another recall period; only the M or A
+    coming is the same header."""
+    from hiesir_codebook.linking.groups import one_to_one
+
+    rows = {
+        1: _q(("s", 1, "x"), ("h", 1, 4, "01192, 01193", "چاشنی‌ها"), ("i", 1, "011921"), ("i", 1, "011931")),
+        2: _q(
+            ("s", 1, "x"),
+            ("h", 1, 4, "01192, 01193, 01194", "چاشنی‌ها"),
+            ("i", 1, "011921"),
+            ("i", 1, "011931"),
+            ("i", 1, "011945"),
+        ),
+    }
+    series = [_series("011921", 1, 2), _series("011931", 1, 2), _series("011945", 2)]
+    groups, placement = build_groups(rows, series)
+    content = find_changes(groups, placement, item_steps(series), [], {})
+    (h,), _ = build_header_changes(groups, content, [])
+    assert (h.type, h.detail) == ("continued", "items_added")
+
+    def typed(code_a, sec_a, code_b, sec_b):
+        rows = {
+            1: _q(("s", sec_a, "x"), ("h", sec_a, 3, code_a, "خدمات"), ("i", sec_a, "125411")),
+            2: _q(("s", sec_b, "x"), ("h", sec_b, 3, code_b, "خدمات"), ("i", sec_b, "125411")),
+        }
+        series = [_series("125411", 1, 2)]
+        groups, placement = build_groups(rows, series)
+        (ch,) = find_changes(groups, placement, item_steps(series), [], {})
+        return one_to_one(ch.source, ch.target, 2, [ch])
+
+    assert typed("1254", 12, "1254", 13) == ("recall_changed", "")
+    assert typed("1254", 12, "1254 M", 12) == ("continued", "suffix_changed")

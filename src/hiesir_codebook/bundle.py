@@ -260,15 +260,34 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
     ),
     ("group_header_changes.csv", "type"): (
         "string",
-        "relabeled (the same code, a new label), recoded (one header ends, another starts and "
-        "takes its items), split (one ends, several start), merged (several end, one starts) or "
-        "regrouped (several to several); one row per pair.",
-        {"enum": ["relabeled", "recoded", "split", "merged", "regrouped"], "required": True},
+        "One header to one: relabeled (a new label), continued (the same header and label, its code "
+        "following its items or its M or A mark), recall_changed (the same digits in another section, "
+        "asked over another recall period) or recoded (every item carried, under new codes); several: "
+        "split (one ends, several start), merged (several end, one starts) or regrouped (several to "
+        "several).",
+        {
+            "enum": ["relabeled", "continued", "recall_changed", "recoded", "split", "merged", "regrouped"],
+            "required": True,
+        },
     ),
     ("group_header_changes.csv", "detail"): (
         "string",
-        "How the label changed: minor, label_broadened, label_narrowed, label_reworded; empty: not at all.",
-        {"enum": ["minor", "label_broadened", "label_narrowed", "label_reworded"]},
+        "A relabel: how the label changed (minor, label_broadened, label_narrowed, label_reworded). A "
+        "continued header: why its code changed (items_added, items_dropped, items_added_dropped: its "
+        "items; suffix_changed: its M or A came or went, as its other part in another section did). "
+        "Empty otherwise.",
+        {
+            "enum": [
+                "minor",
+                "label_broadened",
+                "label_narrowed",
+                "label_reworded",
+                "items_added",
+                "items_dropped",
+                "items_added_dropped",
+                "suffix_changed",
+            ]
+        },
     ),
     ("group_header_changes.csv", "from_group"): (
         "string",
@@ -304,6 +323,53 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
         "string",
         "A change in a group's header. GH<number>.",
         {"pattern": "^GH[0-9]{4}$", "required": True},
+    ),
+    ("group_header_change_flows.csv", "change_id"): (
+        "string",
+        "The header change the flow is part of. GH<number>.",
+        {"pattern": "^GH[0-9]{4}$", "required": True},
+    ),
+    ("group_header_change_flows.csv", "group_change_id"): (
+        "string",
+        "The group change (group_changes.csv) that is the flow. GC<number>.",
+        {"pattern": "^GC[0-9]{4}$", "required": True},
+    ),
+    ("group_header_change_flows.csv", "type"): (
+        "string",
+        "moved (all of the group before, all of the group after), split_off (part of the one before, "
+        "all of the one after), merged_in (all of the one before, part of the one after) or part "
+        "(part of both).",
+        {"enum": ["moved", "split_off", "merged_in", "part"], "required": True},
+    ),
+    ("group_header_change_flows.csv", "from_share"): (
+        "number",
+        "The expenditure share of the group before (its last year before the change) that went to the "
+        "group after; 1: all of it (at most 0.999 otherwise).",
+        {"minimum": 0, "maximum": 1, "required": True},
+    ),
+    ("group_header_change_flows.csv", "to_share"): (
+        "number",
+        "The expenditure share of the group after (its first year) that came from the group before; "
+        "1: all of it (at most 0.999 otherwise).",
+        {"minimum": 0, "maximum": 1, "required": True},
+    ),
+    ("group_header_change_flows.csv", "exact"): (
+        "boolean",
+        "true: every item change the flow goes through starts in the one group and ends in the other; "
+        "false: one also reaches other groups and does not say which item went where, so the shares "
+        "are at most these.",
+        {"required": True},
+    ),
+    ("group_header_change_flows.csv", "outside"): (
+        "string",
+        "to: the group after is in neither side of the change (the flow leaves it); from: the group "
+        "before is (the flow comes into it); empty: both are in the change.",
+        {"enum": ["to", "from"]},
+    ),
+    ("group_header_change_flows.csv", "items"): (
+        "integer",
+        "Item series that went from the one group to the other.",
+        {},
     ),
     ("change_series.csv", "change_id"): FIELDS["change_id"],
     ("headers.csv", "code"): (
@@ -371,6 +437,17 @@ RESOURCES: dict[str, tuple[str, list[str], list[tuple[list[str], str, list[str]]
         "in long form.",
         ["change_id", "side", "group_id"],
         [(["change_id"], "group_header_changes", ["change_id"]), (["group_id"], "groups", ["group_id"])],
+    ),
+    "group_header_change_flows.csv": (
+        "What went from one group to another inside a header change: one of its group changes, "
+        "with how much of each group it is.",
+        ["change_id", "group_change_id"],
+        [
+            (["change_id"], "group_header_changes", ["change_id"]),
+            (["group_change_id"], "group_changes", ["change_id"]),
+            (["from_group"], "groups", ["group_id"]),
+            (["to_group"], "groups", ["group_id"]),
+        ],
     ),
     "code_corrections.csv": (
         "A wrong code in the raw data, and the code it stands for.",

@@ -155,10 +155,20 @@ function neighbours(card) {
   // it, share a colour (hue): a dot in the badge, an edge on the row
   const hue = k => `--h: var(--rv-hue${k % 6})`;
   const dots = r => (r.hues || []).map(k => `<i class="rv-dot" style="${hue(k)}"></i>`).join("");
+  // the edge always says where the row goes or came from: one colour per
+  // group on the other side, stacked when several; its own block's colour
+  // when it names none
+  const edge = (r, k) => {
+    const ks = r.hues?.length ? r.hues : r.side && k != null ? [k] : [];
+    if (!ks.length) return "";
+    const n = ks.length;
+    const stops = ks.map((h, i) => `var(--rv-hue${h % 6}) ${(i * 100) / n}% ${((i + 1) * 100) / n}%`).join(", ");
+    return ` style="--edge: linear-gradient(${stops})"`;
+  };
   const row = (r, k) => {
-    const own = r.hues?.length === 1 ? r.hues[0] : r.side ? k : null;
+    const e = edge(r, k);
     return `
-        <div class="rv-nb rv-nb-${esc(r.side || "none")}${own == null ? "" : " rv-nb-hue"}"${own == null ? "" : ` style="${hue(own)}"`}>
+        <div class="rv-nb rv-nb-${esc(r.side || "none")}${e ? " rv-nb-hue" : ""}"${e}>
           <code>${esc(r.code)}</code>
           <span class="rv-fa" dir="rtl">${esc(r.label)}</span>
           ${r.status ? `<span class="rv-tag rv-tag-${esc(r.status)}">${dots(r)}${esc(r.tag || r.status)}</span>` : ""}
@@ -188,6 +198,37 @@ function siblings(card) {
 }
 
 /* a group header change: how much of each header the other covers */
+/* what went where inside a header change: one row per flow, with how much
+   of the header before went (of before) and how much of the one after came
+   (of after); at most that where an item change also reaches other headers */
+const FLOW = {
+  moved: ["moved", "all of it, to all of it"],
+  split_off: ["split off", "part of the one before, all of the one after"],
+  merged_in: ["merged in", "all of the one before, part of the one after"],
+  part: ["part", "part of the one before, part of the one after"],
+};
+function flows(c) {
+  if (!c.flows?.length) return "";
+  const dot = k => k == null ? `<i class="rv-dot rv-dot-none"></i>` : `<i class="rv-dot" style="--h: var(--rv-hue${k % 6})"></i>`;
+  // 100% only when it is all of it, 0% only when none: 0.997 is 99%, 0.003 is <1%
+  const pct = v => (v >= 1 ? "100%" : v <= 0 ? "0%" : v < 0.01 ? "<1%" : `${Math.min(99, Math.round(100 * v))}%`);
+  const bar = (v, exact, k) => `<span class="rv-fl-bar" title="${exact ? "" : "at most: an item change also reaches other headers"}"><i style="width:${Math.max(2, Math.round(100 * v))}%;${k == null ? "" : `background: var(--rv-hue${k % 6})`}"></i></span><span class="rv-fl-pct">${exact ? "" : "≤ "}${pct(v)}</span>`;
+  const rows = c.flows.map(f => `
+      <div class="rv-fl${f.outside ? " rv-fl-out" : ""}">
+        <span class="rv-fl-g">${dot(f.from_hue)}<code>${esc(f.from)}</code></span>
+        <span class="rv-fl-arrow">→</span>
+        <span class="rv-fl-g">${dot(f.to_hue)}<code>${esc(f.to)}</code></span>
+        <span class="rv-fl-t" title="${esc(FLOW[f.type]?.[1] || "")}">${esc(FLOW[f.type]?.[0] || f.type)}${f.outside ? `<span class="rv-fl-o" title="${f.outside === "to" ? "the header after is in no side of this change" : "the header before is in no side of this change"}">${f.outside === "to" ? "leaves the change" : "comes from outside"}</span>` : ""}</span>
+        <span class="rv-fl-s">${bar(f.from_share, f.exact, f.from_hue)}</span>
+        <span class="rv-fl-s">${bar(f.to_share, f.exact, f.to_hue)}</span>
+      </div>`).join("");
+  return `<section><div class="rv-sub rv-sec-t">What went where</div>
+    <div class="rv-fls">
+      <div class="rv-fl rv-fl-h"><span>before</span><span></span><span>after</span><span>flow</span><span>of before</span><span>of after</span></div>${rows}
+    </div>
+    <p class="rv-hint">Each row is what went from one header to another: how much of the header before went (by its share of expenditure), and how much of the header after came from it. ≤: an item change also reaches other headers and does not say which item went where, so it is at most that.</p></section>`;
+}
+
 function coverage(c) {
   const e = c.evidence;
   if (!e) return "";
@@ -263,6 +304,7 @@ function card(c, measure, parts) {
       <div>${side(c.from, "from")}</div><div class="rv-arrow">→</div><div>${side(c.to, "to")}</div>
     </div>
     ${coverage(c)}
+    ${flows(c)}
     ${c.replaces ? `<div class="rv-replaces"><span class="rv-sub">Replaces the code's suggestions</span>${c.replaces.split("; ").map(x => `<code>${esc(x)}</code>`).join("")}</div>` : ""}
     <section>
       <div class="rv-sec-h"><span class="rv-sub">Usage by year</span>

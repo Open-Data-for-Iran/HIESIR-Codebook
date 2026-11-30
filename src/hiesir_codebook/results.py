@@ -14,7 +14,9 @@ user of the codebook wants, without having to know the stages:
 - ``group_changes.csv`` and ``group_header_changes.csv``: the changes between
   groups, in what they hold (found by the code, with a score) and in their
   header (stated in ``curated/``); ``group_header_change_groups.csv`` is
-  ``from_group`` / ``to_group`` of the header changes in long form;
+  ``from_group`` / ``to_group`` of the header changes in long form, and
+  ``group_header_change_flows.csv`` what went where inside each: its group
+  changes, each with how much of the two groups it is;
 - ``years.csv``: every year from the first questionnaire PDF to the last,
   and whether the codebook covers it; ``pdfs.csv``: the PDFs, with where to
   download them;
@@ -127,6 +129,21 @@ CHANGE_COLUMNS = [
 ]
 CHANGE_SERIES_COLUMNS = ["change_id", "side", "series_id"]
 GROUP_HEADER_CHANGE_GROUPS_COLUMNS = ["change_id", "side", "group_id"]
+GROUP_HEADER_CHANGE_FLOW_COLUMNS = [
+    "change_id",
+    "group_change_id",
+    "from_group",
+    "to_group",
+    "year",
+    "type",
+    "from_share",
+    "to_share",
+    "exact",
+    "outside",
+    "items",
+    "from_code",
+    "to_code",
+]
 GROUP_CHANGE_COLUMNS = [
     "change_id",
     "from_group",
@@ -422,6 +439,10 @@ def build(
         for side in ("from", "to")
         for g in c[f"{side}_group"].split()
     ]
+    out_group_header_change_flows = [
+        {k: f[k] for k in GROUP_HEADER_CHANGE_FLOW_COLUMNS}
+        for f in csv_io.read(groups / "header_change_flows.csv")
+    ]
     items_of: dict[int, int] = {}
     for r in item_rows:
         items_of[int(r["year"])] = items_of.get(int(r["year"]), 0) + 1
@@ -489,6 +510,7 @@ def build(
             GROUP_HEADER_CHANGE_GROUPS_COLUMNS,
             out_group_header_change_groups,
         ),
+        "group_header_change_flows.csv": (GROUP_HEADER_CHANGE_FLOW_COLUMNS, out_group_header_change_flows),
         "code_corrections.csv": (CODE_CORRECTION_COLUMNS, out_code_corrections),
         "code_usage.csv": (CODE_USAGE_COLUMNS, out_code_usage),
     }

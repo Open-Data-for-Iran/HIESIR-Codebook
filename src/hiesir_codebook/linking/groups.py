@@ -41,18 +41,51 @@ Two kinds of change join the groups, as nodes and edges:
   ``label_narrowed``, ``label_reworded``, ``minor``).  Where lines end,
   others start the same year and items go from the ones to the others, it
   suggests one change for all the headers so joined, its sides lists of
-  groups (as an item merge lists its series), typed by its shape:
-  ``recoded`` one to one, ``split`` one to several (``0313`` -> ``0313 M``
-  and ``0313 A`` in 1389; the one education header of 1383 -> 101, 102,
+  groups (as an item merge lists its series), typed by its shape.  One to
+  one, a header's code lists the prefixes of its items, so a new code is
+  news only as what happened to them: ``relabeled`` under a new label;
+  ``recall_changed`` the same digits in another section, over another
+  recall period (1254 from section 12 to 13 in 1384); ``recoded`` every item
+  carried, under new codes (06111 -> 06111, 06112 in 1395); ``continued``
+  the same header, items joined or left and its code follows them
+  (``detail``: ``items_added``, ``items_dropped``, ``items_added_dropped``:
+  0119 condiments in 1384), or only its M or A came or went as its other
+  part in another section did (``suffix_changed``: 112 -> 112 M in 1397).
+  Several: ``split`` one to several (``0313`` -> ``0313 M`` and ``0313 A``
+  in 1389; the one education header of 1383 -> 101, 102,
   103 and 104 in 1384), ``merged`` several to one (05111, 05112, 05113 ->
-  05117 in 1386), ``regrouped`` several to several.  Only a relabel or a
-  recode says how the label changed (``detail``).
+  05117 in 1386), ``regrouped`` several to several.
   ``curated/4_groups/header_changes.csv`` states what happened, one row per
   header change (``from_group``, ``to_group``: ids, space-separated, ``type``, ``detail``,
   ``note``, ``agent``, ``confidence``, ``checked``), or with type
   ``unrelated`` that a suggestion is none.  The results say how each stated
   change relates to the suggestions (``decision``: confirm, amend, add).  A
   suggestion no row settles is reported as undecided.
+
+* **Flows** (automatic): a header change says only its shape; what went
+  where inside it is in its *flows*, the content changes between a group
+  of its one side and a group of its other.  Each flow says how much of
+  the group before went (``from_share``) and how much of the group after
+  came from it (``to_share``), by expenditure share, and is typed by the
+  two:
+
+  =========== ================= ================= =========================
+  type        of the one before of the one after  example
+  =========== ================= ================= =========================
+  moved       all               all               a relabel
+  split_off   part              all               0631 M -> 0631 A in 1395
+  merged_in   all               part              05111 -> 05117 in 1386
+  part        part              part              0631 M -> 0621 M in 1395
+  =========== ================= ================= =========================
+
+  A flow is ``exact`` when every item change it goes through starts in its
+  one group and ends in its other; where an item change also reaches other
+  groups (15 doctor visits regrouped into 9 in 1395), it cannot say which
+  item went where, so its series count on every flow and the shares are at
+  most that.  A flow may leave the change for a group in none of its sides
+  (``outside`` ``to``: 0631 M gives dialysis to 0631 A in 1395, whose
+  header is another change) or come into it from one (``from``).  No one
+  decides them: they follow the item changes.
 
 * **Made headers**: the questionnaire prints a level-4 header only where it
   divides a level-3 group (and one level-2 group, 096, has no level 3).  A
@@ -79,6 +112,7 @@ Output (``output/4_groups/``):
 * ``changes.csv``: the content changes, with their type and score;
 * ``header_changes.csv``: the header changes
   ``curated/4_groups/header_changes.csv`` states, numbered in order;
+* ``header_change_flows.csv``: the flows of each header change;
 * ``suggested/header_changes.csv``: every header change the code found, as
   found: no id, no decision, no note.
 """
@@ -99,7 +133,11 @@ from .series import Series, read_series
 
 DECISIONS = CURATED_GROUPS / "header_changes.csv"
 CONTENT_TYPES = ("continued", "split", "merged", "regrouped")
-HEADER_TYPES = ("relabeled", "recoded", "split", "merged", "regrouped")
+HEADER_TYPES = ("relabeled", "continued", "recall_changed", "recoded", "split", "merged", "regrouped")
+# how a continued header's code came to change: its items (the code follows
+# them), or its M or A mark (its other part, in another section, came or went)
+ITEM_DETAILS = ("items_added", "items_dropped", "items_added_dropped", "suffix_changed")
+FLOW_TYPES = ("moved", "split_off", "merged_in", "part")
 LEVELS = (2, 3, 4)
 
 # (year, expenditure code) -> {level: group id}
@@ -475,12 +513,51 @@ def _detail(a: str, b: str) -> str:
     return DETAILS.get(kind, "label_reworded")
 
 
-def suggest_header_changes(groups: list[Group], content: list[GroupChange]) -> list[HeaderChange]:
+def _digits(code: str) -> str:
+    """'06312, 06313 M' -> '06312, 06313': the code without its M or A."""
+    return ", ".join(re.sub(r"[^\d]", "", c) for c in code.split(","))
+
+
+def one_to_one(
+    a: Group, b: Group, year: int, content: list[GroupChange], item_changes: list[ItemChange] = ()
+) -> tuple[str, str]:
+    """The type and detail of a header that ends as another starts: a header's
+    code lists the prefixes of its items, so a new code is news only as what
+    happened to its items.  ``relabeled``: under a new label (how it changed);
+    ``recall_changed``: the same digits in another section, asked over
+    another recall period; ``recoded``: every item carried, under new codes;
+    ``continued``: the same header, items joined or left and its code follows
+    them (``items_added``, ``items_dropped``, ``items_added_dropped``), or
+    only its M or A came or went, as its other part in another section did
+    (``suffix_changed``)."""
+    to = b.labels[b.years[0]]
+    if relate(a.label, to).kind != "same":
+        return "relabeled", _detail(a.label, to)
+    if _digits(a.code) == _digits(b.code):
+        if a.section != b.section:
+            return "recall_changed", ""
+        return "continued", "suffix_changed"
+    flows = [gc for gc in content if gc.source is a and gc.target is b and gc.year == year]
+    went: set[str] = set()
+    came: set[str] = set()
+    src, dst = set(), set()
+    for gc in flows:
+        s, d, w, c, _ = _carried(gc, item_changes)
+        src, dst, went, came = src | s, dst | d, went | w, came | c
+    added, dropped = came != dst, went != src
+    if not (added or dropped):
+        return "recoded", ""
+    return "continued", ITEM_DETAILS[0 if not dropped else 1 if not added else 2]
+
+
+def suggest_header_changes(
+    groups: list[Group], content: list[GroupChange], item_changes: list[ItemChange] = ()
+) -> list[HeaderChange]:
     """``relabeled`` where a line goes on under a new label; where lines
     end, others start the same year and items go from the ones to the
-    others, one change for all the headers so joined: ``recoded`` one to
-    one, ``split`` one to several, ``merged`` several to one, ``regrouped``
-    several to several."""
+    others, one change for all the headers so joined: one to one, typed by
+    :func:`one_to_one`; ``split`` one to several, ``merged`` several to one,
+    ``regrouped`` several to several."""
     out: list[HeaderChange] = []
     by_line: dict[int, list[Group]] = defaultdict(list)
     for g in groups:
@@ -517,7 +594,7 @@ def suggest_header_changes(groups: list[Group], content: list[GroupChange]) -> l
         src, dst = joined.setdefault(root(("from " + a.id, y)), ({}, {}))
         src[a.id], dst[b.id] = a, b
     shapes = {
-        (False, False): "recoded",
+        (False, False): "one",
         (False, True): "split",
         (True, False): "merged",
         (True, True): "regrouped",
@@ -525,10 +602,9 @@ def suggest_header_changes(groups: list[Group], content: list[GroupChange]) -> l
     for (_, y), (src, dst) in joined.items():
         kind = shapes[(len(src) > 1, len(dst) > 1)]
         detail = ""
-        if kind == "recoded":
+        if kind == "one":
             (a,), (b,) = src.values(), dst.values()
-            to = b.labels[b.years[0]]
-            detail = "" if relate(a.label, to).kind == "same" else _detail(a.label, to)
+            kind, detail = one_to_one(a, b, y, content, item_changes)
         out.append(HeaderChange(list(src.values()), list(dst.values()), y, kind, detail))
     return out
 
@@ -565,7 +641,7 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
             raise ValueError(f"{path}: type {d.type!r} is none of {', '.join(kinds)} ({d})")
         if d.type == UNRELATED and d.detail:
             raise ValueError(f"{path}: an unrelated row has no detail ({d})")
-        if d.detail and d.detail not in DETAILS.values():
+        if d.detail and d.detail not in (*DETAILS.values(), *ITEM_DETAILS):
             raise ValueError(f"{path}: unknown detail {d.detail!r} ({d})")
         if not d.note.strip():
             raise ValueError(f"{path}: every decision needs a note ({d})")
@@ -609,15 +685,131 @@ def apply_decisions(
 
 
 def build_header_changes(
-    groups: list[Group], content: list[GroupChange], decisions: list[Decision]
+    groups: list[Group],
+    content: list[GroupChange],
+    decisions: list[Decision],
+    item_changes: list[ItemChange] = (),
 ) -> tuple[list[HeaderChange], list[Decision]]:
     """Every header change, with the decisions applied, in order; the final
     ones are numbered."""
-    changes, stale = apply_decisions(suggest_header_changes(groups, content), decisions, groups)
+    changes, stale = apply_decisions(suggest_header_changes(groups, content, item_changes), decisions, groups)
     changes.sort(key=lambda ch: (ch.year, ch.source.section, ch.source.code, ch.target.code))
     for i, ch in enumerate([ch for ch in changes if ch.final], 1):
         ch.id = f"GH{i:04d}"
     return changes, stale
+
+
+# --- flows ---------------------------------------------------------------------
+
+
+@dataclass
+class Flow:
+    """What went from one group of a header change to one of its other side:
+    a content change, with how much of each group it is."""
+
+    change: HeaderChange
+    content: GroupChange
+    from_share: float
+    to_share: float
+    whole_from: bool
+    whole_to: bool
+    exact: bool
+    outside: str = ""  # "to": the group after is in no side of the change; "from": the group before
+
+    @property
+    def type(self) -> str:
+        return {
+            (True, True): "moved",
+            (False, True): "split_off",
+            (True, False): "merged_in",
+            (False, False): "part",
+        }[(self.whole_from, self.whole_to)]
+
+
+def _fraction(part: set[str], whole: set[str], year: int, share: Share, is_whole: bool) -> float:
+    """The expenditure share of ``part`` in ``whole`` (by count without
+    shares): 1 only when it is all of it, at most 0.999 otherwise."""
+    if is_whole:
+        return 1.0
+    total = sum(_share(share, year, _code_of(x)) for x in whole)
+    if total > 0:
+        raw = sum(_share(share, year, _code_of(x)) for x in part & whole) / total
+    else:
+        raw = len(part & whole) / max(1, len(whole))
+    return min(round(raw, 3), 0.999)
+
+
+def _carried(
+    gc: GroupChange, item_changes: list[ItemChange]
+) -> tuple[set[str], set[str], set[str], set[str], bool]:
+    """(the series of the group before, of the group after, those of the one
+    before that went to the one after, those of the one after that came from
+    it, whether every item change it goes through stays in the two)."""
+    a, b = gc.before, gc.after
+    src, dst = gc.source.series[a], gc.target.series[b]
+    went = gc.items & src
+    came = dst & went
+    exact = True
+    for before, after, year in item_changes:
+        if a < year <= b and went & set(before) and dst & set(after):
+            came |= dst & set(after)
+            exact = exact and set(before) <= src and set(after) <= dst
+    return src, dst, went, came, exact
+
+
+def flow(ch: HeaderChange, gc: GroupChange, item_changes: list[ItemChange], share: Share) -> Flow:
+    """One flow of ``ch``: of the series of the group before (in its last
+    year before the change), those that went on to the group after; of the
+    series of the group after (in its first year), those that came from it:
+    the same series, or one an item change starts from a series that went."""
+    a, b = gc.before, gc.after
+    src, dst, went, came, exact = _carried(gc, item_changes)
+    return Flow(
+        ch,
+        gc,
+        _fraction(went, src, a, share, went == src),
+        _fraction(came, dst, b, share, came == dst),
+        went == src,
+        came == dst,
+        exact,
+    )
+
+
+def build_flows(
+    headers: list[HeaderChange], content: list[GroupChange], item_changes: list[ItemChange], share: Share
+) -> list[Flow]:
+    """The flows of every final header change: its content changes that
+    year from a group of its one side, to one of its other or to a group
+    outside it (``outside`` "to": 0631 M gives dialysis to 0631 A in 1395,
+    a header of another change), and into a group of its other side from
+    outside it ("from")."""
+    out = []
+    for ch in headers:
+        if not ch.final:
+            continue
+        src, dst = {g.id for g in ch.sources}, {g.id for g in ch.targets}
+        for gc in content:
+            if gc.year != ch.year or not (gc.source.id in src or gc.target.id in dst):
+                continue
+            f = flow(ch, gc, item_changes, share)
+            f.outside = (
+                "" if gc.source.id in src and gc.target.id in dst else "to" if gc.source.id in src else "from"
+            )
+            out.append(f)
+    return out
+
+
+def write_flows(flows: list[Flow], path: Path) -> None:
+    columns = ["change_id", "group_change_id", "from_group", "to_group", "year", "type",
+               "from_share", "to_share", "exact", "outside", "items", "from_code", "to_code"]  # fmt: skip
+    with csv_io.writer(path, columns) as w:
+        for f in flows:
+            gc = f.content
+            w.writerow(
+                [f.change.id, gc.id, gc.source.id, gc.target.id, gc.year, f.type,
+                 f"{f.from_share:.3f}", f"{f.to_share:.3f}", str(f.exact).lower(), f.outside, len(gc.items),
+                 gc.source.code, gc.target.code]
+            )  # fmt: skip
 
 
 # --- files ---------------------------------------------------------------------
@@ -750,12 +942,15 @@ def main(
     steps = item_steps(series, item_changes)
     groups, placement = build_groups(rows, series, max_gap)
     content = find_changes(groups, placement, steps, item_changes, read_share(usage))
-    headers, stale = build_header_changes(groups, content, load_decisions(decisions))
+    share = read_share(usage)
+    headers, stale = build_header_changes(groups, content, load_decisions(decisions), item_changes)
+    flows = build_flows(headers, content, item_changes, share)
     write_groups(groups, out / "groups.csv")
     write_members(placement, out / "members.csv")
     write_changes(content, out / "changes.csv")
     write_header_changes(headers, out / "header_changes.csv")
     write_header_changes(headers, out / "suggested" / "header_changes.csv", suggested=True)
+    write_flows(flows, out / "header_change_flows.csv")
     kinds = Counter(ch.type for ch in content)
     whole = sum(ch.score == 1 for ch in content)
     print(
@@ -772,6 +967,11 @@ def main(
         + f", undecided {sum(not ch.decision for ch in headers)}; final {sum(final.values())} ("
         + ", ".join(f"{k} {v}" for k, v in final.most_common())
         + ")"
+    )
+    print(
+        f"{len(flows)} flows ("
+        + ", ".join(f"{k} {v}" for k, v in Counter(f.type for f in flows).most_common())
+        + f"; {sum(not f.exact for f in flows)} not exact) -> {(out / 'header_change_flows.csv').as_posix()}"
     )
     for ch in headers:
         if not ch.decision:
