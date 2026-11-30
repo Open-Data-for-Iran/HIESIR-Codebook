@@ -1,6 +1,4 @@
 ﻿from_group,to_group,type,detail,note,agent,confidence,checked
-G-01192+01193-1389,G-01192+01193+01194-1391,recoded,,"the same header, its label unchanged, printed as 01192, 01193, 01194 from 1391 (17 items)",Claude Opus 5.5,0.95,false
-G-01192-1383,G-01192+01193-1384,recoded,,"the same condiments group under the code 01192, 01193: 11 of its 12 items go there; the 12th, cake powder, moved to the sweets (the link 01192 -> 01182, 01183, 01184)",Claude Opus 5.5 Medium,0.85,false
 G-031-1387,G-031A-1389 G-031M-1389,split,,"031 is printed in parts from 1389, its label unchanged: 68 items of its 72 go to 031 M, 4 to 031 A",Claude Opus 5.5,0.95,false
 G-0312-1387,G-0312A-1389 G-0312M-1389,split,,"0312 is printed in parts from 1389, its label unchanged: 42 items of its 44 go to 0312 M, 2 to 0312 A",Claude Opus 5.5,0.95,false
 G-03123+03124-1387,G-03123A+03124A-1389 G-03123M+03124M-1389,split,,"03123, 03124 is printed in parts from 1389, its label unchanged: 11 items of its 13 go to 03123 M, 03124 M, 2 to 03123 A, 03124 A",Claude Opus 5.5,0.95,false
