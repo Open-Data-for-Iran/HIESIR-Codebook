@@ -86,29 +86,29 @@
   "changes": {
     "one_to_one": {
       "suggested": 244,
-      "kept": 194,
+      "kept": 196,
       "confirm": 166,
-      "amend": 27,
+      "amend": 29,
       "add": 1,
-      "replaced": 51,
+      "replaced": 49,
       "unrelated": 0,
       "undecided": 0,
-      "relabeled": 154,
+      "relabeled": 156,
       "recoded": 11,
       "recall_changed": 29
     },
     "many": {
       "suggested": 110,
-      "kept": 166,
+      "kept": 164,
       "confirm": 87,
       "amend": 0,
-      "add": 79,
+      "add": 77,
       "replaced": 13,
       "unrelated": 10,
       "undecided": 0,
       "merged": 133,
       "split": 7,
-      "regrouped": 26
+      "regrouped": 24
     }
   },
   "code_reuse": 6,

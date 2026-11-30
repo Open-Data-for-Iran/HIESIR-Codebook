@@ -245,12 +245,10 @@ What the verification found:
   ready chador" items each joined the black chador of their own group
   (1389), not one of them.
 - **Found in the review by hand.** Reading every decision again against the
-  share of expenditure (which adds up across codes) found three more
+  share of expenditure (which adds up across codes) found two more
   transfers and a missed regrouping. «برنج چمپا و آشی» became «برنج آشی» in
   1387 as Champa rice went to 011115, which names چمپای خوزستان (011114 fell
-  from a share of 0.033 to 0.004 as 011115 rose by about as much); in 1397
-  the surgeon fees left 063147 and 063148 for the hospital bills 063143 and
-  063144; in 1395 the bone-setter item 062322 took the injections of 062319
+  from a share of 0.033 to 0.004 as 011115 rose by about as much); in 1395 the bone-setter item 062322 took the injections of 062319
   (36 -> 408 households) and joins the regrouping of paramedical services.
   The household water heaters of 0531, asked only in 1383, went into the
   building installations 33214 and 33418, the only items that name آبگرمکن
