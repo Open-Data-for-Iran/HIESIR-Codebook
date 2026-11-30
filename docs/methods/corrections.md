@@ -167,7 +167,7 @@ printed in several ways one wording. `canonical.py` reads the labels as the
 corrections leave them and groups those whose finished forms (what the steps
 make of them, so a glued word or a respelling the steps settle counts for
 nothing) differ only in spaces, ZWNJs, the Arabic forms of ی and ک, hamza, the
-length of an ellipsis, how the items of a list are joined (`،` or `و`) and
+case of Latin letters (`mp3 player` / `MP3 Player`), the length of an ellipsis, how the items of a list are joined (`،` or `و`) and
 whether the list ends in "and so on" (`و ...`, `غیره`, `و نظایر آن`): `تختخواب و میزتوالت` /
 `تختخواب و میز توالت`, `لوله‌کشی آب ونصب کنتور` / `لوله‌کشی آب، نصب کنتور`. It judges what the steps make of
 each variant by how many words hazm does not know, then by how often the variant

@@ -194,7 +194,7 @@ def bus(
 
 
 def pipeline(lang: str) -> Drawing:
-    """The stages of the build, and the hand-kept decisions that three of them read."""
+    """The stages of the build, and the hand-kept decisions that four of them read."""
     d = Drawing(
         "pipeline",
         lang,
@@ -202,10 +202,11 @@ def pipeline(lang: str) -> Drawing:
         d_t(lang, "How the codebook is made", "چگونه ساخته می‌شود"),
         d_t(
             lang,
-            "The questionnaire PDFs are extracted as printed, corrected, matched across years and grouped;"
-            " the hand-kept decisions in curated/ feed the last three stages.",
-            "فایل‌های PDF پرسشنامه‌ها همان‌طور که چاپ شده‌اند استخراج، سپس اصلاح، در طول سال‌ها پیوند و"
-            " گروه‌بندی می‌شوند؛ تصمیم‌های دستی پوشه curated/ به سه مرحله آخر می‌رسند.",
+            "The questionnaire PDFs are extracted as printed, corrected, matched across years, grouped"
+            " and joined into the results; the hand-kept decisions in curated/ feed the last four stages.",
+            "فایل‌های PDF پرسشنامه‌ها همان‌طور که چاپ شده‌اند استخراج، سپس اصلاح، در طول سال‌ها پیوند،"
+            " گروه‌بندی و در نتیجه‌ها به هم پیوسته می‌شوند؛ تصمیم‌های دستی پوشه curated/ به چهار مرحله آخر"
+            " می‌رسند.",
         ),
     )
     stages = [
@@ -214,15 +215,16 @@ def pipeline(lang: str) -> Drawing:
         ("2_corrected/", d.t("As intended", "متن درست")),
         ("3_items/", d.t("Items across|years", "اقلام در طول|سال‌ها")),
         ("4_groups/", d.t("Groups across|years", "گروه‌ها در طول|سال‌ها")),
+        ("5_results/", d.t("Results|and alerts", "نتیجه‌ها|و هشدارها")),
     ]
-    nw, gap, ny, nh = 112, 28, 76, 76
+    nw, gap, ny, nh = 96, 19, 76, 76
     xs = [4 + i * (nw + gap) for i in range(len(stages))]
     for i, (folder, name) in enumerate(stages):
         d.node(xs[i], ny, nw, nh, [("code", folder)] + [("name", s) for s in name.split("|")])
         if i:
             d.edge([(xs[i - 1] + nw, ny + nh / 2), (xs[i], ny + nh / 2)])
     # curated/: one bar over the stages it feeds, a dashed drop into each
-    bx, bw = xs[2], xs[4] + nw - xs[2]
+    bx, bw = xs[2], xs[5] + nw - xs[2]
     d.nodes.append(
         f'<rect x="{d.x(bx, bw):g}" y="4" width="{bw}" height="36" rx="6" class="dg-node accent"/>'
     )
@@ -233,7 +235,7 @@ def pipeline(lang: str) -> Drawing:
         f' dominant-baseline="central">'
         f'<tspan class="dg-code">⁦curated/⁩</tspan><tspan class="dg-name"> {esc(words)}</tspan></text>'
     )
-    for i in (2, 3, 4):
+    for i in (2, 3, 4, 5):
         d.edge([(xs[i] + nw / 2, 40), (xs[i] + nw / 2, ny)], kind="accent dashed")
     return d
 

@@ -24,6 +24,7 @@ from . import (
     CURATED_CORRECTED,
     CURATED_GROUPS,
     CURATED_ITEMS,
+    CURATED_RESULTS,
     EXTRACTED,
     GROUPS,
     ITEMS,
@@ -164,6 +165,7 @@ def compute(
     groups: Path = GROUPS,
     item_decisions: Path = CURATED_ITEMS / "changes.csv",
     group_decisions: Path = CURATED_GROUPS / "header_changes.csv",
+    alerts: Path = CURATED_RESULTS / "alerts.csv",
 ) -> dict:
     """Every figure, as plain JSON-able data."""
     corrections = curated / "corrections.csv"
@@ -244,6 +246,7 @@ def compute(
                 groups, group_decisions, ("from_group", "to_group"), HEADER_TYPES, "header_changes.csv"
             ),
         },
+        "alerts": {"total": len(_read(alerts)) if alerts.exists() else 0},
     }
 
 

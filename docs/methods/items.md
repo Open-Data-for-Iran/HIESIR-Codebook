@@ -297,6 +297,19 @@ after a label correction merged two series), is reported as stale, and a
 suggestion nothing settles as undecided; the tests fail on both until
 `curated/` is updated.
 
+## When the data and the text disagree {#alerts}
+
+The changes follow the text only. Household counts can prompt a second look
+at a label, but never make a change the label does not state. When the counts
+show a shift that no label states, it becomes an alert in
+`curated/5_results/alerts.csv` instead: written in English and Persian, with
+the labels, the numbers and what to compare instead, and shown on every series
+it names. `A0001`: in 1397, 063147 and 063148 drop «حق‌الزحمه پرداختی بابت
+عمل جراحی» from their label but still say they are paid outside the hospital
+bill, so they are only relabeled. Yet their households fell by about three
+quarters while the hospital bills (063143, 063144) rose by about as many, so
+surgeon fees were very likely reported with the bill from 1397.
+
 ## How labels are compared
 
 `compare.py` is used by both stages. Two

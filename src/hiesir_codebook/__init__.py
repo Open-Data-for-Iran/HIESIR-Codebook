@@ -28,7 +28,7 @@ CURATED_CORRECTED = (
 )  # misreads.csv, corrections.csv, typos.csv, writing.csv, labels.csv, labels_en.csv
 CURATED_ITEMS = CURATED / "3_items"  # changes.csv, labels_en.csv
 CURATED_GROUPS = CURATED / "4_groups"  # changes.csv, labels_en.csv
-CURATED_RESULTS = CURATED / "5_results"  # section_notes.csv
+CURATED_RESULTS = CURATED / "5_results"  # section_notes.csv, alerts.csv
 CURATED_DATA = CURATED / "data"  # code_corrections.csv: wrong codes in the raw data
 
 # the years in the codebook: those whose PDF has a usable text layer (1363-1381
