@@ -2,7 +2,7 @@
 S-011114-1383 S-011115-1383,S-011114-1387 S-011115-1387,regrouped,,"«برنج چمپا و آشی» became «برنج آشی» in 1387: Champa rice, half of 011114, went to 011115, whose label already names چمپای خوزستان (and added لنجان اصفهان); 011114 fell from a share of 0.033 to 0.004 as 011115 rose from 0.222 to 0.256; neither is comparable across 1387; households 1386: 1340 -> 1387: 1356, x0.87 relative to the group (x1.16) (expected x0.51-1.81); fits",Claude Opus 5.5,0.85,false
 S-011122-1383,S-011122-1384,relabeled,label_broadened,"households 1383: 464 -> 1384: 500, x0.99 relative to the group (x1.09); fits",Claude Opus 5.5 Medium,0.90,false
 S-011122-1384,S-011122-1389,relabeled,label_broadened,"households 1388: 538 -> 1389: 495, x0.89 relative to the group (x1.04); fits",Claude Opus 5.5 Medium,0.90,false
-S-011125-1383,S-011125-1384,relabeled,label_narrowed,"households 1383: 77 -> 1384: 33, x0.39 relative to the group (x1.09); too few",Claude Opus 5.5 Medium,0.80,false
+S-011125-1383,S-011125-1384,relabeled,label_reworded,"millet is itself an unmilled cereal, so «سایر غلات آسیاب نشده» still covers it; households 1383: 77 -> 1384: 33, x0.39 relative to the group (x1.09); too few, and 66 again in 1385",Claude Opus 5.5,0.90,false
 S-011154-1383,S-011154-1384,relabeled,label_broadened,"households 1383: 2892 -> 1384: 2992, x0.95 relative to the group (x1.09); fits",Claude Opus 5.5 Medium,0.90,false
 S-011155-1383,S-011155-1389,relabeled,label_broadened,"households 1388: 249 -> 1389: 258, x1.0 relative to the group (x1.04); fits",Claude Opus 5.5 Medium,0.90,true
 S-011164-1383,S-011164-1384,relabeled,label_broadened,"households 1383: 17889 -> 1384: 19499, x1.0 relative to the group (x1.09); fits",Claude Opus 5.5 Medium,0.90,true
