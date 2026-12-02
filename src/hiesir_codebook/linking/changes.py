@@ -573,12 +573,13 @@ def conflicts(changes: list[Change]) -> list[str]:
         if not r.final:
             continue
         y = r.year
+        name = r.id or " ".join(sorted(r.key[0]))
         for c in r.sources:
             if c.years[-1] >= y:
-                problems.append(f"{c.id} goes on into {y}, so {r.id or " ".join(sorted(r.key[0]))} ({r.type}) does not break it")
+                problems.append(f"{c.id} goes on into {y}, so {name} ({r.type}) does not break it")
         for c in r.targets:
             if c.years[0] != y:
-                problems.append(f"{c.id} does not start in {y}, so {r.id or " ".join(sorted(r.key[0]))} ({r.type}) does not break it")
+                problems.append(f"{c.id} does not start in {y}, so {name} ({r.type}) does not break it")
     for r in live:
         if r.is_one_to_one:
             continue

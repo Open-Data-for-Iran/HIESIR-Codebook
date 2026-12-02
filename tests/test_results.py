@@ -218,7 +218,9 @@ def test_bundles_nest_by_the_changes_that_widen():
         {"change_id": "C0003", "year": "3", "from_series": "P Q", "to_series": "M"},
     ]
     rows, members, by_year = bundles.build(years, code, changes)
-    series = {r["bundle_id"]: {m["series_id"] for m in members if m["bundle_id"] == r["bundle_id"]} for r in rows}
+    series = {
+        r["bundle_id"]: {m["series_id"] for m in members if m["bundle_id"] == r["bundle_id"]} for r in rows
+    }
     got = {frozenset(series[r["bundle_id"]]): (r["level"], r["width"], r["changes"]) for r in rows}
     assert got == {
         # one to one changes carry a bundle on, one code a year
@@ -233,13 +235,18 @@ def test_bundles_nest_by_the_changes_that_widen():
         frozenset("Y"): ("1", "1", ""),
     }
     top = next(r for r in rows if r["level"] == "2")
-    assert {r["parent"] for r in rows if series[r["bundle_id"]] <= set("PQM") and r is not top} == {top["bundle_id"]}
+    assert {r["parent"] for r in rows if series[r["bundle_id"]] <= set("PQM") and r is not top} == {
+        top["bundle_id"]
+    }
     assert [(r["year"], r["codes"]) for r in by_year if r["bundle_id"] == top["bundle_id"]] == [
-        ("1", "p q"), ("2", "p q"), ("3", "m"), ("4", "m")
+        ("1", "p q"),
+        ("2", "p q"),
+        ("3", "m"),
+        ("4", "m"),
     ]
     # a later merge that touches a bundle takes it in whole
     years.update(M=[3], X=[3], Z=[4])
-    later = changes[2:] + [{"change_id": "C0004", "year": "4", "from_series": "M X", "to_series": "Z"}]
+    later = [*changes[2:], {"change_id": "C0004", "year": "4", "from_series": "M X", "to_series": "Z"}]
     rows, members, _ = bundles.build(years, code | {"Z": "z"}, later)
     lv = {r["bundle_id"]: r for r in rows}
     root = next(r for r in rows if not r["parent"] and r["level"] == "3")

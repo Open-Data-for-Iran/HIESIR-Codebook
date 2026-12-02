@@ -411,8 +411,16 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
         "The most series it holds in one year: 1, follow one code; more, add the codes up.",
         {"minimum": 1, "required": True},
     ),
-    ("bundles.csv", "first_year"): ("integer", "The first year one of its series is printed.", {"required": True}),
-    ("bundles.csv", "last_year"): ("integer", "The last year one of its series is printed.", {"required": True}),
+    ("bundles.csv", "first_year"): (
+        "integer",
+        "The first year one of its series is printed.",
+        {"required": True},
+    ),
+    ("bundles.csv", "last_year"): (
+        "integer",
+        "The last year one of its series is printed.",
+        {"required": True},
+    ),
     ("bundles.csv", "year"): (
         "integer",
         "The year of the merges, splits or regroups that made it; empty for level 1.",
@@ -424,8 +432,16 @@ OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
         {"pattern": _list("C[0-9]{4}")},
     ),
     ("bundles.csv", "series"): ("integer", "Series in it, those of the bundles inside it included.", {}),
-    ("bundle_series.csv", "bundle_id"): ("string", "A bundle. B<number>.", {"pattern": "^B[0-9]{4}$", "required": True}),
-    ("bundle_years.csv", "bundle_id"): ("string", "A bundle. B<number>.", {"pattern": "^B[0-9]{4}$", "required": True}),
+    ("bundle_series.csv", "bundle_id"): (
+        "string",
+        "A bundle. B<number>.",
+        {"pattern": "^B[0-9]{4}$", "required": True},
+    ),
+    ("bundle_years.csv", "bundle_id"): (
+        "string",
+        "A bundle. B<number>.",
+        {"pattern": "^B[0-9]{4}$", "required": True},
+    ),
     ("bundle_years.csv", "series"): (
         "string",
         "Its series printed that year, space-separated.",

@@ -74,7 +74,9 @@ def test_matched_is_up_to_date(tmp_path):
     from hiesir_codebook.linking.series import load_breaks
 
     breaks = load_breaks(root / "curated" / "3_items" / "breaks.csv")
-    series = build_series({y: load_year(y, root / "output" / "2_corrected") for y in ALL_YEARS}, breaks=breaks)
+    series = build_series(
+        {y: load_year(y, root / "output" / "2_corrected") for y in ALL_YEARS}, breaks=breaks
+    )
     write_series(series, tmp_path / "series.csv", ALL_YEARS)
     decisions = load_decisions(root / "curated" / "3_items" / "changes.csv")
     changes, stale = build_changes(series, decisions, ALL_YEARS)
@@ -118,5 +120,5 @@ def test_a_change_with_a_series_on_both_sides_is_an_error(tmp_path):
         "S-1 S-2,S-2,merged,,x,me,0.9,true\n",
         encoding="utf-8",
     )
-    with pytest.raises(ValueError, match="breaks.csv"):
+    with pytest.raises(ValueError, match=r"breaks\.csv"):
         load_decisions(path)

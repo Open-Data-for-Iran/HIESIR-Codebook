@@ -166,7 +166,9 @@ def read_series(path: Path, years: list[int] = YEARS) -> list[Series]:
     return out
 
 
-def main(*, source: Path = CORRECTED, out: Path = ITEMS, max_gap: int = MAX_GAP, breaks: Path = BREAKS) -> None:
+def main(
+    *, source: Path = CORRECTED, out: Path = ITEMS, max_gap: int = MAX_GAP, breaks: Path = BREAKS
+) -> None:
     """Matching stage 1: series, output/2_corrected/ -> output/3_items/series.csv.
 
     Parameters
