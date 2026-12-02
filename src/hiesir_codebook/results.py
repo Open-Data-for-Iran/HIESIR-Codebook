@@ -60,7 +60,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from . import bundles
 from . import (
     CORRECTED,
     CURATED_CORRECTED,
@@ -73,6 +72,7 @@ from . import (
     ITEMS,
     RESULTS,
     SUPPORTED_YEARS,
+    bundles,
     csv_io,
 )
 from .extraction.pdfs import RELEASE_URL
@@ -85,9 +85,9 @@ ITEM_COLUMNS = [
     "section",
     "code",
     "sub",
-    "label_fa",
     "printed",
     "intended",
+    "label_fa",
     "label_en",
     "series_id",
     "group_l2",
@@ -415,9 +415,9 @@ def build(
                     "section": r["section"],
                     "code": r["code"],
                     "sub": r["sub"],
-                    "label_fa": r["description"],
                     "printed": r["printed"],
                     "intended": r["intended"],
+                    "label_fa": r["description"],
                     "label_en": en_series[sid],
                     "series_id": sid,
                     "group_l2": m["level_2"],

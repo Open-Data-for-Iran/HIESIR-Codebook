@@ -42,12 +42,12 @@ series' id is ``S-``, its code and its first year: ``S-011111-1383``.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .. import CORRECTED, CURATED_ITEMS, ITEMS, csv_io
 from .compare import MAX_GAP, YEARS, Item, load_year, relate
-
 
 BREAKS = CURATED_ITEMS / "breaks.csv"
 BREAK_COLUMNS = ["series_id", "year", "reason", "agent", "confidence", "checked"]
@@ -78,7 +78,7 @@ class Series:
 
 
 def build_series(
-    items_by_year: dict[int, list[Item]], max_gap: int = MAX_GAP, breaks: list[dict[str, str]] = ()
+    items_by_year: dict[int, list[Item]], max_gap: int = MAX_GAP, breaks: Sequence[dict[str, str]] = ()
 ) -> list[Series]:
     """Series of the items of every year, cut where ``breaks`` say.  Each
     code is printed once a year: the structure check of
