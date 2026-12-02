@@ -62,4 +62,4 @@ addopts = "-m 'not slow'"
 markers = ["slow: re-extracts every PDF (needs data/pdf/); run with -m slow"]
 
 [tool.uv.sources]
-dabir = { path = "../OD4IR/Dabir", editable = true }
+dabir = { git = "https://github.com/Open-Data-for-Iran/Dabir.git", rev = "5fc8150746cd1a156f512ea656c7e6ca3f104262" }

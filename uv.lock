@@ -392,7 +392,7 @@ wheels = [
 [[package]]
 name = "dabir"
 version = "0.0.1"
-source = { editable = "../OD4IR/Dabir" }
+source = { git = "https://github.com/Open-Data-for-Iran/Dabir.git?rev=5fc8150746cd1a156f512ea656c7e6ca3f104262#5fc8150746cd1a156f512ea656c7e6ca3f104262" }
 dependencies = [
     { name = "fonttools" },
     { name = "pikepdf" },
@@ -582,7 +582,7 @@ docs = [
 [package.metadata]
 requires-dist = [
     { name = "cyclopts", specifier = ">=5.5.2" },
-    { name = "dabir", editable = "../OD4IR/Dabir" },
+    { name = "dabir", git = "https://github.com/Open-Data-for-Iran/Dabir.git?rev=5fc8150746cd1a156f512ea656c7e6ca3f104262" },
     { name = "polars", specifier = ">=2.1.0" },
     { name = "xlsxwriter", specifier = ">=3.3.4" },
 ]
