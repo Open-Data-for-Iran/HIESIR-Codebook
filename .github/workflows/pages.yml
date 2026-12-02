@@ -24,26 +24,28 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
+      - name: Install project dependencies
+        run: uv sync --locked --group docs
       - name: Download the questionnaire PDFs (release "questionnaires", checked against data/pdfs.csv)
         # without the PDFs the extraction tests skip, so on main that is an error;
         # a pull request only warns
         run: |
-          if ! uv run hiesir-codebook pdfs download; then
+          if ! uv run --no-sync hiesir-codebook pdfs download; then
             if [ "${{ github.event_name }}" = pull_request ]; then
-              echo "::warning::no 'questionnaires' release with PDFs; extraction is not tested and the site is built without them"
+              echo "::warning::questionnaire PDF download or verification failed; see the download log"
             else
-              echo "::error::no 'questionnaires' release with PDFs; the extraction cannot be tested"
+              echo "::error::questionnaire PDF download or verification failed; see the download log"
               exit 1
             fi
           fi
       - name: Tests (output/ must be up to date; with the PDFs, 1_extracted/ too)
-        run: uv run --group docs pytest -m "slow or not slow"
+        run: uv run --no-sync pytest -m "slow or not slow"
       - name: Lint
-        run: uv run ruff check . && uv run ruff format --check .
+        run: uv run --no-sync ruff check . && uv run --no-sync ruff format --check .
       - name: Build the site
         env:
           HIESIR_PDF_DIR: data/pdf
-        run: uv run --group docs mkdocs build --strict
+        run: uv run --no-sync mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
