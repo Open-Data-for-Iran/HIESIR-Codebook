@@ -34,3 +34,17 @@ its usage by year, its neighbours, its rows as printed and its note, and its
 
 After editing, run `uv run hiesir-codebook build --no-extract` and review
 the diff in `output/`. The columns are described in `docs/methods/`.
+
+## Why 054045 has no recorded predecessors in 1386
+
+The last questionnaire to list choppers (`054024`, annual recall) and
+earthenware and stone cookware (`054031`, monthly recall) was 1385. In 1386
+the questionnaire introduced `054045` for other household articles, with
+annual recall. Its wording leaves open which goods it covers. The sum of
+the two earlier household counts was 49, compared with 160 for the new
+code. The different recall periods also limit that comparison.
+
+The timing alone provides too little evidence to treat the two earlier
+items as an exhaustive match for the new code. We removed the manually
+added merge from `3_items/changes.csv` and leave the relationship unknown.
+There was no automatic suggestion to reject with an `unrelated` row.

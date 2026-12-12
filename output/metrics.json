@@ -99,14 +99,14 @@
     },
     "many": {
       "suggested": 110,
-      "kept": 163,
+      "kept": 162,
       "confirm": 87,
       "amend": 0,
-      "add": 76,
+      "add": 75,
       "replaced": 13,
       "unrelated": 10,
       "undecided": 0,
-      "merged": 133,
+      "merged": 132,
       "split": 7,
       "regrouped": 23
     }
@@ -124,15 +124,15 @@
       "not_exact": 82
     },
     "changes": {
-      "total": 842,
-      "continued": 566,
-      "split": 73,
-      "merged": 52,
-      "regrouped": 151,
+      "total": 839,
+      "continued": 572,
+      "split": 70,
+      "merged": 49,
+      "regrouped": 148,
       "score_1": 419,
       "score_95": 180,
       "score_50": 83,
-      "score_low": 160
+      "score_low": 157
     },
     "header_changes": {
       "suggested": 84,
