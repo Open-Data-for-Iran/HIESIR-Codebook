@@ -2,6 +2,8 @@
 
 Where everything lives, what each column means, and how to load the files without losing the leading zeros.
 
+See [Codebook concepts](concepts.md) for annual keys, raw-code corrections and a worked example of a merge.
+
 !!! tip "Just looking up an item?"
     The [explorer](explorer.md) answers most questions without opening a CSV.
 

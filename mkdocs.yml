@@ -12,7 +12,9 @@ hooks:
 nav:
   - Home: index.md
   - Explorer: explorer.md
+  - Concepts: concepts.md
   - Data files: data.md
+  - Classifications: classifications.md
   - Questionnaires: questionnaires.md
   - Methods:
       - methods/index.md
@@ -47,7 +49,9 @@ plugins:
           nav_translations:
             Home: خانه
             Explorer: جست‌وجوی اقلام
+            Concepts: مفاهیم
             Data files: فایل‌های داده
+            Classifications: طبقه‌بندی‌ها
             Questionnaires: پرسشنامه‌ها
             Methods: روش کار
             Corrections: اصلاحات

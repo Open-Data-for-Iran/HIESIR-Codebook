@@ -6,7 +6,8 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Start with Step 0. Treat each checkbox as a small change that can be reviewed
+Steps 0 through 1 are complete. Continue with Step 2.
+Treat each checkbox as a small change that can be reviewed
 independently. Mark a step complete when its acceptance check passes. Add tests
 alongside each change. The API examples below describe the target interface.
 
@@ -40,8 +41,8 @@ bundle.diagnostics()
 bundle.mapping(raw=True)
 ```
 
-An **item** is an annual expenditure entry. A **category** is a position in that
-year's classification. A **change** records a historical relationship. A **bundle**
+An **item** is an annual expenditure entry. A **classification** organizes items
+into **categories** with annual membership. A **change** records a historical relationship. A **bundle**
 is a derived set of annual selections for comparison. `Codebook` opens the data
 and `History` holds a query result. Series, historical group IDs and graph
 traversal remain internal.
@@ -119,25 +120,58 @@ and the Dabir source are unchanged.
 notebook still has 306 of 367 item decisions and 83 of 84 header decisions
 awaiting human checks. Track those separately from API development.
 
-### Step 1 — Define the public vocabulary and identities
+### Step 0.5 — Define the classification model (complete)
 
-**Start in** `docs/data.md`, `docs/methods/items.md` and `docs/methods/groups.md`.
-Add `docs/concepts.md` and its Persian counterpart.
+**Implementation** in [classifications.py](src/hiesir_codebook/classifications.py),
+with [examples and rules](docs/classifications.md) and
+[tests](tests/test_classifications.py). This is the annual membership layer.
+The `Codebook` interface and historical queries come later.
 
-- [ ] Document item identity as year plus canonical expenditure code. Preserve
+- [x] Keep questionnaire sections and recall periods on the original items.
+  Read their actual annual classification paths, including inferred and combined
+  headers and paths ending at level 3.
+- [x] Scope each category code to its classification. Reuse analytical definitions
+  across years with explicit annual assignments. Anchor questionnaire codes to
+  a year because the same code can change meaning.
+- [x] Support independent flat and hierarchical classifications. Distinguish
+  exclusivity from complete coverage of a declared item universe.
+- [x] Inherit membership up the hierarchy, deduplicate ancestors and reject
+  conflicting assignments. Require evidence before carrying membership across
+  years, including across splits and merges.
+- [x] Keep partial, unknown and unassigned items visible outside full totals.
+- [x] Use the questionnaire as the default and first maintained classification.
+  Allow local definitions without editing the questionnaire. Demonstrate combining
+  monthly and annual clothing and overlapping research categories.
+
+**Acceptance check** Run `uv run --locked pytest tests/test_classifications.py`.
+Every annual path must match the results. The same item can belong to a second
+classification without changing its questionnaire path or recall period.
+
+**Follow-up data work** Maintain separate versioned definitions for combined
+expenditure categories, commodities such as rice, and durability as their scope
+and assignments are reviewed. Record provenance, exceptions and changes in
+definition. The examples do not establish official mappings for these schemes.
+
+### Step 1 — Define the public vocabulary and identities (complete)
+
+**Contract** in [English](docs/concepts.md) and [Persian](docs/concepts.fa.md).
+Search spans years. All item and category lookups require a year.
+
+- [x] Document item identity as year plus canonical expenditure code. Preserve
   leading zeros and define numeric lookup separately from raw-data corrections.
-- [ ] Define annual category identity and unambiguous lookup for combined
+- [x] Specify category identity as classification, year and code for every
+  scheme. Keep reusable definitions internal. Define unambiguous lookup for combined
   headers, inferred headers, repeated codes and suffixes such as `0314 M`.
   Keep questionnaire sections separate from classification levels.
-- [ ] Map public categories to the current historical groups and annual membership.
+- [x] Map public categories to the current historical groups and annual membership.
   Keep `4_groups/`, existing identifiers and CSV names compatible.
-- [ ] Define change identity and its stability across releases. Distinguish
+- [x] Define change identity and its stability across releases. Distinguish
   recorded decisions, observed differences and derived comparisons.
-- [ ] Specify behavior for missing years, ambiguous codes, unsupported years
+- [x] Specify behavior for missing years, ambiguous codes, unsupported years
   and unknown equivalence. Document which queries return collections.
 
-**Done when** a reader can identify an item and its category in one year and
-follow a change without knowing any internal series IDs.
+**Acceptance check** Follow the 1389 merge in the concepts guide in either
+direction using only annual codes. Verify examples with `pytest tests/test_concepts.py`.
 
 ### Step 2 — Load completed data independently of production
 
@@ -147,6 +181,8 @@ follow a change without knowing any internal series IDs.
 - [ ] Add `storage/loader.py` and `storage/schema.py` for a results directory
   and an unpacked release with `datapackage.json`. Validate keys, columns,
   relationships and supported schema versions. Identify unversioned local builds.
+- [ ] Feed the annual classification model from loaded tables. Add a registry
+  for maintained and local definitions, with explicit handling of name conflicts.
 - [ ] Add `storage/index.py` with in-memory lookups for year/code, category
   membership, series observations, incoming and outgoing changes and participants.
 - [ ] Export `Codebook` from `api/codebook.py` through the package root.
@@ -167,11 +203,14 @@ packages fail with a useful message identifying the affected table and field.
 
 - [ ] Implement `cb.item(year, code)` with labels, printed and intended text,
   recall period, section, alerts and source location. Handle missing page boxes.
-- [ ] Implement `cb.category(year, code)`, parent/child navigation, descendants,
-  ancestor path and all member items. Expose `item.category`, `item.categories`
-  and `item.category_at(level)`.
-- [ ] Derive annual category and membership views in memory. If other consumers
-  need them, publish `categories.csv` and `category_items.csv` through
+- [ ] Implement `cb.classifications`, `cb.classification(name)` and
+  `cb.category(year, code, classification="questionnaire")`. With a commodity
+  classification installed, discover rice via `cb.search("rice", classification="commodity")`
+  and select `cb.category(1403, "rice", classification="commodity")`.
+  Keep actual matching years visible in search. Provide parent/child navigation,
+  paths and all memberships, including multiple branches in overlapping schemes.
+- [ ] Expose the Step 0.5 annual views through the API. If other consumers
+  need them, publish `classifications.csv`, `categories.csv` and `category_items.csv` through
   `results.py` and `package.py` with schema and regression tests.
 - [ ] Implement `cb[year]`, `items()`, `categories(level=...)` and search by
   Persian text, English text and code. Support iteration, indexing and
@@ -210,6 +249,8 @@ Use `changes.csv`, `change_series.csv`, category changes and alerts as inputs.
 - [ ] Traverse backward and forward through series and complete change events.
   Keep direct successors, other participants and potential comparison items
   distinguishable. A merge of A and B into C does not imply A equals C.
+- [ ] Distinguish changes to an analytical definition from changes in its
+  annual items. Shared category names do not establish comparability.
 - [ ] Implement `item.history()` and `category.history()` with `reference`,
   `years`, `items`, `changes` and `alerts`. Include direct changes by default.
   Expose the full history of contributing items when inspecting a bundle.
@@ -350,7 +391,7 @@ expected totals, including the raw-code correction case.
 `scripts/mkdocs_hooks.py`, `pyproject.toml` and `.github/workflows/pages.yml`.
 
 - [ ] Add bilingual quick starts, guides, API reference and methodology.
-  Explain the four public concepts before introducing internal tables.
+  Explain the five public concepts before introducing internal tables.
 - [ ] Align explorer terminology and default detail with Python. Offer bundle
   alternatives, period selection, qualifications and mapping downloads.
   Share expected-result fixtures across Python and JavaScript.
