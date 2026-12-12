@@ -1,0 +1,106 @@
+"""A single annual questionnaire item."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
+
+from .collections import Collection
+from .source import Alert, Source
+
+if TYPE_CHECKING:
+    from ..classifications import Status
+    from .category import Category
+    from .codebook import Codebook
+
+
+@dataclass(frozen=True, slots=True, repr=False)
+class Item:
+    _cb: Codebook
+    year: int
+    code: str
+    _row: dict = field(compare=False)
+
+    def __repr__(self) -> str:
+        return f"Item({self.year}, {self.code!r}, {self.label!r})"
+
+    @property
+    def raw_code(self) -> int:
+        """Numeric form of the canonical code, before raw-data corrections."""
+        return int(self.code)
+
+    @property
+    def label(self) -> str:
+        return self.label_fa if self._cb.language == "fa" else self.label_en
+
+    @property
+    def label_fa(self) -> str:
+        return self._row["label_fa"]
+
+    @property
+    def label_en(self) -> str:
+        return self._row["label_en"]
+
+    @property
+    def printed(self) -> str | None:
+        return self._row["printed"]
+
+    @property
+    def intended(self) -> str:
+        return self._row["intended"]
+
+    @property
+    def section(self) -> int:
+        return self._row["section"]
+
+    @property
+    def recall_period(self) -> str:
+        return self._cb._index.recall[self._row["series_id"]]
+
+    @property
+    def source(self) -> Source:
+        index = self._cb._index
+        return Source.from_row(
+            self._row, index.pdf_urls.get(self.year), index.sections[self.year, self.section]
+        )
+
+    @property
+    def alerts(self) -> tuple[Alert, ...]:
+        rows = self._cb._index.alerts.get(self._row["series_id"], ())
+        return tuple(
+            Alert(
+                r["alert_id"],
+                r["year"],
+                r["title_fa"],
+                r["title_en"],
+                r["text_fa"],
+                r["text_en"],
+                r["checked"],
+            )
+            for r in rows
+        )
+
+    @property
+    def category(self) -> Category:
+        return self.categories[-1]
+
+    @property
+    def categories(self) -> Collection[Category]:
+        """Questionnaire path, starting at level 2."""
+        return self.categories_in("questionnaire")
+
+    def category_at(self, level: int) -> Category:
+        for category in self.categories:
+            if category.level == level:
+                return category
+        raise KeyError((self.year, self.code, level))
+
+    def categories_in(self, classification: str, *, status: Status = "full") -> Collection[Category]:
+        """Membership across all branches of a registered annual scheme."""
+        scheme = self._cb.classification(classification, year=self.year)
+        if self.code not in scheme.universe:
+            return Collection(())
+        return Collection(
+            self._cb.category(self.year, code, classification=classification)
+            for code in scheme.categories_for(self.code, status=status)
+        )

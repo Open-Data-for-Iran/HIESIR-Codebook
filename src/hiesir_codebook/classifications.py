@@ -80,6 +80,10 @@ class Classification:
 
         self._members: dict[str, dict[str, Status]] = {code: {} for code in definitions}
         self._paths = paths
+        self._children: dict[str, list[str]] = defaultdict(list)
+        for code, definition in definitions.items():
+            if definition.parent is not None:
+                self._children[definition.parent].append(code)
         for item, direct in by_item.items():
             full = {code for code, status in direct.items() if status == "full"}
             if exclusive and len(full) > 1:
@@ -99,6 +103,10 @@ class Classification:
         self.unassigned = self.universe.difference(by_item)
         self.unresolved = frozenset(item for item, rows in by_item.items() if "full" not in rows.values())
         self.exhaustive = not self.unassigned and not self.unresolved
+        self._memberships: dict[str, dict[str, Status]] = defaultdict(dict)
+        for code in sorted(paths, key=lambda c: (len(paths[c]), c)):
+            for item, status in self._members[code].items():
+                self._memberships[item][code] = status
 
     def _path(self, code: str) -> tuple[str, ...]:
         path = []
@@ -118,12 +126,22 @@ class Classification:
             raise ValueError(f"unknown assignment status: {status}")
         return tuple(sorted(item for item, value in self._members[category].items() if value == status))
 
-    def categories_for(self, item: str) -> tuple[str, ...]:
-        """All fully assigned categories, parents first."""
+    def path(self, code: str) -> tuple[str, ...]:
+        """Ordered category codes from root through the selected category."""
+        return self._paths[code]
+
+    def children(self, code: str) -> tuple[str, ...]:
+        if code not in self.categories:
+            raise KeyError(code)
+        return tuple(sorted(self._children.get(code, ())))
+
+    def categories_for(self, item: str, *, status: Status = "full") -> tuple[str, ...]:
+        """All categories at the requested status, parents first."""
+        if status not in ("full", "partial", "unknown"):
+            raise ValueError(f"unknown assignment status: {status}")
         if item not in self.universe:
             raise KeyError(item)
-        codes = (code for code, members in self._members.items() if members.get(item) == "full")
-        return tuple(sorted(codes, key=lambda code: (len(self._paths[code]), code)))
+        return tuple(code for code, value in self._memberships.get(item, {}).items() if value == status)
 
 
 def questionnaire(year: int, results: Path = RESULTS) -> Classification:

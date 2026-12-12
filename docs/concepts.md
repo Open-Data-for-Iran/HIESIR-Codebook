@@ -3,9 +3,41 @@
 **Search across years. Choose a year to identify an item or category.**
 The year tells you which questionnaire, wording and membership you are starting from.
 
-This page defines the planned Python interface. The [annual classification
-example](classifications.md) works today. The examples using `cb` describe
-queries to be implemented in later roadmap steps.
+The [offline Python API](data.md#quick-start) supports annual browsing and search.
+Change queries, histories and bundles are planned for later steps.
+
+## Browse one questionnaire
+
+```python
+from hiesir_codebook import Codebook
+
+cb = Codebook(path="output/5_results")
+q = cb[1403]
+rice = q.item("011111")
+print(rice.label_fa, rice.label_en, rice.recall_period)
+print(rice.category.path)
+print(q.category("01111, 01112").items.to_frame())
+print(q.categories(level=2))
+print(cb.search("rice", kind="item")[:5].to_frame())
+```
+
+`cb.item(1403, "011111")` and `q.item("011111")` return the same annual item.
+`label` defaults to English. Pass `language="fa"` to `Codebook` for Persian.
+Inspect `printed`, `intended`, `section`, `alerts` and `source` on the item.
+`source.bbox` gives left, top, right and bottom in PDF points. For the missing
+page in 1383 section 2, the page and box are `None`. Read `source.note_en` for
+the reason. Inferred categories have no source.
+
+Use `item.categories` for the questionnaire path and `item.category` for the
+deepest category. Follow `parent`, `children`, `ancestors` or `descendants` on
+a category. Its `items` include fully assigned members of all descendants once.
+Questionnaire levels start at 2. Local classification levels start at 1.
+
+Search matches English word prefixes, Persian text and codes in either digit
+form. Use `kind="item"` or `kind="category"` to narrow a search. With no filters
+you get items and all registered categories. A named classification defaults
+to categories. Add `kind="item"` to search its fully assigned items. Results
+retain one row per match per year. Iterate, slice or call `to_frame()` for Polars.
 
 ## What identifies a result?
 
@@ -38,11 +70,8 @@ isolate just that item. The broader bundle is an alternative that expands
 the 1388 selection. History should show the merge and explain this trade-off.
 
 ```python
-item = cb.item(1389, "011241")
-category = cb.category(1389, "01124")
-history = item.history()
-history.changes
-history.bundles
+print(cb.item(1389, "011241").category)
+print(cb.category(1388, "01124").items.to_frame())
 ```
 
 ## Look up an item
@@ -66,7 +95,7 @@ and records their recall period. A category organizes items. An independent
 classification can combine monthly and annual clothing while preserving the
 section and recall period of each item.
 
-For example, with a locally installed commodity classification:
+For example, after registering a local commodity classification for 1403:
 
 ```python
 matches = cb.search("rice", classification="commodity", kind="category")

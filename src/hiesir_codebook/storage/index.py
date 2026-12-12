@@ -23,8 +23,19 @@ class Index:
             raise ValueError("years.csv: no year has status 'covered'")
 
         groups = {r["group_id"]: r for r in tables.groups.iter_rows(named=True)}
+        self.pdf_urls = {
+            year: url for year, url in tables.pdfs.select("year", "url").iter_rows() if year in self.years
+        }
+        self.sections = {(r["year"], r["section"]): r for r in tables.sections.iter_rows(named=True)}
+        self.headers = {(r["year"], r["code"]): r for r in tables.headers.iter_rows(named=True)}
+        alerts = {r["alert_id"]: r for r in tables.alerts.iter_rows(named=True)}
+        self.alerts: dict[str, list[dict]] = defaultdict(list)
+        for aid, sid in tables.alert_series.select("alert_id", "series_id").iter_rows():
+            self.alerts[sid].append(alerts[aid])
+        self.recall = dict(tables.series.select("series_id", "recall_period").iter_rows())
         series_codes = dict(tables.series.select("series_id", "expenditure_code").iter_rows())
         annual: dict[int, list[dict]] = {year: [] for year in self.years}
+        self.annual_offsets: dict[int, list[int]] = {year: [] for year in self.years}
         self.items: dict[ItemKey, int] = {}
         numeric: dict[tuple[int, int], list[str]] = defaultdict(list)
         observations: dict[str, list[ItemKey]] = defaultdict(list)
@@ -35,6 +46,7 @@ class Index:
             if series_codes.get(sid) != code:
                 raise ValueError(f"items.csv: {year} {code} disagrees with series_id {sid}")
             annual[year].append(row)
+            self.annual_offsets[year].append(offset)
             self.items[year, code] = offset
             numeric[year, int(code)].append(code)
             observations[sid].append((year, code))

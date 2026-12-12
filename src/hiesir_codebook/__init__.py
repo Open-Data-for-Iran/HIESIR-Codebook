@@ -7,9 +7,22 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from .api.category import Category
     from .api.codebook import Codebook
+    from .api.item import Item
 
-__all__ = ["CSV_COLUMNS", "Codebook", "Row", "build", "extract", "extract_year", "main", "write_csv"]
+__all__ = [
+    "CSV_COLUMNS",
+    "Category",
+    "Codebook",
+    "Item",
+    "Row",
+    "build",
+    "extract",
+    "extract_year",
+    "main",
+    "write_csv",
+]
 
 # --- where things live --------------------------------------------------------
 # data/     external inputs, not in git (PDFs, hazm's word list) except the
@@ -46,6 +59,14 @@ _EXTRACTION = ("CSV_COLUMNS", "Row", "build", "extract", "extract_year", "write_
 
 
 def __getattr__(name: str):
+    if name == "Category":
+        from .api.category import Category
+
+        return Category
+    if name == "Item":
+        from .api.item import Item
+
+        return Item
     if name == "Codebook":
         from .api.codebook import Codebook
 

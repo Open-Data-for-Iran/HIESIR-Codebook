@@ -32,6 +32,20 @@ print(combined.codes("clothing"))
 print(q.categories_for("031231"))  # Still under 031 A
 ```
 
+Register this local definition on an open codebook to browse both classifications.
+
+```python
+from hiesir_codebook import Codebook
+
+cb = Codebook("output/5_results")
+cb.register(combined)
+print(cb.item(1403, "031231").categories_in("my_expenditure"))
+print(cb.category(1403, "clothing", classification="my_expenditure").items.to_frame())
+```
+
+Use `category.members(status="partial")` or `item.categories_in(name, status="unknown")`
+to inspect incomplete assignments separately.
+
 This example combines **codes**. Convert expenditure amounts to a common time
 basis before summing them. Check each year's branches before reusing the rule.
 The questionnaire is the default and currently the only maintained scheme.

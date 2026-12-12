@@ -32,6 +32,20 @@ print(combined.codes("clothing"))
 print(q.categories_for("031231"))
 ```
 
+برای مرور هر دو طبقه‌بندی، تعریف محلی را در نمونهٔ بازشده ثبت کنید.
+
+```python
+from hiesir_codebook import Codebook
+
+cb = Codebook("output/5_results", language="fa")
+cb.register(combined)
+print(cb.item(1403, "031231").categories_in("my_expenditure"))
+print(cb.category(1403, "clothing", classification="my_expenditure").items.to_frame())
+```
+
+برای بررسی جداگانهٔ عضویت‌های ناقص از `category.members(status="partial")`
+یا `item.categories_in(name, status="unknown")` استفاده کنید.
+
 این نمونه **کدها** را گرد هم می‌آورد. پیش از جمع زدن مبالغ، دورهٔ زمانی هزینه‌ها
 را یکسان کنید. برای هر سال نیز کد شاخه‌ها را دوباره بررسی کنید. در حال حاضر
 فقط طبقه‌بندی اصلی پرسشنامه همراه پروژه نگهداری می‌شود. ترکیب پوشاک نمونه‌ای

@@ -3,18 +3,28 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Literal
 
 from ..classifications import Classification
 from ..storage.index import Index
 from ..storage.loader import Tables, load
+from .category import Category
+from .collections import Collection
+from .item import Item
+from .questionnaire import Questionnaire
+from .search import Kind, search
 
 
 class Codebook:
     """Open a results directory or an unpacked release without building or downloading."""
 
-    def __init__(self, path: str | Path):
+    def __init__(self, path: str | Path, *, language: Literal["en", "fa"] = "en"):
+        if language not in ("en", "fa"):
+            raise ValueError("language must be 'en' or 'fa'")
+        self.language = language
         self._version, self._tables = load(Path(path))
         self._index = Index(self._tables)
+        self._items = self._tables.items
 
     @property
     def version(self) -> str | None:
@@ -43,3 +53,75 @@ class Codebook:
     def register(self, classification: Classification) -> None:
         """Add a local annual scheme to this instance without replacing existing data."""
         self._index.register(classification)
+
+    def __getitem__(self, year: int) -> Questionnaire:
+        self._index.check_year(year)
+        return Questionnaire(self, year)
+
+    def _item_at(self, offset: int) -> Item:
+        row = self._items.row(offset, named=True)
+        return Item(self, row["year"], row["expenditure_code"], row)
+
+    def item(self, year: int, code: str | int) -> Item:
+        """Look up an exact string or the numeric form of an expenditure code."""
+        return self._item_at(self._index.item_offset(year, code))
+
+    def _years(self, year: int | None, classification: str = "questionnaire") -> tuple[int, ...]:
+        if year is not None:
+            self.classification(classification, year=year)
+            return (year,)
+        if classification not in self.classifications:
+            raise KeyError(classification)
+        return tuple(y for y in self.years if (classification, y) in self._index.classifications)
+
+    def items(self, year: int | None = None) -> Collection[Item]:
+        return Collection(
+            self._item_at(offset) for y in self._years(year) for offset in self._index.annual_offsets[y]
+        )
+
+    def category(self, year: int, code: str, *, classification: str = "questionnaire") -> Category:
+        scheme = self.classification(classification, year=year)
+        if code not in scheme.categories:
+            raise KeyError((classification, year, code))
+        return Category(self, year, code, classification)
+
+    def categories(
+        self, year: int | None = None, *, level: int | None = None, classification: str = "questionnaire"
+    ) -> Collection[Category]:
+        entries = (
+            Category(self, y, code, classification)
+            for y in self._years(year, classification)
+            for code in self.classification(classification, year=y).categories
+        )
+        return Collection(c for c in entries if level is None or c.level == level)
+
+    def search(
+        self,
+        query: str | int,
+        *,
+        year: int | None = None,
+        kind: Kind | None = None,
+        classification: str | None = None,
+    ) -> Collection[Item | Category]:
+        """Search items and all registered categories. A named scheme defaults to categories."""
+        if kind not in (None, "item", "category"):
+            raise ValueError("kind must be 'item' or 'category'")
+        name = classification if classification is not None else "questionnaire"
+        years = self._years(year, name)
+
+        def candidates():
+            for y in years:
+                scheme = self.classification(name, year=y)
+                if kind == "item" or (kind is None and classification is None):
+                    for item in self.items(y):
+                        if classification is None or (
+                            item.code in scheme.universe and scheme.categories_for(item.code)
+                        ):
+                            yield item
+                if kind != "item":
+                    names = self.classifications if classification is None else (name,)
+                    for scheme_name in names:
+                        if (scheme_name, y) in self._index.classifications:
+                            yield from self.categories(y, classification=scheme_name)
+
+        return search(query, candidates())

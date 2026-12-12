@@ -42,7 +42,9 @@ from hiesir_codebook import Codebook
 
 cb = Codebook(path="output/5_results")
 print(cb.years)
-print(cb.classification(year=1403).categories_for("011111"))
+rice = cb[1403].item("011111")
+print(rice.label, rice.category.path)
+print(cb.search("برنج", year=1403, kind="item").to_frame())
 ```
 
 ```bash

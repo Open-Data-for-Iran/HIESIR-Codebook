@@ -6,7 +6,7 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Steps 0 through 2 are complete. Continue with Step 3.
+Steps 0 through 3 are complete. Continue with Step 4.
 Treat each checkbox as a small change that can be reviewed
 independently. Mark a step complete when its acceptance check passes. Add tests
 alongside each change. The API examples below describe the target interface.
@@ -198,30 +198,32 @@ the production pipeline. Step 3 will wrap the indexes in researcher-facing objec
 
 ## Phase II — Exploration
 
-### Step 3 — Build Item, Category and annual browsing
+### Step 3 — Build Item, Category and annual browsing (complete)
 
 **Start in** `api/item.py`, `api/category.py`, `api/collections.py` and
 `api/questionnaire.py`. Read `items.csv`, `groups.csv`, `headers.csv`,
 `series.csv`, `sections.csv` and `pdfs.csv`.
 
-- [ ] Implement `cb.item(year, code)` with labels, printed and intended text,
+- [x] Implement `cb.item(year, code)` with labels, printed and intended text,
   recall period, section, alerts and source location. Handle missing page boxes.
-- [ ] Build `cb.category(year, code, classification="questionnaire")` on
+- [x] Build `cb.category(year, code, classification="questionnaire")` on
   `cb.classifications` and `cb.classification(name, year=year)`. With a commodity
   classification installed, discover rice via `cb.search("rice", classification="commodity")`
   and select `cb.category(1403, "rice", classification="commodity")`.
   Keep actual matching years visible in search. Provide parent/child navigation,
   paths and all memberships, including multiple branches in overlapping schemes.
-- [ ] Expose the Step 0.5 annual views through the API. If other consumers
-  need them, publish `classifications.csv`, `categories.csv` and `category_items.csv` through
-  `results.py` and `package.py` with schema and regression tests.
-- [ ] Implement `cb[year]`, `items()`, `categories(level=...)` and search by
+- [x] Expose the Step 0.5 annual views through the API. Keep memberships
+  in memory for now. Revisit publishing classification tables when another
+  consumer needs them. Existing results and package schemas stay unchanged.
+- [x] Implement `cb[year]`, `items()`, `categories(level=...)` and search by
   Persian text, English text and code. Support iteration, indexing and
   `to_frame()` with Polars as the native backend.
 
-**Done when** every covered annual item round-trips through lookup and its
-category path. Check `cb.item(1395, 11241)` against `cb.item(1395, "011241")`
-and include combined and inferred headers in tests.
+**Acceptance check** Run `uv run --locked pytest tests/test_browsing.py`.
+All 22,864 annual entries round-trip through string and numeric lookup and
+their questionnaire paths. Tests also cover inferred and combined headers,
+missing pages, alerts, search across gaps and overlapping local definitions.
+See [annual browsing](docs/concepts.md) and [local schemes](docs/classifications.md).
 
 ### Step 4 — Expose changes consistently
 
