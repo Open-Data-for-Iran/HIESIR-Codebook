@@ -1,0 +1,337 @@
+# HIESIR Codebook Python API roadmap
+
+The researcher starts with an expenditure item or category in one questionnaire.
+The library explains its history, shows which comparisons are possible, and returns
+the codes to select in each requested year.
+
+## How to work through this plan
+
+Start with Step 0. Treat each checkbox as a small change that can be reviewed
+independently. Mark a step complete when its acceptance check passes. Add tests
+alongside each change. The API examples below describe the target interface.
+
+| Suggested Python release | Steps | Usable result |
+|---|---|---|
+| 0.2.0 | 0–3 | Browse a questionnaire and inspect an item or category |
+| 0.3.0 | 4–6 | Follow changes across years and inspect original wording |
+| 0.4.0 | 7–8 | Reconstruct exact selections and discover broader bundles |
+| 0.5.0 | 9–10 | Evaluate approximate comparisons and export mappings |
+| 1.0.0 | 11 | Install and use a documented, stable API |
+
+Python releases, data releases and schema versions evolve independently.
+
+## Target experience
+
+```python
+import hiesir_codebook as hies
+
+cb = hies.Codebook(path="output/5_results")
+item = cb.item(1395, "011241")
+history = item.history()
+
+history.items
+history.changes
+history.bundles
+item.history(detail="all")
+
+bundle = history.compare(years=[1388, 1389, 1395])
+bundle.codes(1388)
+bundle.diagnostics()
+bundle.mapping(raw=True)
+```
+
+An **item** is an annual expenditure entry. A **category** is a position in that
+year's classification. A **change** records a historical relationship. A **bundle**
+is a derived set of annual selections for comparison. `Codebook` opens the data
+and `History` holds a query result. Series, historical group IDs and graph
+traversal remain internal.
+
+## Phase I — Foundation
+
+### Step 0 — Establish a reproducible baseline
+
+**Start in** `tests/test_review.py`, `tests/test_series.py`, `curated/3_items/changes.csv`
+and `uv.lock`.
+
+- [ ] Inspect the working changes before rebuilding. Keep the review decisions and
+  dependency changes separate. Record which lockfile changes are intentional.
+- [ ] Reproduce the last observed failures with the focused command below. Make
+  the review test use a fixture with known checked and unchecked rows.
+- [ ] Resolve the discrepancy around the 1386 merge of `054024` and `054031`
+  into `054045`. The last inspection found the merge in generated results
+  and absent from the working decisions. Check the evidence before deciding
+  whether to retain it. Record the decision in the curated inputs.
+- [ ] Rebuild from the tracked extracts, review the generated diff and recreate
+  the local package. Check the packaged column order against `items.csv`.
+- [ ] Record the baseline counts from `output/metrics.json` and the test results.
+  Track outstanding human review separately from API development.
+
+```bash
+uv run --locked pytest tests/test_review.py tests/test_series.py
+uv run --locked hiesir-codebook build --no-extract
+uv run --locked hiesir-codebook package
+uv run --locked pytest
+```
+
+**Done when** a second build produces no further tracked differences, the package
+matches the results and the applicable tests pass. Investigate any skips.
+
+### Step 1 — Define the public vocabulary and identities
+
+**Start in** `docs/data.md`, `docs/methods/items.md` and `docs/methods/groups.md`.
+Add `docs/concepts.md` and its Persian counterpart.
+
+- [ ] Document item identity as year plus canonical expenditure code. Preserve
+  leading zeros and define numeric lookup separately from raw-data corrections.
+- [ ] Define annual category identity and unambiguous lookup for combined
+  headers, inferred headers, repeated codes and suffixes such as `0314 M`.
+  Keep questionnaire sections separate from classification levels.
+- [ ] Map public categories to the current historical groups and annual membership.
+  Keep `4_groups/`, existing identifiers and CSV names compatible.
+- [ ] Define change identity and its stability across releases. Distinguish
+  recorded decisions, observed differences and derived comparisons.
+- [ ] Specify behavior for missing years, ambiguous codes, unsupported years
+  and unknown equivalence. Document which queries return collections.
+
+**Done when** a reader can identify an item and its category in one year and
+follow a change without knowing any internal series IDs.
+
+### Step 2 — Load completed data independently of production
+
+**Start in** `src/hiesir_codebook/__init__.py`, `package.py`, `results.py` and
+`pyproject.toml`. New Python module paths below are relative to `src/hiesir_codebook/`.
+
+- [ ] Add `storage/loader.py` and `storage/schema.py` for a results directory
+  and an unpacked release with `datapackage.json`. Validate keys, columns,
+  relationships and supported schema versions. Identify unversioned local builds.
+- [ ] Add `storage/index.py` with in-memory lookups for year/code, category
+  membership, series observations, incoming and outgoing changes and participants.
+- [ ] Export `Codebook` from `api/codebook.py` through the package root.
+  Implement `Codebook(path=...)`, `cb.years`, `cb.version` and `cb.tables`.
+- [ ] Keep production imports lazy. Test loading a package from outside the
+  repository with no questionnaires or curated inputs.
+
+**Done when** both data sources give the same annual lookups and malformed
+packages fail with a useful message identifying the affected table and field.
+
+## Phase II — Exploration
+
+### Step 3 — Build Item, Category and annual browsing
+
+**Start in** `api/item.py`, `api/category.py`, `api/collections.py` and
+`api/questionnaire.py`. Read `items.csv`, `groups.csv`, `headers.csv`,
+`series.csv`, `sections.csv` and `pdfs.csv`.
+
+- [ ] Implement `cb.item(year, code)` with labels, printed and intended text,
+  recall period, section, alerts and source location. Handle missing page boxes.
+- [ ] Implement `cb.category(year, code)`, parent/child navigation, descendants,
+  ancestor path and all member items. Expose `item.category`, `item.categories`
+  and `item.category_at(level)`.
+- [ ] Derive annual category and membership views in memory. If other consumers
+  need them, publish `categories.csv` and `category_items.csv` through
+  `results.py` and `package.py` with schema and regression tests.
+- [ ] Implement `cb[year]`, `items()`, `categories(level=...)` and search by
+  Persian text, English text and code. Support iteration, indexing and
+  `to_frame()` with Polars as the native backend.
+
+**Done when** every covered annual item round-trips through lookup and its
+category path. Check `cb.item(1395, 11241)` against `cb.item(1395, "011241")`
+and include combined and inferred headers in tests.
+
+### Step 4 — Expose changes consistently
+
+**Start in** `linking/changes.py`, `linking/groups.py`, `results.py`,
+`package.py` and new `api/change.py`.
+
+- [ ] Map item changes, category header decisions and category composition
+  flows into a common view. Preserve their distinct evidence and connect
+  related records so a single event is not announced twice.
+- [ ] Resolve `before` and `after` to annual participants. Preserve all sides
+  of a merge, split or regrouping as one relationship.
+- [ ] Expose year, type, detail, recall changes, notes and available evidence.
+  Carry review status, agent and confidence through the results where recorded.
+  Keep absent review information distinguishable from an unchecked decision.
+- [ ] Derive introductions and disappearances where no link is established.
+  Distinguish questionnaire boundaries and missing observations from known breaks.
+- [ ] Implement `cb.change(id)`, filtered `cb.changes(...)`, `previous()`
+  and `next()`. Return collections for navigation even with one participant.
+
+**Done when** the 1389 hamburger merge returns three items before and one after,
+and unrelated reuse of a code never creates a continuation.
+
+### Step 5 — Build History and historical traversal
+
+**Start in** new `query/traversal.py`, `query/events.py` and `api/history.py`.
+Use `changes.csv`, `change_series.csv`, category changes and alerts as inputs.
+
+- [ ] Traverse backward and forward through series and complete change events.
+  Keep direct successors, other participants and potential comparison items
+  distinguishable. A merge of A and B into C does not imply A equals C.
+- [ ] Implement `item.history()` and `category.history()` with `reference`,
+  `years`, `items`, `changes` and `alerts`. Include direct changes by default.
+  Expose the full history of contributing items when inspecting a bundle.
+- [ ] Support arbitrary requested years. Inspect intervening changes even when
+  a year is omitted from the output. Keep the reference as an anchor even if
+  the requested years exclude it.
+- [ ] Test gaps, code reuse, splits, regroupings and changes in both directions.
+  Keep historical traversal independent of comparison decisions.
+
+**Done when** a query for `011241` in 1395 explains the 1384 broadening and
+1389 merge and identifies the earlier constituents without asserting that
+every connected item is equivalent.
+
+### Step 6 — Show the right amount of detail
+
+**Start in** new `display/`, the annual label fields and the correction records
+under `output/2_corrected/`. Compare with `web/explorer/src/`.
+
+- [ ] Make `detail="summary"` the default. Show code, scope, aggregation,
+  recall and reporting changes. Collapse consecutive identical selections.
+- [ ] Add `detail="standard"` for substantive rewordings and `detail="all"`
+  for annual wording, spacing, spelling, corrections and available evidence.
+  Publish any missing provenance needed for offline inspection.
+- [ ] Implement text and notebook displays, `history.plot()` and optional
+  `item.source.show()`. Explain unavailable source documents gracefully.
+- [ ] Test that filtering affects presentation while preserving access to
+  annual rows and historical evidence.
+
+**Done when** a spacing-only change is invisible in the summary, discoverable
+in the full history and traceable to its source. Scope warnings remain visible.
+
+## Phase III — Comparison
+
+### Step 7 — Specify comparability before implementing it
+
+**Start in** `docs/methods/comparability.md`, `curated/3_items/changes.csv`,
+`linking/changes.py`, `review.py` and `notebooks/review_changes.py`.
+
+- [ ] Define the scope relationship between the complete source and destination
+  selections as equivalent, broadened, narrowed, overlapping or unknown.
+  Keep recall periods and reporting alerts as separate dimensions.
+- [ ] Map existing decisions to scope relationships where evidence permits.
+  Extend curated fields only for judgments the current inputs cannot express.
+  Route ambiguous transitions through the review notebook and publish their status.
+- [ ] Define strict reconstruction, allowed expansion, common subsets and the
+  treatment of unknown evidence. Specify how to rank expansions and present
+  multiple incomparable minima. Preserve the original reference by default.
+- [ ] Write small synthetic fixtures and expected annual selections in
+  `tests/fixtures/` and `tests/query/` before building the solver.
+
+| Fixture | Expected behavior |
+|---|---|
+| Recode with unchanged scope | Follow the new code |
+| A + B becomes C | Reconstruct C backward from A + B |
+| A becomes inseparable from B | Report A unavailable and offer A + B |
+| A + B becomes C and splits again | Require evidence to identify A across the gap |
+| Regrouping | Preserve the complete aggregate relationship |
+| Broadened definition | Qualify the comparison even if the code is unchanged |
+| Changed recall or reporting | Retain the warning even with equivalent scope |
+| Multiple valid expansions | Show the alternatives and the reason for each |
+
+**Done when** expected outcomes are documented for both directions of each
+relationship and unknown scope cannot silently pass as exact.
+
+### Step 8 — Derive exact bundles for the requested years
+
+**Start in** new `query/comparison.py`, `query/exact.py`, `query/alternatives.py`
+and `api/bundle.py`. Retain `bundles.py` and existing bundle tables as a baseline.
+
+- [ ] Implement `history.compare(years=..., expand=False, tolerance=0)`
+  and the equivalent shortcuts on items and categories.
+- [ ] Resolve the original selection first. With `expand=True`, find the
+  smallest justified expansion under the Step 7 rules. Report ties explicitly.
+- [ ] Populate `history.bundles` with meaningful alternatives. Show what each
+  adds, the years it covers, the changes involved and any qualifications.
+  Avoid redundant supersets. Use actual covered years so gaps stay visible.
+- [ ] Implement `bundle[year]`, `codes(year)`, `items`, `changes`, `alerts`,
+  `exact` and `expanded`. Raise `ComparisonUnavailable` with reasons and
+  alternatives when a strict request cannot be satisfied.
+- [ ] Compare against the current nested bundles and exhaustive enumeration on
+  small fixtures. Document disagreements before changing precomputed outputs.
+
+**Done when** the solver passes the Step 7 cases and respects shorter periods,
+nonconsecutive years and the reference definition. For an accepted 1389 merge,
+the 1395 hamburger selection returns `011241`, `011242`, `011243` in 1388
+and only `011241` in 1389.
+
+### Step 9 — Allow transparent approximate comparisons
+
+**Start in** `linking/groups.py`, `usage.py`, `code_usage.csv` and new
+`query/weights.py`, `query/approximate.py` and `query/diagnostics.py`.
+
+- [ ] Define the weighting base and denominators. Report reference coverage,
+  missing reference scope, additional target scope and unquantifiable differences
+  separately for each year. Keep missing evidence distinct from observed zero.
+- [ ] Add `tolerance` and `weights="expenditure"`. Check each requested year
+  against the reference. Do not compound scores between adjacent years.
+  Keep permission to expand independent of tolerance.
+- [ ] Show approximate alternatives in history while keeping programmatic
+  comparison strict by default. Offer the exact common subset separately when
+  it would drop part of the reference definition.
+- [ ] Test the 1386 disappearance of stamped postcards (`081114`) from
+  `0811`. Their prior share was about 0.11%. Verify the scope interpretation
+  before treating disappearance as an omission. Test repeated small losses,
+  unknown weights and a newly introduced item.
+- [ ] Evaluate thresholds of 0%, 0.1%, 0.5%, 1%, 2% and 5% across real
+  categories. Record coverage, expansion and unresolved cases. Support
+  validated custom weights for subpopulation analyses as a follow-up.
+
+**Done when** `bundle.diagnostics()` explains each discrepancy and a researcher
+can tell which assumptions change the result. Expenditure shares describe the
+size of observed differences and do not establish a bound on statistical bias.
+
+## Phase IV — Integration and release
+
+### Step 10 — Export analysis-ready mappings
+
+**Start in** `api/bundle.py`, `usage.py`, `excel.py` and `code_corrections.csv`.
+
+- [ ] Implement `bundle.mapping()` with unique year and canonical code rows.
+  Support optional labels and diagnostics. Preserve leading zeros.
+- [ ] Implement `mapping(raw=True)` for numeric household-data joins.
+  Apply year-specific corrections, including 1383 raw code `231` for `023111`.
+  Explicitly report unresolved codes. Test that joins never duplicate spending.
+- [ ] Add CSV and Excel exports with reproducibility metadata covering the
+  data version, reference selection, years, expansion, tolerance, weights
+  and warnings. Document the separate responsibilities of recall adjustment,
+  annualization and survey weighting.
+- [ ] Add an end-to-end example joining a mapping to sample household records.
+  Verify the totals and retain households with no spending when appropriate.
+
+**Done when** an exported mapping reproduces the in-memory selection and
+expected totals, including the raw-code correction case.
+
+### Step 11 — Align the explorer, documentation and distribution
+
+**Start in** `README.md`, `docs/`, `mkdocs.yml`, `web/explorer/`,
+`scripts/mkdocs_hooks.py`, `pyproject.toml` and `.github/workflows/pages.yml`.
+
+- [ ] Add bilingual quick starts, guides, API reference and methodology.
+  Explain the four public concepts before introducing internal tables.
+- [ ] Align explorer terminology and default detail with Python. Offer bundle
+  alternatives, period selection, qualifications and mapping downloads.
+  Share expected-result fixtures across Python and JavaScript.
+- [ ] Implement explicit `hies.download(version=...)`, local version selection
+  and offline `Codebook()` loading. Verify downloads and document supported
+  schema versions, cache location and behavior when data is unavailable.
+- [ ] Separate optional production and rendering dependencies. Verify a clean
+  installation can query a release without extraction tools. Keep the existing
+  production CLI and dependency setup working.
+- [ ] Run the full checks below and test the published examples against a
+  packaged release. Record the supported API and migration guidance.
+
+```bash
+uv sync --locked --group docs
+uv run --no-sync pytest -m "slow or not slow"
+uv run --no-sync ruff check .
+uv run --no-sync ruff format --check .
+uv run --no-sync mkdocs build --strict
+```
+
+The extraction checks need the questionnaire PDFs. Use the existing
+`hiesir-codebook pdfs download` command when they are missing and inspect
+skips before declaring the release verified.
+
+**Done when** a researcher can install the library, open a pinned data release,
+inspect a change, select a qualified bundle and export the same annual codes
+through Python and the explorer.
