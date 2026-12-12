@@ -26,3 +26,4 @@ wheels/
 
 # Drafts
 *_draft.py
+/notebooks/__marimo__/

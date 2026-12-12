@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Item parts · HIESIR Codebook</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 4%;max-width:1280px;color:#183043;background:#f4f6f5;font:15px/1.5 system-ui,sans-serif}
+h1{font:normal 36px Georgia;margin:8px 0}p{margin:8px 0 16px}small,summary{color:#536979;font-size:13px}
+nav,.choices,.heading{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{cursor:pointer;background:white;color:inherit;border:1px solid #c5d2d4;border-radius:7px;padding:8px 12px;font:inherit}
+button:hover{border-color:#137865}button[aria-pressed=true]{background:#143f44;color:white}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+article{background:white;border:1px solid #d6dfe0;border-radius:12px;padding:20px}
+select{max-width:100%;width:100%;font-weight:600;background:#f4f6f5}
+.heading{justify-content:space-between;margin:18px 0 4px;font-weight:600}
+[lang=fa]{font:18px/1.95 Tahoma,sans-serif;direction:rtl}
+mark{background:#ffdf91;color:#372700;border-radius:3px}aside{background:#e5f4ef;padding:10px 14px;border-radius:6px;margin:12px 0}
+mark.qualifier{background:#b7d7ff;color:#183043}
+aside mark{background:#a9dfd0;color:#113f36}.choices{direction:rtl;margin-bottom:16px}
+.choices button{padding:4px 11px}.choices small{display:block;font-size:11px;color:inherit}
+.warn{color:#954517;background:#fff6e8;border-color:#dfa462}
+summary{cursor:pointer}code{color:#2a5263}footer{border-top:1px solid #ccd7d7;padding:12px 0}
+@media(max-width:780px){main{grid-template-columns:1fr}article{padding:15px}body{padding:16px}}
+#diff{border-left:3px solid #137865;padding:6px 15px;margin-top:18px}
+#diff bdi{margin-inline:4px;font-size:16px}
+#reader details{padding:10px 16px;border:1px solid #ccd7d7;border-radius:8px;background:white;margin:8px 0}
+#reader summary{font-size:15px;color:#143f44}
+#reader summary:hover{text-decoration:underline}
+#reader ~ main,#reader ~ #diff{display:none}
+</style>
+<small>HIESIR CODEBOOK &nbsp; / &nbsp; CURATION PILOT</small>
+<h1>What does this item include?</h1>
+<!--READER-->
+<p id="intro"></p><nav aria-label="Cases"></nav>
+<div id="diff" aria-live="polite"></div>
+<main><article></article><article></article></main>
+<footer>Gold marks item wording. Blue marks qualifiers. Green marks inherited context. Offsets count Unicode characters from zero, including half-spaces, and exclude the end position. Each range belongs to its own normalized source.<p><small>Draft interpretations. Shared text alone cannot establish equivalence. Parts have no separate expenditure values.</small></p></footer>
+<script>
+const {sources,records}=/*DATA*/;
+for(const r of records) r.parts.push(...r.compositions);
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const fa=s=>' <div lang="fa">'+s+'</div>';
+const cases=[...new Set(records.map(r=>r.case))];
+const range=r=>"["+r.start+", "+r.end+")";
+const panels=[...document.querySelectorAll("article")];
+document.querySelector("#intro").textContent=records.length+" annual items · "+new Set(records.map(r=>sources[r.item].text)).size+" normalized labels. Pick two items and select a part on either side to inspect its sources.";
+function evidence(id,refs){
+  const src=sources[id],chars=Array.from(src.text);
+  let html="",pos=0;
+  for(const r of refs){
+    html+=esc(chars.slice(pos,r.start).join(""))+(r.role==="qualifier"?'<mark class="qualifier">':"<mark>")+esc(chars.slice(r.start,r.end).join(""))+"</mark>";
+    pos=r.end;
+  }
+  return fa(html+esc(chars.slice(pos).join("")))+"<small>"+esc(id)+" · p. "+esc(src.page)+" · <code>"+refs.map(range).join(" + ")+"</code></small>";
+}
+function compareRows(){
+  const [a,b]=panels.map(p=>p.row);
+  if(!a||!b)return;
+  const terms=r=>r.parts.filter(p=>!["hypothesis","unresolved"].includes(p.role));
+  const unique=(r,s)=>terms(r).filter(p=>!terms(s).some(q=>q.text===p.text&&q.role===p.role));
+  const delta=(r,s)=>unique(r,s).map(p=>'<bdi lang="fa">'+esc(p.text)+'</bdi>').join(" · ");
+  const title=sources[a.item].text===sources[b.item].text?"Same item wording":"Different item wording";
+  const context=a.context?.quote!==b.context?.quote?" · Different cited headings":"";
+  const changes=[[a,b],[b,a]].map(([r,s])=>{
+    const text=delta(r,s);
+    return text?'<div><small>Only in '+r.year+' / '+r.code+'</small> '+text+'</div>':"";
+  }).join("");
+  document.querySelector("#diff").innerHTML="<strong>"+title+context+"</strong>"+changes;
+}
+function draw(panel,rows,i,j){
+  const row=rows[i],part=row.parts[j],refs=part.spans.filter(r=>r.source===row.item);
+  if(part.reference) refs.push(part.reference);
+  const inherited=part.spans.filter(r=>r.source===row.context?.source);
+  const external=part.spans.filter(r=>r.source!==row.item && r.source!==row.context?.source);
+  const options=rows.map((r,k)=>'<option value="'+k+'" '+(k===i?"selected":"")+'>'+r.year+"  /  "+r.code+" · "+esc(sources[r.item].text)+'</option>').join("");
+  panel.innerHTML='<select aria-label="Annual item">'+options+'</select>'+
+    '<div class="heading">Normalized item <small>'+esc(part.role.replaceAll("_"," "))+'</small></div>'+evidence(row.item,refs)+
+    (row.context?'<aside>Rule #'+row.rule+' · '+(inherited.length?"Inherited heading":"Heading")+evidence(row.context.source,inherited.length?inherited:[row.context])+'</aside>':"")+
+    [...new Set(external.map(r=>r.source))].map(id=>'<aside class="warn">'+"Possible inclusion only · named later"+evidence(id,external.filter(r=>r.source===id))+'</aside>').join("")+
+    '<div class="heading">Parts and evidence</div><div class="choices">'+row.parts.map((p,k)=>
+       '<button aria-pressed="'+(k===j)+'" class="'+(["hypothesis","unresolved"].includes(p.role)?"warn":"")+'"><span lang="fa">'+esc(p.text)+'</span><small>'+esc(p.role.replaceAll("_"," "))+'</small></button>').join("")+'</div>'+
+    '<p>'+esc(row.note)+'</p>'+(row.rule_note?'<p>'+esc(row.rule_note)+'</p>':'')+
+    '<details><summary>Printed item wording</summary>'+fa(esc(row.printed))+'</details>';
+  panel.row=row;
+  compareRows();
+  panel.querySelector("select").onchange=e=>draw(panel,rows,+e.target.value,0);
+  panel.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>{
+    draw(panel,rows,i,k);
+    panel.querySelectorAll("button")[k].focus({preventScroll:true});
+  });
+}
+function show(c){
+  const rows=records.filter(r=>r.case===c);
+  const other=rows.findIndex(r=>r.context?.quote!==rows[0].context?.quote || r.code!==rows[0].code);
+  panels.forEach((p,k)=>{
+    const i=k ? Math.max(0,other) : 0;
+    draw(p,rows,i,c==="Rice" && rows[i].parts.length>1?1:Math.max(0,rows[i].parts.findIndex(p=>p.reference)));
+  });
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===c));
+}
+for(const c of cases){
+  const b=document.createElement("button");
+  b.textContent=c;b.onclick=()=>show(c);document.querySelector("nav").append(b);
+}
+show(cases[0]);
+document.querySelector("#reader").remove();
+</script></html>

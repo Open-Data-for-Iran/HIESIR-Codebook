@@ -6,7 +6,8 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Phase II is complete. Step 7 is next. Reserve human usability review for the release candidate.
+Phase II is complete. Step 7 is next. The item parts pilot is paused.
+Reserve human usability review for the release candidate.
 Treat each checkbox as a small change that can be reviewed
 independently. Mark a step complete when its acceptance check passes. Add tests
 alongside each change. The API examples below describe the target interface.
@@ -334,6 +335,80 @@ remaining production cleanup and assumptions for Step 7.
 - [ ] Use `33112` in 1382 and 1383 as a comparison test. The same code
   and label alone cannot establish a comparable sum. Require evidence
   before offering a crosswalk.
+
+## Paused pilot — Item parts and evidence
+
+The sample and reviewer are ready for future work. Steps 6.8–6.12 are
+independent of Step 7. Full curation, production integration and public API
+work are deferred. The [pilot guide](experiments/parts/README.md) explains
+how to reproduce the sample and resume review.
+
+The goal is a reusable reading of every normalized item description, including
+single goods. A part explains wording. The item remains the smallest unit of
+observed expenditure. Search, validation, translation and historical comparisons
+can use the same evidence without requiring users to learn the annotation format.
+
+### Step 6.8 — Survey descriptions
+
+- [x] Generate a reproducible inventory from the annual items. In data 0.7.0
+  there are 1,972 normalized Persian labels across 23,519 annual rows.
+  Flag lists, parentheses, examples, residuals, exclusions and references.
+  These flags overlap. A label without a flag can still require interpretation.
+- [ ] Inspect combinations, shared modifiers and repeated labels under different
+  headings. Prioritize reusable patterns and potentially ambiguous scope.
+
+### Step 6.9 — Pilot the annotation format
+
+- [x] Try 50 descriptions in
+  [parts.csv](curated/2_corrected/parts.csv) across 1,098 matching annual items.
+- [x] Resolve repeated and discontinuous fragments to exact Unicode offsets
+  in the normalized source. Check the text and heading when rebuilding.
+- [x] Distinguish unnamed members of the main list (`residual`) from wording
+  that leaves a list of examples open (`example_residual`).
+- [x] Keep qualifier phrases intact. Apply them to all explicit members or
+  one selected member before composing with the heading.
+- [ ] Decide how to attach exclusions and qualifiers to subsets of members
+  of nested lists. Test whether the flat CSV remains sufficient.
+
+### Step 6.10 — Complete textual decomposition
+
+- [ ] Curate every distinct normalized item label once. Preserve compounds,
+  shared words, examples, residuals, exclusions and unresolved references.
+  Track authorship and human review independently. Rebuild offline without AI.
+- [ ] Check that normalization preserves relevant distinctions. Map spans back
+  to intended and printed wording where possible and flag ambiguous alignments.
+
+### Step 6.11 — Compose item parts with heading terms
+
+- [x] Match [composition rules](curated/3_items/composition_rules.csv) by case,
+  heading level and normalized heading through each year's group membership.
+  The 26 pilot rules compose 489 items including 21 with tentative references,
+  and cite a heading for 106 more. The remaining 503 use item wording alone.
+- [x] Replace وسایل فوق in description 11 with a collective heading phrase.
+  Preserve the exact spans of both the reference and its replacement.
+  Flag 053311 for review because the preceding group and heading disagree.
+- [x] Preserve qualifiers in combined and expanded readings with
+  separate item and heading spans. Mark inserted connectors as unsourced.
+  Keep tentative historical assignments in
+  [part_inferences.csv](curated/3_items/part_inferences.csv).
+- [ ] Detect changes in ancestors,
+  neighboring items and exclusions. Resolve references such as وسایل فوق.
+  Keep implicit membership open to additional evidence. Never silently turn
+  a proposed inclusion into a crosswalk or a separately measurable expenditure.
+
+### Step 6.12 — Validate and expose the evidence
+
+- [x] Inspect sample pairs with highlights, differing expressions and source ranges.
+- [x] Review descriptions, composition rules and inferred inclusions independently
+  in [review_parts.py](notebooks/review_parts.py). Record reversible approvals.
+- [ ] Report coverage, unmatched text, stale spans and uncertain decisions.
+  Add validated tables to the production build and release schema once stable.
+- [ ] Support optional item.parts, part and contextual search, and differences
+  with linked evidence. Keep minor edits available on demand.
+
+**Done when** every label has an explicit reading, relevant context has been
+checked or flagged, and users can inspect why a search or diff matched.
+Step 7 must evaluate aggregate scope independently of textual similarity.
 
 ## Phase III — Comparison
 

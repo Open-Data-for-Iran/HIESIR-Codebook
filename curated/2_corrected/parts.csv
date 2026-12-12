@@ -1,0 +1,51 @@
+﻿label_fa,case,prefix,members,suffix,qualifiers,qualifier_scope,example_prefix,examples,residual,example_residual,exclusions,unresolved,note,agent,checked
+برنج گرده، خرده و سایر انواع برنج,Rice,برنج@1,گرده|خرده,,,,,,سایر انواع برنج,,,,"The residual stays open. Later examples suggest possible contents, but cannot establish their earlier assignment.",Codex,true
+برنج گرده، خرده,Rice,برنج,گرده|خرده,,,,,,,,,,The words for other types of rice are absent. Their destination is uncertain.,Codex,true
+برنج چمپا و آشی,Rice,برنج,چمپا|آشی,,,,,,,,,,In 1383 another item explicitly names Khuzestan Champa. The boundary between the two descriptions is ambiguous.,Codex,true
+برنج آشی,Rice,,برنج آشی,,,,,,,,,,,Codex,true
+برنج‌های محلی غیر شمالی (شامل کامفیروزی، چمپای خوزستان و نظایر آن),Rice,,برنج‌های محلی غیر شمالی,,,,برنج,کامفیروزی|چمپای خوزستان,,نظایر آن,,,The named varieties illustrate the broad description. Adding them to the broad term would double count.,Codex,true
+برنج‌های محلی غیر شمالی (شامل کامفیروزی، چمپای خوزستان، لنجان اصفهان و نظایر آن),Rice,,برنج‌های محلی غیر شمالی,,,,برنج,کامفیروزی|چمپای خوزستان|لنجان اصفهان,,نظایر آن,,,Lenjan is newly named. Its first explicit mention alone cannot date its inclusion.,Codex,true
+چرم، پوست و جیر (طبیعی و مصنوعی),Materials,,چرم|پوست|جیر,,طبیعی و مصنوعی,all,,,,,,,Keep natural and artificial together as one qualifier shared by all three materials.,Codex,true
+انواع پالتو معمولی، کاپشن، بارانی و شنل,Coats,,انواع پالتو معمولی|کاپشن|بارانی|شنل,,,,,,,,,,The children's heading specifies ages 3–13 and does not distinguish sex. A sum of the two newer rows could include boys.,Codex,true
+کت و شلوار، پالتو، بارانی، کاپشن، کت تنها و جلیقه,Coats,,کت و شلوار|پالتو|بارانی|کاپشن|کت تنها|جلیقه,,,,,,,,,,Keep the suit together. The same row separately names a jacket on its own.,Codex,true
+ویزیت ماما، شنوایی سنج، بینایی سنج و نظایر آن,Medical visits,ویزیت,ماما|شنوایی سنج|بینایی سنج,,,,,,نظایر آن,,,,The 1383 level 3 headings both say paramedical services. Level 2 supplies the setting.,Codex,true
+لوازم جهت تعمیر و نصب وسایل فوق,Appliances,لوازم جهت,تعمیر|نصب,وسایل فوق,,,,,,,,وسایل فوق,Use the collective appliance phrase from the heading for both repair supplies and installation supplies. The next row records service charges.,Codex,false
+گلابی,Fruit,,گلابی,,,,,,,,,,Single named fruit.,Codex,true
+موز و نارگیل تازه,Fruit,,موز|نارگیل,,تازه,all,,,,,,,Tentative reading. Fresh is applied to both nouns. The wording also admits a narrower reading.,Codex,true
+خرمای تازه (رطب، خارک و نظایر آن),Fruit,,خرمای تازه,,,,,رطب|خارک,,نظایر آن,,,The parenthetical list illustrates the main description.,Codex,true
+گردو تازه، فندق تازه و بادام تازه,Fruit,,گردو تازه|فندق تازه|بادام تازه,,,,,,,,,,Each fruit has its own explicit modifier.,Codex,true
+آناناس، چغاله بادام و سایر میوه‌های درختی,Fruit,,آناناس|چغاله بادام,,,,,,سایر میوه‌های درختی,,,,Keep the remaining tree fruits open.,Codex,true
+هزینه جشن‌ها (به استثنای جشن‌های مذهبی و عروسی) شامل کرایه محل، ظروف، اثاث و روشنایی، فیلم‌برداری، عکاسی و نظایر آن,Celebrations,,هزینه جشن‌ها,,,,,کرایه محل|ظروف|اثاث و روشنایی|فیلم‌برداری|عکاسی,,نظایر آن,به استثنای جشن‌های مذهبی و عروسی,,The exclusion limits the events covered. The examples describe expenses within those events.,Codex,false
+خدمات عکاسی و فیلم‌برداری از قبیل جشن‌ها، مراسم و نظایر آن,Celebrations,خدمات,عکاسی|فیلم‌برداری,,,,,جشن‌ها|مراسم,,نظایر آن,,,Celebrations are examples of occasions. The billed services are the main subject.,Codex,false
+لوازم چوبی و حصیری آشپزخانه از قبیل سبد، آبکش، دم‌کنی، گوشت‌کوب و نظایر آن,Kitchenware,,لوازم,آشپزخانه,چوبی و حصیری,all,,سبد|آبکش|دم‌کنی|گوشت‌کوب,,نظایر آن,,,Keep the material phrase together. The examples illustrate the entire category.,Codex,false
+لوازم چوبی و حصیری آشپزخانه از قبیل: سبد، آبکش، دم‌کنی، گوشت‌کوب و نظایر آن,Kitchenware,,لوازم,آشپزخانه,چوبی و حصیری,all,,سبد|آبکش|دم‌کنی|گوشت‌کوب,,نظایر آن,,,Keep the material phrase together. The examples illustrate the entire category.,Codex,false
+نان سنگک,Bread,,نان سنگک,,,,,,,,,,Compare the named bread with its machine-made counterpart in 011151.,Codex,true
+نان ماشینی (لواش، تافتون، سنگک، بربری و سایر انواع نان ماشینی),Bread,,نان ماشینی@1,,,,,لواش|تافتون|سنگک|بربری,,سایر انواع نان ماشینی,,,Machine-made is the defining condition. The varieties illustrate it.,Codex,false
+نان فانتزی، باگت و نظایر آن,Bread,نان,فانتزی|باگت,,,,,,نظایر آن,,,,,Codex,true
+نان خشک، روغنی، شیرمال، رژیمی، جو و سایر انواع نان,Bread,نان@1,خشک|روغنی|شیرمال|رژیمی|جو,,,,,,سایر انواع نان,,,,,Codex,true
+انواع شیر پاستوریزه,Milk,,انواع شیر پاستوریزه,,,,,,,,,,Pasteurization distinguishes this entry from ordinary milk.,Codex,true
+شیر معمولی (غیرپاستوریزه) و آغوز,Milk,,شیر معمولی|آغوز,,(غیرپاستوریزه),شیر معمولی,,,,,,,Keep the parenthesis with ordinary milk alone.,Codex,true
+شیر مخلوط و سایر انواع شیر,Milk,,شیر مخلوط,,,,,,سایر انواع شیر,,,,,Codex,true
+کفش چرمی، شورو، جیر، ورنی، چکمه و پوتین,Footwear,,کفش چرمی|شورو|جیر|ورنی|چکمه|پوتین,,,,,,,,,,Keep the material terms as printed. The target population comes from the heading.,Codex,true
+انواع کفش راحتی و ورزشی (به استثنای کفش اسکی، اسکیت، فوتبال و نظایر آن),Footwear,انواع کفش,راحتی|ورزشی,,,,,,,,به استثنای کفش اسکی، اسکیت، فوتبال و نظایر آن,,The open-ended examples belong inside the exclusion. Compare 093224.,Codex,true
+گالش، کفش، چکمه، دمپایی (لاستیکی و پلاستیکی),Footwear,,گالش|کفش|چکمه|دمپایی,,لاستیکی و پلاستیکی,all,,,,,,,Apply the intact material phrase to all four footwear types. The narrower reading limited to slippers remains possible.,Codex,true
+انواع کفش اطفال,Footwear,,انواع کفش اطفال,,,,,,,,,,The upper age limit is supplied by the heading.,Codex,true
+انواع کفش‌های ورزشی (اسکی، اسکیت، فوتبال و نظایر آن),Footwear,,انواع کفش‌های ورزشی,,,,,اسکی@1|اسکیت|فوتبال,,نظایر آن,,,Examples match the exclusions in the ordinary footwear rows. This does not establish exhaustive coverage.,Codex,false
+پارچه، تور، نوار و کانوا برای تهیه لوازم فوق,References,,پارچه|تور|نوار|کانوا,برای تهیه لوازم فوق,,,,,,,,لوازم فوق,Check the preceding rows for the articles made from these materials.,Codex,false
+پشم و پر جهت تهیه لوازم فوق,References,,پشم|پر,جهت تهیه لوازم فوق,,,,,,,,لوازم فوق,The heading alone cannot resolve which preceding goods are meant.,Codex,false
+تعمیرات و اجاره لوازم فوق,References,,تعمیرات|اجاره,لوازم فوق,,,,,,,,لوازم فوق,These are services applied to the preceding tools.,Codex,false
+کرایه اتوبوس بین شهری,Transport,,کرایه اتوبوس بین شهری,,,,,,,,,,,Codex,false
+کرایه اتوبوس داخل شهری (نقدی و شارژ کارت الکترونیکی),Transport,,کرایه اتوبوس داخل شهری,,(نقدی و شارژ کارت الکترونیکی),all,,,,,,,Both payment methods describe the same urban bus fare.,Codex,false
+کرایه تاکسی تلفنی، اینترنتی و آژانس,Transport,کرایه تاکسی,تلفنی|اینترنتی|آژانس,,,,,,,,,,Check the shared taxi wording for agency fares.,Codex,false
+کتاب‌های دوره دبستانی و پیش‌دبستانی,Books,کتاب‌های دوره,دبستانی@1|پیش‌دبستانی,,,,,,,,,,,Codex,true
+انواع کتاب‌های مرجع شامل دایره‌المعارف، فرهنگ لغت و اطلس‌ها,Books,,انواع کتاب‌های مرجع,,,,,دایره‌المعارف|فرهنگ لغت|اطلس‌ها,,,,,The examples have no explicit residual phrase.,Codex,true
+انواع کتاب‌های مذهبی شامل قرآن، نهج‌البلاغه، مفاتیح‌الجنان و نظایر آن,Books,,انواع کتاب‌های مذهبی,,,,,قرآن|نهج‌البلاغه|مفاتیح‌الجنان,,نظایر آن,,,,Codex,false
+هزینه ثبت‌نام و شهریه در مدارس دولتی,School fees,هزینه,ثبت‌نام|شهریه,در مدارس دولتی,,,,,,,,,The level of schooling comes from the heading.,Codex,false
+هزینه ثبت‌نام و شهریه در مدارس خصوصی,School fees,هزینه,ثبت‌نام|شهریه,در مدارس خصوصی,,,,,,,,,The level of schooling comes from the heading.,Codex,false
+حق بیمه عمر,Insurance,,حق بیمه عمر,,,,,,,,,,,Codex,true
+حق بیمه حوادث (تحصیلی و نظایر آن),Insurance,,حق بیمه حوادث,,,,,تحصیلی,,نظایر آن,,,,Codex,false
+حق بیمه پرداختی بابت اثاث منزل (سرقت، آتش‌سوزی و نظایر آن),Insurance,,حق بیمه پرداختی بابت اثاث منزل,,,,,سرقت|آتش‌سوزی,,نظایر آن,,,The examples name risks covered by the policy.,Codex,false
+ایجاد ساختمان (اقامتگاه اصلی و اقامتگاه دوم) به استثنای ارزش زمین,Buildings,,ایجاد ساختمان,,(اقامتگاه اصلی و اقامتگاه دوم),all,,,,,به استثنای ارزش زمین,,Keep the two residence types together. The land exclusion still applies.,Codex,false
+ایجاد ساختمان به استثنای ارزش زمین,Buildings,,ایجاد ساختمان,,,,,,,,به استثنای ارزش زمین,,,Codex,false
+خرید یا فروش ساختمان به استثنای ارزش زمین,Buildings,,خرید|فروش,ساختمان,,,,,,,به استثنای ارزش زمین,,Preserve both transaction directions. The item does not give separate amounts.,Codex,false
+هزینه نصب تلفن ثابت,Buildings,,هزینه نصب تلفن ثابت,,,,,,,,,,The heading distinguishes own residence from income generation.,Codex,false

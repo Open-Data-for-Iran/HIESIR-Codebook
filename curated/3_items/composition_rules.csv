@@ -1,0 +1,27 @@
+﻿case,level,heading,connector,phrase,prefix,members,note,agent,checked,reference_role
+Materials,3,پوشاک دخترانه و زنانه,برای,پوشاک دخترانه و زنانه,پوشاک,دخترانه|زنانه,Use the clothing populations in the heading. Keep the material qualifier intact.,Codex,false,
+Materials,3,پوشاک پسرانه و مردانه,برای,پوشاک پسرانه و مردانه,پوشاک,پسرانه|مردانه,Use the clothing populations in the heading. Keep the material qualifier intact.,Codex,false,
+Materials,4,انواع پارچه,,,,,The fabric heading supplies no population. Keep the material terms alone.,Codex,false,
+Coats,3,پوشاک دخترانه و زنانه,,دخترانه و زنانه,,دخترانه|زنانه,Use the population modifier without repeating clothing.,Codex,false,
+Coats,3,پوشاک پسرانه و مردانه,,پسرانه و مردانه,,پسرانه|مردانه,Use the population modifier without repeating clothing.,Codex,false,
+Coats,4,پوشاک مردانه,,مردانه,,,,Codex,false,
+Coats,4,پوشاک زنانه,,زنانه,,,,Codex,false,
+Coats,4,پوشاک بچه‌گانه (3 تا 13 ساله),,بچه‌گانه (3 تا 13 ساله),,,,Codex,false,
+Footwear,4,کفش مردانه,,مردانه,,,Keep the age range when present. Exclusions apply to the whole item.,Codex,false,
+Footwear,4,کفش زنانه,,زنانه,,,Keep the age range when present. Exclusions apply to the whole item.,Codex,false,
+Footwear,4,کفش بچه‌گانه (3-13 ساله),,بچه‌گانه (3-13 ساله),,,Keep the age range when present. Exclusions apply to the whole item.,Codex,false,
+Footwear,4,کفش اطفال (تا دو ساله),,(تا دو ساله),,,The item already mentions infants.,Codex,false,
+Footwear,3,لوازم ورزشی و تفریحی در اردوگاه‌ها و فضاهای باز,,,,,The sports heading gives context only.,Codex,false,
+Medical visits,3,هزینه خدمات پزشکی,,,,,No setting is specified.,Codex,false,
+Medical visits,2,خدمات طبی سرپایی,در,خدمات طبی سرپایی,,,Use the setting from level 2. The level 3 labels coincide.,Codex,false,
+Medical visits,2,خدمات بیمارستانی,در,خدمات بیمارستانی,,,Use the setting from level 2. The level 3 labels coincide.,Codex,false,
+Appliances,3,یخچال، ماشین لباسشویی و وسایل مشابه,,یخچال، ماشین لباسشویی و وسایل مشابه,,,Use the entire heading as one collective description of the appliances.,Codex,false,referenced
+Appliances,3,هزینه تعمیر، نصب و اجاره وسایل اصلی برقی و غیر برقی,,وسایل اصلی برقی و غیر برقی,,,"Tentative. The heading names major appliances, but the preceding group (0532) lists small appliances.",Codex,false,possible_reference
+Appliances,3,وسایل اصلی برقی و غیر برقی (بادوام),,وسایل اصلی برقی و غیر برقی (بادوام),,,Use the entire heading as one collective description of the appliances.,Codex,false,referenced
+References,3,ابزار و تجهیزات بادوام,,,,,The heading gives context only. Inspect preceding rows to resolve وسایل فوق or لوازم فوق.,Codex,false,
+References,3,لوازم پارچه‌ای و غیر پارچه‌ای منزل,,,,,The heading gives context only. Inspect preceding rows to resolve وسایل فوق or لوازم فوق.,Codex,false,
+References,3,لوازم پارچه‌ای خانگی,,,,,The heading gives context only. Inspect preceding rows to resolve وسایل فوق or لوازم فوق.,Codex,false,
+School fees,2,هزینه آموزش ابتدایی و پیش‌دبستانی,برای,آموزش ابتدایی و پیش‌دبستانی,آموزش,ابتدایی|پیش‌دبستانی,Keep both levels together as well as the two possible readings.,Codex,false,
+School fees,2,هزینه آموزش,,,,,The heading does not specify the level of schooling.,Codex,false,
+Buildings,3,سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),,به منظور سکونت شخصی,,,Preserve the investment purpose. Land exclusions remain on the item.,Codex,false,
+Buildings,3,سرمایه‌گذاری خانوار در ساختمان به منظور کسب درامد,,به منظور کسب درامد,,,Preserve the investment purpose. Land exclusions remain on the item.,Codex,false,
