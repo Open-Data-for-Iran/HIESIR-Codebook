@@ -1,6 +1,5 @@
 """Annual navigation, observations and curated evidence in the public API."""
 
-import json
 from pathlib import Path
 
 import pytest
@@ -138,20 +137,8 @@ def test_review_status_and_filters(cb):
         cb.changes(1382)
 
 
-def test_legacy_release_does_not_imply_unchecked(tmp_path):
-    folder = package.write(RESULTS, tmp_path, "test", "")
-    path = folder / "datapackage.json"
-    manifest = json.loads(path.read_text(encoding="utf8"))
-    manifest["version"] = "0.3.0"
-    for resource in manifest["resources"]:
-        if resource["name"] in {"changes", "group_header_changes"}:
-            fields = resource["schema"]["fields"]
-            fields[:] = [f for f in fields if f["name"] not in {"agent", "checked"}]
-            table = folder / resource["path"]
-            columns = [f["name"] for f in fields]
-            rows = [{k: r[k] for k in columns} for r in csv_io.read(table)]
-            csv_io.write(table, columns, rows, bom=False)
-    path.write_text(json.dumps(manifest), encoding="utf8")
+def test_legacy_release_does_not_imply_unchecked(legacy_release):
+    folder = legacy_release("0.3.0")
     cb = Codebook(folder)
     assert cb.changes(origin="decision")
     assert not cb.changes(checked=False)

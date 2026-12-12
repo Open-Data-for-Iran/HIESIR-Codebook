@@ -10,7 +10,7 @@
 ## شروع سریع {#quick-start}
 
 از ریشهٔ مخزن، پوشهٔ نتایج را باز کنید یا مسیر پوشهٔ بستهٔ استخراج‌شدهٔ
-نسخهٔ `0.3.x`، `0.4.x` یا `0.5.x` را بدهید که `datapackage.json` در آن است. فقط فایل‌های محلی خوانده می‌شوند.
+نسخهٔ `0.3.x` تا `0.6.x` را بدهید که `datapackage.json` در آن است. فقط فایل‌های محلی خوانده می‌شوند.
 
 ```python
 from hiesir_codebook import Codebook
@@ -79,7 +79,7 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | `5_results/pdfs.csv` | یک PDF پرسشنامه: `data/pdfs.csv` با نشانی دریافت آن (`url`) | [نتیجه‌ها](#results) |
 | `5_results/sections.csv`، `headers.csv` | یک بخش یا سرگروه، همان‌گونه که آن سال چاپ شده؛ بخش با `label_en` و دوره یادآوری‌اش (`recall_period`: `month`، `12_months`)، سرگروه با `group_id` آن؛ جایی که چیزی چاپ نشده `page` و کادر خالی است (بخش ۲ سال ۱۳۸۳: صفحه ۱۴ آن PDF سفید است و بخش از ۱۳۸۴ رونویسی شده)؛ بخش، جایی که نکته‌ای هست، با یادداشتی به انگلیسی و فارسی (`note_en`، `note_fa`) از `curated/5_results/section_notes.csv` | [نتیجه‌ها](#results) |
 | `5_results/alerts.csv`، `alert_series.csv` | هشدار: آن‌چه پیش از مقایسه سری‌ها در گذر از یک سال باید دانست، وقتی متن پرسشنامه آن را نشان نمی‌دهد، به انگلیسی و فارسی؛ `alert_series.csv` سری‌هایش را نام می‌برد و `series.csv` هشدارهای هر سری را (`alerts`). اول این‌ها را بخوانید: `A0001`، حق‌الزحمه جراحی 063147 و 063148 که از ۱۳۹۷ با صورت‌حساب بیمارستان گزارش می‌شود | [نتیجه‌ها](#results) |
-| `5_results/bundles.csv`، `bundle_series.csv`، `bundle_years.csv` | مجموعه‌هایی از سری‌ها که جمعشان در همه سال‌هایشان هم‌سنج است: سطح ۱ از میان تغییر عبارت، کد و دوره یادآوری هر سال یک کد را دنبال می‌کند؛ سطح بالاتر دسته‌هایی را که ادغام، تفکیک یا بازگروه‌بندی به هم پیوسته جمع می‌زند (`parent`، `level`، `width`، `first_year`، `last_year`، `year`، `changes`، `series`). `bundle_series.csv` سری‌های هر دسته را فهرست می‌کند، `bundle_years.csv` سری‌ها و `codes` هر سال را که باید جمع زد | [دسته‌ها](methods/items.md#bundles) |
+| `5_results/questionnaire_corrections.csv` | اصلاحات ساختاری پرسشنامه همراه با دلیل و مقدار اولیه | [نتیجه‌ها](#results) |
 | `5_results/code_corrections.csv`، `code_usage.csv` | `curated/data/code_corrections.csv` و `data/code_usage.csv`، با کد داده خام به نام `raw_code` و `occurrence` به نام `households` | [نتیجه‌ها](#results) |
 
 فایل‌های `changes.csv` بیرون از `suggested/` نتیجه‌اند: هر سطرشان را سطری در
@@ -87,6 +87,9 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 چیزی تصمیم نمی‌گیرد؛ پیشنهادهایش در `suggested/` هستند، بی شناسه و تصمیم.
 
 ## نتیجه‌ها {#results}
+
+از نسخهٔ `0.6.0`، ۱۸ جدول منتشر می‌شود. سه جدول بسته‌های از پیش
+محاسبه‌شده حذف شده‌اند. [توضیح تغییر](methods/items.md#bundles)
 
 از نسخهٔ `0.5.0` داده‌ها، اصلاحات ساختاری پرسشنامه و دلیل آن‌ها در
 `questionnaire_corrections.csv` ثبت می‌شوند. با `item.source.corrections`

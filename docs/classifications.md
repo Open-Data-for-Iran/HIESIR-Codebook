@@ -15,12 +15,12 @@ Run this example from the repository root. The experimental module reads
 `pathlib.Path` to `questionnaire(1403, results=...)`.
 
 ```python
-from hiesir_codebook.classifications import Assignment, Category, Classification, questionnaire
+from hiesir_codebook.classifications import Assignment, CategoryDefinition, Classification, questionnaire
 
 q = questionnaire(1403)
 print(q.categories_for("011111"))  # ('011', '0111', '01111, 01112')
 
-clothing = Category("clothing", "Clothing", "پوشاک")
+clothing = CategoryDefinition("clothing", "Clothing", "پوشاک")
 combined = Classification(
     "my_expenditure",
     q.year,

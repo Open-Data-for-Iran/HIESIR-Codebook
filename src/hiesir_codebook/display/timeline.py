@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from html import escape
 from pathlib import Path
+from textwrap import wrap
 from typing import TYPE_CHECKING
 
 from ..api.category import Category
-from .formatting import event_label, title
+from .formatting import event_label, event_notes, sides, title
 
 if TYPE_CHECKING:
     from ..api.history import History
@@ -39,9 +40,17 @@ def _svg(h: History) -> str:
     step = max(42, 600 // len(years))
     width = left + step * len(years) + 24
     bottom = 102 + 30 * max(1, len(lanes))
-    events = [(c.year, event_label(c), "#80551a") for c in h.visible_changes]
+    events = []
+    for c in h.visible_changes:
+        description = " · ".join([event_label(c), sides(c), *event_notes(h, c)])
+        events.append((c.year, description, "#80551a"))
     events.extend((a.year, a.title_en, "#a23131") for a in h.alerts)
-    height = bottom + 46 + 23 * len(events)
+    lines = [
+        (year if n == 0 else "", line, color)
+        for year, label, color in sorted(events)
+        for n, line in enumerate(wrap(label, (width - 90) // 9))
+    ]
+    height = bottom + 46 + 23 * len(lines)
 
     def x(year):
         return left + step * (year - first)
@@ -68,7 +77,7 @@ def _svg(h: History) -> str:
         text(
             18,
             53,
-            "Teal = observed    ·    Gray = omitted year    ·    White = no observation",
+            "Teal = observed    ·    Gray = omitted year    ·    White = absent from this history",
             "#476170",
             12,
         ),
@@ -98,7 +107,7 @@ def _svg(h: History) -> str:
         )
     for year in sorted({y for y, _, _ in events}):
         result.append(f'<path d="M{x(year)} 88 V{bottom}" stroke="#c27b22" stroke-width="2"/>')
-    for n, (year, label, color) in enumerate(sorted(events)):
+    for n, (year, label, color) in enumerate(lines):
         y = bottom + 25 + n * 23
         result.extend([text(18, y, year, color, 13, 650), text(72, y, label, color)])
     return "".join(result) + "</svg>"

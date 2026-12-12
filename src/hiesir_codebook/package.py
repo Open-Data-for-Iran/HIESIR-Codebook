@@ -30,16 +30,17 @@ PDFs (``questionnaires``) and the Excel workbooks.
 from __future__ import annotations
 
 import json
-import re
 import shutil
 import subprocess
 from pathlib import Path
 
 from . import RESULTS, SUPPORTED_YEARS, csv_io
-from .excel import REPOSITORY, SITE
+from .metadata import REPOSITORY, SITE
+from .storage.columns import BY_FILE
+from .storage.loader import load
 from .storage.schema import NAME, RESOURCES, table_schema
 
-DATA_VERSION = "0.5.0"
+DATA_VERSION = "0.6.0"
 SPAN = f"{SUPPORTED_YEARS[0]}-{SUPPORTED_YEARS[-1]}"  # the years in the codebook: 1383-1403
 TAG = f"data-v{DATA_VERSION}"
 PACKAGE = Path("dist") / "package"
@@ -48,11 +49,14 @@ PACKAGE = Path("dist") / "package"
 def package(results: Path = RESULTS, commit: str = "", created: str = "") -> dict:
     """The datapackage.json of the CSVs in ``results``."""
     names = sorted(p.name for p in results.glob("*.csv"))
-    if set(names) != set(RESOURCES):
-        raise ValueError(f"the files are not those the schema knows: {sorted(set(names) ^ set(RESOURCES))}")
+    if set(names) != set(BY_FILE):
+        raise ValueError(f"the files are not those the schema knows: {sorted(set(names) ^ set(BY_FILE))}")
     resources = []
-    for file, (title, _, _) in RESOURCES.items():
-        schema = table_schema(file, csv_io.columns(results / file))
+    for file, columns in BY_FILE.items():
+        title, _, _ = RESOURCES[file]
+        if csv_io.columns(results / file) != columns:
+            raise ValueError(f"{file}: unexpected columns or order")
+        schema = table_schema(file, columns)
         resources.append(
             {
                 "name": file[:-4],
@@ -169,70 +173,9 @@ def write(results: Path, out: Path, commit: str, created: str) -> Path:
     return folder
 
 
-def _value(kind: str, text: str) -> object:
-    if kind == "integer":
-        return int(text)
-    if kind == "number":
-        return float(text)
-    return text
-
-
 def check(folder: Path) -> None:
-    """Every file of the package against datapackage.json: no BOM, the columns,
-    each value's type and constraints, the primary keys and the foreign keys."""
-    pkg = json.loads((folder / "datapackage.json").read_text(encoding="utf-8"))
-    problems: list[str] = []
-    keys: dict[str, dict[tuple[str, ...], set[tuple]]] = {}
-    tables: dict[str, list[dict[str, str]]] = {}
-    for r in pkg["resources"]:
-        raw = (folder / r["path"]).read_bytes()
-        if raw.startswith(b"\xef\xbb\xbf"):
-            problems.append(f"{r['path']}: has a BOM")
-        rows = csv_io.read(folder / r["path"])
-        tables[r["name"]] = rows
-        fields = r["schema"]["fields"]
-        header = raw.split(b"\n", 1)[0].decode("utf-8-sig").split(",")
-        if header != [f["name"] for f in fields]:
-            problems.append(f"{r['path']}: columns {header} are not the schema's")
-        for f in fields:
-            c, kind, rules = f["name"], f["type"], f.get("constraints", {})
-            pattern = re.compile(rules["pattern"]) if "pattern" in rules else None
-            for i, row in enumerate(rows, start=2):
-                text = row[c]
-                if text == "":
-                    if rules.get("required"):
-                        problems.append(f"{r['path']}:{i} {c} is empty")
-                    continue
-                try:
-                    v = _value(kind, text)
-                except ValueError:
-                    problems.append(f"{r['path']}:{i} {c}={text!r} is not {kind}")
-                    continue
-                if pattern and not pattern.match(text):
-                    problems.append(f"{r['path']}:{i} {c}={text!r} does not match {rules['pattern']}")
-                if "enum" in rules and v not in rules["enum"]:
-                    problems.append(f"{r['path']}:{i} {c}={text!r} is not one of {rules['enum']}")
-                if ("minimum" in rules and v < rules["minimum"]) or (
-                    "maximum" in rules and v > rules["maximum"]
-                ):
-                    problems.append(f"{r['path']}:{i} {c}={text!r} out of range")
-        pk = r["schema"].get("primaryKey")
-        if pk:
-            seen = [tuple(row[c] for c in pk) for row in rows]
-            if len(seen) != len(set(seen)):
-                problems.append(f"{r['path']}: {len(seen) - len(set(seen))} rows repeat the key {pk}")
-    for r in pkg["resources"]:
-        for fk in r["schema"].get("foreignKeys", []):
-            ref = fk["reference"]["resource"] or r["name"]
-            to = tuple(fk["reference"]["fields"])
-            have = keys.setdefault(ref, {}).setdefault(to, {tuple(x[c] for c in to) for x in tables[ref]})
-            for i, row in enumerate(tables[r["name"]], start=2):
-                v = tuple(row[c] for c in fk["fields"])
-                if all(v) and v not in have:
-                    problems.append(f"{r['path']}:{i} {fk['fields']}={v} is not in {ref}")
-                    break
-    if problems:
-        raise ValueError(f"{folder.as_posix()}: {len(problems)} problems:\n" + "\n".join(problems[:30]))
+    """Use the offline reader plus the stricter release schema and encoding checks."""
+    load(folder, strict=True)
 
 
 def main(*, results: Path = RESULTS, out: Path = PACKAGE) -> None:
@@ -252,6 +195,6 @@ def main(*, results: Path = RESULTS, out: Path = PACKAGE) -> None:
     folder = write(results, out, commit, _git("log", "-1", "--format=%cI"))
     check(folder)
     print(
-        f"{len(RESOURCES)} files + datapackage.json + README.md -> {folder.as_posix()}/ and {folder.name}.zip"
+        f"{len(BY_FILE)} files + datapackage.json + README.md -> {folder.as_posix()}/ and {folder.name}.zip"
     )
     print(f"to release: gh release create {TAG} {folder.as_posix()}.zip --title 'Data {DATA_VERSION}'")

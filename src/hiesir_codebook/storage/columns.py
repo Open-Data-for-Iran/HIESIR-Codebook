@@ -145,6 +145,7 @@ HEADER_COLUMNS = [
 CODE_CORRECTION_COLUMNS = ["year", "raw_code", "expenditure_code", "reason"]
 CODE_USAGE_COLUMNS = ["year", "raw_code", "households", "expenditure_share"]
 
+# Only old releases contain these structural candidates.
 BUNDLE_COLUMNS = [
     "bundle_id",
     "parent",
@@ -159,6 +160,12 @@ BUNDLE_COLUMNS = [
 BUNDLE_SERIES_COLUMNS = ["bundle_id", "series_id"]
 BUNDLE_YEAR_COLUMNS = ["bundle_id", "year", "series", "codes"]
 
+
+LEGACY_BUNDLES = {
+    "bundles.csv": BUNDLE_COLUMNS,
+    "bundle_series.csv": BUNDLE_SERIES_COLUMNS,
+    "bundle_years.csv": BUNDLE_YEAR_COLUMNS,
+}
 
 BY_FILE = {
     "years.csv": YEAR_COLUMNS,
@@ -176,9 +183,6 @@ BY_FILE = {
     "group_header_change_flows.csv": GROUP_HEADER_CHANGE_FLOW_COLUMNS,
     "alerts.csv": ALERT_COLUMNS,
     "alert_series.csv": ALERT_SERIES_COLUMNS,
-    "bundles.csv": BUNDLE_COLUMNS,
-    "bundle_series.csv": BUNDLE_SERIES_COLUMNS,
-    "bundle_years.csv": BUNDLE_YEAR_COLUMNS,
     "code_corrections.csv": CODE_CORRECTION_COLUMNS,
     "code_usage.csv": CODE_USAGE_COLUMNS,
     "questionnaire_corrections.csv": ["year", "action", "code", "original", "replacement", "reason"],

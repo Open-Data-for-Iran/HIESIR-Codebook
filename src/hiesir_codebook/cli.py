@@ -55,7 +55,7 @@ def build(*, no_extract: bool = False, data: Path = DATA_DIR) -> None:
     data
         The folder with pdf/.
     """
-    from . import build_all
+    from .production.build import build_all
 
     build_all(data, extract_pdfs=not no_extract)
 

@@ -6,6 +6,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from ..classifications import check_status
 from .collections import Collection
 from .source import Alert, Source
 
@@ -27,9 +28,11 @@ class Item:
         return f"Item({self.year}, {self.code!r}, {self.label!r})"
 
     @property
-    def raw_code(self) -> int:
-        """Numeric form of the canonical code, before raw-data corrections."""
+    def numeric_code(self) -> int:
+        """Numeric questionnaire code. Household records may require year-specific corrections."""
         return int(self.code)
+
+    raw_code = numeric_code  # Compatibility with the original experimental API.
 
     @property
     def label(self) -> str:
@@ -103,9 +106,9 @@ class Item:
 
     def history(self, years: Iterable[int] | None = None, *, detail: Detail = "summary") -> History:
         """Follow this annual item backward and forward through recorded changes."""
-        from .history import history
+        from ..query.history import history
 
-        return history(self, years).with_detail(detail)
+        return history(self._cb, self, years, detail)
 
     def _repr_html_(self) -> str:
         from ..display.html import card
@@ -122,6 +125,7 @@ class Item:
         """Membership across all branches of a registered annual scheme."""
         scheme = self._cb.classification(classification, year=self.year)
         if self.code not in scheme.universe:
+            check_status(status)
             return Collection(())
         return Collection(
             self._cb.category(self.year, code, classification=classification)

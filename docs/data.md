@@ -10,7 +10,7 @@ See [Codebook concepts](concepts.md) for annual keys, raw-code corrections and a
 ## Quick start
 
 Open the results from the repository root, or pass the path to an unpacked
-0.3.x, 0.4.x or 0.5.x data release containing `datapackage.json`. This reads local files only.
+0.3.x through 0.6.x data release containing `datapackage.json`. This reads local files only.
 
 ```python
 from hiesir_codebook import Codebook
@@ -78,7 +78,7 @@ The same files can be downloaded from this site:
 | `5_results/pdfs.csv` | questionnaire PDF: `data/pdfs.csv` with its download `url` | [Results](#results) |
 | `5_results/sections.csv`, `headers.csv` | section or group header as printed that year; a section with its `label_en` and `recall_period` (`month`, `12_months`), a header with its `group_id`; `page` and the box are empty where nothing was printed (1383 section 2: page 14 of that PDF is blank, the section is copied from 1384); a section with a note in English and Persian (`note_en`, `note_fa`) where there is something to know, from `curated/5_results/section_notes.csv` | [Results](#results) |
 | `5_results/alerts.csv`, `alert_series.csv` | alert: what to know before comparing series across a year when the questionnaire's text does not show it, in English and Persian; `alert_series.csv` names its series, and `series.csv` lists a series' alerts (`alerts`). Read them first: `A0001`, the surgeon fees of 063147 and 063148 reported with the hospital bill from 1397 | [Results](#results) |
-| `5_results/bundles.csv`, `bundle_series.csv`, `bundle_years.csv` | sets of series whose total is comparable across their years: level 1 follows one code a year through label, code and recall changes; a higher level adds up the bundles a merge, split or regroup joined (`parent`, `level`, `width`, `first_year`, `last_year`, `year`, `changes`, `series`). `bundle_series.csv` lists each bundle's series, `bundle_years.csv` the series and `codes` to add up each year | [Bundles](methods/items.md#bundles) |
+| `5_results/questionnaire_corrections.csv` | structural corrections with original values, replacements and reasons | [Results](#results) |
 | `5_results/code_corrections.csv`, `code_usage.csv` | `curated/data/code_corrections.csv` and `data/code_usage.csv`, the raw data's code as `raw_code`, `occurrence` as `households` | [Results](#results) |
 
 The `changes.csv` files outside `suggested/` are the results: every row in
@@ -87,6 +87,9 @@ them is confirmed, amended or added by a row of `curated/`, with the
 suggested is in `suggested/`, without ids or decisions.
 
 ## Results
+
+Version 0.6.0 publishes 18 tables. The three [legacy bundle tables](methods/items.md#bundles)
+are available only in earlier releases. The other tables retain their columns and meanings.
 
 Starting with data version 0.5.0, `questionnaire_corrections.csv` records
 structural corrections and their reasons. Inspect them with

@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 
 from ..api.category import Category
 from ..api.item import Item
-from .formatting import annual, event_label, short_codes, sides, title
+from .formatting import annual, event_label, event_notes, short_codes, sides, title
 
 
 def _text(value) -> str:
@@ -95,8 +95,6 @@ def card(entry):
 
 def _evidence(change):
     values = [change.id, change.decision, change.agent]
-    if change.checked is not None:
-        values.append("Human checked" if change.checked else "Awaiting human review")
     if change.confidence is not None:
         values.append(f"Confidence {change.confidence:g}")
     if change.score is not None:
@@ -135,7 +133,12 @@ def render(h):
     body += _table(
         ("Years", "Category", "Item codes", "Recall"),
         (
-            (_text(p.span), _codes(p.categories), _codes(p.codes), _text(" / ".join(p.recall)))
+            (
+                _text(p.span),
+                _codes(p.categories),
+                _codes(p.codes) + (" · " + _text(p.label) if p.label else ""),
+                _text(" / ".join(p.recall)),
+            )
             for p in h.periods
         ),
     )
@@ -144,7 +147,8 @@ def render(h):
         description = _text(event_label(c))
         if h.detail == "all" and c.id:
             description = f"<details><summary>{description}</summary>{_evidence(c)}</details>"
-        events.append((str(c.year), description, _text(sides(c))))
+        context = "".join(f"<br>{_text(note)}" for note in event_notes(h, c))
+        events.append((str(c.year), description, _text(sides(c)) + context))
     if events:
         body += _table(("Year", "Change", "Before → after"), events)
     if h.detail == "all":

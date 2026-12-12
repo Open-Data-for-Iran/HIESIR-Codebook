@@ -63,6 +63,10 @@ _EXTRACTION = ("CSV_COLUMNS", "Row", "build", "extract", "extract_year", "write_
 
 
 def __getattr__(name: str):
+    if name == "build_all":
+        from .production.build import build_all
+
+        return build_all
     if name == "History":
         from .api.history import History
 
@@ -88,40 +92,6 @@ def __getattr__(name: str):
 
         return getattr(extraction, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-
-
-def build_all(data: Path = DATA_DIR, extract_pdfs: bool = True) -> None:
-    """Regenerate every stage of output/ in order.
-
-    extract (PDFs -> 1_extracted, skipped when the PDFs are not available)
-    -> correct (+ curated/2_corrected -> 2_corrected) -> series and changes
-    (-> 3_items) -> the groups (-> 4_groups) -> the results, with the English
-    labels (-> 5_results) -> the figures of it all (-> metrics.json). The
-    explorer is not in output/: the site build makes its data from these CSVs
-    (scripts/mkdocs_hooks.py).
-    """
-    from . import metrics, results
-    from .correction import correct, corrections
-    from .linking import changes, groups, series
-
-    if extract_pdfs and (data / "pdf").is_dir():
-        from .extraction import build
-
-        for y in SUPPORTED_YEARS:
-            build(y, data, EXTRACTED)
-        print(f"extracted {len(SUPPORTED_YEARS)} years -> {EXTRACTED}")
-        print(f"what each left out or repaired: {EXTRACTED}/reports/report_<year>.csv")
-    elif extract_pdfs:
-        print(f"no {data / 'pdf'}: keeping {EXTRACTED} as it is")
-    else:
-        print(f"keeping {EXTRACTED} as it is")
-    correct.main()
-    corrections.main()
-    series.main()
-    changes.main()
-    groups.main()
-    results.main()
-    metrics.main()
 
 
 def main(argv: list[str] | None = None) -> int:

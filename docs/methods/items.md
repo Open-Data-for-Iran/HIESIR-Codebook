@@ -310,34 +310,18 @@ after a label correction merged two series), is reported as stale, and a
 suggestion nothing settles as undecided; the tests fail on both until
 `curated/` is updated.
 
-## Bundles: a time series across the changes {#bundles}
+## Legacy bundles {#bundles}
 
-A **bundle** is a set of series whose total is comparable across their years.
-It answers the user's question directly: which codes to add up, each year, to
-follow an item as far as the changes allow. Bundles are built from the series
-and the changes; nothing is decided here.
+Releases 0.3–0.5 included `bundles.csv`, `bundle_series.csv` and
+`bundle_years.csv`. They joined one-to-one links into chains and grouped
+chains at merges, splits and regroupings. This preserved connectivity even
+when an item's definition broadened. For example, `011241` kept its code
+in 1384 while adding kebab loghmeh to hamburgers.
 
-- A change with one series on each side (a label, code or recall period
-  changed) carries the item on: both series are in the same bundle, one after
-  the other. Such a bundle is **level** 1 and follows one code a year. A series
-  that no such change touches is a bundle of its own.
-- A merge, split or regroup makes a bundle one level up, holding the bundles on
-  its two sides: comparable only as their total. Same-year changes that touch
-  a common bundle make one bundle. A later change that touches an earlier
-  bundle takes it in whole, so bundles nest.
-
-Every series is in one bundle of level 1. A bundle with no `parent` is as far
-as the changes reach. `width` is the most series a bundle holds in one year: 1
-means follow one code, more means add the codes up. The largest is inpatient
-care: six merges in 1386 under the regroup by provider of 1395, 66 series and
-38 codes in 1383. For a time series over some years, start at the series'
-level 1 bundle and go up until the bundle covers those years.
-
-`5_results/bundles.csv` has one row per bundle (`parent`, `level`, `width`,
-`first_year`, `last_year`, the `year` and `changes` that made it, the number
-of `series`); `bundle_series.csv` lists every series in a bundle, those of the
-bundles inside it included; `bundle_years.csv` gives each bundle's series and
-`codes` in each year, the codes to add up.
+Version 0.6 removes these precomputed selections. To reproduce an older
+result, open the corresponding release and use `cb.bundle_history("B0056")`.
+On current data, `cb.item(1395, "011241").history()` shows the evidence.
+Automatic selection of comparable totals for a reference and year range is planned.
 
 ## When the data and the text disagree {#alerts}
 

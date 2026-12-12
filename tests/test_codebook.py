@@ -102,7 +102,9 @@ from hiesir_codebook import Codebook
 cb = Codebook(sys.argv[1])
 assert cb.classification(year=1389).categories_for("011241")[-1] == "01124"
 assert cb.classifications == ("questionnaire",)
-for module in ("extraction", "correction", "linking", "results", "excel", "package", "cli"):
+assert cb.item(1388, "011241").history().changes
+assert cb.search("rice")
+for module in ("extraction", "correction", "linking", "results", "excel", "production", "package", "cli"):
     assert "hiesir_codebook." + module not in sys.modules
 """
     subprocess.run([sys.executable, "-I", "-c", script, str(release)], cwd=tmp_path, check=True)

@@ -8,14 +8,15 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
 from ..classifications import Classification
+from ..query.navigation import ChangeLog
+from ..query.search import search
 from ..storage.index import Index
 from ..storage.loader import Tables, load
 from .category import Category
-from .change import Change, ChangeLog, Origin
+from .change import Change, Kind, Origin
 from .collections import Collection
 from .item import Item
 from .questionnaire import Questionnaire
-from .search import Kind, search
 
 if TYPE_CHECKING:
     from .history import Detail, History
@@ -75,10 +76,22 @@ class Codebook:
     def bundle_history(
         self, bundle_id: str, years: Iterable[int] | None = None, *, detail: Detail = "summary"
     ) -> History:
-        """Inspect the contributors to an existing bundle in this release."""
-        from .history import bundle_history
+        """Inspect a precomputed candidate from a legacy 0.3–0.5 release."""
+        from ..query.history import history
 
-        return bundle_history(self, bundle_id, years).with_detail(detail)
+        if "bundle_years" not in self.tables:
+            raise ValueError(
+                "Precomputed bundles require a 0.3–0.5 release. "
+                "Use item.history() or category.history() to inspect links."
+            )
+        return history(self, bundle_id, years, detail)
+
+    def _select_years(self, years: Iterable[int] | None) -> set[int]:
+        selected = set()
+        for year in self.years if years is None else years:
+            self._index.check_year(year)
+            selected.add(year)
+        return selected
 
     def changes(
         self,
@@ -97,9 +110,7 @@ class Codebook:
             raise ValueError("kind must be 'item' or 'category'")
         if origin not in (None, "decision", "composition", "observation"):
             raise ValueError("origin must be 'decision', 'composition' or 'observation'")
-        selected = set(years) if years is not None else set(self._years(year))
-        for y in selected:
-            self._index.check_year(y)
+        selected = self._select_years([year] if year is not None else years)
         return tuple(
             event
             for event in self._changes.events
@@ -156,24 +167,4 @@ class Codebook:
         classification: str | None = None,
     ) -> Collection[Item | Category]:
         """Search items and all registered categories. A named scheme defaults to categories."""
-        if kind not in (None, "item", "category"):
-            raise ValueError("kind must be 'item' or 'category'")
-        name = classification if classification is not None else "questionnaire"
-        years = self._years(year, name)
-
-        def candidates():
-            for y in years:
-                scheme = self.classification(name, year=y)
-                if kind == "item" or (kind is None and classification is None):
-                    for item in self.items(y):
-                        if classification is None or (
-                            item.code in scheme.universe and scheme.categories_for(item.code)
-                        ):
-                            yield item
-                if kind != "item":
-                    names = self.classifications if classification is None else (name,)
-                    for scheme_name in names:
-                        if (scheme_name, y) in self._index.classifications:
-                            yield from self.categories(y, classification=scheme_name)
-
-        return search(query, candidates())
+        return search(self, query, year, kind, classification)

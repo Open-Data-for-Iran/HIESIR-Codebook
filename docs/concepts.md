@@ -126,10 +126,24 @@ codes or assignment status as `membership_changed`. It does not infer changes
 across a missing snapshot. Use `missing_years` to see requested years without
 an observation on the path.
 
-To inspect all contributors to an existing release bundle, use
-`cb.bundle_history(bundle_id)` with an ID from `cb.tables.bundles`. This uses
-the published annual selections, including the earlier history of constituents
-while they belong to the bundle. Its `reference` is the release's bundle ID.
+On data versions 0.3–0.5 only, pass an ID from `cb.tables.bundles` to
+`cb.bundle_history(bundle_id)` to reproduce a [legacy selection](methods/items.md#bundles).
+Its recorded links alone cannot establish comparability.
+
+### Read the warnings
+
+- A period with one item shows its label at the start of the period. When
+  `011241` absorbs cutlets and steaks in 1389 the code stays the same, but the
+  later total cannot isolate the earlier hamburger and kebab item.
+- A reused code can identify two unrelated items. `011247` ends as soup in
+  1383 and starts as meat in 1384. Missing years refer to the selected history.
+- Try `cb.category(1383, "044 M").history([1383, 1384])`. Its calculated link
+  to `056 M` brings in all 45 items in that category. The expenditure shares
+  of 0.6% and 1.1% are upper bounds because the underlying regrouping cannot
+  be allocated precisely. These percentages describe overlap. Do not use
+  them as weights for constructing a comparable total.
+- Human review status applies to a recorded decision. An unchecked decision
+  is awaiting review. An unknown status means the data lacks that information.
 
 ## Choose how much to show
 
@@ -147,7 +161,8 @@ Here the printed rice label changes only in spacing on pages 4 and 9.
 `h.visible_changes` follows the display settings. `h.changes` and `h.items`
 always retain the underlying records.
 
-In a notebook, display `h.plot()` directly. To inspect a highlighted crop,
+The timeline shows events and warnings. Use text or notebook tables for annual
+wording and exact spacing differences. In a notebook, display `h.plot()` directly. To inspect a highlighted crop,
 try `cb.item(1386, "041113").source.show()`. It uses local PDFs in
 `data/pdf` or `HIESIR_PDF_DIR`, with pypdfium2 and Pillow. If a preview
 is unavailable, the method explains why.
@@ -176,6 +191,11 @@ when no decision exists in that direction. A local category has no recorded
 historical links. From 0.4.0 onward, review status in the decision tables distinguishes
 human-checked (`True`) from unchecked (`False`). Older 0.3.x releases and
 calculated events give `None` and are excluded from both review filters.
+
+Use `item.numeric_code` for the integer form of a questionnaire code. Check
+year-specific corrections before joining household records. On a category,
+`has_printed_location` indicates whether its header has a recorded page.
+The earlier names `item.raw_code` and `category.printed` still work.
 
 ## Look up an item
 
@@ -241,11 +261,17 @@ the destination unknown.
 
 ## Query behavior
 
+Pass integer years. A string or floating-point year raises `TypeError`.
+Search and navigation return a `Collection` with `to_frame()`. The change
+lists from `cb.changes()` and histories are tuples. For all annual contributors
+to a legacy bundle use `history.items.to_frame()`. Item rows have no classification
+or level because the same item can belong to multiple classifications.
+
 | Request | Contract |
 |---|---|
 | One item, category, classification or recorded change | Return one object. An unknown key in covered data raises `KeyError`. |
 | Missing required year, invalid year or ambiguous lookup | Omitting a required argument raises `TypeError`. Unsupported years and ambiguous matches raise `ValueError` with available years or candidate keys. |
-| Search, item/category lists, changes, predecessors or successors | Always return a collection, including for zero or one match. No year on search means all covered years. |
+| Search, item/category lists, predecessors or successors | Always return a collection, including for zero or one match. No year on search means all covered years. |
 | History | Return one history with annual rows, complete changes, related participants, reporting alerts and missing years. |
 | Strict comparison (planned) | Return one justified bundle. If coverage or equivalence cannot be established, raise `ComparisonUnavailable` with reasons and available alternatives. |
 

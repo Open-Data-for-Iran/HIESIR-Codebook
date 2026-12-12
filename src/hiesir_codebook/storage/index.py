@@ -114,6 +114,8 @@ class Index:
         self.outgoing = {sid: tuple(ids) for sid, ids in outgoing.items()}
 
     def check_year(self, year: int) -> None:
+        if not isinstance(year, int) or isinstance(year, bool):
+            raise TypeError(f"Expected an integer year, got {year!r}")
         if year not in self.years:
             raise ValueError(f"Unsupported year {year}. Covered years: {self.years}")
 

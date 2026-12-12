@@ -7,8 +7,8 @@ Recommending comparable selections for a new query belongs to Phase III.
 
 ## Try it
 
-From the repository root with Python 3.11+ and uv, run `uv sync --locked`,
-then `uv run --no-sync python`. The tracked results need no rebuild or PDFs.
+From the repository root with Python 3.11+ and uv, run `uv sync --locked --inexact`,
+then `uv run --no-sync python -X utf8`. The tracked results need no rebuild or PDFs.
 
 ```python
 from hiesir_codebook import Codebook
@@ -24,7 +24,7 @@ h.plot().save("history.svg")
 Start with the [English guide](docs/concepts.md) or [راهنمای فارسی](docs/concepts.fa.md).
 Try finding an item by name, then check these cases.
 
-- Explain the 1384 scope change and the 1389 three-item merge above.
+- Explain the 1384 scope change and the 1389 three-item merge in the printed history.
   Start again from `1388`, code `011242`. Which items are related only through the merge?
 - Follow `1383`, code `011247`. Does the result make clear why a later use of the same code is separate?
 - Compare `011113` in 1385 and 1386. Can you find the spacing difference and its source with `with_detail("all")`?

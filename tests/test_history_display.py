@@ -29,6 +29,7 @@ def test_spacing_is_visible_only_in_annual_evidence(cb):
         assert "Spacing changed" not in str(short) + short._repr_html_()
     for text in (str(full), full._repr_html_()):
         assert "Spacing changed" in text and "برنج بی نام" in text and "برنج بی‌نام" in text
+        assert "U+0020" in text and "U+200C" in text
     assert "questionnaire_1386.pdf#page=9" in full._repr_html_()
     with pytest.raises(ValueError, match="detail"):
         summary.with_detail("everything")
@@ -112,7 +113,7 @@ def test_local_pdf_crop_when_available(cb):
     assert image.width > image.height > 0
 
 
-def test_corrections_in_release_and_legacy_fallback(tmp_path):
+def test_corrections_in_release_and_legacy_fallback(tmp_path, legacy_release):
     folder = package.write(RESULTS, tmp_path, "test", "")
     assert Codebook(folder).item(1386, "041113").source.corrections
     manifest = folder / "datapackage.json"
@@ -121,8 +122,59 @@ def test_corrections_in_release_and_legacy_fallback(tmp_path):
     manifest.write_text(json.dumps(data), encoding="utf8")
     with pytest.raises(ValueError, match="questionnaire_corrections"):
         Codebook(folder)
-    data["version"] = "0.4.0"
-    manifest.write_text(json.dumps(data), encoding="utf8")
-    old = Codebook(folder)
+    old = Codebook(legacy_release("0.4.0"))
     assert not old.item(1386, "041113").source.corrections
     assert "Spacing changed" in str(old.item(1385, 11113).history([1385, 1386], detail="all"))
+
+
+def views(h):
+    svg = ET.fromstring(h.plot().svg)
+    return str(h), h._repr_html_(), " ".join(svg.itertext())
+
+
+def test_reuse_explains_the_other_item_in_each_direction(cb):
+    for year in (1383, 1384):
+        h = cb.item(year, "011247").history([1383, 1384])
+        assert len(h.items) == 1 and not h.related_items
+        for view in views(h):
+            assert "reused" in view and "Ready-made soup" in view and "Other ready-to-cook meat" in view
+
+
+def test_unchanged_code_does_not_hide_merge(cb):
+    h = cb.item(1388, "011241").history()
+    assert "cutlets" not in h.periods[-2].label and "cutlets" in h.periods[-1].label
+    for view in views(h):
+        assert "awaiting human review" in view and "changed coverage" in view
+        assert "Ready-to-cook cutlets" in view and "Ready-to-cook steaks" in view
+
+
+def test_calculated_links_explain_partial_overlap_and_member_loss(cb):
+    h = cb.category(1383, "044 M").history([1383, 1384])
+    assert len(h.periods[1].codes) == 59
+    for view in views(h):
+        assert "calculated" in view and "0.6%" in view and "1.1%" in view
+        assert "whole categories" in view and "upper bounds" in view
+    for view in views(cb.category(1385, "0811").history([1385, 1386])):
+        assert "removed 081114" in view
+
+
+def test_local_membership_and_definition_deltas(cb):
+    for year, name, status in [(1402, "Old", "partial"), (1403, "New", "unknown")]:
+        cb.register(
+            Classification(
+                "demo",
+                year,
+                universe=["011111"],
+                categories=[Category("r", name, "برنج")],
+                assignments=[Assignment("011111", "r", status)],
+            )
+        )
+    h = cb.category(1403, "r", classification="demo").history([1402, 1403], detail="all")
+    assert not h.items and not h.missing_years
+    assert h._annual_items() == {1402: {}, 1403: {}}
+    for view in views(h):
+        assert "Old → New" in view and "011111 partial → unknown" in view
+    for code in ("011111", "011112"):
+        with pytest.raises(ValueError, match="unknown assignment status"):
+            cb.item(1403, code).categories_in("demo", status="part")
+    assert not cb.item(1403, "011112").categories_in("demo")

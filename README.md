@@ -30,9 +30,18 @@ data/pdf ─extract─▶ 1_extracted ─correct─▶ 2_corrected ─match─�
 | `data/` | the PDFs (not in git: a GitHub release holds them, `pdfs.csv` lists their sizes and hashes, `hiesir-codebook pdfs download` fetches them) and the code usage table (in git) | nobody |
 | `docs/` | this documentation | people |
 
+## Data model
+
+[Architecture and data decisions](ARCHITECTURE.md) describes the 18 tables in
+data version 0.6.0. Precomputed bundles remain readable in 0.3–0.5 releases.
+Historical links alone cannot establish equivalent totals.
+
 ## Quick start
 
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
+For a Windows console or redirected output with a legacy encoding, start Python
+with `uv run python -X utf8` so Persian labels and symbols display correctly.
 
 Open the tracked results from the repository root with the
 [offline Python API](docs/data.md#quick-start). No PDFs or rebuild are needed.

@@ -28,6 +28,8 @@ def test_hamburger_history_preserves_both_events(cb):
     assert [i for i in h.items if i.year == 1388] == list(merged.before)
     assert not h.related_items
     assert not h.categories
+    assert h._annual_items() == h.with_detail("all")._annual_items()
+    assert set(h._annual_items()[1388]) == {"011241", "011242", "011243"}
 
 
 def test_merge_does_not_pull_in_the_past_of_other_participants(cb):
@@ -39,12 +41,13 @@ def test_merge_does_not_pull_in_the_past_of_other_participants(cb):
     assert {i.code for i in h.items if i.year < 1389} == {"011242"}
     assert set(h.items).isdisjoint(h.related_items)
     assert len(h.items) == len(cb.years)
-    # The recorded bundle includes the other constituents and their own earlier changes.
-    bundle = next(
-        b
-        for b, codes in cb.tables.bundle_years.select("bundle_id", "codes").iter_rows()
-        if codes == "011241 011242 011243"
-    )
+
+
+def test_precomputed_bundles_only_in_legacy_data(cb, legacy_release):
+    with pytest.raises(ValueError, match="Precomputed bundles"):
+        cb.bundle_history("B0056")
+    cb = Codebook(legacy_release("0.5.0"))
+    bundle = "B0056"
     combined = cb.bundle_history(bundle, years=[1383, 1395])
     assert combined.reference == bundle
     assert [c.year for c in combined.changes] == [1384, 1389]
@@ -80,6 +83,7 @@ def test_each_recorded_item_transition_from_every_participant(cb):
 def test_code_reuse_is_a_stop_in_both_directions(cb):
     old = cb.item(1383, "011247").history([1383, 1384])
     new = cb.item(1384, "011247").history([1383, 1384])
+    assert 1384 not in old._annual_items()
     assert old.missing_years == (1384,) and new.missing_years == (1383,)
     assert [c.type for c in old.changes] == ["discontinued"]
     assert [c.type for c in new.changes] == ["introduced"]
@@ -112,11 +116,25 @@ def test_category_split_and_member_changes(cb):
 
 
 def test_alerts_retained_across_omitted_year_and_deduplicated(cb):
+    first = cb.item(1397, "063147")
+    for entry in (first, first.category):
+        for years in ([1397], [1397, 1398]):
+            assert entry.history(years).alerts == first.alerts
     item = cb.item(1396, "063147")
     for entry in (item, item.category):
         h = entry.history([1396, 1398])
         assert [alert.year for alert in h.alerts] == [1397]
         assert not entry.history([1395, 1396]).alerts
+
+
+@pytest.mark.parametrize("invalid", [1403.0, "1403", True])
+def test_year_type_checked_before_deduplication(cb, invalid):
+    with pytest.raises(TypeError, match="integer year"):
+        cb.item(1403, "011111").history([1403, invalid])
+    with pytest.raises(TypeError, match="integer year"):
+        cb.changes(years=[1403, invalid])
+    with pytest.raises(TypeError, match="integer year"):
+        cb.item(invalid, "011111")
 
 
 def test_local_definitions_members_and_gaps_are_distinct(cb):

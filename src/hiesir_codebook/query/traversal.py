@@ -9,17 +9,8 @@ from ..api.item import Item
 
 def trace(reference: Item | Category, start: int, end: int) -> tuple[set[Item | Category], set[Change]]:
     """Collect observations inside the span, including intervening years and complete events."""
-    cb = reference._cb
-    index = cb._index
-    if isinstance(reference, Item):
-        anchor = reference._row["series_id"]
-        observations = index.observations
-        lookup = cb.item
-    else:
-        anchor = index.group_ids[reference.year, reference.code]
-        observations = index.group_observations
-        lookup = cb.category
-
+    log = reference._cb._changes
+    anchor, observations, lookup = log.segment(reference)
     keys = {anchor}
     changes = set()
     for step, side in ((-1, "from"), (1, "to")):
@@ -31,18 +22,14 @@ def trace(reference: Item | Category, start: int, end: int) -> tuple[set[Item | 
                 continue
             visited.add(key)
             keys.add(key)
-            for event in cb._changes.transitions(key, step):
+            for event in log.transitions(key, step):
                 if start < event.year <= end:
                     changes.add(event)
-                    pending.extend(index.participants[event.id][side])
+                    pending.extend(log.index.participants[event.id][side])
 
     # An internal gap in one series stays empty even if its later rows are reachable.
     entries = {lookup(year, code) for key in keys for year, code in observations[key] if start <= year <= end}
-    for event in cb._changes.events:
-        if event.origin != "observation" or not start < event.year <= end:
-            continue
-        if any(p in entries for p in (*event.before, *event.after)):
-            changes.add(event)
+    changes.update(c for c in log.touching(entries, start, end) if c.origin == "observation")
     return entries, changes
 
 

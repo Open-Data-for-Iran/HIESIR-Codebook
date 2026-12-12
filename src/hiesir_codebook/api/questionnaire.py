@@ -7,11 +7,10 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .category import Category
-    from .change import Change, Origin
+    from .change import Change, Kind, Origin
     from .codebook import Codebook
     from .collections import Collection
     from .item import Item
-    from .search import Kind
 
 
 @dataclass(frozen=True, slots=True)

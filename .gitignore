@@ -18,6 +18,7 @@ wheels/
 
 # review aids written by the build (label check, code reuse, change evidence)
 /reports/
+/reviews/
 /site/
 
 # local Claude Code preview config

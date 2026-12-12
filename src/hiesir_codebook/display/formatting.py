@@ -38,6 +38,7 @@ class Period:
     codes: tuple[str, ...]
     categories: tuple[str, ...]
     recall: tuple[str, ...]
+    label: str = ""
 
     @property
     def span(self) -> str:
@@ -50,24 +51,24 @@ class Period:
 
 def periods(h: History) -> tuple[Period, ...]:
     """A break, a missing year or a skipped year always ends a run."""
-    items = defaultdict(list)
+    annual_items = h._annual_items()
     categories = defaultdict(list)
-    for item in h.items:
-        items[item.year].append(item)
     for category in h.categories:
         categories[category.year].append(category.code)
     breaks = {e.year for e in (*h.visible_changes, *h.alerts)}
     result = []
     previous = None
     for y in h.years:
-        codes = tuple(i.code for i in items[y])
+        items = annual_items.get(y, {})
+        codes = tuple(items)
         groups = tuple(categories[y])
-        recalls = tuple(i.recall_period for i in items[y])
+        recalls = tuple(i.recall_period for i in items.values())
         key = (codes, groups, recalls)
         if h.detail != "all" and key == previous and y not in breaks and result[-1].last_year == y - 1:
             result[-1] = replace(result[-1], last_year=y)
         else:
-            result.append(Period(y, y, codes, groups, tuple(sorted(set(recalls)))))
+            label = items[codes[0]].label if isinstance(h.reference, Item) and len(codes) == 1 else ""
+            result.append(Period(y, y, codes, groups, tuple(sorted(set(recalls))), label))
         previous = key
     return tuple(result)
 
@@ -98,14 +99,85 @@ def event_label(c: Change) -> str:
         name += " · " + labels.get(c.detail, c.detail.replace("_", " "))
     if c.recall:
         name += " · " + c.recall
+    if c.origin == "decision":
+        status = {True: "human checked", False: "awaiting human review", None: "review unknown"}
+        name += " · " + status[c.checked]
+    elif c.origin == "composition":
+        name += " · calculated"
     return name
 
 
 def sides(c: Change) -> str:
-    if c.type in ("relabeled", "definition_changed") and len(c.before) == len(c.after) == 1:
+    if c.type == "definition_changed":
+        a, b = c.before[0], c.after[0]
+        old, new = a._scheme.categories[a.code], b._scheme.categories[b.code]
+        return (
+            a.code
+            + " · "
+            + " · ".join(
+                f"{field} {x or '—'} → {y or '—'}"
+                for field in ("label_en", "label_fa", "parent")
+                if (x := getattr(old, field)) != (y := getattr(new, field))
+            )
+        )
+    if c.type == "membership_changed" or (c.origin == "composition" and c.before[0].code == c.after[0].code):
+        a, b = c.before[0], c.after[0]
+        old, new = a._scheme.membership(a.code), b._scheme.membership(b.code)
+        changes = []
+        for code in sorted(old.keys() | new.keys()):
+            if old.get(code) == new.get(code):
+                continue
+            if old.get(code) == "full" and code not in new:
+                changes.append(f"removed {code}")
+            elif new.get(code) == "full" and code not in old:
+                changes.append(f"added {code}")
+            else:
+                changes.append(f"{code} {old.get(code, 'absent')} → {new.get(code, 'absent')}")
+        return a.code + " · " + (short_codes(changes) if changes else "unchanged item codes")
+    if c.type == "relabeled" and len(c.before) == len(c.after) == 1:
         a, b = c.before[0], c.after[0]
         return f"{a.code} {a.label_fa} → {b.code} {b.label_fa}"
     return " → ".join(short_codes(i.code for i in group) for group in (c.before, c.after))
+
+
+def event_notes(h: History, c: Change):
+    """Context shared by all history displays, without expanding the query."""
+    if c.origin == "observation" and c.note:
+        yield c.note
+    if c.origin == "composition":
+        if c.score is not None and h.detail != "summary":
+            yield f"Composition score {c.score:g}"
+        flow = c._flow
+        if flow and flow.from_share is not None and flow.to_share is not None:
+            qualifier = "" if flow.exact else " (upper bounds)"
+            yield (
+                f"Expenditure share{qualifier} {flow.from_share:.1%} of source · "
+                f"{flow.to_share:.1%} of destination"
+            )
+        if flow and (flow.type != "moved" or not flow.exact):
+            yield "Partial link · history includes whole categories"
+    if c.kind == "item" and c.type in ("merged", "split"):
+        related = [f"{i.code} {i.label}" for i in (*c.before, *c.after) if i in h.related_items]
+        if related:
+            yield "Related only through this change · " + short_codes(related)
+        if any(i.code == j.code for i in c.before for j in c.after):
+            yield "Same code, changed coverage"
+
+
+def _spacing(old: Item, new: Item) -> str | None:
+    a, b = old.printed, new.printed
+    if old.year + 1 != new.year or not a or not b or a == b:
+        return None
+    if re.sub(r"[\s\u200c]+", "", a) != re.sub(r"[\s\u200c]+", "", b):
+        return None
+    note = "Spacing changed in printed text"
+    if a.replace(" ", "\u200c") == b.replace(" ", "\u200c"):
+        space, half = "space (U+0020)", "half-space (U+200C)"
+        if a.count(" ") > b.count(" "):
+            return f"{note} · {space} → {half}"
+        if a.count(" ") < b.count(" "):
+            return f"{note} · {half} → {space}"
+    return note
 
 
 def annual(h: History):
@@ -116,14 +188,8 @@ def annual(h: History):
         source = entry.source
         if isinstance(entry, Item):
             old = last.get(entry.code)
-            if (
-                old
-                and old.year + 1 == entry.year
-                and old.printed
-                and entry.printed
-                and old.printed != entry.printed
-            ) and re.sub(r"[\s\u200c]+", "", old.printed) == re.sub(r"[\s\u200c]+", "", entry.printed):
-                notes.append("Spacing changed")
+            if old and (spacing := _spacing(old, entry)):
+                notes.append(spacing)
             last[entry.code] = entry
             if entry.printed and entry.printed != entry.intended:
                 notes.append("Corrected wording")

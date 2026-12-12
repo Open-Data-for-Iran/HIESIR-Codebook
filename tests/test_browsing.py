@@ -44,6 +44,7 @@ def test_labels_source_recall_and_alerts(cb):
     assert isinstance(item, Item)
     assert item == cb[1395].item("011241") != cb[1388].item("011241")
     assert item.label == item.label_en and "hamburger" in item.label
+    assert item.numeric_code == item.raw_code == int(item.code)
     assert item.label_fa and item.printed and item.intended
     assert item.section == 1 and item.recall_period == "month"
     assert item.source.page == 8 and item.source.url.endswith("questionnaire_1395.pdf")
@@ -64,7 +65,7 @@ def test_hierarchy_and_inferred_headers(cb):
     assert leaf in leaf.parent.children and not leaf.children
     assert leaf in q.category("011").descendants
     assert tuple(leaf.ancestors) == (q.category("011"), leaf.parent)
-    assert leaf.printed and leaf.source.bbox
+    assert leaf.has_printed_location and leaf.printed and leaf.source.bbox
     assert q.item("011111").category_at(4) == leaf
     assert q.category("0314 M") != q.category("0314 A")
     assert q.category("01211").source is None

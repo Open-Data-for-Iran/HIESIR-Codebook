@@ -6,7 +6,7 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Steps 0 through 6 are complete. Continue with Step 6.5, the external review.
+Phase II is complete. Step 7 is next. Reserve human usability review for the release candidate.
 Treat each checkbox as a small change that can be reviewed
 independently. Mark a step complete when its acceptance check passes. Add tests
 alongside each change. The API examples below describe the target interface.
@@ -14,7 +14,7 @@ alongside each change. The API examples below describe the target interface.
 | Suggested Python release | Steps | Usable result |
 |---|---|---|
 | 0.2.0 | 0–3 | Browse a questionnaire and inspect an item or category |
-| 0.3.0 | 4–6.5 | Follow changes across years, inspect original wording and review usability |
+| 0.3.0 | 4–6.7 | Follow changes across years, inspect original wording and review usability |
 | 0.4.0 | 7–8 | Reconstruct exact selections and discover broader bundles |
 | 0.5.0 | 9–10 | Evaluate approximate comparisons and export mappings |
 | 1.0.0 | 11 | Install and use a documented, stable API |
@@ -103,7 +103,7 @@ precede `label_fa` and `label_en`.
 | Historical groups | 1,079 | `output/metrics.json` |
 | Group content changes | 839 | `output/metrics.json` |
 | Header changes | 84 | `output/metrics.json` |
-| Bundles | 1,690 | `output/5_results/bundles.csv` |
+| Legacy bundles | 1,690 | `bundles.csv` in the 0.3.0 snapshot |
 
 **Data decisions.** Commit `6bcf907` recorded 19 human checks. Commit
 `45fe418` removed the proposed [1386 household goods merge](curated/README.md#why-054045-has-no-recorded-predecessors-in-1386).
@@ -292,25 +292,72 @@ under `output/2_corrected/`. Compare with `web/explorer/src/`.
 **Done when** a spacing-only change is invisible in the summary, discoverable
 in the full history and traceable to its source. Scope warnings remain visible.
 
-### Step 6.5 — External review of Phase II
+### Step 6.5 — Review and corrections (complete)
 
-Start with the [reviewer guide](REVIEW.md).
+- [x] Assess the [reviewer tasks](REVIEW.md) through three AI reviews and
+  reproduce key findings against the tracked data.
+- [x] Fix alert boundaries and input validation. Explain unrelated code reuse,
+  changes in scope and membership, review status and partial category links.
+- [x] Keep historical traversal separate from comparison. In Step 7, decide
+  how partial overlap, uncertain expenditure shares and small membership
+  changes qualify a comparison. Test `044 M` in 1383–1384 and `0811` in 1385–1386.
 
-- [ ] Give a Python developer the experimental API and examples. Ask them to
-  review naming, return types, error handling and how easily new classifications
-  can be added.
-- [ ] Ask an HIES researcher to find an item, trace a merge in both directions,
-  investigate a reused code and inspect a minor wording difference using only
-  the public guides. Record where they needed internal concepts or assistance.
-- [ ] Triage feedback, revise examples and tests, and record unresolved
-  methodological questions for Step 7.
+### Step 6.6 — Simplify history queries (complete)
 
-**Done when** both perspectives have been reviewed and the exploration API
-is ready to support comparison work.
+- [x] Share year validation and history assembly across items, categories and bundles.
+- [x] Index changes by annual participant and share event explanations across
+  text, notebook and timeline views. Preserve all underlying evidence.
+
+### Step 6.7 — Simplify the research data model (complete)
+
+- [x] Publish 18 evidence tables in data version 0.6.0. Preserve the 0.3–0.5
+  reader and a small [legacy fixture](tests/fixtures/legacy_bundles/).
+- [x] Move orchestration into `production/build.py`. Check that a clean build
+  with the tracked extracts and correction dictionaries reproduces all tables.
+- [x] Use one validator for publication and offline reading. Keep older layouts
+  in the loader. Avoid importing Excel or matching code for package validation.
+- [x] Move search, navigation and history assembly into `query/`. Index
+  annual members by year and canonical code independently of display detail.
+- [x] Clarify the reusable category definition, numeric questionnaire code and
+  printed header location. Keep compatibility aliases for existing callers.
+
+See [architecture and data decisions](ARCHITECTURE.md) for the table inventory,
+remaining production cleanup and assumptions for Step 7.
 
 ## Phase III — Comparison
 
 ### Step 7 — Specify comparability before implementing it
+
+#### Discussion agenda
+
+Work through one question at a time. Record agreed rules in
+`docs/methods/comparability.md` and pair each rule with a test case.
+The examples below are proposals for discussion.
+
+1. **What must stay the same?** Fix the reference year's expenditure scope.
+   Test the 1389 merge in both directions and the 1384 change in wording.
+2. **What evidence establishes equivalence?** Separate recorded links,
+   review status and evidence of coverage. Decide how to handle uncertainty.
+3. **Which years can we reconstruct?** Examine a merge followed by a split,
+   gaps and omitted years. Distinguish a missing annual answer from failure
+   to construct one comparison for the whole interval.
+4. **What alternatives should we offer?** Compare expansion with restricting
+   the reference to a common subset. Decide how to present ties.
+5. **How should categories and small differences work?** Use the loss of
+   postcards from `0811` and the partial link from `044 M` to `056 M`.
+   Identify which differences can be measured. Leave threshold testing to Step 9.
+6. **What should the user see?** Decide how to report scope, recall,
+   reporting changes and uncertainty. Turn the agreed cases into fixtures
+   before implementing the solver.
+
+**Opening case.** In the 0.6.0 data, C0013 links three 1388 codes
+(`011241`, `011242`, `011243`) to one 1389 code (`011241`). Assume for this
+exercise that the combined scope is conserved. Can we recover the 1389
+total in 1388? Can we recover 1388 cutlets alone in 1389? How far back
+does the answer hold when C0012 adds kebab loghmeh to the label in 1384?
+Both decisions await human review. The assumption applies only to this exercise.
+
+#### Implementation checklist
 
 **Start in** `docs/methods/comparability.md`, `curated/3_items/changes.csv`,
 `linking/changes.py`, `review.py` and `notebooks/review_changes.py`.
@@ -343,8 +390,8 @@ relationship and unknown scope cannot silently pass as exact.
 
 ### Step 8 — Derive exact bundles for the requested years
 
-**Start in** new `query/comparison.py`, `query/exact.py`, `query/alternatives.py`
-and `api/bundle.py`. Retain `bundles.py` and existing bundle tables as a baseline.
+**Start in** new `query/comparison.py` and `api/bundle.py`. Use annual items and
+complete change participants. Keep the comparison independent of display detail.
 
 - [ ] Implement `history.compare(years=..., expand=False, tolerance=0)`
   and the equivalent shortcuts on items and categories.
@@ -356,8 +403,8 @@ and `api/bundle.py`. Retain `bundles.py` and existing bundle tables as a baselin
 - [ ] Implement `bundle[year]`, `codes(year)`, `items`, `changes`, `alerts`,
   `exact` and `expanded`. Raise `ComparisonUnavailable` with reasons and
   alternatives when a strict request cannot be satisfied.
-- [ ] Compare against the current nested bundles and exhaustive enumeration on
-  small fixtures. Document disagreements before changing precomputed outputs.
+- [ ] Verify against exhaustive enumeration on small fixtures. Explain where
+  selections differ from the legacy examples, including the scope change in B0056.
 
 **Done when** the solver passes the Step 7 cases and respects shorter periods,
 nonconsecutive years and the reference definition. For an accepted 1389 merge,
@@ -427,6 +474,10 @@ expected totals, including the raw-code correction case.
 - [ ] Separate optional production and rendering dependencies. Verify a clean
   installation can query a release without extraction tools. Keep the existing
   production CLI and dependency setup working.
+- [ ] Have a Python developer and an HIES researcher try the near-final package
+  using the [reviewer guide](REVIEW.md). Include comparing and exporting
+  annual selections. Record any need for internal terminology or assistance,
+  resolve findings and repeat affected checks.
 - [ ] Run the full checks below and test the published examples against a
   packaged release. Record the supported API and migration guidance.
 

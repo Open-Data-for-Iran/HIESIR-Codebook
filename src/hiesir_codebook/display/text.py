@@ -1,7 +1,7 @@
 """Plain Python console display."""
 
 from ..api.item import Item
-from .formatting import annual, event_label, short_codes, sides, title
+from .formatting import annual, event_label, event_notes, short_codes, sides, title
 
 
 def render(h) -> str:
@@ -10,10 +10,11 @@ def render(h) -> str:
         lines.append(f"Warning · {a.year} · {a.title_en}")
     for p in h.periods:
         group = f"{short_codes(p.categories)} · " if p.categories else ""
-        lines.append(f"{p.span}  {group}{short_codes(p.codes)}  {' / '.join(p.recall)}".rstrip())
+        lines.append(f"{p.span}  {group}{short_codes(p.codes)}  {' / '.join(p.recall)}  {p.label}".rstrip())
     for change in h.visible_changes:
         lines.append(f"{change.year}  {event_label(change)}  {sides(change)}")
-        if h.detail == "all" and change.note:
+        lines.extend(f"  {note}" for note in event_notes(h, change))
+        if h.detail == "all" and change.note and change.origin != "observation":
             lines.append(f"  {change.note}")
     if h.detail == "all":
         for entry, source, note in annual(h):

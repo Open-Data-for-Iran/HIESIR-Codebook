@@ -36,10 +36,9 @@ import polars as pl
 
 from . import CORRECTED, SUPPORTED_YEARS, csv_io
 from .linking.groups import complete_levels
+from .metadata import REPOSITORY, SITE
 
 EXCEL = Path("dist") / "excel"
-SITE = "https://open-data-for-iran.github.io/HIESIR-Codebook/"
-REPOSITORY = "https://github.com/Open-Data-for-Iran/HIESIR-Codebook"
 
 FONT = "Segoe UI"
 INK = "#1B2A41"  # text

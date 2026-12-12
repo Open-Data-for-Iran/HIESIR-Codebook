@@ -86,9 +86,9 @@ class Category:
 
     def history(self, years: Iterable[int] | None = None, *, detail: Detail = "summary") -> History:
         """Inspect annual category membership and changes affecting its members."""
-        from .history import history
+        from ..query.history import history
 
-        return history(self, years).with_detail(detail)
+        return history(self._cb, self, years, detail)
 
     def _repr_html_(self) -> str:
         from ..display.html import card
@@ -117,6 +117,8 @@ class Category:
         )
 
     @property
-    def printed(self) -> bool:
+    def has_printed_location(self) -> bool:
         source = self.source
         return source is not None and source.page is not None
+
+    printed = has_printed_location  # Compatibility with the original experimental API.
