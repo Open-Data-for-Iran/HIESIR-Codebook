@@ -53,28 +53,71 @@ traversal remain internal.
 **Start in** `tests/test_review.py`, `tests/test_series.py`, `curated/3_items/changes.csv`
 and `uv.lock`.
 
-- [ ] Inspect the working changes before rebuilding. Keep the review decisions and
+- [x] Inspect the working changes before rebuilding. Keep the review decisions and
   dependency changes separate. Record which lockfile changes are intentional.
-- [ ] Reproduce the last observed failures with the focused command below. Make
+- [x] Reproduce the last observed failures with the focused command below. Make
   the review test use a fixture with known checked and unchecked rows.
-- [ ] Resolve the discrepancy around the 1386 merge of `054024` and `054031`
+- [x] Resolve the discrepancy around the 1386 merge of `054024` and `054031`
   into `054045`. The last inspection found the merge in generated results
   and absent from the working decisions. Check the evidence before deciding
   whether to retain it. Record the decision in the curated inputs.
-- [ ] Rebuild from the tracked extracts, review the generated diff and recreate
+- [x] Rebuild from the tracked extracts, review the generated diff and recreate
   the local package. Check the packaged column order against `items.csv`.
-- [ ] Record the baseline counts from `output/metrics.json` and the test results.
+- [x] Record the baseline counts from `output/metrics.json` and the test results.
   Track outstanding human review separately from API development.
 
 ```bash
-uv run --locked pytest tests/test_review.py tests/test_series.py
-uv run --locked hiesir-codebook build --no-extract
-uv run --locked hiesir-codebook package
-uv run --locked pytest
+uv sync --locked --group docs
+uv run --no-sync hiesir-codebook build --no-extract
+uv run --no-sync pytest tests/test_review.py tests/test_series.py
+uv run --no-sync hiesir-codebook package
+uv run --no-sync pytest -m "slow or not slow" -rs
+uv run --no-sync hiesir-codebook build --no-extract
+git diff --exit-code HEAD -- output/
 ```
 
 **Done when** a second build produces no further tracked differences, the package
 matches the results and the applicable tests pass. Investigate any skips.
+
+#### Baseline at 6c71b29 (2026-12-12)
+
+Use the tracked extracts for both builds. The full test command also needs
+the local questionnaire PDFs, Hazm data and Node.js. It includes the 21 PDF
+extraction tests that the default pytest selection omits.
+
+**Verification.** The focused run initially failed on a pre-checked decision
+and stale generated changes. With a fixed review fixture and rebuilt results,
+all 20 focused tests passed. The full suite passed all 474 tests without
+skips. A second build reproduced all 96 output files byte for byte.
+The local v0.3.0 package and ZIP matched all 20 result CSVs after removing
+the UTF-8 BOM from the results. In `items.csv`, `printed` and `intended`
+precede `label_fa` and `label_en`.
+
+| Measure | Count | Source |
+|---|---:|---|
+| Covered years (1383–1403) | 21 | `output/metrics.json` |
+| Annual items | 22,864 | `output/metrics.json` |
+| Series | 1,723 | `output/metrics.json` |
+| Item changes | 357 (195 one-to-one, 162 many) | `output/metrics.json` |
+| Historical groups | 1,079 | `output/metrics.json` |
+| Group content changes | 839 | `output/metrics.json` |
+| Header changes | 84 | `output/metrics.json` |
+| Bundles | 1,690 | `output/5_results/bundles.csv` |
+
+**Data decisions.** Commit `6bcf907` recorded 19 human checks. Commit
+`45fe418` removed the proposed [1386 household goods merge](curated/README.md#why-054045-has-no-recorded-predecessors-in-1386).
+Rebuilding removed one bundle and three group links. Six remaining links
+became continuations. All other bundles retained their annual code selections.
+
+**Environment.** Keep the full lockfile refresh in `3113b9d` as the tested
+baseline for Python 3.14.8. It updates 29 packages, including Polars 2.2.0,
+Cyclopts 5.7.5, XlsxWriter 3.3.5, Marimo 0.26.1, Ruff 0.17.7 and
+MkDocs Material 9.8.2, and removes `loro`. The declared dependency constraints
+and the Dabir source are unchanged.
+
+**Human review.** The build has zero undecided suggestions. The review
+notebook still has 306 of 367 item decisions and 83 of 84 header decisions
+awaiting human checks. Track those separately from API development.
 
 ### Step 1 — Define the public vocabulary and identities
 
