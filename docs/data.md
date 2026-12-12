@@ -9,6 +9,28 @@ See [Codebook concepts](concepts.md) for annual keys, raw-code corrections and a
 
 ## Quick start
 
+Open the results from the repository root, or pass the path to an unpacked
+0.3.x data release containing `datapackage.json`. This reads local files only.
+
+```python
+from hiesir_codebook import Codebook
+
+cb = Codebook(path="output/5_results")
+print(cb.years)  # covered questionnaires
+print(cb.version)  # None for local results without a release descriptor
+print(cb.tables.items.head())
+print(cb.classification(year=1403).categories_for("011111"))
+```
+
+`cb.tables` exposes Polars frames by name. Codes keep their leading zeros.
+`cb.tables.years` includes unsupported years and their status. Use
+`cb.register(combined)` with the [local clothing example](classifications.md)
+to add an annual scheme to this instance. Read it with
+`cb.classification("my_expenditure", year=1403)`. Registering a second
+scheme with the same name and year raises `ValueError`.
+
+### Read individual CSVs with pandas
+
 ```python
 import pandas as pd
 

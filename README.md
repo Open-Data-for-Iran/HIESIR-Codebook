@@ -34,6 +34,17 @@ data/pdf ─extract─▶ 1_extracted ─correct─▶ 2_corrected ─match─�
 
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
+Open the tracked results from the repository root with the
+[offline Python API](docs/data.md#quick-start). No PDFs or rebuild are needed.
+
+```python
+from hiesir_codebook import Codebook
+
+cb = Codebook(path="output/5_results")
+print(cb.years)
+print(cb.classification(year=1403).categories_for("011111"))
+```
+
 ```bash
 uv run hiesir-codebook build --no-extract   # rebuild output/ after editing curated/
 uv run pytest                                   # tests, including "output/ is up to date"

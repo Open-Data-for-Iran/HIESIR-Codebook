@@ -29,10 +29,6 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-COLUMNS = ["bundle_id", "parent", "level", "width", "first_year", "last_year", "year", "changes", "series"]
-SERIES_COLUMNS = ["bundle_id", "series_id"]
-YEAR_COLUMNS = ["bundle_id", "year", "series", "codes"]
-
 
 class _Sets:
     """Union-find over hashable keys."""

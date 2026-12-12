@@ -129,11 +129,15 @@ class Classification:
 def questionnaire(year: int, results: Path = RESULTS) -> Classification:
     """Read actual annual paths. A historical group's parent can vary by year."""
     groups = {row["group_id"]: row for row in csv_io.read(results / "groups.csv")}
+    rows = (row for row in csv_io.read(results / "items.csv") if int(row["year"]) == year)
+    return questionnaire_from_rows(year, rows, groups)
+
+
+def questionnaire_from_rows(year: int, rows: Iterable[dict], groups: dict[str, dict]) -> Classification:
+    """Build from one year's observations and the historical header lookup."""
     categories: dict[str, Category] = {}
     assignments = []
-    for row in csv_io.read(results / "items.csv"):
-        if int(row["year"]) != year:
-            continue
+    for row in rows:
         item = row["expenditure_code"]
         parent = None
         for level in (2, 3, 4):
@@ -142,7 +146,7 @@ def questionnaire(year: int, results: Path = RESULTS) -> Classification:
                 break
             group = groups.get(group_id)
             if not group or int(group["level"]) != level:
-                raise ValueError(f"{year} {item}: invalid level {level} group {group_id!r}")
+                raise ValueError(f"items.csv: {year} {item}: invalid group_l{level} {group_id!r}")
             category = Category(group["code"], group["label_en"], group["label_fa"], parent)
             if categories.setdefault(category.code, category) != category:
                 raise ValueError(f"{year}: ambiguous questionnaire category {category.code}")

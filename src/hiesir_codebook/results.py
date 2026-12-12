@@ -78,147 +78,7 @@ from . import (
 from .extraction.pdfs import RELEASE_URL
 from .linking.compare import YEARS, recall_period
 from .linking.series import read_series
-
-ITEM_COLUMNS = [
-    "year",
-    "expenditure_code",
-    "section",
-    "code",
-    "sub",
-    "printed",
-    "intended",
-    "label_fa",
-    "label_en",
-    "series_id",
-    "group_l2",
-    "group_l3",
-    "group_l4",
-    "page",
-    "top",
-    "bottom",
-    "left",
-    "right",
-]
-SERIES_COLUMNS = [
-    "series_id",
-    "section",
-    "expenditure_code",
-    "first_year",
-    "last_year",
-    "missing_years",
-    "recall_period",
-    "starts",
-    "ends",
-    "alerts",
-    "label_fa",
-    "label_en",
-]
-ALERT_COLUMNS = [
-    "alert_id",
-    "year",
-    "series",
-    "title_en",
-    "title_fa",
-    "text_en",
-    "text_fa",
-    "agent",
-    "confidence",
-    "checked",
-]
-ALERT_SERIES_COLUMNS = ["alert_id", "series_id"]
-GROUP_COLUMNS = [
-    "group_id",
-    "section",
-    "level",
-    "code",
-    "parent_id",
-    "first_year",
-    "last_year",
-    "missing_years",
-    "items",
-    "printed",
-    "label_fa",
-    "label_en",
-]
-CHANGE_COLUMNS = [
-    "change_id",
-    "type",
-    "detail",
-    "recall",
-    "year",
-    "from_series",
-    "to_series",
-    "score",
-    "decision",
-    "confidence",
-    "note",
-    "from_label_fa",
-    "to_label_fa",
-]
-CHANGE_SERIES_COLUMNS = ["change_id", "side", "series_id"]
-GROUP_HEADER_CHANGE_GROUPS_COLUMNS = ["change_id", "side", "group_id"]
-GROUP_HEADER_CHANGE_FLOW_COLUMNS = [
-    "change_id",
-    "group_change_id",
-    "from_group",
-    "to_group",
-    "year",
-    "type",
-    "from_share",
-    "to_share",
-    "exact",
-    "outside",
-    "items",
-    "from_code",
-    "to_code",
-]
-GROUP_CHANGE_COLUMNS = [
-    "change_id",
-    "from_group",
-    "to_group",
-    "type",
-    "year",
-    "score",
-    "items",
-    "from_items",
-    "to_items",
-    "from_label_fa",
-    "to_label_fa",
-    "item_series",
-]
-GROUP_HEADER_CHANGE_COLUMNS = [
-    "change_id",
-    "from_group",
-    "to_group",
-    "type",
-    "detail",
-    "year",
-    "decision",
-    "confidence",
-    "note",
-    "from_code",
-    "to_code",
-    "from_label_fa",
-    "to_label_fa",
-]
-YEAR_COLUMNS = ["year", "status", "pdfs", "items", "note_en", "note_fa"]
-PDF_COLUMNS = ["year", "area", "name", "kind", "bytes", "sha256", "url"]
-SECTION_COLUMNS = ["year", "section", "label_fa", "label_en", "recall_period", "page", "note_en", "note_fa"]
-HEADER_COLUMNS = [
-    "year",
-    "section",
-    "level",
-    "code",
-    "group_id",
-    "label_fa",
-    "page",
-    "top",
-    "bottom",
-    "left",
-    "right",
-]
-CODE_CORRECTION_COLUMNS = ["year", "raw_code", "expenditure_code", "reason"]
-CODE_USAGE_COLUMNS = ["year", "raw_code", "households", "expenditure_share"]
+from .storage import columns
 
 OLD_CODE_SCHEME = 1382
 # status -> (note_en, note_fa)
@@ -454,13 +314,13 @@ def build(
     for a in alert_rows:
         for x in a["series"].split():
             alerts_of.setdefault(x, []).append(a["alert_id"])
-    out_alerts = [{k: a[k] for k in ALERT_COLUMNS} for a in alert_rows]
+    out_alerts = [{k: a[k] for k in columns.ALERT_COLUMNS} for a in alert_rows]
     out_alert_series = [
         {"alert_id": a["alert_id"], "series_id": x} for a in alert_rows for x in a["series"].split()
     ]
     out_series = [
         {
-            **{k: s[k] for k in SERIES_COLUMNS[:7]},
+            **{k: s[k] for k in columns.SERIES_COLUMNS[:7]},
             "starts": " ".join(starts.get(s["series_id"], [])),
             "ends": " ".join(ends.get(s["series_id"], [])),
             "alerts": " ".join(alerts_of.get(s["series_id"], [])),
@@ -470,12 +330,16 @@ def build(
         for s in series_rows
     ]
     out_groups = [
-        {**{k: g[k] for k in GROUP_COLUMNS[:10]}, "label_fa": g["label"], "label_en": en_group[g["group_id"]]}
+        {
+            **{k: g[k] for k in columns.GROUP_COLUMNS[:10]},
+            "label_fa": g["label"],
+            "label_en": en_group[g["group_id"]],
+        }
         for g in group_rows
     ]
     out_changes = [
         {
-            **{k: c[k] for k in CHANGE_COLUMNS[:11]},
+            **{k: c[k] for k in columns.CHANGE_COLUMNS[:11]},
             "from_label_fa": c["from_text"],
             "to_label_fa": c["to_text"],
         }
@@ -489,7 +353,7 @@ def build(
     ]
     out_group_changes = [
         {
-            **{k: c[k] for k in GROUP_CHANGE_COLUMNS[:9]},
+            **{k: c[k] for k in columns.GROUP_CHANGE_COLUMNS[:9]},
             "from_label_fa": c["from_label"],
             "to_label_fa": c["to_label"],
             "item_series": c["item_series"],
@@ -498,7 +362,7 @@ def build(
     ]
     out_group_header_changes = [
         {
-            **{k: c[k] for k in GROUP_HEADER_CHANGE_COLUMNS[:11]},
+            **{k: c[k] for k in columns.GROUP_HEADER_CHANGE_COLUMNS[:11]},
             "from_label_fa": c["from_label"],
             "to_label_fa": c["to_label"],
         }
@@ -511,7 +375,7 @@ def build(
         for g in c[f"{side}_group"].split()
     ]
     out_group_header_change_flows = [
-        {k: f[k] for k in GROUP_HEADER_CHANGE_FLOW_COLUMNS}
+        {k: f[k] for k in columns.GROUP_HEADER_CHANGE_FLOW_COLUMNS}
         for f in csv_io.read(groups / "header_change_flows.csv")
     ]
     items_of: dict[int, int] = {}
@@ -544,7 +408,7 @@ def build(
             }
         )
     out_pdfs = [
-        {**{k: r[k] for k in PDF_COLUMNS[:6]}, "url": f"{RELEASE_URL}/{r['name']}"}
+        {**{k: r[k] for k in columns.PDF_COLUMNS[:6]}, "url": f"{RELEASE_URL}/{r['name']}"}
         for r in sorted(pdf_rows, key=lambda r: (int(r["year"]), r["area"]))
     ]
     out_code_corrections = [
@@ -568,31 +432,29 @@ def build(
     out_bundles, out_bundle_series, out_bundle_years = bundles.build(
         {s.id: s.years for s in series}, {s.id: s.code for s in series}, item_changes
     )
-    return {
-        "years.csv": (YEAR_COLUMNS, year_rows),
-        "pdfs.csv": (PDF_COLUMNS, out_pdfs),
-        "sections.csv": (SECTION_COLUMNS, section_rows),
-        "headers.csv": (HEADER_COLUMNS, header_rows),
-        "items.csv": (ITEM_COLUMNS, item_rows),
-        "series.csv": (SERIES_COLUMNS, out_series),
-        "groups.csv": (GROUP_COLUMNS, out_groups),
-        "changes.csv": (CHANGE_COLUMNS, out_changes),
-        "change_series.csv": (CHANGE_SERIES_COLUMNS, out_change_series),
-        "group_changes.csv": (GROUP_CHANGE_COLUMNS, out_group_changes),
-        "group_header_changes.csv": (GROUP_HEADER_CHANGE_COLUMNS, out_group_header_changes),
-        "group_header_change_groups.csv": (
-            GROUP_HEADER_CHANGE_GROUPS_COLUMNS,
-            out_group_header_change_groups,
-        ),
-        "group_header_change_flows.csv": (GROUP_HEADER_CHANGE_FLOW_COLUMNS, out_group_header_change_flows),
-        "alerts.csv": (ALERT_COLUMNS, out_alerts),
-        "alert_series.csv": (ALERT_SERIES_COLUMNS, out_alert_series),
-        "bundles.csv": (bundles.COLUMNS, out_bundles),
-        "bundle_series.csv": (bundles.SERIES_COLUMNS, out_bundle_series),
-        "bundle_years.csv": (bundles.YEAR_COLUMNS, out_bundle_years),
-        "code_corrections.csv": (CODE_CORRECTION_COLUMNS, out_code_corrections),
-        "code_usage.csv": (CODE_USAGE_COLUMNS, out_code_usage),
+    rows = {
+        "years.csv": year_rows,
+        "pdfs.csv": out_pdfs,
+        "sections.csv": section_rows,
+        "headers.csv": header_rows,
+        "items.csv": item_rows,
+        "series.csv": out_series,
+        "groups.csv": out_groups,
+        "changes.csv": out_changes,
+        "change_series.csv": out_change_series,
+        "group_changes.csv": out_group_changes,
+        "group_header_changes.csv": out_group_header_changes,
+        "group_header_change_groups.csv": out_group_header_change_groups,
+        "group_header_change_flows.csv": out_group_header_change_flows,
+        "alerts.csv": out_alerts,
+        "alert_series.csv": out_alert_series,
+        "bundles.csv": out_bundles,
+        "bundle_series.csv": out_bundle_series,
+        "bundle_years.csv": out_bundle_years,
+        "code_corrections.csv": out_code_corrections,
+        "code_usage.csv": out_code_usage,
     }
+    return {file: (columns.BY_FILE[file], data_rows) for file, data_rows in rows.items()}
 
 
 def main(

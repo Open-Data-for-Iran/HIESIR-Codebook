@@ -9,6 +9,29 @@
 
 ## شروع سریع {#quick-start}
 
+از ریشهٔ مخزن، پوشهٔ نتایج را باز کنید یا مسیر پوشهٔ بستهٔ استخراج‌شدهٔ
+نسخهٔ `0.3.x` را بدهید که `datapackage.json` در آن است. فقط فایل‌های محلی خوانده می‌شوند.
+
+```python
+from hiesir_codebook import Codebook
+
+cb = Codebook(path="output/5_results")
+print(cb.years)
+print(cb.version)
+print(cb.tables.items.head())
+print(cb.classification(year=1403).categories_for("011111"))
+```
+
+در نتایج محلی بدون فایل مشخصات انتشار، مقدار `cb.version` برابر `None` است.
+جدول‌های `cb.tables` با Polars خوانده می‌شوند و صفر ابتدای کدها حفظ می‌شود.
+`cb.years` سال‌های تحت پوشش و `cb.tables.years` وضعیت همهٔ سال‌ها را نشان می‌دهد.
+با اجرای `cb.register(combined)` در [نمونهٔ پوشاک](classifications.md)
+می‌توانید طبقه‌بندی سالانه را به همین نمونه اضافه کنید و با
+`cb.classification("my_expenditure", year=1403)` آن را بخوانید.
+ثبت دوبارهٔ یک نام در همان سال خطای `ValueError` می‌دهد.
+
+### خواندن فایل‌های جداگانه با pandas
+
 ```python
 import pandas as pd
 

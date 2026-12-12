@@ -23,7 +23,7 @@ def _copy(folder, tmp_path):
 
 
 def test_the_schema_knows_every_column_of_every_file():
-    """A new results file or column needs its description in package.py."""
+    """A new results file or column needs its description in storage/schema.py."""
     pkg = package.package(RESULTS)
     assert {r["path"] for r in pkg["resources"]} == {p.name for p in RESULTS.glob("*.csv")}
     for r in pkg["resources"]:

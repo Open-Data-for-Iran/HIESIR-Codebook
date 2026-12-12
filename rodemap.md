@@ -6,7 +6,7 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Steps 0 through 1 are complete. Continue with Step 2.
+Steps 0 through 2 are complete. Continue with Step 3.
 Treat each checkbox as a small change that can be reviewed
 independently. Mark a step complete when its acceptance check passes. Add tests
 alongside each change. The API examples below describe the target interface.
@@ -173,25 +173,28 @@ Search spans years. All item and category lookups require a year.
 **Acceptance check** Follow the 1389 merge in the concepts guide in either
 direction using only annual codes. Verify examples with `pytest tests/test_concepts.py`.
 
-### Step 2 — Load completed data independently of production
+### Step 2 — Load completed data independently of production (complete)
 
 **Start in** `src/hiesir_codebook/__init__.py`, `package.py`, `results.py` and
 `pyproject.toml`. New Python module paths below are relative to `src/hiesir_codebook/`.
 
-- [ ] Add `storage/loader.py` and `storage/schema.py` for a results directory
+- [x] Add `storage/loader.py` and `storage/schema.py` for a results directory
   and an unpacked release with `datapackage.json`. Validate keys, columns,
   relationships and supported schema versions. Identify unversioned local builds.
-- [ ] Feed the annual classification model from loaded tables. Add a registry
+- [x] Feed the annual classification model from loaded tables. Add a registry
   for maintained and local definitions, with explicit handling of name conflicts.
-- [ ] Add `storage/index.py` with in-memory lookups for year/code, category
+- [x] Add `storage/index.py` with in-memory lookups for year/code, category
   membership, series observations, incoming and outgoing changes and participants.
-- [ ] Export `Codebook` from `api/codebook.py` through the package root.
+- [x] Export `Codebook` from `api/codebook.py` through the package root.
   Implement `Codebook(path=...)`, `cb.years`, `cb.version` and `cb.tables`.
-- [ ] Keep production imports lazy. Test loading a package from outside the
+- [x] Keep production imports lazy. Test loading a package from outside the
   repository with no questionnaires or curated inputs.
 
-**Done when** both data sources give the same annual lookups and malformed
-packages fail with a useful message identifying the affected table and field.
+**Acceptance check** Run `uv run --locked pytest tests/test_codebook.py tests/test_package.py`.
+The [offline loader](docs/data.md#quick-start) supports local results
+(`version is None`) and unpacked 0.3.x releases. Tests compare every table
+and annual category, check malformed data and exercise the registry outside
+the production pipeline. Step 3 will wrap the indexes in researcher-facing objects.
 
 ## Phase II — Exploration
 
@@ -203,8 +206,8 @@ packages fail with a useful message identifying the affected table and field.
 
 - [ ] Implement `cb.item(year, code)` with labels, printed and intended text,
   recall period, section, alerts and source location. Handle missing page boxes.
-- [ ] Implement `cb.classifications`, `cb.classification(name)` and
-  `cb.category(year, code, classification="questionnaire")`. With a commodity
+- [ ] Build `cb.category(year, code, classification="questionnaire")` on
+  `cb.classifications` and `cb.classification(name, year=year)`. With a commodity
   classification installed, discover rice via `cb.search("rice", classification="commodity")`
   and select `cb.category(1403, "rice", classification="commodity")`.
   Keep actual matching years visible in search. Provide parent/child navigation,
