@@ -3,8 +3,9 @@
 **Search across years. Choose a year to identify an item or category.**
 The year tells you which questionnaire, wording and membership you are starting from.
 
-The [offline Python API](data.md#quick-start) supports annual browsing, search
-and change queries. Histories and comparison bundles are planned for later steps.
+The [offline Python API](data.md#quick-start) supports annual browsing, search,
+changes and history. Choosing the smallest comparable bundle for a period is
+planned for a later step.
 
 ## Browse one questionnaire
 
@@ -84,6 +85,51 @@ and go straight to the last items before the merge. A link describes the whole
 transition. It does not imply that each participant equals every other one.
 Code `011247` illustrates unrelated reuse. The soup item in 1383 has no
 successor, even though another item has that code in 1384.
+
+## Follow a history over a period
+
+```python
+history = cb.item(1395, "011241").history(years=[1383, 1388, 1395])
+print(history.items.to_frame())
+for change in history.changes:
+    print(change.year, change.type, change.detail)
+print(history.missing_years, history.alerts)
+```
+
+The 1395 item leads back to all three earlier constituents. You see the
+1384 broadening and the 1389 merge even though neither year was requested.
+`years` selects the annual rows. The reference stays fixed even if you leave
+its year out. Changes and reporting alerts cover transitions between the
+earliest and latest years including the reference. With no year filter,
+the query covers every supported questionnaire.
+
+Start instead with the separate cutlet item in 1388.
+
+```python
+cutlets = cb.item(1388, "011242").history()
+print(cutlets.related_items.to_frame())
+postal = cb.category(1385, "0811").history(years=[1385, 1386])
+print(postal.categories.to_frame())
+print(postal.changes)
+```
+
+The cutlet history follows its successors through the merger. The other two
+1388 items appear in `related_items`. Their earlier changes stay outside the
+cutlet history. Each change retains both complete sides, including participants
+in omitted years. **Historical links alone do not establish equivalent totals.**
+
+Category histories include the observed categories, their fully assigned items
+and changes affecting those items. For a local classification, history lists
+annual snapshots with the same classification name and code. It reports changes
+in the stored labels or parent as `definition_changed` and changes in assigned
+codes or assignment status as `membership_changed`. It does not infer changes
+across a missing snapshot. Use `missing_years` to see requested years without
+an observation on the path.
+
+To inspect all contributors to an existing release bundle, use
+`cb.bundle_history(bundle_id)` with an ID from `cb.tables.bundles`. This uses
+the published annual selections, including the earlier history of constituents
+while they belong to the bundle. Its `reference` is the release's bundle ID.
 
 ## Filter changes and inspect evidence
 
@@ -179,8 +225,8 @@ the destination unknown.
 | One item, category, classification or recorded change | Return one object. An unknown key in covered data raises `KeyError`. |
 | Missing required year, invalid year or ambiguous lookup | Omitting a required argument raises `TypeError`. Unsupported years and ambiguous matches raise `ValueError` with available years or candidate keys. |
 | Search, item/category lists, changes, predecessors or successors | Always return a collection, including for zero or one match. No year on search means all covered years. |
-| History | Return one history with collections of annual items, changes, alerts and candidate bundles. Keep gaps visible. |
-| Strict comparison | Return one justified bundle. If coverage or equivalence cannot be established, raise `ComparisonUnavailable` with reasons and available alternatives. |
+| History | Return one history with annual rows, complete changes, related participants, reporting alerts and missing years. |
+| Strict comparison (planned) | Return one justified bundle. If coverage or equivalence cannot be established, raise `ComparisonUnavailable` with reasons and available alternatives. |
 
 An absent item in a covered year differs from an unsupported questionnaire.
 Neither justifies zero spending. A gap, an unknown assignment or an uncertain

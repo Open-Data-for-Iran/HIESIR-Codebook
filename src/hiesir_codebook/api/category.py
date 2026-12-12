@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -11,6 +12,7 @@ from .source import Source
 if TYPE_CHECKING:
     from ..classifications import Classification, Status
     from .codebook import Codebook
+    from .history import History
     from .item import Item
 
 
@@ -81,6 +83,12 @@ class Category:
         return Collection(
             self._cb.item(self.year, code) for code in self._scheme.codes(self.code, status=status)
         )
+
+    def history(self, years: Iterable[int] | None = None) -> History:
+        """Inspect annual category membership and changes affecting its members."""
+        from .history import history
+
+        return history(self, years)
 
     def previous(self, *, change: bool = False) -> Collection[Category]:
         return self._cb._changes.adjacent(self, -1, change)

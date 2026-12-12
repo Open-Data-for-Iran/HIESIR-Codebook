@@ -45,6 +45,10 @@ print(cb.years)
 rice = cb[1403].item("011111")
 print(rice.label, rice.category.path)
 print(cb.search("برنج", year=1403, kind="item").to_frame())
+
+history = cb.item(1395, "011241").history(years=[1383, 1388, 1395])
+print(history.items.to_frame())
+print([(change.year, change.type) for change in history.changes])
 ```
 
 ```bash

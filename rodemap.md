@@ -6,7 +6,7 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Steps 0 through 4 are complete. Continue with Step 5.
+Steps 0 through 5 are complete. Continue with Step 6.
 Treat each checkbox as a small change that can be reviewed
 independently. Mark a step complete when its acceptance check passes. Add tests
 alongside each change. The API examples below describe the target interface.
@@ -248,28 +248,31 @@ The 1389 hamburger merge returns three items before and one after. Unrelated
 reuse of `011247` creates no link. Data schema 0.4.0 adds review metadata to
 the two decision tables. The reader also accepts 0.3.x with unknown review status.
 
-### Step 5 — Build History and historical traversal
+### Step 5 — Build History and historical traversal (complete)
 
 **Start in** new `query/traversal.py`, `query/events.py` and `api/history.py`.
 Use `changes.csv`, `change_series.csv`, category changes and alerts as inputs.
 
-- [ ] Traverse backward and forward through series and complete change events.
+- [x] Traverse backward and forward through series and complete change events.
   Keep direct successors, other participants and potential comparison items
   distinguishable. A merge of A and B into C does not imply A equals C.
-- [ ] Distinguish changes to an analytical definition from changes in its
+- [x] Distinguish changes to an analytical definition from changes in its
   annual items. Shared category names do not establish comparability.
-- [ ] Implement `item.history()` and `category.history()` with `reference`,
+- [x] Implement `item.history()` and `category.history()` with `reference`,
   `years`, `items`, `changes` and `alerts`. Include direct changes by default.
   Expose the full history of contributing items when inspecting a bundle.
-- [ ] Support arbitrary requested years. Inspect intervening changes even when
+- [x] Support arbitrary requested years. Inspect intervening changes even when
   a year is omitted from the output. Keep the reference as an anchor even if
   the requested years exclude it.
-- [ ] Test gaps, code reuse, splits, regroupings and changes in both directions.
+- [x] Test gaps, code reuse, splits, regroupings and changes in both directions.
   Keep historical traversal independent of comparison decisions.
 
-**Done when** a query for `011241` in 1395 explains the 1384 broadening and
-1389 merge and identifies the earlier constituents without asserting that
-every connected item is equivalent.
+**Acceptance check** Run `uv run --locked pytest tests/test_history.py`.
+The [worked example](docs/concepts.md#follow-a-history-over-a-period) shows
+the 1384 broadening and 1389 merge from `011241` in 1395. From cutlets in
+1388, the other participants appear in `related_items` without their earlier
+changes. Use `cb.bundle_history(bundle_id)` for all contributors to an existing
+release bundle. Finding comparable bundles for a new query remains in Step 8.
 
 ### Step 6 — Show the right amount of detail
 

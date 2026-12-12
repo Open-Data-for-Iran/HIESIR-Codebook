@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -12,6 +13,7 @@ if TYPE_CHECKING:
     from ..classifications import Status
     from .category import Category
     from .codebook import Codebook
+    from .history import History
 
 
 @dataclass(frozen=True, slots=True, repr=False)
@@ -94,6 +96,12 @@ class Item:
             if category.level == level:
                 return category
         raise KeyError((self.year, self.code, level))
+
+    def history(self, years: Iterable[int] | None = None) -> History:
+        """Follow this annual item backward and forward through recorded changes."""
+        from .history import history
+
+        return history(self, years)
 
     def previous(self, *, change: bool = False) -> Collection[Item]:
         return self._cb._changes.adjacent(self, -1, change)

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from .api.category import Category
     from .api.change import Change
     from .api.codebook import Codebook
+    from .api.history import History
     from .api.item import Item
 
 __all__ = [
@@ -17,6 +18,7 @@ __all__ = [
     "Category",
     "Change",
     "Codebook",
+    "History",
     "Item",
     "Row",
     "build",
@@ -61,6 +63,10 @@ _EXTRACTION = ("CSV_COLUMNS", "Row", "build", "extract", "extract_year", "write_
 
 
 def __getattr__(name: str):
+    if name == "History":
+        from .api.history import History
+
+        return History
     if name == "Change":
         from .api.change import Change
 

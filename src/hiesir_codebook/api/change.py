@@ -169,14 +169,15 @@ class ChangeLog:
             target = (year + step, entry.code)
             return Collection([lookup(*target)] if target in annual else [])
 
-        links = self.index.outgoing if step == 1 else self.index.incoming
-        events = [self.by_id[cid] for cid in links.get(key, ())]
-        # A header decision describes the successor categories. A small outside
-        # flow into another category is evidence, not another header successor.
-        decisions = [event for event in events if event.origin == "decision"]
         adjacent = {}
-        for event in decisions or events:
+        for event in self.transitions(key, step):
             for participant in event.after if step == 1 else event.before:
                 if change or participant.year == year + step:
                     adjacent[participant] = None
         return Collection(adjacent)
+
+    def transitions(self, key: str, step: int) -> list[Change]:
+        """Prefer header decisions to incidental flows in both navigation and history."""
+        links = self.index.outgoing if step == 1 else self.index.incoming
+        events = [self.by_id[cid] for cid in links.get(key, ())]
+        return [event for event in events if event.origin == "decision"] or events

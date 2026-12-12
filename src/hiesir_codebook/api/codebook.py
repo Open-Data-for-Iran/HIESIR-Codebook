@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from functools import cached_property
 from pathlib import Path
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from ..classifications import Classification
 from ..storage.index import Index
@@ -16,6 +16,9 @@ from .collections import Collection
 from .item import Item
 from .questionnaire import Questionnaire
 from .search import Kind, search
+
+if TYPE_CHECKING:
+    from .history import History
 
 
 class Codebook:
@@ -68,6 +71,12 @@ class Codebook:
     def change(self, change_id: str) -> Change:
         """Look up a recorded item, header or composition link in this release."""
         return self._changes.by_id[change_id]
+
+    def bundle_history(self, bundle_id: str, years: Iterable[int] | None = None) -> History:
+        """Inspect the contributors to an existing bundle in this release."""
+        from .history import bundle_history
+
+        return bundle_history(self, bundle_id, years)
 
     def changes(
         self,
