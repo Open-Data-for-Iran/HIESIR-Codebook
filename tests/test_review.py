@@ -19,22 +19,29 @@ def test_every_decision_is_shown_with_its_change(kind):
     assert rows["checked"].to_list() == [r["checked"] == "true" for r in curated]
 
 
-def test_set_checked_changes_only_that_cell(tmp_path):
-    for path, _, _ in KINDS.values():
-        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / path).write_bytes((ROOT / path).read_bytes())
+@pytest.fixture
+def item_decisions(tmp_path):
     path = tmp_path / KINDS["items"][0]
+    with csv_io.writer(path, ["from_series", "to_series", "note", "checked"]) as writer:
+        writer.writerow(["S-011122-1383", "S-011122-1384", "new, pending", "false"])
+        writer.writerow(["S-011125-1383", "S-011125-1384", "reviewed", "true"])
+        writer.writerow(["S-011154-1383", "S-011154-1384", "unselected", "false"])
+    return path
+
+
+def test_set_checked_changes_only_that_cell(tmp_path, item_decisions):
+    path = item_decisions
     before = path.read_bytes()
     rows = csv_io.read(path)
     keys = [key_of(r, "items") for r in rows[:2]]
-    assert set_checked("items", keys, True, tmp_path) == 2
+    assert set_checked("items", keys, True, tmp_path) == 1
     after = csv_io.read(path)
-    assert [r["checked"] for r in after[:2]] == ["true", "true"]
+    assert [r["checked"] for r in after] == ["true", "true", "false"]
     assert [{k: v for k, v in r.items() if k != "checked"} for r in after] == [
         {k: v for k, v in r.items() if k != "checked"} for r in rows
     ]
     assert set_checked("items", keys, True, tmp_path) == 0  # already approved
-    assert set_checked("items", keys, False, tmp_path) == 2
+    assert set_checked("items", keys[:1], False, tmp_path) == 1
     assert path.read_bytes() == before  # taken back: the file as it was
     with pytest.raises(ValueError, match="no decision"):
         set_checked("items", ["S-1-1383 -> S-2-1384"], True, tmp_path)
