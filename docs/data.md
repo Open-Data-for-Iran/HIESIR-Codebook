@@ -10,7 +10,7 @@ See [Codebook concepts](concepts.md) for annual keys, raw-code corrections and a
 ## Quick start
 
 Open the results from the repository root, or pass the path to an unpacked
-0.3.x or 0.4.x data release containing `datapackage.json`. This reads local files only.
+0.3.x, 0.4.x or 0.5.x data release containing `datapackage.json`. This reads local files only.
 
 ```python
 from hiesir_codebook import Codebook
@@ -87,6 +87,11 @@ them is confirmed, amended or added by a row of `curated/`, with the
 suggested is in `suggested/`, without ids or decisions.
 
 ## Results
+
+Starting with data version 0.5.0, `questionnaire_corrections.csv` records
+structural corrections and their reasons. Inspect them with
+`item.source.corrections`. Older packages lack this table and return an
+empty tuple even when a correction was made.
 
 `output/5_results/` gathers what a user of the codebook needs into one flat
 folder, without knowing the stages. Nothing in it is decided anew: it joins

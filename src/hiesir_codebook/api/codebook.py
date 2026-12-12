@@ -18,7 +18,7 @@ from .questionnaire import Questionnaire
 from .search import Kind, search
 
 if TYPE_CHECKING:
-    from .history import History
+    from .history import Detail, History
 
 
 class Codebook:
@@ -72,11 +72,13 @@ class Codebook:
         """Look up a recorded item, header or composition link in this release."""
         return self._changes.by_id[change_id]
 
-    def bundle_history(self, bundle_id: str, years: Iterable[int] | None = None) -> History:
+    def bundle_history(
+        self, bundle_id: str, years: Iterable[int] | None = None, *, detail: Detail = "summary"
+    ) -> History:
         """Inspect the contributors to an existing bundle in this release."""
         from .history import bundle_history
 
-        return bundle_history(self, bundle_id, years)
+        return bundle_history(self, bundle_id, years).with_detail(detail)
 
     def changes(
         self,

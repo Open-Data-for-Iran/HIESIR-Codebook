@@ -12,7 +12,7 @@ from .source import Source
 if TYPE_CHECKING:
     from ..classifications import Classification, Status
     from .codebook import Codebook
-    from .history import History
+    from .history import Detail, History
     from .item import Item
 
 
@@ -84,11 +84,16 @@ class Category:
             self._cb.item(self.year, code) for code in self._scheme.codes(self.code, status=status)
         )
 
-    def history(self, years: Iterable[int] | None = None) -> History:
+    def history(self, years: Iterable[int] | None = None, *, detail: Detail = "summary") -> History:
         """Inspect annual category membership and changes affecting its members."""
         from .history import history
 
-        return history(self, years)
+        return history(self, years).with_detail(detail)
+
+    def _repr_html_(self) -> str:
+        from ..display.html import card
+
+        return card(self)
 
     def previous(self, *, change: bool = False) -> Collection[Category]:
         return self._cb._changes.adjacent(self, -1, change)
@@ -105,7 +110,10 @@ class Category:
         if header is None:
             return None
         return Source.from_row(
-            header, index.pdf_urls.get(self.year), index.sections[self.year, header["section"]]
+            header,
+            index.pdf_urls.get(self.year),
+            index.sections[self.year, header["section"]],
+            index.corrections.get((self.year, "category", self.code), ()),
         )
 
     @property

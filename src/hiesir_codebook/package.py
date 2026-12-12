@@ -39,7 +39,7 @@ from . import RESULTS, SUPPORTED_YEARS, csv_io
 from .excel import REPOSITORY, SITE
 from .storage.schema import NAME, RESOURCES, table_schema
 
-DATA_VERSION = "0.4.0"
+DATA_VERSION = "0.5.0"
 SPAN = f"{SUPPORTED_YEARS[0]}-{SUPPORTED_YEARS[-1]}"  # the years in the codebook: 1383-1403
 TAG = f"data-v{DATA_VERSION}"
 PACKAGE = Path("dist") / "package"

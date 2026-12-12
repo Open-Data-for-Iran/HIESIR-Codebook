@@ -6,7 +6,7 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Steps 0 through 5 are complete. Continue with Step 6.
+Steps 0 through 6 are complete. Continue with Step 6.5, the external review.
 Treat each checkbox as a small change that can be reviewed
 independently. Mark a step complete when its acceptance check passes. Add tests
 alongside each change. The API examples below describe the target interface.
@@ -274,25 +274,27 @@ the 1384 broadening and 1389 merge from `011241` in 1395. From cutlets in
 changes. Use `cb.bundle_history(bundle_id)` for all contributors to an existing
 release bundle. Finding comparable bundles for a new query remains in Step 8.
 
-### Step 6 — Show the right amount of detail
+### Step 6 — Show the right amount of detail (complete)
 
 **Start in** new `display/`, the annual label fields and the correction records
 under `output/2_corrected/`. Compare with `web/explorer/src/`.
 
-- [ ] Make `detail="summary"` the default. Show code, scope, aggregation,
+- [x] Make `detail="summary"` the default. Show code, scope, aggregation,
   recall and reporting changes. Collapse consecutive identical selections.
-- [ ] Add `detail="standard"` for substantive rewordings and `detail="all"`
+- [x] Add `detail="standard"` for substantive rewordings and `detail="all"`
   for annual wording, spacing, spelling, corrections and available evidence.
   Publish any missing provenance needed for offline inspection.
-- [ ] Implement text and notebook displays, `history.plot()` and optional
+- [x] Implement text and notebook displays, `history.plot()` and optional
   `item.source.show()`. Explain unavailable source documents gracefully.
-- [ ] Test that filtering affects presentation while preserving access to
+- [x] Test that filtering affects presentation while preserving access to
   annual rows and historical evidence.
 
 **Done when** a spacing-only change is invisible in the summary, discoverable
 in the full history and traceable to its source. Scope warnings remain visible.
 
 ### Step 6.5 — External review of Phase II
+
+Start with the [reviewer guide](REVIEW.md).
 
 - [ ] Give a Python developer the experimental API and examples. Ask them to
   review naming, return types, error handling and how easily new classifications

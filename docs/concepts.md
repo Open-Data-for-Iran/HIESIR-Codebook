@@ -131,6 +131,27 @@ To inspect all contributors to an existing release bundle, use
 the published annual selections, including the earlier history of constituents
 while they belong to the bundle. Its `reference` is the release's bundle ID.
 
+## Choose how much to show
+
+```python
+h = cb.item(1385, "011113").history([1385, 1386])
+print(h)
+print(h.with_detail("all"))
+h.plot().save("rice.svg")
+```
+
+The default `summary` groups consecutive years and keeps scope warnings,
+recall changes and merges visible. Use `detail="standard"` to include
+rewordings or `detail="all"` for annual wording, corrections and sources.
+Here the printed rice label changes only in spacing on pages 4 and 9.
+`h.visible_changes` follows the display settings. `h.changes` and `h.items`
+always retain the underlying records.
+
+In a notebook, display `h.plot()` directly. To inspect a highlighted crop,
+try `cb.item(1386, "041113").source.show()`. It uses local PDFs in
+`data/pdf` or `HIESIR_PDF_DIR`, with pypdfium2 and Pillow. If a preview
+is unavailable, the method explains why.
+
 ## Filter changes and inspect evidence
 
 ```python
@@ -152,7 +173,7 @@ Use `year` or `years` for selected transitions. Choose one source with `origin`.
 
 Questionnaire categories follow header decisions first, then composition links
 when no decision exists in that direction. A local category has no recorded
-historical links. Review status in the 0.4.x decision tables distinguishes
+historical links. From 0.4.0 onward, review status in the decision tables distinguishes
 human-checked (`True`) from unchecked (`False`). Older 0.3.x releases and
 calculated events give `None` and are excluded from both review filters.
 

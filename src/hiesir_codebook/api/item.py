@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from ..classifications import Status
     from .category import Category
     from .codebook import Codebook
-    from .history import History
+    from .history import Detail, History
 
 
 @dataclass(frozen=True, slots=True, repr=False)
@@ -62,8 +62,12 @@ class Item:
     @property
     def source(self) -> Source:
         index = self._cb._index
+        corrections = [
+            *index.corrections.get((self.year, "item", self.code), ()),
+            *index.corrections.get((self.year, "section", str(self.section)), ()),
+        ]
         return Source.from_row(
-            self._row, index.pdf_urls.get(self.year), index.sections[self.year, self.section]
+            self._row, index.pdf_urls.get(self.year), index.sections[self.year, self.section], corrections
         )
 
     @property
@@ -97,11 +101,16 @@ class Item:
                 return category
         raise KeyError((self.year, self.code, level))
 
-    def history(self, years: Iterable[int] | None = None) -> History:
+    def history(self, years: Iterable[int] | None = None, *, detail: Detail = "summary") -> History:
         """Follow this annual item backward and forward through recorded changes."""
         from .history import history
 
-        return history(self, years)
+        return history(self, years).with_detail(detail)
+
+    def _repr_html_(self) -> str:
+        from ..display.html import card
+
+        return card(self)
 
     def previous(self, *, change: bool = False) -> Collection[Item]:
         return self._cb._changes.adjacent(self, -1, change)

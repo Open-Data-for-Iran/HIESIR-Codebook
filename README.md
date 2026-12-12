@@ -47,6 +47,9 @@ print(rice.label, rice.category.path)
 print(cb.search("برنج", year=1403, kind="item").to_frame())
 
 history = cb.item(1395, "011241").history(years=[1383, 1388, 1395])
+print(history)
+print(history.with_detail("all"))
+history.plot().save("history.svg")
 print(history.items.to_frame())
 print([(change.year, change.type) for change in history.changes])
 ```
@@ -61,6 +64,8 @@ uv run --group docs mkdocs serve                # preview the documentation site
 
 Codes keep their leading zero (`011111`); the raw data stores them as numbers,
 so join on `int(expenditure_code)`. See [data files](docs/data.md).
+
+See the [Phase II reviewer guide](REVIEW.md) for examples to check and questions to consider.
 
 ## License
 

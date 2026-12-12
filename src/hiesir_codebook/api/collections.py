@@ -39,6 +39,11 @@ class Collection(Sequence[T], Generic[T]):
         preview = ", ".join(repr(entry) for entry in self._entries[:3])
         return f"Collection({len(self)} results, [{preview}{', ...' if len(self) > 3 else ''}])"
 
+    def _repr_html_(self) -> str:
+        from ..display.html import entries
+
+        return entries(self)
+
     def to_frame(self) -> pl.DataFrame:
         """One row per annual match, with a stable schema even for empty results."""
         from .item import Item

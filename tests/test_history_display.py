@@ -1,0 +1,128 @@
+"""Changing detail affects the view, never the historical query."""
+
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pytest
+
+from hiesir_codebook import Codebook, package
+from hiesir_codebook.classifications import Assignment, Category, Classification
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "output" / "5_results"
+
+
+@pytest.fixture(scope="module")
+def cb():
+    return Codebook(RESULTS)
+
+
+def test_spacing_is_visible_only_in_annual_evidence(cb):
+    summary = cb.item(1385, "011113").history([1385, 1386])
+    full = summary.with_detail("all")
+    assert summary.detail == "summary"
+    assert summary.items is full.items and summary.changes is full.changes
+    assert len(summary.periods) == 1 and summary.periods[0].span == "1385–1386"
+    assert len(full.periods) == 2
+    for short in (summary, summary.with_detail("standard")):
+        assert "Spacing changed" not in str(short) + short._repr_html_()
+    for text in (str(full), full._repr_html_()):
+        assert "Spacing changed" in text and "برنج بی نام" in text and "برنج بی‌نام" in text
+    assert "questionnaire_1386.pdf#page=9" in full._repr_html_()
+    with pytest.raises(ValueError, match="detail"):
+        summary.with_detail("everything")
+
+
+def test_rewording_minor_changes_and_scope(cb):
+    for code, level in [("011125", "standard"), ("126211", "all")]:
+        h = cb.item(1383, code).history([1383, 1384])
+        assert len(h.changes) == 1 and not h.visible_changes
+        assert bool(h.with_detail("standard").visible_changes) == (level == "standard")
+        assert h.with_detail("all").visible_changes == h.changes
+    for detail in ("summary", "standard", "all"):
+        h = cb.item(1395, "011241").history(detail=detail)
+        assert h.changes == h.visible_changes
+        for text in (str(h), h._repr_html_(), h.plot().svg):
+            assert "scope broadened" in text and "merged" in text
+        alert = cb.item(1396, "063147").history([1396, 1398], detail=detail)
+        for text in (str(alert), alert._repr_html_(), alert.plot().svg):
+            assert "1397" in text and "Surgeon fees" in text
+    h = cb.item(1395, 11241).history()
+    assert [p.span for p in h.periods] == ["1383", "1384–1388", "1389–1403"]
+    assert h.periods[1].codes == ("011241", "011242", "011243")
+    for code, text in [("105112", "recall changed"), ("011932", "recoded"), ("082115", "split")]:
+        assert text in str(cb.item(1383, code).history([1383, 1384]))
+
+
+def test_gaps_and_omissions_are_not_interpolated(cb, tmp_path):
+    h = cb.item(1383, "011111").history([1383, 1385])
+    assert [p.span for p in h.periods] == ["1383", "1385"]
+    timeline = h.plot()
+    path = tmp_path / "history.svg"
+    timeline.save(path)
+    assert path.read_text(encoding="utf8") == timeline._repr_svg_()
+    assert "1384" in timeline.svg
+    assert len(ET.parse(path).findall(".//{*}rect[@fill='#127c73']")) == 2
+    missing = cb.item(1383, "011247").history([1383, 1384])
+    assert missing.periods[-1].codes == ()
+    assert "discontinued" in missing._repr_html_()
+
+
+def test_html_and_svg_escape_user_labels(cb):
+    label = "<script>bad()</script> & rice"
+    cb.register(
+        Classification(
+            "html",
+            1403,
+            universe=["011111"],
+            categories=[Category("x", label, "")],
+            assignments=[Assignment("011111", "x")],
+        )
+    )
+    cat = cb.category(1403, "x", classification="html")
+    h = cat.history([1403], detail="all")
+    for view in (cat._repr_html_(), h._repr_html_(), h.plot().svg, h.categories._repr_html_()):
+        assert "<script>" not in view and "&lt;script&gt;" in view
+    ET.fromstring(h.plot().svg)
+    assert "Before" in cb.changes(kind="item", type="merged")[0]._repr_html_()
+    assert "Printed" in cb.item(1403, 11111)._repr_html_()
+
+
+def test_correction_evidence_and_missing_pdf(cb, tmp_path):
+    item = cb.item(1386, "041113")
+    (fix,) = item.source.corrections
+    assert (fix.action, fix.original, fix.replacement) == ("recode", "014413", "041113")
+    h = item.history([1386], detail="all")
+    assert fix.reason in str(h) and fix.reason in h._repr_html_()
+    assert "Missing local PDF" in item.source.show(tmp_path)
+    blank = cb.item(1383, "021111").source
+    assert blank.show(tmp_path) == blank.note_en
+    assert blank.corrections[0].action == "add_section"
+    assert cb.category(1386, "0622").source.corrections[0].action == "retext_header"
+
+
+def test_local_pdf_crop_when_available(cb):
+    folder = ROOT / "data" / "pdf"
+    if not (folder / "questionnaire_1386.pdf").is_file():
+        pytest.skip("Optional local questionnaire PDF absent")
+    pytest.importorskip("pypdfium2")
+    pytest.importorskip("PIL")
+    image = cb.item(1386, "041113").source.show(folder)
+    assert image.width > image.height > 0
+
+
+def test_corrections_in_release_and_legacy_fallback(tmp_path):
+    folder = package.write(RESULTS, tmp_path, "test", "")
+    assert Codebook(folder).item(1386, "041113").source.corrections
+    manifest = folder / "datapackage.json"
+    data = json.loads(manifest.read_text(encoding="utf8"))
+    data["resources"] = [r for r in data["resources"] if r["name"] != "questionnaire_corrections"]
+    manifest.write_text(json.dumps(data), encoding="utf8")
+    with pytest.raises(ValueError, match="questionnaire_corrections"):
+        Codebook(folder)
+    data["version"] = "0.4.0"
+    manifest.write_text(json.dumps(data), encoding="utf8")
+    old = Codebook(folder)
+    assert not old.item(1386, "041113").source.corrections
+    assert "Spacing changed" in str(old.item(1385, 11113).history([1385, 1386], detail="all"))

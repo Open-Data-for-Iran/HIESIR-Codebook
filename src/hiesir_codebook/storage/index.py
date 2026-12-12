@@ -30,6 +30,18 @@ class Index:
         }
         self.sections = {(r["year"], r["section"]): r for r in tables.sections.iter_rows(named=True)}
         self.headers = {(r["year"], r["code"]): r for r in tables.headers.iter_rows(named=True)}
+        self.corrections: dict[tuple[int, str, str], list[dict]] = defaultdict(list)
+        if "questionnaire_corrections" in tables:
+            for row in tables.questionnaire_corrections.iter_rows(named=True):
+                action = row["action"]
+                kind = (
+                    "section"
+                    if action == "add_section"
+                    else "category"
+                    if action.endswith("_header")
+                    else "item"
+                )
+                self.corrections[row["year"], kind, row["code"]].append(row)
         alerts = {r["alert_id"]: r for r in tables.alerts.iter_rows(named=True)}
         self.alerts: dict[str, list[dict]] = defaultdict(list)
         for aid, sid in tables.alert_series.select("alert_id", "series_id").iter_rows():

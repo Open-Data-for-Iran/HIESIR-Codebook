@@ -209,6 +209,29 @@ def _attach_review(rows: list[dict], path: Path, kind: str) -> None:
         change.update(agent=decision["agent"], checked=decision["checked"])
 
 
+def _questionnaire_corrections(path: Path) -> list[dict[str, str]]:
+    """Index the manual corrections by their destination, even for duplicate printed codes."""
+    rows = []
+    for row in csv_io.read(path):
+        action = row["action"]
+        recode = action in ("recode", "recode_header")
+        code = row["value"] if recode else row["expenditure_code"]
+        original = row["expenditure_code"] if recode else row["description"]
+        if action == "add_section":
+            code, original = row["description"], ""
+        rows.append(
+            {
+                "year": row["year"],
+                "action": action,
+                "code": code,
+                "original": original,
+                "replacement": row["value"],
+                "reason": row["reason"],
+            }
+        )
+    return rows
+
+
 def build(
     corrected: Path = CORRECTED,
     items: Path = ITEMS,
@@ -223,6 +246,7 @@ def build(
     alerts: Path = CURATED_RESULTS / "alerts.csv",
     item_decisions: Path = CURATED_ITEMS / "changes.csv",
     header_decisions: Path = CURATED_GROUPS / "header_changes.csv",
+    corrections: Path = CURATED_CORRECTED / "corrections.csv",
 ) -> dict[str, tuple[list[str], list[dict[str, str]]]]:
     """Every results table, by file name: (columns, rows)."""
     series = read_series(items / "series.csv", years)
@@ -477,6 +501,7 @@ def build(
         "bundle_years.csv": out_bundle_years,
         "code_corrections.csv": out_code_corrections,
         "code_usage.csv": out_code_usage,
+        "questionnaire_corrections.csv": _questionnaire_corrections(corrections),
     }
     return {file: (columns.BY_FILE[file], data_rows) for file, data_rows in rows.items()}
 
@@ -532,6 +557,7 @@ def main(
         alerts=curated_results / "alerts.csv",
         item_decisions=curated_items / "changes.csv",
         header_decisions=curated_groups / "header_changes.csv",
+        corrections=curated_corrected / "corrections.csv",
     )
     for name, (header, rows) in tables.items():
         csv_io.write(out / name, header, rows)

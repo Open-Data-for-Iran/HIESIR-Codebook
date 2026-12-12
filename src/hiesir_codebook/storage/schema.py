@@ -13,6 +13,9 @@ def _list(one: str) -> str:
 # column -> (type, what it means, constraints); a file may mean something else
 # by a column (OVERRIDES)
 FIELDS: dict[str, tuple[str, str, dict]] = {
+    "action": ("string", "Questionnaire correction applied to this row.", {"required": True}),
+    "original": ("string", "Printed code or wording before correction. Empty for a missing section.", {}),
+    "replacement": ("string", "Corrected code, wording or source year for a copied section.", {}),
     "agent": ("string", "Person or model that made the decision.", {"required": True}),
     "checked": ("boolean", "Whether a person has checked the decision.", {"required": True}),
     "year": ("integer", "Survey year, in the Iranian (Solar Hijri) calendar.", {"required": True}),
@@ -176,6 +179,16 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
     "expenditure_share": ("number", "The code's percent of that year's expenditure; empty: unknown.", {}),
 }
 OVERRIDES: dict[tuple[str, str], tuple[str, str, dict]] = {
+    ("questionnaire_corrections.csv", "code"): (
+        "string",
+        "Corrected item or header code, or the number of the copied section.",
+        {"required": True},
+    ),
+    ("questionnaire_corrections.csv", "reason"): (
+        "string",
+        "Evidence for changing the questionnaire entry.",
+        {"required": True},
+    ),
     ("series.csv", "recall_period"): (
         "string",
         "The period the series is asked about: month (the past month) or 12_months (the past 12 months); "
@@ -563,6 +576,11 @@ RESOURCES: dict[str, tuple[str, list[str], list[tuple[list[str], str, list[str]]
     "code_usage.csv": (
         "A code of the raw data in a year: how many households reported it, and its share of expenditure.",
         ["year", "raw_code"],
+        [(["year"], "years", ["year"])],
+    ),
+    "questionnaire_corrections.csv": (
+        "A recorded structural correction to an item, header or section of a printed questionnaire.",
+        ["year", "action", "code"],
         [(["year"], "years", ["year"])],
     ),
 }

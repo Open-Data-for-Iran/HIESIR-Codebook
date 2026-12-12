@@ -181,4 +181,5 @@ BY_FILE = {
     "bundle_years.csv": BUNDLE_YEAR_COLUMNS,
     "code_corrections.csv": CODE_CORRECTION_COLUMNS,
     "code_usage.csv": CODE_USAGE_COLUMNS,
+    "questionnaire_corrections.csv": ["year", "action", "code", "original", "replacement", "reason"],
 }

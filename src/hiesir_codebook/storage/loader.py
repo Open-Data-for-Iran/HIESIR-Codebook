@@ -1,4 +1,4 @@
-"""Read a local results directory or an unpacked 0.3.x or 0.4.x data release offline."""
+"""Read a local results directory or an unpacked 0.3.x through 0.5.x release offline."""
 
 from __future__ import annotations
 
@@ -46,8 +46,8 @@ def _manifest(path: Path) -> tuple[str, dict[str, list[str]]]:
     if not isinstance(data, dict) or data.get("name") != NAME:
         raise ValueError(f"{path}: expected package name {NAME}")
     version = data.get("version")
-    if not isinstance(version, str) or not re.fullmatch(r"0\.[34]\.[0-9]+", version):
-        raise ValueError(f"{path}: unsupported version {version!r}, expected 0.3.x or 0.4.x")
+    if not isinstance(version, str) or not re.fullmatch(r"0\.[345]\.[0-9]+", version):
+        raise ValueError(f"{path}: unsupported version {version!r}, expected 0.3.x through 0.5.x")
     headers = {}
     try:
         for resource in data["resources"]:
@@ -66,7 +66,10 @@ def _manifest(path: Path) -> tuple[str, dict[str, list[str]]]:
                     raise ValueError(f"{path}: {file} incompatible field {name!r}")
     except (KeyError, TypeError) as exc:
         raise ValueError(f"{path}: malformed resource or field: {exc}") from exc
-    if missing := BY_FILE.keys() - headers.keys():
+    missing = BY_FILE.keys() - headers.keys()
+    if not version.startswith("0.5."):
+        missing.discard("questionnaire_corrections.csv")
+    if missing:
         raise ValueError(f"{path}: missing resources {sorted(missing)}")
     return version, headers
 
@@ -120,8 +123,16 @@ def load(folder: Path) -> tuple[str | None, Tables]:
         raise NotADirectoryError(f"Expected a results directory or unpacked release: {folder}")
     descriptor = folder / "datapackage.json"
     version, headers = _manifest(descriptor) if descriptor.exists() else (None, {})
-    frames = {file[:-4]: _read(folder / file, headers.get(file), version) for file in BY_FILE}
+    frames = {}
+    for file in BY_FILE:
+        if file == "questionnaire_corrections.csv" and (
+            (version and file not in headers) or (not version and not (folder / file).exists())
+        ):
+            continue
+        frames[file[:-4]] = _read(folder / file, headers.get(file), version)
     for file, (_, _, relationships) in RESOURCES.items():
+        if file[:-4] not in frames:
+            continue
         for columns, target, keys in relationships:
             values = frames[file[:-4]].select(columns).drop_nulls()
             missing = values.join(frames[target].select(keys), left_on=columns, right_on=keys, how="anti")

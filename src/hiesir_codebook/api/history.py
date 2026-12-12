@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from dataclasses import dataclass, replace
+from typing import TYPE_CHECKING, Literal
 
 import polars as pl
 
@@ -17,7 +17,11 @@ from .item import Item
 from .source import Alert
 
 if TYPE_CHECKING:
+    from ..display.formatting import Period
+    from ..display.timeline import Timeline
     from .codebook import Codebook
+
+Detail = Literal["summary", "standard", "all"]
 
 
 @dataclass(frozen=True, slots=True, repr=False)
@@ -31,6 +35,27 @@ class History:
     changes: tuple[Change, ...]
     alerts: tuple[Alert, ...]
     related_items: Collection[Item]
+    detail: Detail = "summary"
+
+    def __post_init__(self):
+        if self.detail not in ("summary", "standard", "all"):
+            raise ValueError("detail must be 'summary', 'standard' or 'all'")
+
+    def with_detail(self, detail: Detail) -> History:
+        """Switch presentation without querying again or dropping evidence."""
+        return replace(self, detail=detail)
+
+    @property
+    def visible_changes(self) -> tuple[Change, ...]:
+        from ..display.formatting import visible
+
+        return tuple(c for c in self.changes if visible(c, self.detail))
+
+    @property
+    def periods(self) -> tuple[Period, ...]:
+        from ..display.formatting import periods
+
+        return periods(self)
 
     @property
     def missing_years(self) -> tuple[int, ...]:
@@ -40,10 +65,20 @@ class History:
         return tuple(y for y in self.years if y not in present)
 
     def __repr__(self) -> str:
-        return (
-            f"History({self.reference!r}, {len(self.years)} requested years, "
-            f"{len(self.items)} annual items, {len(self.changes)} changes, {len(self.alerts)} alerts)"
-        )
+        from ..display.text import render
+
+        return render(self)
+
+    def _repr_html_(self) -> str:
+        from ..display.html import render
+
+        return render(self)
+
+    def plot(self) -> Timeline:
+        """Return a self-contained SVG timeline for a notebook or a file."""
+        from ..display.timeline import Timeline
+
+        return Timeline(self)
 
 
 def _event_order(event: Change) -> tuple:

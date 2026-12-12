@@ -52,6 +52,11 @@ class Change:
     flows: tuple[Flow, ...] = field(default=(), repr=False)
     header_ids: tuple[str, ...] = ()
 
+    def _repr_html_(self) -> str:
+        from ..display.html import change_card
+
+        return change_card(self)
+
 
 class ChangeLog:
     """Resolve release-local links once. Never infer continuity from a repeated code."""
