@@ -205,6 +205,7 @@ def year_changes(data: dict) -> dict:
     """{"years", "sections", "titles", "cells": {(section, year): n}, "totals": {year: n}}
     from explorer.collect()."""
     years: list[int] = data["years"]
+    starts = set(data.get("schemeStarts", years[:1]))
     groups = data["groups"]
     series = {c["id"]: c for c in data["series"]}
     ins: dict[str, list[dict]] = {}
@@ -224,7 +225,7 @@ def year_changes(data: dict) -> dict:
         for y0, p in c.get("gp") or []:
             if y is not None and y0 <= y:
                 g = p
-        return (g and g[0] < len(groups) and groups[g[0]][3]) or c["s"]
+        return (g and g[-1] < len(groups) and groups[g[-1]][3]) or c["s"]
 
     def prev(y: int) -> int | None:
         i = years.index(y)
@@ -247,11 +248,11 @@ def year_changes(data: dict) -> dict:
     for c in data["series"]:
         ys = asked(c)
         first, last = ys[0], ys[-1]
-        if first != years[0] and not any(r["year"] == first for r in ins.get(c["id"], [])):
+        if first not in starts and not any(r["year"] == first for r in ins.get(c["id"], [])):
             events.append(("added", first, sec_at(c, first), 1))
         i = years.index(last)
         nxt = years[i + 1] if i + 1 < len(years) else None
-        if nxt and not any(r["year"] == nxt for r in outs.get(c["id"], [])):
+        if nxt and nxt not in starts and not any(r["year"] == nxt for r in outs.get(c["id"], [])):
             events.append(("dropped", nxt, sec_at(c, last), 1))
 
     cells: dict[tuple[int, int], int] = {}

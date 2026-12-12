@@ -28,7 +28,7 @@ A row whose ``find`` no longer occurs in some year (the print, the misreads
 or the typos changed) stops the build: a row here must say exactly where it
 acts.
 
-After the label steps no two labels may differ only in how they are written
+Within each classification, no two normalized labels may differ only in writing
 (:func:`unsettled`: the same :func:`~hiesir_codebook.utils.loose_key`, so
 spacing, ZWNJs, punctuation, hamza and digits aside): the stages after this
 one then meet one wording for one text.  ``correct`` lists the groups still
@@ -43,6 +43,7 @@ from pathlib import Path
 import polars as pl
 
 from .. import CURATED_CORRECTED, csv_io
+from ..classifications import LAST_OLD_SCHEME_YEAR
 from ..utils import loose_key, parse_years
 
 LABELS = CURATED_CORRECTED / "labels.csv"
@@ -124,3 +125,12 @@ def unsettled(labels: pl.Series) -> list[list[str]]:
         if text:
             groups.setdefault(loose_key(text), []).append(text)
     return [g for g in groups.values() if len(g) > 1]
+
+
+def unsettled_by_scheme(df: pl.DataFrame) -> list[list[str]]:
+    """Compare punctuation within a classification, where labels share context."""
+    return [
+        group
+        for _, rows in df.group_by(pl.col("year") <= LAST_OLD_SCHEME_YEAR, maintain_order=True)
+        for group in unsettled(rows["label"])
+    ]

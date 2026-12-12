@@ -10,7 +10,7 @@
 ## شروع سریع {#quick-start}
 
 از ریشهٔ مخزن، پوشهٔ نتایج را باز کنید یا مسیر پوشهٔ بستهٔ استخراج‌شدهٔ
-نسخهٔ `0.3.x` تا `0.6.x` را بدهید که `datapackage.json` در آن است. فقط فایل‌های محلی خوانده می‌شوند.
+نسخهٔ `0.3.x` تا `0.7.x` را بدهید که `datapackage.json` در آن است. فقط فایل‌های محلی خوانده می‌شوند.
 
 ```python
 from hiesir_codebook import Codebook
@@ -75,7 +75,7 @@ items = items.assign(Commodity_Code=items.expenditure_code.astype(int))
 | `5_results/change_series.csv` | سری‌ای در یک سوی یک تغییر: `from_series` / `to_series` به شکل بلند | [نتیجه‌ها](#results) |
 | `5_results/group_header_change_groups.csv` | گروهی در یک سوی یک تغییر سرگروه: `from_group` / `to_group` به شکل بلند | [نتیجه‌ها](#results) |
 | `4_groups/header_change_flows.csv`، `5_results/group_header_change_flows.csv` | چه چیزی در یک تغییر سرگروه کجا رفت: یک تغییر گروه، با نوع moved، split_off، merged_in یا part بنا بر این‌که چه سهمی از هر گروه است | [چه چیزی کجا رفت](methods/groups.md#what-went-where) |
-| `5_results/years.csv` | یک سال از ۱۳۶۳ تا ۱۴۰۳: `covered`، `old_code_scheme` (۱۳۸۲)، `scan_only` یا `no_pdf`، با شمار PDFها و اقلامش، و یادداشتی درباره وضعیتش به انگلیسی و فارسی (`note_en`، `note_fa`) | [نتیجه‌ها](#results) |
+| `5_results/years.csv` | یک سال از ۱۳۶۳ تا ۱۴۰۳: `covered`، `scan_only` یا `no_pdf`، با شمار PDFها و اقلامش، و یادداشتی درباره وضعیتش به انگلیسی و فارسی (`note_en`، `note_fa`) | [نتیجه‌ها](#results) |
 | `5_results/pdfs.csv` | یک PDF پرسشنامه: `data/pdfs.csv` با نشانی دریافت آن (`url`) | [نتیجه‌ها](#results) |
 | `5_results/sections.csv`، `headers.csv` | یک بخش یا سرگروه، همان‌گونه که آن سال چاپ شده؛ بخش با `label_en` و دوره یادآوری‌اش (`recall_period`: `month`، `12_months`)، سرگروه با `group_id` آن؛ جایی که چیزی چاپ نشده `page` و کادر خالی است (بخش ۲ سال ۱۳۸۳: صفحه ۱۴ آن PDF سفید است و بخش از ۱۳۸۴ رونویسی شده)؛ بخش، جایی که نکته‌ای هست، با یادداشتی به انگلیسی و فارسی (`note_en`، `note_fa`) از `curated/5_results/section_notes.csv` | [نتیجه‌ها](#results) |
 | `5_results/alerts.csv`، `alert_series.csv` | هشدار: آن‌چه پیش از مقایسه سری‌ها در گذر از یک سال باید دانست، وقتی متن پرسشنامه آن را نشان نمی‌دهد، به انگلیسی و فارسی؛ `alert_series.csv` سری‌هایش را نام می‌برد و `series.csv` هشدارهای هر سری را (`alerts`). اول این‌ها را بخوانید: `A0001`، حق‌الزحمه جراحی 063147 و 063148 که از ۱۳۹۷ با صورت‌حساب بیمارستان گزارش می‌شود | [نتیجه‌ها](#results) |

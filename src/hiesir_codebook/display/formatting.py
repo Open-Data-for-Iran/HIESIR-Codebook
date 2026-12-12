@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 from ..api.category import Category
 from ..api.item import Item
+from ..classifications import LAST_OLD_SCHEME_YEAR, same_scheme
 
 if TYPE_CHECKING:
     from ..api.change import Change
@@ -71,6 +72,17 @@ def periods(h: History) -> tuple[Period, ...]:
             result.append(Period(y, y, codes, groups, tuple(sorted(set(recalls))), label))
         previous = key
     return tuple(result)
+
+
+def classification_warning(h: History) -> str | None:
+    ref = h.reference
+    if isinstance(ref, str) or (isinstance(ref, Category) and ref.classification != "questionnaire"):
+        return None
+    if any(not same_scheme(ref.year, y) for y in h.years):
+        return "Classification changed in 1383. No crosswalk links the two questionnaires."
+    if ref.year == LAST_OLD_SCHEME_YEAR:
+        return "1382 uses the earlier classification. No crosswalk to 1383 is recorded."
+    return None
 
 
 def title(h: History) -> str:

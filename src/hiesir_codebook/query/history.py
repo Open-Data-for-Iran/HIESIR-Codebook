@@ -12,6 +12,7 @@ from ..api.change import Change
 from ..api.collections import Collection
 from ..api.history import Detail, History
 from ..api.item import Item
+from ..classifications import same_scheme
 from .events import alerts_for, local_events
 from .traversal import local_categories, trace
 
@@ -39,6 +40,9 @@ def history(
             raise KeyError(reference)
         if years is None:
             years = rows["year"]
+
+    elif years is None and (isinstance(reference, Item) or reference.classification == "questionnaire"):
+        years = [year for year in cb.years if same_scheme(reference.year, year)]
 
     selected = cb._select_years(years)
     if not selected:

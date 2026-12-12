@@ -52,10 +52,9 @@ CURATED_GROUPS = CURATED / "4_groups"  # changes.csv, labels_en.csv
 CURATED_RESULTS = CURATED / "5_results"  # section_notes.csv, alerts.csv
 CURATED_DATA = CURATED / "data"  # code_corrections.csv: wrong codes in the raw data
 
-# the years in the codebook: those whose PDF has a usable text layer (1363-1381
-# are scans), but 1382, whose older 3+2 digit code scheme the matching across
-# years does not cover
-SUPPORTED_YEARS = list(range(1383, 1404))
+# Digitized annual coverage is wider than the linked classification.
+SUPPORTED_YEARS = list(range(1382, 1404))
+
 
 # the extraction code lives in extraction/; its names are loaded when first
 # asked for, so a command that reads no PDF imports no PDF library

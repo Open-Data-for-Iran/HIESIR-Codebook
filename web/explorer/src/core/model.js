@@ -12,6 +12,13 @@ export const is11 = r => (r.rel === "relabeled" || r.rel === "recoded" || r.rel 
 
 export function model(DATA) {
   const YEARS = DATA.years, LAST = YEARS[YEARS.length - 1];
+  const starts = DATA.schemeStarts || YEARS.slice(0, 1);
+  const isBase = y => starts.includes(y);
+  // Preserve existing links for the latest scheme. Older section numbers have different meanings.
+  const sectionId = (sn, y) => {
+    const start = starts.filter(v => v <= y).at(-1);
+    return start === starts.at(-1) ? "s" + sn : "s" + sn + "-" + start;
+  };
   const SER = DATA.series, CH = new Map(SER.map(c => [c.id, c])), G = DATA.groups || [];
   for (const c of SER) {
     const miss = new Set(c.miss);
@@ -20,9 +27,10 @@ export function model(DATA) {
     c.box = new Map(c.years.map((y, i) => [y, c.bx ? c.bx[i] : null]));
     // its groups (indexes into DATA.groups, outermost first) in year y
     c.groupsAt = y => { let g = []; for (const [y0, p] of c.gp || []) if (y0 <= y) g = p; return g; };
-    // its section in year y: some items moved (124113 and the insurance items
+    // Use the innermost heading. A parent can be printed in another section (1382).
+    // Its section in year y: some items moved (124113 and the insurance items
     // went from section 12 to 13); c.s is the section of its first year
-    c.secAt = y => { const g = c.groupsAt(y); return (g.length && G[g[0]] && G[g[0]][3]) || c.s; };
+    c.secAt = y => { const g = c.groupsAt(y); return (g.length && G[g.at(-1)] && G[g.at(-1)][3]) || c.s; };
     c.ins = []; c.outs = [];
     c.key = norm(c.text + " " + c.path.map(p => p[1]).join(" "));
     c.key0 = norm(c.text);
@@ -49,7 +57,7 @@ export function model(DATA) {
   for (const c of SER) {
     for (const y of c.years) {
       for (const gi of c.groupsAt(y)) put(MEM[gi], y, c.id);
-      const sn = c.secAt(y);
+      const sn = sectionId(c.secAt(y), y);
       put(SMEM.get(sn) || SMEM.set(sn, new Map()).get(sn), y, c.id);
     }
   }
@@ -75,9 +83,10 @@ export function model(DATA) {
     NODES.set(n.id, n);
     gis.forEach(i => { nodeOfG[i] = n; });
   }
-  for (const [sn, m] of [...SMEM].sort((a, b) => a[0] - b[0])) {
+  for (const [id, m] of SMEM) {
+    const sn = parseInt(id.slice(1), 10);
     const years = yearsOf([m]);
-    NODES.set(`s${sn}`, { kind: "s", sec: sn, id: `s${sn}`, years, last: years[years.length - 1], members: y => m.get(y) || new Set() });
+    NODES.set(id, { kind: "s", sec: sn, id, years, last: years[years.length - 1], members: y => m.get(y) || new Set() });
   }
-  return { DATA, YEARS, LAST, CH, byCode, SER, RELS, G, GY, groupLabel, sectionTitle, NODES, nodeOfG, cmp: new Map(), gcmp: new Map(), events: null };
+  return { DATA, YEARS, LAST, isBase, sectionId, CH, byCode, SER, RELS, G, GY, groupLabel, sectionTitle, NODES, nodeOfG, cmp: new Map(), gcmp: new Map(), events: null };
 }

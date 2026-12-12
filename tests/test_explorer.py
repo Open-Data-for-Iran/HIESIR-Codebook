@@ -45,7 +45,7 @@ def test_every_series_and_kept_change_is_embedded():
     # written two ways, which the corrected labels write one way
     cereals = next(g for g in data["groups"] if g[0] == "0111")
     assert cereals[1] == "غلات، نان، آرد، رشته و فراورده‌های آن" and len(cereals) == 4
-    assert data["sectionYears"][10][0][0] == 1383
+    assert data["sectionYears"][10][0][0] == 1382
 
 
 def test_bundle_follows_imports(tmp_path):
@@ -130,6 +130,9 @@ console.log(JSON.stringify({
   code: ids(search(M, "011111")).slice(0, 1),
   short: ids(search(M, "11114")).map(([id]) => id.slice(2, 8)),
   text: search(M, "برنج").length,
+  annual: M.CH.get("S-61118-1382").secAt(1382),
+  oldSection: M.NODES.get(M.sectionId(9, 1382)).years,
+  boundary: events(M).filter(e => e.y === 1383 && ["added", "dropped"].includes(e.kind)).length,
   rice: st(compare(M, rice, 1403)),
   cereals: st(gcompare(M, M.NODES.get("G-0111-1383"), 1403))[1403],
   kinds: [...new Set(events(M).map(e => e.kind))].every(k => KINDS.includes(k)),
@@ -161,6 +164,9 @@ def test_core_runs_on_its_own(tmp_path):
     assert out["code"] == [["S-011111-1383", 0]]
     assert "011114" in out["short"]  # the raw data's 5-digit code finds the 6-digit one
     assert out["text"] > 0
+    assert out["annual"] == 9 and out["oldSection"] == [1382]
+    assert out["boundary"] == 0
+    assert out["rice"].pop("1382") is None
     assert out["rice"]["1403"] == "ref" and set(out["rice"].values()) == {"ref", 0}
     assert out["cereals"] == "ref"
     assert out["kinds"] and out["events"] > 100

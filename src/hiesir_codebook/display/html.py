@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 
 from ..api.category import Category
 from ..api.item import Item
-from .formatting import annual, event_label, event_notes, short_codes, sides, title
+from .formatting import annual, classification_warning, event_label, event_notes, short_codes, sides, title
 
 
 def _text(value) -> str:
@@ -130,6 +130,8 @@ def _annual_rows(h):
 
 def render(h):
     body = _alerts(h.alerts)
+    if warning := classification_warning(h):
+        body += f"<strong>{_text(warning)}</strong>"
     body += _table(
         ("Years", "Category", "Item codes", "Recall"),
         (

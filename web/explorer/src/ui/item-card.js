@@ -22,7 +22,7 @@ export function createItemCard(ctx) {
     const gs = s.groupsAt(R), sn = s.secAt(R);
     const above = gs.length ? gs.map(gi => M.nodeOfG[gi] ? gLink(M.nodeOfG[gi].id, esc(M.groupLabel(gi, R))) : esc(M.groupLabel(gi, R)))
       : s.path.map(p => esc(p[1]));
-    let h = `<div class="crumbs fa">${[M.NODES.has(`s${sn}`) ? gLink(`s${sn}`, esc(M.sectionTitle(sn, R))) : esc(M.sectionTitle(sn, R)), ...above].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</div>`;
+    let h = `<div class="crumbs fa">${[M.NODES.has(M.sectionId(sn, R)) ? gLink(M.sectionId(sn, R), esc(M.sectionTitle(sn, R))) : esc(M.sectionTitle(sn, R)), ...above].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</div>`;
     h += `<div class="title fa">${esc(s.text)}${locateBtns(t)}</div>`;
     h += `<div class="ids">${code(s.code)} <span class="yrs">${ylabel(s)}</span>` +
       ` <span class="pill">${t.section(yr(s.secAt(R)))}</span> <span class="pill" title="${t.seriesId}">${esc(s.id)}</span></div>`;

@@ -18,7 +18,7 @@
 1379,scan_only,1,,"the PDF is a scan, without a text layer to extract",PDF اسکن است و لایه متنی برای استخراج ندارد
 1380,scan_only,1,,"the PDF is a scan, without a text layer to extract",PDF اسکن است و لایه متنی برای استخراج ندارد
 1381,scan_only,1,,"the PDF is a scan, without a text layer to extract",PDF اسکن است و لایه متنی برای استخراج ندارد
-1382,old_code_scheme,1,,"a text PDF, but its 3+2 digit codes are not matched across years",PDF متنی است، اما کدهای ۳+۲ رقمی آن در میان سال‌ها جفت نشده‌اند
+1382,covered,1,655,"extracted with the earlier 3+2 digit classification, without a crosswalk to 1383",با طبقه‌بندی قدیمی ۳+۲ رقمی استخراج شده و هنوز به سال ۱۳۸۳ پیوند داده نشده است
 1383,covered,1,1239,,
 1384,covered,1,1281,,
 1385,covered,1,1286,,

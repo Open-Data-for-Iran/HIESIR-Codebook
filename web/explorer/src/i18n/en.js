@@ -97,7 +97,7 @@ export const en = {
   groups: { recoded: "Recoded: same item, new code", recall: "Recall period changed: the last month / the last 12 months", merged: "Merged", split: "Split", regrouped: "Regrouped", scope: "Wording or scope changed, same code", added: "New items", dropped: y => `Dropped: last asked in ${y}`, corr: "Corrections to the printed questionnaire" },
   about: (root, docs) => `
     <h4>What this shows</h4>
-    <p>Every expenditure item of the HIES questionnaires 1383–1403, after the corrections, and how each item changed through the years.${docs ? ` The full method is in <a href="${docs}">Methods</a>.` : ""}</p>
+    <p>Every expenditure item of the HIES questionnaires 1382–1403, after corrections. Changes are linked from 1383 onward. The earlier classification in 1382 is separate.${docs ? ` The full method is in <a href="${docs}">Methods</a>.` : ""}</p>
     <h4>Terms</h4>
     <dl>
       <dt>Item (series)</dt><dd>One expenditure code with one label, followed while both stay the same. Its id is the code and first year, e.g. <span class="code">S-011114-1387</span>. Spacing, ZWNJ, punctuation and digit style do not count as a change; any other change of the label or the code starts a new series.</dd>

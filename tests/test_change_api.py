@@ -134,7 +134,7 @@ def test_review_status_and_filters(cb):
     with pytest.raises(ValueError):
         cb.changes(1383, years=[1383])
     with pytest.raises(ValueError):
-        cb.changes(1382)
+        cb.changes(1381)
 
 
 def test_legacy_release_does_not_imply_unchecked(legacy_release):

@@ -55,8 +55,8 @@ def test_item_lookup_and_indexes(local):
         index.item_offset(1389, "11241")
     with pytest.raises(KeyError):
         index.item_offset(1383, 231)
-    with pytest.raises(ValueError, match="1382"):
-        index.item_offset(1382, 11241)
+    with pytest.raises(ValueError, match="1381"):
+        index.item_offset(1381, 11241)
     sid = row["series_id"]
     assert (1389, "011241") in index.observations[sid]
     (merge,) = index.incoming[sid]

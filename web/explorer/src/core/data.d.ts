@@ -9,7 +9,7 @@
  */
 
 export type Year = number;
-/** "011111": a six-digit expenditure code, kept as text (leading zero). */
+/** "011111": a five- or six-digit expenditure code, kept as text (leading zero). */
 export type Code = string;
 /** "S-011111-1383": an expenditure code and the first year it is asked with its label. */
 export type SeriesId = string;
@@ -17,6 +17,8 @@ export type SeriesId = string;
 export interface HxData {
   /** the survey years, in order */
   years: Year[];
+  /** First observed year of each independent questionnaire classification. */
+  schemeStarts?: Year[];
   /** section number (as a JSON key) -> its title, as printed in the latest year */
   sections: Record<string, string>;
   /** the sections whose title changed: number -> [[first year, title], ...] */

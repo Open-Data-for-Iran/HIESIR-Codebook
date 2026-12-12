@@ -324,6 +324,17 @@ in the full history and traceable to its source. Scope warnings remain visible.
 See [architecture and data decisions](ARCHITECTURE.md) for the table inventory,
 remaining production cleanup and assumptions for Step 7.
 
+### Classification boundary before Step 7
+
+- [x] Include the 1382 questionnaire in data 0.7.0. Its 655 items and 127
+  categories bring coverage to 23,519 annual items in 22 questionnaires.
+  The Step 0 counts above describe the original baseline.
+- [x] Keep the earlier classification separate in histories, the explorer
+  and change counts. An explicit query across 1382–1383 shows the gap.
+- [ ] Use `33112` in 1382 and 1383 as a comparison test. The same code
+  and label alone cannot establish a comparable sum. Require evidence
+  before offering a crosswalk.
+
 ## Phase III — Comparison
 
 ### Step 7 — Specify comparability before implementing it

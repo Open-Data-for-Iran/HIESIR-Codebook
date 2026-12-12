@@ -283,7 +283,7 @@ A row whose stretch no longer occurs in one of its years stops the build. A
 change only of how a word is written is no decision: `writing.csv` or the rules
 make it.
 
-After the label steps no two descriptions differ only in how they are written
+Within each classification, no two normalized descriptions differ only in how they are written
 (spacing, ZWNJs, punctuation, hamza and digits aside), so the matching stages
 meet one wording for one text. `hiesir-codebook correct` lists the groups
 still unsettled and the rows that match nothing, and a test fails on either.
@@ -329,7 +329,7 @@ questionnaires against the code usage table:
   questionnaire lacks, or a code printed twice, points to a typo or an
   extraction miss.
 
-All corrections are backed by the data, and every year from 1383 to 1403
+All corrections are backed by the data, and every year from 1382 to 1403
 passes. The code usage table is in git, so a test runs this check in CI.
 
 The structure check (`hiesir-codebook check-structure`) needs

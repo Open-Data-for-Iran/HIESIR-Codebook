@@ -15,6 +15,14 @@ from typing import Literal
 
 from . import RESULTS, csv_io
 
+LAST_OLD_SCHEME_YEAR = 1382
+
+
+def same_scheme(a: int, b: int) -> bool:
+    """Only use automatic links within one questionnaire classification."""
+    return (a <= LAST_OLD_SCHEME_YEAR) == (b <= LAST_OLD_SCHEME_YEAR)
+
+
 Status = Literal["full", "partial", "unknown"]
 
 

@@ -1,4 +1,131 @@
 ﻿group_id,section,level,code,parent_id,first_year,last_year,missing_years,items,printed,label_fa,label_en
+G-11-1382,1,2,11,,1382,1382,,23,true,آرد، رشته، غلات، نان و فرآوردهای آن,"Flour, noodles, cereals, bread and related products"
+G-111-1382,1,3,111,G-11-1382,1382,1382,,4,true,آرد و رشته,Flour and noodles
+G-112-1382,1,3,112,G-11-1382,1382,1382,,9,true,غلات,Cereals
+G-113-1382,1,3,113,G-11-1382,1382,1382,,8,true,انواع نان,Bread
+G-114-1382,1,3,114,G-11-1382,1382,1382,,2,true,بیسکویت و کیک,Biscuits and cakes
+G-12-1382,1,2,12,,1382,1382,,23,true,گوشت,Meat
+G-121+122-1382,1,3,"121, 122",G-12-1382,1382,1382,,11,true,گوشت دام,Livestock meat
+G-123-1382,1,3,123,G-12-1382,1382,1382,,7,true,گوشت پرندگان,Poultry
+G-124-1382,1,3,124,G-12-1382,1382,1382,,5,true,گوشت ماهی و میگو,Fish and shrimp
+G-13-1382,1,2,13,,1382,1382,,18,true,شیر و فرآورده‌های آن و تخم‌مرغ,"Milk, dairy products and eggs"
+G-131-1382,1,3,131,G-13-1382,1382,1382,,3,true,شیر,Milk
+G-132+133-1382,1,3,"132, 133",G-13-1382,1382,1382,,12,true,فرآورده‌های شیر,Dairy products
+G-134-1382,1,3,134,G-13-1382,1382,1382,,3,true,تخم پرندگان,Eggs
+G-14-1382,1,2,14,,1382,1382,,5,true,روغن‌ها و چربی‌ها,Oils and fats
+G-141-1382,1,3,141,G-14-1382,1382,1382,,2,true,روغن‌ها و چربی‌های حیوانی,Animal oils and fats
+G-142-1382,1,3,142,G-14-1382,1382,1382,,3,true,روغن‌های نباتی,Vegetable oils
+G-15-1382,1,2,15,,1382,1382,,38,true,میوه‌ها و سبزی‌ها,Fruit and vegetables
+G-151-1382,1,3,151,G-15-1382,1382,1382,,10,true,میوه‌های درختی (به جز مرکبات),Non-citrus tree fruit
+G-152-1382,1,3,152,G-15-1382,1382,1382,,5,true,مرکبات,Citrus fruit
+G-153-1382,1,3,153,G-15-1382,1382,1382,,3,true,میوه‌های جالیزی,Melons
+G-154-1382,1,3,154,G-15-1382,1382,1382,,5,true,سبزی‌های برگی,Leaf vegetables
+G-155-1382,1,3,155,G-15-1382,1382,1382,,6,true,سبزی‌های بوته‌ای,Fruiting vegetables
+G-156-1382,1,3,156,G-15-1382,1382,1382,,4,true,سبزی‌های ریشه‌ای,Root vegetables
+G-157-1382,1,3,157,G-15-1382,1382,1382,,5,true,میوه‌ها و سبزی‌های آماده (برای مصرف در منزل),Prepared fruit and vegetables for home consumption
+G-16-1382,1,2,16,,1382,1382,,18,true,خشکبار، آجیل و حبوب,"Dried fruit, nuts and pulses"
+G-161+162-1382,1,3,"161, 162",G-16-1382,1382,1382,,12,true,خشکبار، آجیل,Dried fruit and nuts
+G-163-1382,1,3,163,G-16-1382,1382,1382,,6,true,حبوب,Pulses
+G-17-1382,1,2,17,,1382,1382,,17,true,قند، شکر، شیرینی‌ها، چای، قهوه، کاکائو,"Sugar, confectionery, tea, coffee and cocoa"
+G-171-1382,1,3,171,G-17-1382,1382,1382,,2,true,قند و شکر,Sugar
+G-172+173-1382,1,3,"172, 173",G-17-1382,1382,1382,,12,true,شیرینی‌ها و مرباها,Confectionery and preserves
+G-174-1382,1,3,174,G-17-1382,1382,1382,,3,true,چای، قهوه و کاکائو,"Tea, coffee and cocoa"
+G-18-1382,1,2,18,,1382,1382,,13,true,ادویه‌ها، چاشنی و سایر ترکیب‌های خوراکی,"Spices, condiments and other food preparations"
+G-181-1382,1,3,181,G-18-1382,1382,1382,,7,true,انواع ادویه,Spices
+G-182-1382,1,3,182,G-18-1382,1382,1382,,6,true,چاشنی‌ها و سایر ترکیب‌های خوراکی,Condiments and other food preparations
+G-19-1382,1,2,19,,1382,1382,,28,true,نوشابه، غذاهای آماده و دخانیات,"Beverages, prepared food and tobacco"
+G-191-1382,1,3,191,G-19-1382,1382,1382,,5,true,نوشابه‌ها برای مصرف در داخل و خارج از منزل,Beverages consumed at home or away
+G-192+193-1382,1,3,"192, 193",G-19-1382,1382,1382,,11,true,غذاهای آماده برای مصرف در داخل و خارج از منزل,Prepared meals consumed at home or away
+G-194-1382,1,3,194,G-19-1382,1382,1382,,6,true,تنقلات مصرف شده در خارج از منزل,Snacks consumed away from home
+G-195-1382,1,3,195,G-19-1382,1382,1382,,6,true,دخانیات,Tobacco
+G-21-1382,2,2,21,,1382,1382,,42,true,پوشاک (بچگانه، دخترانه و زنانه، پسرانه و مردانه) و تعمیر و نگهداری,Clothing
+G-211-1382,2,3,211,G-21-1382,1382,1382,,9,true,پوشاک بچگانه (کمتر از 6 سال),Clothing for children under six
+G-212+213-1382,2,3,"212, 213",G-21-1382,1382,1382,,17,true,پوشاک دخترانه و زنانه,Girls' and women's clothing
+G-214+215-1382,2,3,"214, 215",G-21-1382,1382,1382,,12,true,پوشاک پسرانه و مردانه,Boys' and men's clothing
+G-216-1382,2,3,216,G-21-1382,1382,1382,,4,true,اجناس مورد لزوم برای تهیه پوشاک و خدمات مربوط به تعمیر و نگهداری پوشاک,Clothing materials and services
+G-22-1382,2,2,22,,1382,1382,,12,true,انواع کفش و هزینه تعمیرات آن,Footwear and repairs
+G-221-1382,2,3,221,G-22-1382,1382,1382,,3,true,کفش بچگانه (کمتر از 6 سال),Footwear for children under six
+G-222-1382,2,3,222,G-22-1382,1382,1382,,3,true,کفش دخترانه و زنانه,Girls' and women's footwear
+G-223-1382,2,3,223,G-22-1382,1382,1382,,3,true,کفش پسرانه و مردانه,Boys' and men's footwear
+G-224-1382,2,3,224,G-22-1382,1382,1382,,3,true,تعمیرات انواع کفش و لوازم مربوط,Footwear repairs and accessories
+G-31-1382,3,2,31,,1382,1382,,32,true,هزینه‌های مسکن,Housing expenses
+G-311-1382,3,3,311,G-31-1382,1382,1382,,7,true,اجاره بهای مسکن (اقامتگاه اصلی و اقامتگاه دوم),Rent for primary and secondary residences
+G-32-1382,3,2,32,,1382,1382,,15,true,هزینه آب و فاضلاب، سوخت و روشنایی,"Water, sewerage, fuel and lighting"
+G-321+322-1382,3,3,"321, 322",G-32-1382,1382,1382,,15,true,هزینه آب و فاضلاب، سوخت و روشنایی (اقامتگاه اصلی و اقامتگاه دوم),"Water, sewerage, fuel and lighting for residences"
+G-42-1382,4,2,42,,1382,1382,,12,true,لوازم و اثاث منزل,Household furnishings
+G-421+422-1382,4,3,"421, 422",G-42-1382,1382,1382,,12,true,لوازم پارچه‌ای و غیر پارچه‌ای منزل,Textile and non-textile furnishings
+G-44-1382,4,2,44,,1382,1382,,28,true,ظروف، لوازم آشپزخانه و سایر لوازم منزل و تعمیرات آن‌ها,"Tableware, kitchen utensils and other household articles"
+G-441-1382,4,3,441,G-44-1382,1382,1382,,6,true,ظروف میوه‌خوری و غذاخوری و وسایل چایخوری,Tableware and tea sets
+G-442-1382,4,3,442,G-44-1382,1382,1382,,7,true,لوازم آشپزخانه,Kitchen utensils
+G-443+444-1382,4,3,"443, 444",G-44-1382,1382,1382,,15,true,لوازم متفرقه منزل و هزینه نگهداری آن‌ها,Miscellaneous household articles and maintenance
+G-45-1382,4,2,45,,1382,1382,,16,true,کالاها و لوازم مصرفی بی‌دوام و کم دوام منزل,Non-durable and semi-durable household supplies
+G-451-1382,4,3,451,G-45-1382,1382,1382,,8,true,کالاهای مصرفی بی‌دوام,Non-durable household supplies
+G-452-1382,4,3,452,G-45-1382,1382,1382,,8,true,کالاهای مصرفی کم دوام منزل,Semi-durable household supplies
+G-46-1382,4,2,46,,1382,1382,,7,true,هزینه خدمات خانگی,Domestic services
+G-461-1382,4,3,461,G-46-1382,1382,1382,,2,true,هزینه خدمات مستمر خانگی,Regular domestic services
+G-462-1382,4,3,462,G-46-1382,1382,1382,,5,true,هزینه خدمات غیر مستمر خانگی,Occasional domestic services
+G-51-1382,5,2,51,,1382,1382,,35,true,هزینه‌های بهداشتی و درمانی,Health care
+G-511-1382,5,3,511,G-51-1382,1382,1382,,8,true,هزینه‌های دارویی و لوازم طبی و درمانی,Medicines and medical supplies
+G-512-1382,5,3,512,G-51-1382,1382,1382,,6,true,لوازم و وسایل طبی شخصی,Personal medical equipment
+G-513-1382,5,3,513,G-51-1382,1382,1382,,15,true,هزینه خدمات پزشکی,Medical services
+G-514-1382,5,3,514,G-51-1382,1382,1382,,6,true,سایر هزینه‌های بهداشتی و درمانی,Other health care expenses
+G-52-1382,5,2,52,,1382,1382,,7,true,هزینه‌های بیمه‌های درمانی، اجتماعی و حوادث,"Health, social and accident insurance"
+G-521-1382,5,3,521,G-52-1382,1382,1382,,7,true,هزینه‌های بیمه‌های درمانی، اجتماعی و حوادث,"Health, social and accident insurance"
+G-61-1382,6,2,61,,1382,1382,,46,true,هزینه‌های حمل و نقل,Transport expenses
+G-615-1382,6,3,615,G-61-1382,1382,1382,,7,true,هزینه‌های سوخت، نگهداری و تعمیرات جزیی وسایل نقلیه شخصی,"Fuel, maintenance and minor vehicle repairs"
+G-616-1382,6,3,616,G-61-1382,1382,1382,,7,true,هزینه‌های مسافرت و حمل و نقل بین شهری خانوار,Intercity travel and transport
+G-617-1382,6,3,617,G-61-1382,1382,1382,,9,true,هزینه‌های حمل و نقل داخل شهری خانوار,Urban transport
+G-618-1382,6,3,618,G-61-1382,1382,1382,,2,true,بیمه باروتصادفات (ناشی از حمل و نقل) و سایر هزینه‌های حمل و نقل,Freight and accident insurance
+G-62-1382,6,2,62,,1382,1382,,13,true,هزینه‌های ارتباطات,Communication expenses
+G-621-1382,6,3,621,G-62-1382,1382,1382,,11,true,هزینه‌های ارتباطات,Communication expenses
+G-71-1382,7,2,71,,1382,1382,,34,true,هزینه‌های تفریحات و سرگرمیها,Recreation and entertainment
+G-714-1382,7,3,714,G-71-1382,1382,1382,,8,true,هزینه‌های مربوط به تفریح و سرگرمی و تعمیر لوازم آن‌ها,Recreational goods and repairs
+G-715-1382,7,3,715,G-71-1382,1382,1382,,7,true,خدمات تفریحی و فرهنگی,Recreational and cultural services
+G-72-1382,7,2,72,,1382,1382,,23,true,هزینه تحصیلی، آموزشی و مطالعه,"Education, training and reading"
+G-722-1382,7,3,722,G-72-1382,1382,1382,,4,true,روزنامه، مجله، کتاب و سایر هزینه‌های آموزشی (به استثنای هزینه‌های اصلی تحصیلی),"Newspapers, magazines, books and other educational expenses"
+G-723-1382,7,3,723,G-72-1382,1382,1382,,9,true,لوازم‌التحریر، لوازم نقاشی و لوازم هنری,Stationery and art supplies
+G-81-1382,8,2,81,,1382,1382,,14,true,هزینه خدمات شخصی و وسایل آرایشی,Personal services and beauty products
+G-811-1382,8,3,811,G-81-1382,1382,1382,,3,true,خدمات بهداشتی و آرایشی شخصی,Personal hygiene and beauty services
+G-812-1382,8,3,812,G-81-1382,1382,1382,,8,true,وسایل و لوازم آرایشی,Cosmetic and grooming equipment
+G-813-1382,8,3,813,G-81-1382,1382,1382,,3,true,سایر لوازم آرایشی و تعمیر آن‌ها,Other beauty accessories and repairs
+G-82-1382,8,2,82,,1382,1382,,15,true,لوازم شخصی و زینتی,Personal articles and jewellery
+G-822-1382,8,3,822,G-82-1382,1382,1382,,8,true,لوازم شخصی,Personal articles
+G-83-1382,8,2,83,,1382,1382,,9,true,هزینه هتل، مسافرخانه و مسافرت (بدون تور و با تور),"Hotels, guesthouses and travel with or without tours"
+G-831-1382,8,3,831,G-83-1382,1382,1382,,5,true,هزینه هتل و مسافرخانه (بدون تور),Hotels and guesthouses outside package tours
+G-312-1382,9,3,312,G-31-1382,1382,1382,,5,true,هزینه‌های مربوط به خدمات مسکن شخصی (اقامتگاه اصلی و اقامتگاه دوم),Services for owner-occupied primary and secondary residences
+G-313+314-1382,9,3,"313, 314",G-31-1382,1382,1382,,16,true,تعمیرات مسکن شخصی (اقامتگاه اصلی و اقامتگاه دوم),Repairs to owner-occupied primary and secondary residences
+G-315-1382,9,3,315,G-31-1382,1382,1382,,4,true,هزینه‌های مربوط به تعمیرات و خدمات مسکن غیرشخصی (اقامتگاه اصلی و اقامتگاه دوم),Repairs and services for rented and other housing
+G-41-1382,9,2,41,,1382,1382,,15,true,مبلمان، اثاث، فرش، کفپوش و نظایر آن و تعمیرات آن‌ها,"Furniture, furnishings, carpets and floor coverings"
+G-411-1382,9,3,411,G-41-1382,1382,1382,,4,true,فرش و کفپوش,Carpets and floor coverings
+G-412-1382,9,3,412,G-41-1382,1382,1382,,2,true,مبلمان,Furniture
+G-413-1382,9,3,413,G-41-1382,1382,1382,,5,true,اثاث منزل,Household furnishings
+G-414-1382,9,3,414,G-41-1382,1382,1382,,4,true,هزینه تهیه و تعمیرات مبلمان، اثاث و فرش,"Acquisition and repair of furniture, furnishings and carpets"
+G-43-1382,9,2,43,,1382,1382,,20,true,وسایل حرارتی و پخت و پز، یخچال و سایر وسایل عمده,"Heating and cooking appliances, refrigerators and other household equipment"
+G-431-1382,9,3,431,G-43-1382,1382,1382,,7,true,وسایل حرارتی و پخت و پز و وسایل مشابه,Heating and cooking appliances
+G-432+433-1382,9,3,"432, 433",G-43-1382,1382,1382,,13,true,یخچال، ماشین لباسشویی و وسایل مشابه,"Refrigerators, washing machines and similar appliances"
+G-611-1382,9,3,611,G-61-1382,1382,1382,,6,true,وسایل حمل و نقل شخصی (برای استفاده اعضای خانوار),Personal vehicles for household members
+G-612-1382,9,3,612,G-61-1382,1382,1382,,6,true,هزینه‌های مربوط به وسایل حمل و نقل شخصی,Personal vehicle expenses
+G-613-1382,9,3,613,G-61-1382,1382,1382,,7,true,لوازم و وسایل حمل و نقل شخصی,Personal vehicle accessories
+G-614-1382,9,3,614,G-61-1382,1382,1382,,2,true,تعمیرات اساسی، صافکاری، تودوزی و نقاشی وسایل نقلیه شخصی,"Major vehicle repairs, bodywork, upholstery and painting"
+G-622-1382,9,3,622,G-62-1382,1382,1382,,2,true,وسایل و لوازم مربوط به ارتباطات,Communication equipment
+G-711-1382,9,3,711,G-71-1382,1382,1382,,7,true,رادیو، تلویزیون، ویدیو، ویدیو سی‌دی، ضبط‌صوت و تعمیرات آن‌ها,"Radio, television, video, VCD and audio equipment and repairs"
+G-712-1382,9,3,712,G-71-1382,1382,1382,,6,true,وسایل عکاسی، موسیقی و نظایر آن (جهت استفاده خانوار),Photographic and musical equipment for household use
+G-713-1382,9,3,713,G-71-1382,1382,1382,,6,true,لوازم ورزش و بازی، حیوان‌های خانگی و هزینه نگهداری آن‌ها,"Sports and games equipment, pets and upkeep"
+G-721-1382,9,3,721,G-72-1382,1382,1382,,10,true,هزینه‌های اصلی تحصیلی,Main education expenses
+G-821-1382,9,3,821,G-82-1382,1382,1382,,5,true,لوازم زینتی,Jewellery and ornaments
+G-823-1382,9,3,823,G-82-1382,1382,1382,,2,true,هزینه‌های کالاهای تزئینی منزل و عتیقه‌جات که در جای دیگر ذکر نشده,Decorative household goods and antiques
+G-832-1382,9,3,832,G-83-1382,1382,1382,,4,true,هزینه مسافرت‌های دستجمعی (همراه تور),Package tours
+G-84-1382,9,2,84,,1382,1382,,6,true,هزینه‌های خدمات مالی و حقوقی (غیر شغلی),Non-business financial and legal services
+G-841-1382,9,3,841,G-84-1382,1382,1382,,6,true,هزینه‌های خدمات مالی و حقوقی,Financial and legal services
+G-85-1382,9,2,85,,1382,1382,,5,true,هزینه‌های مذهبی خانوار,Religious household expenses
+G-851-1382,9,3,851,G-85-1382,1382,1382,,5,true,وجوهات شرعیه، بریه و اعانات و هدایا,"Religious payments, charitable contributions, donations and gifts"
+G-86-1382,9,2,86,,1382,1382,,18,true,هزینه‌های متفرقه که در جای دیگر ذکر نشده,Miscellaneous expenses not elsewhere classified
+G-861+862-1382,9,3,"861, 862",G-86-1382,1382,1382,,18,true,هزینه‌های متفرقه که در جای دیگر ذکر نشده,Miscellaneous expenses not elsewhere classified
+G-33-1382,10,2,33,,1382,1382,,32,true,سرمایه‌گذاری خانوار در ساختمان,Household investment in buildings
+G-331+332-1382,10,3,"331, 332",G-33-1382,1382,1382,,16,true,سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),"Building investment for own occupancy, primary and secondary residences"
+G-333+334-1382,10,3,"333, 334",G-33-1382,1382,1382,,16,true,سرمایه‌گذاری خانوار در ساختمان به منظور کسب درامد,Building investment for income generation
+G-34-1382,10,2,34,,1382,1382,,16,true,سرمایه‌گذاری خانوار در بخش کشاورزی و طرح‌های آبادانی و عمرانی,Household investment in agriculture and development projects
+G-341+342-1382,10,3,"341, 342",G-34-1382,1382,1382,,16,true,سرمایه‌گذاری خانوار در بخش کشاورزی و طرح‌های آبادانی و عمرانی,Household investment in agriculture and development projects
 G-011-1383,1,2,011,,1383,1383,,212,true,مواد خوراکی,Food
 G-011-1384,1,2,011,,1384,1384,,217,true,مواد خوراکی,Food
 G-011-1385,1,2,011,,1385,1385,,217,true,مواد خوراکی,Food

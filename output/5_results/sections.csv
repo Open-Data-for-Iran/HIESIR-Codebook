@@ -1,4 +1,14 @@
 ﻿year,section,label_fa,label_en,recall_period,page,note_en,note_fa
+1382,1,هزینه‌های خوراکی و دخانی خانوار در ماه گذشته,Household food and tobacco expenditure in the past month,month,5,,
+1382,2,هزینه‌های پوشاک خانوار در ماه گذشته,Household clothing expenditure in the past month,month,12,,
+1382,3,هزینه‌های جاری مسکن، آب و فاضلاب، سوخت و روشنایی محل سکونت خانوار در ماه گذشته,"Current housing, water, sewerage, fuel and lighting expenses in the past month",month,15,,
+1382,4,هزینه‌های مربوط به لوازم، وسایل و خدمات خانوار در ماه گذشته,"Household equipment, furnishings and services in the past month",month,16,,
+1382,5,هزینه‌های بهداشتی و درمانی خانوار در ماه گذشته,Household health care expenditure in the past month,month,19,,
+1382,6,هزینه‌های جاری حمل و نقل و ارتباطات خانوار در ماه گذشته,Current transport and communication expenses in the past month,month,21,,
+1382,7,هزینه‌های مربوط به تفریحات، سرگرمی ها و خدمات فرهنگی خانوار در ماه گذشته,"Recreation, entertainment and cultural services in the past month",month,23,,
+1382,8,هزینه‌های مربوط به کالاها و خدمات متفرقه خانوار در ماه گذشته,Miscellaneous household goods and services in the past month,month,25,,
+1382,9,تهیه و فروش کالاهای بادوام منزل، هزینه‌های مذهبی و سایر هزینه‌های خانوار در 12 ماه گذشته,"Acquisition and sale of household durables, religious and other expenses in the past 12 months",12_months,26,Some three-digit headings resume two-digit categories printed in earlier sections. The items here use a 12-month recall period.,بعضی سرگروه‌های سه‌رقمی ادامهٔ گروه‌های دورقمی بخش‌های پیشین هستند. دورهٔ یادآوری اقلام این بخش ۱۲ ماه است.
+1382,10,سرمایه‌گذاری خانوار در 12 ماه گذشته,Household investment in the past 12 months,12_months,33,,
 1383,1,هزینه‌های خوراکی خانوار در ماه گذشته,Household expenditure on food in the past month,month,4,,
 1383,2,هزینه‌های نوشیدنی‌های طبقه‌بندی نشده (در جای دیگر)، دخانی‌ها و سایر مواد دخانی خانوار در ماه گذشته,"Household expenditure on beverages not elsewhere classified, tobacco and other tobacco products in the past month",month,,"Page 14 of the 1383 PDF, where this section belongs, is blank: the section is copied from 1384, so it has no page.",صفحه ۱۴ PDF سال ۱۳۸۳، که جای این بخش است، سفید است: بخش از ۱۳۸۴ رونویسی شده و از این رو صفحه ندارد.
 1383,3,هزینه‌های پوشاک و کفش خانوار در ماه گذشته,Household expenditure on clothing and footwear in the past month,month,15,,

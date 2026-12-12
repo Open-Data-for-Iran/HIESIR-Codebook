@@ -1,11 +1,13 @@
 """Plain Python console display."""
 
 from ..api.item import Item
-from .formatting import annual, event_label, event_notes, short_codes, sides, title
+from .formatting import annual, classification_warning, event_label, event_notes, short_codes, sides, title
 
 
 def render(h) -> str:
     lines = [title(h)]
+    if warning := classification_warning(h):
+        lines.append(warning)
     for a in h.alerts:
         lines.append(f"Warning · {a.year} · {a.title_en}")
     for p in h.periods:

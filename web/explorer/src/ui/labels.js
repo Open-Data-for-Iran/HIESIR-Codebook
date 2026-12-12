@@ -11,11 +11,11 @@ export function createLabels(ctx) {
   const PERIOD = /\s*(?:خانوار\s*)?(?:در\s+(12|۱۲)?\s*ماه گذشته)?\s*$/;
   // a section's title without "the household's expenses" and its period
   const secTitle = (s, y = null) => M.sectionTitle(s, y).replace(/^هزینه‌(های|ی) /, "").replace(PERIOD, "");
-  const secPeriod = s => { const m = (M.DATA.sections[s] || "").match(/در\s+(12|۱۲)?\s*ماه گذشته\s*$/); return m ? (m[1] ? t.period.y : t.period.m) : ""; };
+  const secPeriod = (s, y = null) => { const m = M.sectionTitle(s, y).match(/در\s+(12|۱۲)?\s*ماه گذشته\s*$/); return m ? (m[1] ? t.period.y : t.period.m) : ""; };
   const secHead = (s, y = null) => `${code(s)}${fat(secTitle(s, y), "span", "st")}`;
   // the period a section asks about: "m" last month, "y" last 12 months
   // (a section whose latest title names none goes with its neighbours)
-  const secKind = s => /در\s+(12|۱۲)\s*ماه گذشته\s*$/.test(M.DATA.sections[s] || "") ? "y" : "m";
+  const secKind = (s, y = null) => /در\s+(12|۱۲)\s*ماه گذشته\s*$/.test(M.sectionTitle(s, y)) ? "y" : "m";
   // a heading node's name as printed in year y
   const nodeLabel = (n, y) => (n.kind === "s" ? M.sectionTitle(n.sec, y) : M.groupLabel(n.giAt(y), y));
 

@@ -6,3 +6,4 @@
 1387,126112, مبلغ وام,,caption,"p. 55: the caption of the amount box, printed in the description cell to the left of the label, is read as part of it; 126111 on the row above is read without its own"
 1384,031119,وجیر طبیعی,وجیر (طبیعی,lost_mark,"p. 16: the page prints the opening bracket (چرم،پوست وجیر (طبیعی ومصنوعی)), but it sits in a text array the PDF reader cannot parse, so it is left out"
 1385,123215,قابل‌حمل‌ب‌چه,قابل‌حمل‌بچه,split_glyphs,"p. 45: the page squeezes قابلحملبچه into small print at the edge of the cell, and the reader sets ب apart from چه with a ZWNJ; the words themselves are printed with no space (the label steps part them)"
+1382,15176,(ریال) ,,caption,Page 8. The rial unit belongs to the table heading above the grapes row.

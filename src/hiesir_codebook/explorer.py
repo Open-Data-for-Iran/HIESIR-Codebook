@@ -17,6 +17,7 @@ import re
 from pathlib import Path
 
 from . import CURATED_CORRECTED, RESULTS, csv_io
+from .classifications import same_scheme
 from .linking.compare import YEARS
 
 # The component lives in web/explorer/ (website code, not Python; see its README);
@@ -160,6 +161,7 @@ def collect(
     ]
     return {
         "years": years,
+        "schemeStarts": [y for i, y in enumerate(years) if not i or not same_scheme(years[i - 1], y)],
         "sections": {int(k): v for k, v in sorted(sections.items(), key=lambda kv: int(kv[0]))},
         # section titles that changed: {section: [[first year, title], ...]}
         "sectionYears": {k: _runs(v) for k, v in sorted(section_years.items()) if len(set(v.values())) > 1},

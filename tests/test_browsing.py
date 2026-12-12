@@ -78,8 +78,8 @@ def test_hierarchy_and_inferred_headers(cb):
         q.category("01111")
     with pytest.raises(KeyError):
         q.item("11111")
-    with pytest.raises(ValueError, match="1382"):
-        cb[1382]
+    with pytest.raises(ValueError, match="1381"):
+        cb[1381]
 
 
 def test_search_labels_codes_and_frames(cb):
@@ -93,7 +93,7 @@ def test_search_labels_codes_and_frames(cb):
     assert q.category("01111, 01112") in q.search("01112", kind="category")
     assert all(isinstance(c, Category) for c in q.search("011", kind="category"))
     matches = cb.search("011111", kind="item")
-    assert tuple(m.year for m in matches) == cb.years
+    assert tuple(m.year for m in matches) == tuple(range(1383, 1404))
     frame = matches[-2:].to_frame()
     assert frame["code"].to_list() == ["011111", "011111"]
     assert frame["year"].to_list() == list(cb.years[-2:])
@@ -146,3 +146,24 @@ def test_independent_classifications_partial_items_and_nonconsecutive_search():
         assert member not in rice.items
     with pytest.raises(KeyError):
         cb.category(1402, "rice", classification="commodity")
+
+
+def test_earlier_classification_matches_usage_and_resumes_annual_headers(cb):
+    usage = pl.read_csv(RESULTS.parents[1] / "data/code_usage.csv", infer_schema=False)
+    codes = usage.filter(pl.col("year") == "1382")["expenditure_code"]
+    q = cb[1382]
+    items = q.items()
+    assert len(items) == len(set(codes)) == 655
+    assert {i.code for i in items} == set(codes)
+    assert len(q.categories()) == 127
+    assert all(c.label_fa and c.label_en for c in q.categories())
+    for item in items:
+        assert item.label_fa and item.label_en
+        parent, child = item.categories
+        assert parent.code == item.code[:2]
+        assert item.code[:3] in child.code.split(", ")
+        assert item.recall_period == ("month" if item.section <= 8 else "12_months")
+    car = q.item("61118")
+    assert car.section == 9 and [c.code for c in car.categories] == ["61", "611"]
+    assert q.item("11233").label_fa == "برنج بی‌نام"
+    assert "ریال" not in q.item("15176").printed

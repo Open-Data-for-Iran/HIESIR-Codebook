@@ -1,5 +1,7 @@
 # Groups across years
 
+In section 9 of 1382, some three-digit headings resume two-digit categories printed earlier. Item `61118` belongs to `61` and `611` and retains the 12-month recall period of section 9.
+
 The questionnaire prints up to three levels of headers between a section and
 its items. In 1403, the hamburger item sits under its section and three headers:
 

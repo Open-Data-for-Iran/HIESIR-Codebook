@@ -44,7 +44,7 @@ export function createChangesView(ctx) {
     // the table
     h += `<div class="panel heat"><div class="cap">${t.ch.cap}</div><div class="heatwrap"><table>`;
     h += `<tr><th class="corner"><a data-hclear title="${esc(t.ch.clear)}">${ch.sec !== null || ch.y !== null ? "✕" : ""}</a></th>` +
-      ys.map(y => `<th class="yh${y === ys[0] ? " base" : ""}${ch.y === y ? " on" : ""}" data-hy="${y}" title="${esc(y === ys[0] ? t.ch.base(yr(y)) : t.ch.pickYear(yr(prevOf(y)), yr(y)))}">${yr(y).slice(2)}</th>`).join("") +
+      ys.map(y => `<th class="yh${M.isBase(y) ? " base" : ""}${ch.y === y ? " on" : ""}" data-hy="${y}" title="${esc(M.isBase(y) ? t.ch.base(yr(y)) : t.ch.pickYear(yr(prevOf(y)), yr(y)))}">${yr(y).slice(2)}</th>`).join("") +
       `<th class="yh tot">${t.ch.total}</th></tr>`;
     let band = "";
     for (const s of secs) {
@@ -72,7 +72,7 @@ export function createChangesView(ctx) {
   function changeList(ch, list) {
     if (ch.sec === null && ch.y === null) return `<div class="panel chlist empty">${t.ch.pick}</div>`;
     const where = ch.sec !== null ? `${t.section(yr(ch.sec))} · ${secTitle(ch.sec)}` : t.ch.allSections;
-    const when = ch.y !== null ? (ch.y === M.YEARS[0] ? t.ch.base(yr(ch.y)) : `${yr(prevOf(ch.y))} ${ARROW} ${yr(ch.y)}`) : t.ch.allYears;
+    const when = ch.y !== null ? (M.isBase(ch.y) ? t.ch.base(yr(ch.y)) : `${yr(prevOf(ch.y))} ${ARROW} ${yr(ch.y)}`) : t.ch.allYears;
     const items = list.reduce((a, e) => a + e.n, 0);
     let h = `<div class="chhead"><h3 class="fa-mixed">${esc(where)} · ${when}</h3><span class="n">${t.ch.count(num(items), num(list.length))}</span></div>`;
     if (!list.length) return h + `<div class="panel chlist empty">${t.ch.none}</div>`;

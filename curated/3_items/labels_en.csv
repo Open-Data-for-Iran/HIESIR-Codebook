@@ -1722,3 +1722,658 @@ S-34250-1383,Value of goods the household sent abroad in the past 12 months,,,fa
 S-34261-1383,Estimated value of goods the household received from abroad in the past 12 months,,,false
 S-34272-1383,"Purchase of shares, bonds and the like",,,false
 S-34283-1396,Gold coins and bullion for saving,,,false
+S-11110-1382,Wheat flour,,,false
+S-11120-1382,"Starch, rice, barley, chickpea and other flours",,,false
+S-11131-1382,Macaroni and vermicelli,,,false
+S-11142-1382,Noodles for soup (ash) and rice (polo),,,false
+S-11211-1382,"Rice: Sadri, Domsiah and Ostokhani",,,false
+S-11222-1382,Rice: Tarom,,,false
+S-11233-1382,Rice: Binam,,,false
+S-11244-1382,Rice: Champa and soup rice (ashi),,,false
+S-11255-1382,"Imported rice, grade one",,,false
+S-11266-1382,"Imported rice, grade two",,,false
+S-11277-1382,"Round-grain, broken and other rice",,,false
+S-11288-1382,"Wheat, bulgur and tarkhineh",,,false
+S-11299-1382,"Maize, millet, barley and other unmilled cereals",,,false
+S-11313-1382,Bread: taftoon,,,false
+S-11324-1382,Bread: lavash,,,false
+S-11335-1382,Bread: sangak,,,false
+S-11346-1382,Bread: barbari,,,false
+S-11357-1382,"Machine-made flatbreads including lavash, taftoon, sangak and barbari",,,false
+S-11368-1382,"Speciality breads, diet bread and baguettes",,,false
+S-11379-1382,"Dry bread, enriched bread, shirmal, kolucheh and other bread",,,false
+S-11380-1382,Wheat milling and bread baking at home,,,false
+S-11415-1382,Biscuits and wafers,,,false
+S-11426-1382,Plain cakes,,,false
+S-12112-1382,"Mutton, lamb and goat meat",,,false
+S-12123-1382,Beef and veal,,,false
+S-12134-1382,Camel meat,,,false
+S-12145-1382,"Liver, heart, kidney, tripe, head, trotters, tongue, brain and other offal",,,false
+S-12156-1382,"Live sheep, lambs, goats and kids",,,false
+S-12167-1382,Cattle and calves (live),,,false
+S-12178-1382,"Preserved, salted and other livestock meat",,,false
+S-12189-1382,"Cold cuts, hamburgers, canned tongue and other canned meat",,,false
+S-12190-1382,Sausages,,,false
+S-12214-1382,Marrow bones (beef and mutton),,,false
+S-12225-1382,Game meat,,,false
+S-12316-1382,Chicken meat (industrial),,,false
+S-12327-1382,Chicken meat (non-industrial),,,false
+S-12338-1382,"Turkey, goose and duck meat",,,false
+S-12349-1382,"Live chickens, ducks, turkeys and geese",,,false
+S-12350-1382,"Meat of game birds (partridge, duck, pigeon and the like)",,,false
+S-12360-1382,"Poultry hearts, livers, gizzards and other parts",,,false
+S-12371-1382,Other poultry meat not mentioned above,,,false
+S-12418-1382,"Fresh and frozen sea, farmed and river fish",,,false
+S-12429-1382,"Smoked fish, salted fish and roe",,,false
+S-12430-1382,Canned fish,,,false
+S-12440-1382,"Fresh, frozen and salted shrimp",,,false
+S-12450-1382,Caviar,,,false
+S-13115-1382,Pasteurized milk,,,false
+S-13126-1382,Raw (unpasteurized) milk and colostrum,,,false
+S-13137-1382,Powdered milk,,,false
+S-13217-1382,Clotted cream and ordinary cream,,,false
+S-13228-1382,Pasteurized cream,,,false
+S-13239-1382,Ice cream,,,false
+S-13240-1382,Pasteurized yoghurt,,,false
+S-13250-1382,"Ordinary (unpasteurized) yogurt, strained yogurt and shallot yogurt",,,false
+S-13261-1382,"Doogh (yogurt drink), ordinary",,,false
+S-13272-1382,Iranian cheese including pizza cheese,,,false
+S-13283-1382,Foreign and pasteurized cheese including pizza cheese,,,false
+S-13294-1382,Packaged pasteurized butter,,,false
+S-13319-1382,Unpasteurized butter,,,false
+S-13320-1382,Kashk,,,false
+S-13330-1382,Qareh qurut and other dairy products,,,false
+S-13410-1382,Eggs (industrial),,,false
+S-13421-1382,Eggs (non-industrial),,,false
+S-13432-1382,"Duck, goose, turkey and other bird eggs",,,false
+S-14118-1382,Animal fats and ghee,,,false
+S-14129-1382,Tail fat and suet,,,false
+S-14210-1382,Solid vegetable oil (shortening) and margarine,,,false
+S-14220-1382,Olive oil,,,false
+S-14231-1382,"Other liquid vegetable oils (corn, sesame, sunflower and the like)",,,false
+S-15110-1382,Apples,,,false
+S-15121-1382,Pears,,,false
+S-15132-1382,"Apricots, plums and green plums",,,false
+S-15143-1382,Peaches and nectarines,,,false
+S-15154-1382,Sour cherries and sweet cherries,,,false
+S-15165-1382,"Mulberries, black mulberries, strawberries and raspberries",,,false
+S-15176-1382,Grapes and unripe grapes,,,false
+S-15187-1382,"Pomegranates, medlars, figs, quinces, persimmons, hawthorn, cornelian cherries and other tree fruit",,,false
+S-15198-1382,Bananas and fresh coconut,,,false
+S-15199-1382,Fresh dates,,,false
+S-15212-1382,Oranges,,,false
+S-15223-1382,Sweet lemons (limetta),,,false
+S-15234-1382,Tangerines,,,false
+S-15245-1382,Kiwi fruit,,,false
+S-15256-1382,"Lemons, sour oranges, bergamot, citron, grapefruit and other citrus fruit",,,false
+S-15314-1382,Melons (kharbozeh),,,false
+S-15325-1382,Watermelons,,,false
+S-15336-1382,"Cantaloupes, garmak, dastanbu and other melons",,,false
+S-15416-1382,Lettuce,,,false
+S-15427-1382,"Cabbages, cauliflower, kohlrabi, rhubarb, celery, cardoon and vine leaves",,,false
+S-15438-1382,Fresh herbs for eating (sabzi khordan),,,false
+S-15449-1382,"Cooking herbs (for ash, polo, kuku, stew, dolma and the like)",,,false
+S-15450-1382,Mushrooms,,,false
+S-15518-1382,Cucumbers,,,false
+S-15529-1382,Squash and zucchini,,,false
+S-15530-1382,Eggplants,,,false
+S-15540-1382,Tomatoes,,,false
+S-15551-1382,"Peas, okra, green beans, fresh broad beans and green peppers",,,false
+S-15562-1382,Other fruiting vegetables,,,false
+S-15610-1382,Potatoes,,,false
+S-15620-1382,Onions,,,false
+S-15631-1382,Dried garlic,,,false
+S-15642-1382,"Carrots, beets, turnips, Jerusalem artichokes and other root vegetables",,,false
+S-15711-1382,Canned fruit,,,false
+S-15722-1382,Dried herbs and vegetables,,,false
+S-15731-1382,Packaged ready-to-use vegetables,,,false
+S-15733-1382,"Canned vegetables including peas, beans and maize",,,false
+S-15744-1382,"Vegetable cleaning, chopping and other preparation services",,,false
+S-16113-1382,Dried peaches and apricots,,,false
+S-16124-1382,Raisins,,,false
+S-16135-1382,"Dried figs, mulberries, plums, sour cherries, jowzqand and fruit leather",,,false
+S-16146-1382,Dried dates,,,false
+S-16157-1382,"Walnuts, shelled or unshelled",,,false
+S-16168-1382,Hazelnuts and their kernels,,,false
+S-16179-1382,Pistachios and their kernels,,,false
+S-16180-1382,"Almonds, shelled or unshelled",,,false
+S-16190-1382,"Pumpkin, watermelon and sunflower seeds",,,false
+S-16215-1382,Mixed nuts (ajil),,,false
+S-16226-1382,"Roasted wheat, hemp seeds and rice, puffed snacks, chips and sesame",,,false
+S-16237-1382,"Dried coconut, cashews, apricot kernels, dried apricots and other nuts and dried fruit",,,false
+S-16317-1382,Chickpeas,,,false
+S-16328-1382,Split chickpeas,,,false
+S-16339-1382,Beans and soya beans,,,false
+S-16340-1382,Mixed chickpeas and beans,,,false
+S-16350-1382,Lentils,,,false
+S-16361-1382,"Mung beans, dried and split broad beans and other pulses",,,false
+S-17116-1382,"Cube, loaf, lump and powdered sugar",,,false
+S-17127-1382,Granulated sugar,,,false
+S-17218-1382,"Honey, with or without comb",,,false
+S-17229-1382,"Syrup (grape, date and the like)",,,false
+S-17230-1382,Jams,,,false
+S-17240-1382,"Sesame halva, tahini, masghati, jelly and baslogh",,,false
+S-17251-1382,Gaz and sohan,,,false
+S-17262-1382,"Baklava, zulbia, bamieh and pashmak",,,false
+S-17273-1382,Fresh pastries and cakes,,,false
+S-17284-1382,Dry pastries (cookies),,,false
+S-17295-1382,Non-medicinal syrups (sharbat) and serkeh-shireh,,,false
+S-17310-1382,Chocolates,,,false
+S-17320-1382,"Hard candy and poulaki, rock candy, noghl, shekar-panir and other sweets",,,false
+S-17331-1382,"Chewing gum, mastic (saghghez) and the like",,,false
+S-17411-1382,Domestic and blended tea,,,false
+S-17422-1382,Imported tea,,,false
+S-17433-1382,"Coffee, Nescafé, cocoa and similar preparations",,,false
+S-18119-1382,Rock and ground salt,,,false
+S-18120-1382,Pepper,,,false
+S-18130-1382,Turmeric,,,false
+S-18141-1382,Pepper and mixed turmeric,,,false
+S-18152-1382,Saffron,,,false
+S-18163-1382,"Cinnamon, cardamom and ginger",,,false
+S-18174-1382,"Dried lime, barberries, citric acid, sour grape powder, sumac, cumin, curry, mustard and other spices",,,false
+S-18210-1382,Tomato paste and ketchup,,,false
+S-18221-1382,Lemon juice,,,false
+S-18232-1382,"Mayonnaise, salad dressing and other sauces",,,false
+S-18243-1382,Vinegar and verjuice,,,false
+S-18254-1382,"Pickles, olives, pickled cucumbers, mixed pickles and the like",,,false
+S-18265-1382,"Tamarind, pomegranate paste, rose water and other condiments",,,false
+S-19111-1382,"Carbonated drinks, doogh and malt beverages",,,false
+S-19122-1382,Fruit juices,,,false
+S-19133-1382,Other drinks and ice,,,false
+S-19144-1382,"Mineral and bottled water, including large containers",,,false
+S-19155-1382,Concentrates,,,false
+S-19213-1382,Rice with kebab,,,false
+S-19224-1382,Rice with stew,,,false
+S-19235-1382,"Chicken kebab, fried chicken, fried fish, roast chicken and pizza",,,false
+S-19246-1382,"Koobideh, barg and chenjeh kebabs",,,false
+S-19257-1382,"Prepared liver, heart, kidneys, head, trotters and tripe",,,false
+S-19268-1382,Abgoosht (dizi),,,false
+S-19279-1382,Sandwiches and salads,,,false
+S-19280-1382,"Canned meals (eggplant halim, beans, gheimeh stew and the like)",,,false
+S-19290-1382,Children's foods including complementary foods,,,false
+S-19315-1382,"Rice dishes with meat, chicken, barberries, beans, sweet rice and tahchin",,,false
+S-19326-1382,"Halim, ash and other prepared meals",,,false
+S-19417-1382,"Sweet breads, cakes and biscuits",,,false
+S-19428-1382,Fruit and compotes,,,false
+S-19439-1382,Ice cream and faloodeh,,,false
+S-19440-1382,"Tea, coffee and cocoa",,,false
+S-19450-1382,"Cooked beetroot (laboo), turnips, potatoes, cooked broad beans, corn on the cob and the like",,,false
+S-19461-1382,Other snacks consumed outside the home,,,false
+S-19519-1382,Iranian cigarettes excluding Bahman and Bisotun,,,false
+S-19520-1382,Bahman and Bisotun cigarettes,,,false
+S-19530-1382,Foreign cigarettes,,,false
+S-19541-1382,"Tobacco (toutoun, tanbaku) and cigarette paper",,,false
+S-19552-1382,Hookah (ghalyan) outside the home,,,false
+S-19563-1382,Other tobacco products,,,false
+S-21113-1382,"Blouses, trousers, coats and jackets",,,false
+S-21124-1382,Swaddling clothes and ready-made cloth nappies,,,false
+S-21135-1382,Rubber and plastic pants,,,false
+S-21146-1382,Baby blankets,,,false
+S-21157-1382,"Shirts, undershirts and nightwear (knitted and woven)",,,false
+S-21168-1382,"Children's gloves, socks, bibs, scarves, hats, ribbons, decorative flowers and other clothing",,,false
+S-21179-1382,Fabrics,,,false
+S-21180-1382,Canvas (embroidery),,,false
+S-21190-1382,Sewing or knitting the above articles,,,false
+S-21215-1382,Fur coats,,,false
+S-21226-1382,"Ordinary coats, jackets, raincoats and capes",,,false
+S-21237-1382,"Skirt suits, trousers",,,false
+S-21248-1382,Manteaus and smocks,,,false
+S-21259-1382,Dresses and blouses,,,false
+S-21260-1382,"Rental of bridal clothing, veils and tiaras",,,false
+S-21270-1382,Sports clothing including ski and mountaineering wear,,,false
+S-21281-1382,"Underwear, nightwear, dressing gowns, pyjamas and non-sports tracksuits",,,false
+S-21292-1382,"Headscarves, charghads and maghnaehs",,,false
+S-21317-1382,"Non-medical socks, collars, ribbons, hairbands, decorative flowers and non-work gloves",,,false
+S-21328-1382,"Leather, fur and suede (natural and synthetic)",,,false
+S-21339-1382,"Wool, cotton, silk and nylon fabrics",,,false
+S-21340-1382,Canvas (embroidery),,,false
+S-21350-1382,"Shawls, handkerchiefs, neckerchiefs, hats, belts, aprons and other clothing",,,false
+S-21361-1382,Sewing and knitting women's and girls' clothing,,,false
+S-21372-1382,"Bridal gowns, veils and tiaras",,,false
+S-21383-1382,Bridal gown tailoring,,,false
+S-21419-1382,"Suits, overcoats, raincoats, jackets, single jackets and waistcoats",,,false
+S-21420-1382,Trousers,,,false
+S-21430-1382,"Aba, qaba, sheepskin coats and fur vests",,,false
+S-21441-1382,"Sportswear (football, skiing, mountaineering, swimming and the like)",,,false
+S-21452-1382,"Shirts, blouses and pullovers",,,false
+S-21463-1382,School smocks and work clothes (not for work),,,false
+S-21474-1382,"Undershirts, long underwear, pyjamas, dressing gowns and non-sports tracksuits",,,false
+S-21485-1382,Non-medical socks and non-work gloves,,,false
+S-21496-1382,"Leather, fur and suede (natural and synthetic)",,,false
+S-21510-1382,"Wool, cotton, silk and nylon fabrics and knitting yarn",,,false
+S-21521-1382,"Scarves, sashes, wristbands, gaiters, hats, handkerchiefs, belts, braces, ties and other menswear",,,false
+S-21532-1382,Sewing and knitting men's and boys' clothing,,,false
+S-21612-1382,"Sewing and embroidery threads, elastic, interfacing and zips",,,false
+S-21623-1382,"Sewing scissors, needles, safety pins, hooks, thimbles, buttons and knitting needles",,,false
+S-21634-1382,"Laundry, dry cleaning, ironing, hat cleaning and clothes dyeing",,,false
+S-21645-1382,Repair and darning of clothing,,,false
+S-22116-1382,Leather and suede shoes,,,false
+S-22127-1382,Plastic and rubber shoes,,,false
+S-22138-1382,Other footwear including canvas shoes and giveh,,,false
+S-22218-1382,"Leather, kidskin, suede and patent leather shoes, boots and sports shoes",,,false
+S-22229-1382,"Galoshes, rubber and plastic footwear, boots and slippers",,,false
+S-22230-1382,Other footwear including canvas shoes and giveh,,,false
+S-22310-1382,"Leather, kidskin, suede and patent leather shoes, boots and sports shoes",,,false
+S-22320-1382,"Galoshes, rubber and plastic footwear, boots and slippers",,,false
+S-22331-1382,Other footwear including canvas shoes and giveh,,,false
+S-22411-1382,Shoe polishing fee,,,false
+S-22422-1382,Footwear repairs and similar services,,,false
+S-22433-1382,"Shoelaces, insoles and other footwear accessories",,,false
+S-31117-1382,Imputed rent of owner-occupied dwelling including land and building,,,false
+S-31128-1382,"Imputed rent of owned beach, summer and mountain homes",,,false
+S-31139-1382,Rent paid for rented dwelling,,,false
+S-31140-1382,Imputed rent of rent-free dwelling,,,false
+S-31150-1382,Imputed rent of dwelling provided in exchange for services,,,false
+S-31161-1382,"Rent of beach, summer and mountain homes",,,false
+S-31172-1382,Imputed rent for other tenure arrangements including deposits,,,false
+S-32110-1382,Piped water and water bill,,,false
+S-32120-1382,Electricity charges,,,false
+S-32131-1382,Piped natural gas,,,false
+S-32142-1382,Liquefied gas (in regular and camping cylinders),,,false
+S-32153-1382,Kerosene,,,false
+S-32164-1382,Diesel fuel,,,false
+S-32175-1382,"Heavy fuel oil, burner oil and other liquid fuels",,,false
+S-32186-1382,Charcoal and charcoal dust,,,false
+S-32197-1382,Coal,,,false
+S-32211-1382,"Firewood, wood chips and shavings",,,false
+S-32222-1382,Animal dung fuel,,,false
+S-32233-1382,Other water expenses,,,false
+S-32244-1382,Other fuel and lighting expenses,,,false
+S-32255-1382,Current sewerage charges,,,false
+S-32266-1382,"Water, electricity and gas penalties and reconnection fees",,,false
+S-42113-1382,"Bedspreads, pillowcases, chadorshab and carpet covers",,,false
+S-42124-1382,Blankets excluding baby blankets,,,false
+S-42135-1382,"Quilts, mattresses, pillows and bolsters",,,false
+S-42146-1382,"Ready-made mosquito nets, light covers, sheets, curtains, towels and table linen",,,false
+S-42157-1382,Nylon and plastic tablecloths and curtains,,,false
+S-42168-1382,"Bath mitts, sponges, wraps and other household textiles",,,false
+S-42179-1382,"Cigarette holders, ashtrays and tissue holders",,,false
+S-42180-1382,"Coat stands, clothes hangers, curtain rods and clips",,,false
+S-42190-1382,"Fabric, netting, tape and canvas for making the articles above",,,false
+S-42215-1382,"Wool, cotton, feathers and down for household furnishings",,,false
+S-42226-1382,"Foam, sponges, oilcloth, nylon, garment covers and other materials",,,false
+S-42237-1382,"Sewing, knitting and repair of household textiles",,,false
+S-44119-1382,Porcelain and earthenware tableware,,,false
+S-44120-1382,"Steel, aluminium, copper and zinc tableware",,,false
+S-44130-1382,Fruit and nut bowls (wooden or wicker),,,false
+S-44141-1382,"Crystal, glass and Pyrex ware (glasses, tea glasses, jugs, cups, bowls, plates, platters, frying pans, pots, salt shakers, sugar bowls and the like)",,,false
+S-44152-1382,Plastic and melamine tableware and fruit dishes,,,false
+S-44163-1382,"Metal table, dessert, tea and fruit cutlery",,,false
+S-44210-1382,"Zinc pots, pans and cookware",,,false
+S-44221-1382,"Other metal cookware including aluminium, copper, steel and non-stick pans",,,false
+S-44232-1382,"Kitchen knives, skimmers, ladles, openers, cleavers, sugar cutters, skewers and graters",,,false
+S-44243-1382,"Braziers, meat pounders, cake tins, mortars, dustpans and other metal kitchenware",,,false
+S-44254-1382,"Wooden and wicker kitchen articles such as baskets, colanders, rice-pot lid covers (damkoni), meat pounders and the like",,,false
+S-44265-1382,Earthenware and stone cookware,,,false
+S-44276-1382,"Cool boxes, water thermoses, flasks, jerrycans, buckets, funnels, dustpans and other plastic kitchen articles",,,false
+S-44312-1382,Air thermometers,,,false
+S-44323-1382,Electric light bulbs and tubes including energy-saving lamps,,,false
+S-44334-1382,"Switches, sockets, plugs, wire, voltage testers, torches and electrical accessories",,,false
+S-44345-1382,"Oil lamps, round-wick lamps, lanterns, pressure lamps, gas lamps and their accessories",,,false
+S-44356-1382,"Scales, tape measures and other measuring equipment",,,false
+S-44367-1382,"Baby bottles, pacifiers and teats",,,false
+S-44378-1382,"Metal tubs, basins, fuel cans and drums",,,false
+S-44389-1382,"Plastic tubs, basins, drums and fuel cans",,,false
+S-44390-1382,"Non-electric gardening, building, carpentry and painting tools",,,false
+S-44414-1382,"Garden trees, shrubs, seeds, seedlings, compost, manure and associated costs",,,false
+S-44436-1382,Ceramic and earthenware vases,,,false
+S-44447-1382,"Porcelain, glass and crystal vases",,,false
+S-44458-1382,"Spanners, screwdrivers and pliers",,,false
+S-44469-1382,Other miscellaneous household equipment,,,false
+S-44470-1382,"Plating, copper tinning, dyeing and other household equipment repairs and maintenance",,,false
+S-45111-1382,Matches,,,false
+S-45122-1382,Hand and bath soaps,,,false
+S-45133-1382,Shampoo and conditioner,,,false
+S-45144-1382,Rushur and sedr (sidr leaf powder),,,false
+S-45155-1382,Laundry soap,,,false
+S-45166-1382,Cleaning liquids and powders,,,false
+S-45177-1382,"Stain removers, dyes, laundry blue, starch and solvents",,,false
+S-45188-1382,"Paper goods, nappies, sanitary pads, disposable tableware and other non-durable supplies",,,false
+S-45213-1382,"Insecticides, pesticides, fertilizers, industrial alcohol, disinfectants, candles and polish",,,false
+S-45235-1382,"Scourers, sponges, clothes brushes and shoe brushes",,,false
+S-45246-1382,"Lamp shades, mantles, chimneys and globes",,,false
+S-45257-1382,"Wicks, ropes, twine, brooms, floor mops, sacks and dusters",,,false
+S-45268-1382,"Nails, bolts, washers, hooks, handles, locks, mousetraps and soap dishes",,,false
+S-45279-1382,Rubber and plastic household gloves,,,false
+S-45280-1382,Garbage bags and freezer bags,,,false
+S-45290-1382,Other non-durable household goods,,,false
+S-46114-1382,"Wages of domestic staff, cooks, drivers, laundry workers, gardeners and caretakers",,,false
+S-46125-1382,Home nursing and care,,,false
+S-46216-1382,"Water distribution, night watch, sweeping, snow removal and window cleaning",,,false
+S-46227-1382,Pest control spraying,,,false
+S-46238-1382,"Other occasional domestic services (cleaner, cook, gardener and the like)",,,false
+S-46249-1382,Home nursing and care,,,false
+S-46261-1382,Cesspit emptying and drain cleaning,,,false
+S-51114-1382,"Medicines, supplements and painkillers",,,false
+S-51125-1382,"Herbal and home remedies (borage, shir-khesht (cotoneaster manna), taranjabin (camelthorn manna) and the like)",,,false
+S-51136-1382,"Medicinal oils including glycerine, paraffin and petroleum jelly",,,false
+S-51147-1382,"Herbal distillates (araghiat: willow, chicory, mint and the like)",,,false
+S-51158-1382,Contraceptive pills and devices,,,false
+S-51169-1382,Electric blankets and electric humidifiers,,,false
+S-51170-1382,"Clinical thermometers, hot-water bottles, blood pressure monitors and oxygen cylinders",,,false
+S-51180-1382,First-aid and dressing supplies,,,false
+S-51216-1382,Prescription glasses and contact lenses,,,false
+S-51219-1382,Hearing aids,,,false
+S-51227-1382,"Prostheses including limbs, dentures and artificial eyes",,,false
+S-51238-1382,"Therapeutic massage devices, orthopaedic supports, medical stockings, footwear and walking sticks",,,false
+S-51249-1382,Powered and manual wheelchairs,,,false
+S-51250-1382,Repair and maintenance of the above equipment,,,false
+S-51318-1382,General practitioner visit,,,false
+S-51329-1382,Specialist and surgeon consultations,,,false
+S-51330-1382,"Midwife, audiologist, optometrist visits and the like",,,false
+S-51331-1382,Orthopaedist,,,false
+S-51335-1382,Gum surgery,,,false
+S-51338-1382,Orthodontic treatment,,,false
+S-51340-1382,"Fillings, tooth fitting and crowns (public)",,,false
+S-51345-1382,"Fillings, tooth fitting and crowns (private)",,,false
+S-51351-1382,Tooth extraction and scaling (public),,,false
+S-51356-1382,Tooth extraction and scaling (private),,,false
+S-51362-1382,"Radiology, ultrasound, radiotherapy, scans, MRI, endoscopy and the like",,,false
+S-51365-1382,Physiotherapy,,,false
+S-51373-1382,Laboratory services including blood tests,,,false
+S-51384-1382,"Vaccinations, injections, dressing and inhalation therapy",,,false
+S-51395-1382,"Traditional bonesetters, midwives and healers",,,false
+S-51410-1382,"Public hospital, maternity and psychiatric care",,,false
+S-51414-1382,"Private hospital, maternity and psychiatric care",,,false
+S-51420-1382,Public clinics and outpatient centres,,,false
+S-51422-1382,Private clinics and outpatient centres,,,false
+S-51431-1382,Ambulance fares,,,false
+S-51442-1382,"Child circumcision, ear piercing and other outpatient care",,,false
+S-52117-1382,Health insurance premiums paid directly or deducted from wages,,,false
+S-52128-1382,Social insurance contributions for medical care (employee share),,,false
+S-52139-1382,Social insurance contributions for medical care (employer share),,,false
+S-52140-1382,"Premiums for other health insurance (Alborz, Dana, Asia and the like)",,,false
+S-52151-1382,Insurance premiums paid by public bodies and institutions for individuals,,,false
+S-52162-1382,Individual and group accident insurance including student insurance,,,false
+S-52173-1382,Life insurance premiums,,,false
+S-61515-1382,Petrol,,,false
+S-61526-1382,Diesel and other fuels,,,false
+S-61537-1382,"Motor oil, brake fluid, gear oil, antifreeze and grease",,,false
+S-61548-1382,"Oil and air filters, spark plugs, contact points and similar spare parts",,,false
+S-61559-1382,"Minor vehicle repairs, inspections, tuning, brakes, steering and suspension",,,false
+S-61560-1382,"Car servicing and washing, tyre repairs, inflation and battery charging",,,false
+S-61571-1382,Vehicle gas (CNG/LPG),,,false
+S-61617-1382,Rail fares,,,false
+S-61628-1382,Air fares,,,false
+S-61639-1382,Non-recreational ship and boat fares,,,false
+S-61640-1382,Bus and minibus fares,,,false
+S-61650-1382,Licensed passenger car and pickup fares,,,false
+S-61661-1382,Private passenger transport fares,,,false
+S-61672-1382,Freight charges,,,false
+S-61719-1382,Bus and minibus expenses,,,false
+S-61720-1382,Bus and minibus charter,,,false
+S-61730-1382,Taxi and pickup truck fares,,,false
+S-61741-1382,Private passenger transport fares,,,false
+S-61752-1382,Lump-sum commuting costs for work or education,,,false
+S-61763-1382,Urban road freight and pickup transport,,,false
+S-61774-1382,Parking and garage charges and parking attendant tips,,,false
+S-61785-1382,Road tolls (motorway),,,false
+S-61796-1382,Metro fares,,,false
+S-61810-1382,Freight and transport accident insurance,,,false
+S-61821-1382,Other transport expenses,,,false
+S-62110-1382,"Public and private postage, stamps, envelopes and packaging",,,false
+S-62121-1382,"Local, long-distance and international telephone calls from home",,,false
+S-62132-1382,Calls outside the home and telephone cards,,,false
+S-62135-1382,Mobile phone calls,,,false
+S-62143-1382,Telegrams and telex,,,false
+S-62154-1382,Telephone and mobile phone installation and repair,,,false
+S-62165-1382,Telephone rental and imputed fee on the deposit for telephone rental,,,false
+S-62176-1382,Computer maintenance and repair,,,false
+S-62187-1382,Internet subscription and internet cards (at home),,,false
+S-62190-1382,Internet use (outside the home),,,false
+S-62198-1382,"Telephone penalties, reconnection and other household communication expenses",,,false
+S-71417-1382,"Blank photographic film, videotapes and discs",,,false
+S-71428-1382,"Non-educational audio and video recordings, records and discs",,,false
+S-71439-1382,Rental and copying of tapes and audiovisual discs,,,false
+S-71440-1382,"Table tennis, tennis and badminton supplies, plastic balls and sports nets",,,false
+S-71450-1382,"Children's toys including tricycles, walkers and dolls",,,false
+S-71461-1382,"Photo albums, collections and upkeep",,,false
+S-71472-1382,"Cut flowers, potted flowers and flower baskets",,,false
+S-71483-1382,Batteries and other recreational accessories,,,false
+S-71519-1382,Cinema and theatre tickets,,,false
+S-71520-1382,"Sporting event tickets, sports club admission and membership",,,false
+S-71530-1382,"Museums, exhibitions, monuments, zoos, amusement parks and cultural memberships",,,false
+S-71541-1382,"Non-religious celebrations excluding weddings, venue and equipment hire, photography and filming",,,false
+S-71552-1382,Film processing and photo printing,,,false
+S-71563-1382,"Sports, recreational and computer game rentals",,,false
+S-71574-1382,Lessons for learning any sport,,,false
+S-72216-1382,Newspapers,,,false
+S-72227-1382,Magazines and quarterlies,,,false
+S-72238-1382,Non-textbooks and book rental,,,false
+S-72249-1382,"Classes in sewing, crafts, cooking, arts, music, photography and electronics repair",,,false
+S-72318-1382,"Fountain pens, ballpoints, markers, mechanical pencils and drafting instruments",,,false
+S-72329-1382,Coloured pencils,,,false
+S-72330-1382,Ordinary (graphite) pencils,,,false
+S-72340-1382,"Rulers, set squares, protractors, stencils and the like",,,false
+S-72351-1382,Paper and notebooks,,,false
+S-72362-1382,"Pencil sharpeners, erasers, pencil cases, staplers, clips and pins",,,false
+S-72373-1382,"Painting, sculpture and tapestry supplies",,,false
+S-72384-1382,"Calculator and typewriter ribbons, carbon paper and the like",,,false
+S-72395-1382,"Ink, correction fluid and other stationery",,,false
+S-81115-1382,"Bathing outside the home, saunas and mineral baths",,,false
+S-81126-1382,Men's haircut and shave,,,false
+S-81137-1382,"Women's salon treatments, bridal make-up and other beauty services",,,false
+S-81217-1382,"Non-electric grooming tools, razors, hairpins, nail clippers, files and pocket mirrors",,,false
+S-81228-1382,"Electric clippers, hairdryers, curlers and shavers",,,false
+S-81239-1382,Toothbrushes,,,false
+S-81240-1382,Shaving creams and powders,,,false
+S-81250-1382,"Cosmetics, baby powder, baby oil, baby cream and henna",,,false
+S-81261-1382,"Perfumes, colognes, lotions, fixatives and deodorants",,,false
+S-81272-1382,Hand and face cream,,,false
+S-81283-1382,Hair dye,,,false
+S-81319-1382,"Toothpaste, tooth powder, toothpicks and dental floss",,,false
+S-81320-1382,"Brushes, combs, wigs, false eyelashes, cosmetic lenses and repair materials",,,false
+S-81330-1382,Repair of the above articles,,,false
+S-82210-1382,"Prayer beads, prayer stones (mohr), suzani and prayer mats",,,false
+S-82220-1382,Non-prescription glasses and umbrellas,,,false
+S-82231-1382,"Cigarette holders, cases, pipes and water pipes",,,false
+S-82242-1382,"Lighters, pocket knives and key rings",,,false
+S-82253-1382,"Suitcases, travel bags, wallets and vanity cases",,,false
+S-82264-1382,Handbags,,,false
+S-82275-1382,Other personal articles and materials for making and maintaining them,,,false
+S-82286-1382,Repair of the above articles,,,false
+S-83110-1382,"Hotels and motels including rooms, meals, drinks, services and tips",,,false
+S-83121-1382,"Guesthouses including rooms, meals, drinks, services and tips",,,false
+S-83132-1382,"Accommodation other than hotels, motels and guesthouses (rooms, tents, camping and the like)",,,false
+S-83143-1382,Residential care for older people and people with disabilities,,,false
+S-83154-1382,"Boarding for children, students, older people and people with disabilities",,,false
+S-31219-1382,Municipal and urban renewal charges,,,false
+S-31220-1382,Home insurance premiums,,,false
+S-31230-1382,Housing loan commissions and other borrowing costs,,,false
+S-31241-1382,Tax on sale of personal housing,,,false
+S-31252-1382,Brokerage and notary fees for selling or renting out owned housing,,,false
+S-31310-1382,"Repairs to coolers, water heaters, door openers, lifts, air conditioning and heating",,,false
+S-31321-1382,Paint,,,false
+S-31332-1382,Contract house painting,,,false
+S-31343-1382,"Installation of wallpaper, acoustic panels and similar decoration",,,false
+S-31354-1382,Glass and installation,,,false
+S-31365-1382,"Cement, plaster and sand for dwelling repairs",,,false
+S-31376-1382,"Mosaic flooring, tiles and bricks for dwelling repairs",,,false
+S-31387-1382,Other dwelling repair materials,,,false
+S-31398-1382,"Asphalting, waterproofing, pitched roof repairs and mud plastering",,,false
+S-31412-1382,"Doors, windows, railings and their repair",,,false
+S-31423-1382,Repair and dredging of qanats and wells,,,false
+S-31434-1382,Water and gas pipes and electrical wiring,,,false
+S-31445-1382,Unskilled labour for minor building repairs,,,false
+S-31456-1382,Skilled labour for minor repairs,,,false
+S-31467-1382,Lump-sum apartment maintenance charges,,,false
+S-31478-1382,Other decoration and minor dwelling repairs,,,false
+S-31514-1382,Notary fees for rented accommodation,,,false
+S-31525-1382,Brokerage fees for rented accommodation,,,false
+S-31536-1382,"Repairs and other expenses for rented, service-provided or rent-free housing",,,false
+S-31547-1382,Lump-sum apartment maintenance charges,,,false
+S-41110-1382,"Handwoven carpets, rugs, cushions, wall hangings, zilu, kilims and felt",,,false
+S-41121-1382,"Machine-made carpets, rugs and cushions",,,false
+S-41132-1382,Wall-to-wall carpet and other machine-made floor coverings,,,false
+S-41143-1382,Mats and other floor coverings,,,false
+S-41212-1382,"Wooden beds, dressing tables, wardrobes, sofas, cabinets, desks, shelves, tables and chairs",,,false
+S-41223-1382,"Metal beds, dressing tables, wardrobes, cabinets, sofas, desks, shelves, tables and chairs",,,false
+S-41314-1382,Metal clothes chests and kitchen shelving,,,false
+S-41325-1382,"Wooden and wicker kitchen cabinets, korsi and shade mats",,,false
+S-41336-1382,Wall and table clocks,,,false
+S-41347-1382,Venetian blinds,,,false
+S-41358-1382,"Mirrors, candlesticks, paintings, tapestries, statues, frames, artificial plants and other furnishings",,,false
+S-41416-1382,Materials for making the above furnishings,,,false
+S-41427-1382,Making and repairing the above furnishings,,,false
+S-41438-1382,Cleaning household furnishings,,,false
+S-41449-1382,Furniture and furnishings rental,,,false
+S-43116-1382,Gas cookers with or without ovens and microwave ovens,,,false
+S-43127-1382,Pressure cookers,,,false
+S-43138-1382,"Kerosene cookers and heaters, samovars, gas grills, camping stoves, gas and wood heaters and fittings",,,false
+S-43149-1382,LPG cylinders and their regulators,,,false
+S-43150-1382,Electric samovars,,,false
+S-43160-1382,"Electric rice cookers, slow cookers, heaters, coffee makers, kettles and toasters",,,false
+S-43171-1382,Repair and installation of the appliances above,,,false
+S-43218-1382,Refrigerators,,,false
+S-43229-1382,Freezers and fridge-freezers,,,false
+S-43230-1382,Washing machines and dishwashers,,,false
+S-43240-1382,"Electric juicers, blenders, grinders, mincers, vacuum cleaners and irons",,,false
+S-43251-1382,"Non-electric juicers, blenders, grinders, mincers and irons",,,false
+S-43262-1382,Sewing and knitting machines,,,false
+S-43273-1382,"Electric lamps (table, floor and wall chandeliers and the like)",,,false
+S-43284-1382,"Table, ceiling and exhaust fans and portable coolers",,,false
+S-43310-1382,"Fireproof safes, fire extinguishers, lawnmowers and water purifiers",,,false
+S-43320-1382,"Electric generators, transformers and similar equipment",,,false
+S-43331-1382,Parts for repairing and installing the appliances above,,,false
+S-43342-1382,Repair and installation of the appliances above,,,false
+S-43353-1382,Bridal household goods not recorded separately elsewhere,,,false
+S-61118-1382,"New imported car including customs duties, taxes and registration",,,false
+S-61129-1382,"Used imported car including customs duties, taxes and registration",,,false
+S-61130-1382,New domestically produced car including taxes and registration,,,false
+S-61140-1382,Used domestic car (incl. levies paid and the like),,,false
+S-61151-1382,Geared motorcycles and mopeds,,,false
+S-61162-1382,Bicycles and other personal transport,,,false
+S-61210-1382,Notary fees for buying and selling personal vehicles,,,false
+S-61220-1382,Brokerage fees for buying and selling personal vehicles,,,false
+S-61231-1382,Vehicle insurance and damages paid to third parties,,,false
+S-61242-1382,Obtaining or renewing a driving licence,,,false
+S-61253-1382,"Traffic fines, vehicle taxes and similar government charges",,,false
+S-61264-1382,Driving lessons and other personal vehicle acquisition expenses,,,false
+S-61311-1382,Car tyres and inner tubes,,,false
+S-61322-1382,"Motorcycle, bicycle and motorized bicycle tyres and tubes",,,false
+S-61333-1382,Car accessories and spare parts,,,false
+S-61344-1382,"Vehicle covers, mats, decorative accessories, fire extinguishers and dual-fuel conversion",,,false
+S-61355-1382,Car and motorcycle batteries,,,false
+S-61366-1382,"Roof racks, tyre chains, steering locks, alarms, helmets and seat belts",,,false
+S-61377-1382,"Bumpers, carriers, chain guards, lights, dynamos, bells, horns and other vehicle accessories",,,false
+S-61413-1382,Major car and motorcycle engine repairs,,,false
+S-61424-1382,"Car body repairs, painting and upholstery",,,false
+S-62211-1382,"Computers, hardware, software and hardware upgrades",,,false
+S-62222-1382,"Telephones, mobile phones, pagers, answering machines and other communication equipment",,,false
+S-71111-1382,Radios,,,false
+S-71122-1382,Black-and-white television,,,false
+S-71133-1382,Colour television,,,false
+S-71144-1382,"Tape recorders, radio cassette players, radiograms, video and VCD players",,,false
+S-71155-1382,Car radios and audio equipment,,,false
+S-71166-1382,"Antennas, speakers, microphones and spare parts",,,false
+S-71177-1382,Repair of the above equipment,,,false
+S-71213-1382,"Cameras, telescopes, lenses, flashes, tripods, film and slide projectors and converters",,,false
+S-71224-1382,Musical instruments and accessories,,,false
+S-71235-1382,Typewriters and calculators,,,false
+S-71246-1382,"Electric tools for carpentry and metalwork at home (drills, saws, electric sanders and the like)",,,false
+S-71257-1382,Spare parts for the above equipment,,,false
+S-71268-1382,Repair of the above equipment,,,false
+S-71315-1382,Mountaineering and hunting equipment,,,false
+S-71326-1382,"Volleyballs, footballs, basketballs and the like",,,false
+S-71337-1382,"Skiing, skating, fitness, racket sports, boxing and other sports equipment excluding footwear and clothing",,,false
+S-71348-1382,"Pet birds, ornamental fish, pets and leisure horses, cages, aquariums and animal care",,,false
+S-71359-1382,Other games and recreation equipment and spare parts,,,false
+S-71360-1382,Repair of the above articles,,,false
+S-72114-1382,"Enrolment and tuition for kindergarten, primary, secondary, vocational and pre-university education",,,false
+S-72125-1382,Higher education fees and university entrance examination registration,,,false
+S-72136-1382,Evening school and supplementary classes,,,false
+S-72147-1382,Private tutoring,,,false
+S-72158-1382,Nursery fees,,,false
+S-72162-1382,Children's boarding fees,,,false
+S-72169-1382,Cash contributions to schools,,,false
+S-72170-1382,"Textbooks, dictionaries and solution manuals",,,false
+S-72180-1382,School bags,,,false
+S-72191-1382,"Educational recordings, crafts materials, microscopes, laboratory supplies and other educational expenses",,,false
+S-82118-1382,"Fine jewellery including necklaces, earrings, bracelets, bangles and rings",,,false
+S-82129-1382,Pocket and wrist watches and watch straps,,,false
+S-82130-1382,"Gold, silver and other coins",,,false
+S-82140-1382,Costume jewellery,,,false
+S-82151-1382,Other ornaments and repair of the above articles,,,false
+S-82311-1382,"Decorative tableware, decorative goods and antiques",,,false
+S-82322-1382,Repair of the above articles,,,false
+S-83212-1382,"Domestic group religious trips (incl. accommodation, food, transport and guide)",,,false
+S-83223-1382,"Domestic package holidays including lodging, food, transport and guides",,,false
+S-83234-1382,Hajj and pilgrimages abroad including passport expenses,,,false
+S-83245-1382,"Other overseas package tours including lodging, food, transport and guides",,,false
+S-84113-1382,"Household contents insurance against fire, theft and other risks",,,false
+S-84124-1382,Bank fees and other expenses for non-housing household loans,,,false
+S-84135-1382,Legal counsel and similar services,,,false
+S-84146-1382,Bank transfer charges,,,false
+S-84157-1382,Court proceedings including damages paid to individuals and organizations,,,false
+S-84168-1382,Other financial and legal services,,,false
+S-85116-1382,Khums,,,false
+S-85127-1382,Zakat,,,false
+S-85138-1382,"Fitriyeh, kaffareh and radd-e mazalem",,,false
+S-85149-1382,"Donations to mosques, churches, synagogues, tekyehs, revolutionary institutions and Friday prayer headquarters, shrines and the like",,,false
+S-85150-1382,"Fees for rowzeh reciters, eulogists (maddah), mowludi singers and the like",,,false
+S-86119-1382,"Cards, calendars and diaries",,,false
+S-86120-1382,"Marriage and divorce documents, promissory notes and similar documents",,,false
+S-86130-1382,"Identity documents, certificates, passports, visas, insurance booklets, photocopying and similar expenses",,,false
+S-86141-1382,"Hunting, fishing and similar licences (for recreation)",,,false
+S-86152-1382,Non-business household advertising and election publicity,,,false
+S-86162-1382,Entrance and recruitment exam fees,,,false
+S-86174-1382,Burial expenses excluding family tomb purchase,,,false
+S-86185-1382,Celebration and mourning services including venue hire,,,false
+S-86196-1382,"Food, flowers, banners and other non-durable goods for celebrations and mourning",,,false
+S-86210-1382,Cash gifts to government institutions,,,false
+S-86221-1382,Cash gifts to non-government institutions,,,false
+S-86232-1382,Airport charges and international departure taxes,,,false
+S-86243-1382,Purchase of a family tomb,,,false
+S-86254-1382,Non-medical social security contributions (employee share),,,false
+S-86265-1382,Non-medical social security contributions (employer share),,,false
+S-86276-1382,Military service buyout,,,false
+S-86287-1382,Cash transfers to other households,,,false
+S-86298-1382,Pension contributions of employees covered by medical services (government share),,,false
+S-33112-1382,"Construction of buildings (main and second residence), excluding land value",,,false
+S-33123-1382,Obtaining building permits,,,false
+S-33134-1382,"Purchase or sale of buildings (main and second residence), excluding land value",,,false
+S-33145-1382,"Purchase of land for construction, or value of land bought or sold",,,false
+S-33156-1382,Brokerage fees for buying or selling a personal home or land,,,false
+S-33167-1382,Notary and other fees for buying or selling a personal home or land,,,false
+S-33178-1382,Obtaining a title deed,,,false
+S-33179-1382,Tax on purchase of a personal home,,,false
+S-33189-1382,Levies for construction and fines for excess building,,,false
+S-33190-1382,"Major alterations and additions to the building, installations and grounds",,,false
+S-33214-1382,"Fixed evaporative coolers and water heaters, door openers, building alarms, water and diesel tanks and their installation for the building (main and second residence)",,,false
+S-33225-1382,Telephone installation,,,false
+S-33236-1382,"Water piping, meter installation and related costs",,,false
+S-33247-1382,Electricity meter installation and related costs,,,false
+S-33258-1382,Gas meter installation and gas piping,,,false
+S-33269-1382,Other costs of investment in the building,,,false
+S-33316-1382,"Construction of buildings, excluding land value",,,false
+S-33327-1382,Obtaining building permits,,,false
+S-33338-1382,"Purchase or sale of buildings, excluding land value",,,false
+S-33349-1382,"Purchase of land for construction, or value of land bought or sold",,,false
+S-33350-1382,Brokerage fees for buying or selling a building or land,,,false
+S-33360-1382,Notary and other fees for buying or selling a building or land,,,false
+S-33362-1382,Levies for construction and fines for excess building,,,false
+S-33371-1382,Obtaining a title deed,,,false
+S-33382-1382,Tax on construction,,,false
+S-33393-1382,Alterations and additions to the building,,,false
+S-33418-1382,"Fixed evaporative coolers, water heaters, door openers, alarms, water and diesel tanks and installation",,,false
+S-33420-1382,Electricity meter installation and related costs,,,false
+S-33429-1382,Fixed telephone installation,,,false
+S-33440-1382,"Water piping, meter installation and related costs",,,false
+S-33451-1382,Gas meter installation and gas piping,,,false
+S-33462-1382,Other costs of investment in the building,,,false
+S-34115-1382,Levelling of farmland and reclaiming barren land,,,false
+S-34126-1382,"Digging of ditches, wells, canals and qanats, and dredging of qanats and wells",,,false
+S-34127-1382,Planting and tending orchards and nurseries until they bear,,,false
+S-34148-1382,Purchase or sale of capital livestock (dairy),,,false
+S-34159-1382,Purchase or sale of capital livestock (draught and work),,,false
+S-34160-1382,Purchase or sale of capital livestock (breeding),,,false
+S-34170-1382,"Value of household self-help contributions to development projects and public institutions (cash, value of goods given and estimated value of services provided by the household)",,,false
+S-34181-1382,"Construction of non-residential farm buildings (stables, storerooms, straw barns and the like)",,,false
+S-34192-1382,"Purchase or sale of major farm machinery and durables such as tractors, combines, vehicles, water pumps, seeders, fertilizer spreaders, ploughs, disc harrows and threshers",,,false
+S-34217-1382,Brokerage and notary fees for buying or selling vehicles (other than cars and business vehicles),,,false
+S-34228-1382,"Major repairs of tractors, combines, tillers, threshers, seeders, fertilizer spreaders, ploughs, disc harrows, vehicles, water pumps and the like",,,false
+S-34239-1382,Purchase or sale of agricultural hand tools,,,false
+S-34240-1382,Purchase or sale of beehives,,,false
+S-34250-1382,Value of goods the household sent abroad in the past 12 months,,,false
+S-34261-1382,Estimated value of goods the household received from abroad in the past 12 months,,,false
+S-34272-1382,"Purchase of shares, bonds and the like",,,false

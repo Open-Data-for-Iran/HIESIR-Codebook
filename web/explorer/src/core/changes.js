@@ -45,9 +45,9 @@ export function events(M) {
   }
   for (const c of M.SER) {
     const y = c.years[0], last = c.years[c.years.length - 1];
-    if (y !== M.YEARS[0] && !c.ins.some(r => r.year === y)) EV.push({ kind: "added", y, sec: c.secAt(y), n: 1, c });
+    if (!M.isBase(y) && !c.ins.some(r => r.year === y)) EV.push({ kind: "added", y, sec: c.secAt(y), n: 1, c });
     const next = M.YEARS[M.YEARS.indexOf(last) + 1];
-    if (next && !c.outs.some(r => r.year === next)) EV.push({ kind: "dropped", y: next, sec: c.secAt(last), n: 1, c });
+    if (next && !M.isBase(next) && !c.outs.some(r => r.year === next)) EV.push({ kind: "dropped", y: next, sec: c.secAt(last), n: 1, c });
   }
   // between headings: the header changes, each with the content change of
   // the same two groups, and the other content changes that cross from one

@@ -106,6 +106,7 @@ from functools import cache
 from pathlib import Path
 
 from .. import CURATED_ITEMS, ITEMS, REPORTS, csv_io
+from ..classifications import same_scheme
 from ..usage import CODE_USAGE, Occurrence, load_occurrence
 from ..utils import loose_key, words
 from .compare import MAX_GAP, YEARS, compare, contained, definite, is_etc, relate, split_qualifier
@@ -245,6 +246,8 @@ def _consecutive(series: list[Series], years: list[int], max_gap: int):
     for cs in by_code.values():
         cs.sort(key=lambda c: c.years[0])
         for a, b in itertools.pairwise(cs):
+            if not same_scheme(a.years[-1], b.years[0]):
+                continue
             if years.index(b.years[0]) - years.index(a.years[-1]) <= max_gap + 1:  # not too far apart
                 yield a, b, relate(a.text, b.text)
 
@@ -329,7 +332,9 @@ def find_changes(series: list[Series], years: list[int] = YEARS, max_gap: int = 
     has_in = {c.id for r in changes for c in r.targets}
     for yi in range(1, len(years)):
         year = years[yi]
-        window = set(years[max(0, yi - max_gap - 1) : yi])
+        window = {y for y in years[max(0, yi - max_gap - 1) : yi] if same_scheme(y, year)}
+        if not window:
+            continue
         prev = years[yi - 1]
         y = _Year(
             prev,
@@ -931,7 +936,7 @@ def main(
     print(f"code reused for an unrelated item (no change): {len(reused)} -> {reuse_report.as_posix()}")
     if usage.exists():
         # only the years compared: 1382 is no year before 1383 (other codes)
-        occ = {y: v for y, v in load_occurrence(usage).items() if y in YEARS}
+        occ = {y: v for y, v in load_occurrence(usage).items() if y in YEARS and same_scheme(y, YEARS[-1])}
         todo_ev = write_evidence(changes, series_list, occ, evidence_report)
         print(
             "household evidence for the undecided: "

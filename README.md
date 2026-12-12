@@ -1,10 +1,10 @@
 # HIESIR Codebook
 
 The expenditure items of the Household Income and Expenditure Survey of Iran (HIES)
-questionnaires, 1383–1403: extracted from the PDF forms, corrected, and
-matched across years, so that the same item can be followed as its code and
-wording change. (The 1382 form has a text layer too, but its older 3+2 digit
-code scheme is not covered, so it is left out.)
+questionnaires, 1382–1403, extracted from the PDF forms and corrected.
+From 1383 onward you can follow an item as its code or wording changes.
+The 655 items from 1382 use the earlier 3+2 digit classification. You can
+search and browse them separately. No crosswalk to 1383 has been established.
 
 - **Look up an item:** open the [explorer](https://open-data-for-iran.github.io/HIESIR-Codebook/explorer/)
   on the documentation site. Search a code or Persian text to see the
@@ -33,7 +33,7 @@ data/pdf ─extract─▶ 1_extracted ─correct─▶ 2_corrected ─match─�
 ## Data model
 
 [Architecture and data decisions](ARCHITECTURE.md) describes the 18 tables in
-data version 0.6.0. Precomputed bundles remain readable in 0.3–0.5 releases.
+data version 0.7.0. Precomputed bundles remain readable in 0.3–0.5 releases.
 Historical links alone cannot establish equivalent totals.
 
 ## Quick start

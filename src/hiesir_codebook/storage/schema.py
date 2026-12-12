@@ -162,7 +162,7 @@ FIELDS: dict[str, tuple[str, str, dict]] = {
     "name": ("string", "The PDF's file name.", {"required": True}),
     "kind": (
         "string",
-        "extracted: in the codebook; text: has a text layer, left out (1382); scan: images only.",
+        "extracted: in the codebook; text: has a text layer, not extracted; scan: images only.",
         {"enum": ["extracted", "text", "scan"]},
     ),
     "bytes": ("integer", "The PDF's size.", {}),

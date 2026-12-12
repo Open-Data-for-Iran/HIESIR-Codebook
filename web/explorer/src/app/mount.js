@@ -50,7 +50,17 @@ export function mount(root, M) {
   const tree = createTree(ctx, elList, () => ({ q: elQ.value, sec: elSec.value, partial: elLinked.checked }));
   const itemCard = createItemCard(ctx), groupCard = createGroupCard(ctx);
   const changesView = createChangesView(ctx), viewer = createPdfViewer(ctx);
-  const renderList = () => tree.render();
+  const renderList = () => {
+    for (const opt of elSec.options) {
+      if (!opt.value) continue;
+      const sn = opt.value, y = S.ref;
+      const period = ctx.labels.secPeriod(sn, y);
+      opt.textContent = ctx.fmt.yr(sn) + " · " + ctx.labels.secTitle(sn, y).slice(0, 48) + (period ? " (" + period + ")" : "");
+      opt.hidden = y !== null && !M.NODES.has(M.sectionId(sn, y));
+      if (opt.hidden && opt.selected) elSec.value = "";
+    }
+    tree.render();
+  };
 
   /* the card */
   const emptyDetail = () => { elDetail.innerHTML = emptyHtml(ctx); };

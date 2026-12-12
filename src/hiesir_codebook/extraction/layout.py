@@ -23,10 +23,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from ..utils import parse_years
-
 # 1382 and earlier use the pre-COICOP 3+2 digit code scheme
-LAST_OLD_SCHEME_YEAR = 1382
+from ..classifications import LAST_OLD_SCHEME_YEAR as LAST_OLD_SCHEME_YEAR
+from ..utils import parse_years
 
 
 @dataclass(frozen=True)

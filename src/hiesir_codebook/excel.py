@@ -123,7 +123,7 @@ def read_year(year: int, source: Path = CORRECTED) -> pl.DataFrame:
     return csv_io.read_frame(source / f"questionnaire_{year}.csv")
 
 
-def items_table(rows: pl.DataFrame) -> list[dict[str, Any]]:
+def items_table(rows: pl.DataFrame, *, year: int | None = None) -> list[dict[str, Any]]:
     """The items of a questionnaire, each with the section and the group
     headers it is under: a header holds until the next one of its level or
     of a level above it.  The headers the form does not print are made as
@@ -131,7 +131,7 @@ def items_table(rows: pl.DataFrame) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     title = ""
     groups: dict[int, tuple[str, str]] = {}
-    for r in complete_levels(list(rows.iter_rows(named=True))):
+    for r in complete_levels(list(rows.iter_rows(named=True)), year=year):
         if r["kind"] == "section":
             title, groups = r["description"], {}
         elif r["kind"] == "header":
@@ -454,7 +454,7 @@ def _write_book(workbook: Any, year: int, rows: pl.DataFrame) -> None:
         fmt = _Formats(book)
         about = book.add_worksheet("About")  # first, though it needs the rows of the next one
         sections = _questionnaire(book, fmt, rows)
-        _items(book, fmt, items_table(rows.fill_null("")))
+        _items(book, fmt, items_table(rows.fill_null(""), year=year))
         _about(about, fmt, year, rows, sections)
         about.activate()
 

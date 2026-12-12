@@ -67,21 +67,20 @@ from . import (
     GROUPS,
     ITEMS,
     RESULTS,
-    SUPPORTED_YEARS,
     csv_io,
 )
+from .classifications import LAST_OLD_SCHEME_YEAR
 from .extraction.pdfs import RELEASE_URL
 from .linking.compare import YEARS, recall_period
 from .linking.series import read_series
 from .storage import columns
 
-OLD_CODE_SCHEME = 1382
 # status -> (note_en, note_fa)
 YEAR_NOTES = {
     "covered": ("", ""),
     "old_code_scheme": (
-        "a text PDF, but its 3+2 digit codes are not matched across years",
-        "PDF متنی است، اما کدهای ۳+۲ رقمی آن در میان سال‌ها جفت نشده‌اند",
+        "extracted with the earlier 3+2 digit classification, without a crosswalk to 1383",
+        "با طبقه‌بندی قدیمی ۳+۲ رقمی استخراج شده و هنوز به سال ۱۳۸۳ پیوند داده نشده است",
     ),
     "scan_only": (
         "the PDF is a scan, without a text layer to extract",
@@ -432,22 +431,21 @@ def build(
         kinds[int(r["year"])] = r["kind"]
     year_rows = []
     for y in range(min(pdfs_of), max(pdfs_of) + 1):
-        if y in SUPPORTED_YEARS:
+        if y in years:
             status = "covered"
-        elif y == OLD_CODE_SCHEME:
-            status = "old_code_scheme"
         elif kinds.get(y) == "scan":
             status = "scan_only"
         else:
             status = "no_pdf"
+        notes = YEAR_NOTES["old_code_scheme" if status == "covered" and y == LAST_OLD_SCHEME_YEAR else status]
         year_rows.append(
             {
                 "year": str(y),
                 "status": status,
                 "pdfs": str(pdfs_of.get(y, 0)),
                 "items": str(items_of.get(y, 0)) if status == "covered" else "",
-                "note_en": YEAR_NOTES[status][0],
-                "note_fa": YEAR_NOTES[status][1],
+                "note_en": notes[0],
+                "note_fa": notes[1],
             }
         )
     out_pdfs = [

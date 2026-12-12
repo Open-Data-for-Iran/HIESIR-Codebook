@@ -5,7 +5,13 @@ import pytest
 
 from hiesir_codebook import SUPPORTED_YEARS, csv_io
 from hiesir_codebook.correction.correct import COLUMNS, corrected
-from hiesir_codebook.correction.labels import LabelFix, apply_labels, read_labels, unsettled
+from hiesir_codebook.correction.labels import (
+    LabelFix,
+    apply_labels,
+    read_labels,
+    unsettled,
+    unsettled_by_scheme,
+)
 from hiesir_codebook.utils import parse_years
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,13 +84,13 @@ def test_unsettled_finds_labels_that_differ_only_in_how_they_are_written():
 
 
 def test_the_corrected_labels_are_settled_and_every_decision_is_used():
-    """No two corrected descriptions differ only in how they are written, and
+    """Within a scheme no two corrected descriptions differ only in how they are written, and
     every row of curated/2_corrected/labels.csv changes a description; if this
     fails, `uv run hiesir-codebook correct` lists what to decide."""
     hits: list[int] = []
     worded: list[int] = []
     df = corrected(SUPPORTED_YEARS, ROOT / "output" / "1_extracted", label_hits=hits, wording_hits=worded)
-    assert unsettled(df["label"]) == []
+    assert unsettled_by_scheme(df) == []
     assert all(hits), [fx.find for fx, n in zip(read_labels(), hits, strict=True) if not n]
     from hiesir_codebook.correction.wordings import read_wordings
 

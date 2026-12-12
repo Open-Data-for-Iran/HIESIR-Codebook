@@ -19,7 +19,7 @@ def test_hamburger_history_preserves_both_events(cb):
     reference = cb.item(1395, "011241")
     h = reference.history()
     assert isinstance(h, History) and h.reference is reference
-    assert h.years == cb.years and not h.missing_years
+    assert h.years == tuple(range(1383, 1404)) and not h.missing_years
     broadened, merged = h.changes
     assert (broadened.year, broadened.detail) == (1384, "label_broadened")
     assert (merged.year, merged.type) == (1389, "merged")
@@ -40,7 +40,7 @@ def test_merge_does_not_pull_in_the_past_of_other_participants(cb):
     assert set(h.related_items) == set(merge.before) - {cutlet}
     assert {i.code for i in h.items if i.year < 1389} == {"011242"}
     assert set(h.items).isdisjoint(h.related_items)
-    assert len(h.items) == len(cb.years)
+    assert len(h.items) == len(h.years)
 
 
 def test_precomputed_bundles_only_in_legacy_data(cb, legacy_release):
@@ -64,8 +64,8 @@ def test_sparse_years_keep_reference_and_intervening_evidence(cb):
     assert [c.year for c in h.changes] == [1384, 1389]
     assert not item.history([1395]).changes
     assert not item.history(range(1390, 1404)).changes
-    with pytest.raises(ValueError, match="1382"):
-        item.history([1382])
+    with pytest.raises(ValueError, match="1381"):
+        item.history([1381])
     with pytest.raises(ValueError, match="year"):
         item.history([])
 
@@ -162,3 +162,21 @@ def test_local_definitions_members_and_gaps_are_distinct(cb):
     ]
     assert [i.code for i in h.items] == ["011111", "011111", "011112", "011113"]
     assert not entry.next()
+
+
+def test_classification_boundary_keeps_even_matching_codes_separate(cb):
+    assert not cb.changes(1382) and not cb.changes(1383)
+    for old, new in (
+        (cb.item(1382, "33112"), cb.item(1383, "33112")),
+        (cb[1382].category("33"), cb[1383].category("33")),
+    ):
+        assert not old.next() and not new.previous()
+        assert old.history().years == (1382,)
+        assert "No crosswalk" in str(old.history())
+        assert new.history().years == tuple(range(1383, 1404))
+        for ref, missing in ((old, 1383), (new, 1382)):
+            history = ref.history([1382, 1383])
+            assert history.missing_years == (missing,)
+            assert not history.changes
+            assert "No crosswalk" in history._repr_html_()
+            assert "No crosswalk" in history.plot().svg

@@ -47,6 +47,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .. import CORRECTED, CURATED_ITEMS, ITEMS, csv_io
+from ..classifications import same_scheme
 from .compare import MAX_GAP, YEARS, Item, load_year, relate
 
 BREAKS = CURATED_ITEMS / "breaks.csv"
@@ -89,6 +90,8 @@ def build_series(
     current: dict[str, Series] = {}  # code -> its latest series
 
     for yi, year in enumerate(years):
+        if yi and not same_scheme(years[yi - 1], year):
+            current.clear()
         window = set(years[max(0, yi - max_gap - 1) : yi])
         codes = [it.code for it in items_by_year[year]]
         if len(set(codes)) != len(codes):

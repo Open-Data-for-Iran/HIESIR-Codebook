@@ -1,9 +1,10 @@
 # HIESIR Codebook
 
 The expenditure items of the Household Income and Expenditure Survey of Iran (HIES)
-questionnaires, 1383–1403, extracted from the PDF forms, corrected, and
-matched across years, so that the same item can be followed as its code and
-wording change.
+questionnaires, 1382–1403, extracted from the PDF forms and corrected.
+From 1383 onward you can follow an item as its code or wording changes.
+The 655 items from 1382 use the earlier 3+2 digit classification. You can
+search and browse them separately. No crosswalk to 1383 has been established.
 
 <!-- changes-heatmap -->
 
@@ -56,7 +57,7 @@ wording change.
 
 | | |
 |---|---|
-| Questionnaires | {{ questionnaires.years }} years: 1383–1403 (1382, with its older code scheme, is left out; 1363–1381 are scans) |
+| Questionnaires | {{ questionnaires.years }} years: 1382–1403 (1363–1381 are scans) |
 | Items | {{ series.total }} series: one code with one label and one recall period, followed while all stay the same |
 | Changes between them | {{ changes.one_to_one.kept }} relabels and recodes and {{ changes.many.kept }} merges, splits and regroupings; every one an explicit decision |
 | Alerts | {{ alerts.total }}: what to know before comparing series across a year, though the questionnaire's text does not show it; read them first ([data files](data.md#results)) |

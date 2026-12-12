@@ -1,5 +1,7 @@
 # Matching items across years
 
+The 1382 questionnaire uses an earlier classification. Each item has a single-year history. Even identical codes such as `33112` need an explicit crosswalk before they can be linked to 1383.
+
 `output/3_items/` follows each item through the 1383–1403 questionnaires as a
 *series*: one code with one label and one recall period, year after year,
 even when it is missing from a year. Whatever happens to an item between two

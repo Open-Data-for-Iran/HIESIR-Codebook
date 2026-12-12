@@ -85,7 +85,8 @@ export function createTree(ctx, elList, filters) {
     for (const row of rows) {
       const c = row[2];
       const sn = c.secAt(ctx.refOf(row[0]));
-      let n = node(top, `s${sn}`, { sec: sn });
+      const key = M.sectionId(sn, ctx.refOf(row[0]));
+      let n = node(top, key, { sec: sn, year: ref ?? M.NODES.get(key).last });
       const trail = [n];
       for (const gi of c.groupsAt(ctx.refOf(row[0]))) { n = node(n.kids, `${n.key}/${gi}`, { g: M.G[gi], gi }); trail.push(n); }
       n.items.push(row);
@@ -109,16 +110,16 @@ export function createTree(ctx, elList, filters) {
       // a group's heading: its code, its label, and the years it is printed
       // when that is not every year (most groups are printed in all of them)
       const gYears = n.g && M.nodeOfG[n.gi] && M.nodeOfG[n.gi].years.length < M.YEARS.length ? M.nodeOfG[n.gi].years : null;
-      const head = n.sec ? secHead(n.sec, ref) : `${code(n.g[0])}${fat(gLabel(n))}` + (gYears ? `<span class="yrs">${ranges(gYears)}</span>` : "");
+      const head = n.sec ? secHead(n.sec, n.year) : `${code(n.g[0])}${fat(gLabel(n))}` + (gYears ? `<span class="yrs">${ranges(gYears)}</span>` : "");
       const parts = [...n.kids.values()].map(k => [k.min, k]).concat(n.items.map(r => [r[2].code, r]));
       parts.sort((a, b) => a[0].localeCompare(b[0]) || (Array.isArray(a[1]) ? 1 : -1));
       const body = (n.movedTo ? `<div class="secnote">${t.period.movedFrom([...n.movedTo].sort((a, b) => a - b).map(yr).join(fa ? "، " : ", "), yr(n.until))}</div>` : "") +
-        parts.map(([, x]) => Array.isArray(x) ? item(x) : draw(x, depth + 1, n.sec ? secTitle(n.sec, ref) : gLabel(n))).join("");
+        parts.map(([, x]) => Array.isArray(x) ? item(x) : draw(x, depth + 1, n.sec ? secTitle(n.sec, n.year) : gLabel(n))).join("");
       // the fold button, or an empty slot of its width, so what is beside it lines up
       const fb = body.includes("<details") ? `<span class="fold" data-fold role="button" title="${esc(t.tree.fold)}" aria-label="${esc(t.tree.fold)}"></span>` : `<span class="fold none" aria-hidden="true"></span>`;
-      const nid = n.sec ? `s${n.sec}` : M.nodeOfG[n.gi]?.id || "";
+      const nid = n.sec ? n.key : M.nodeOfG[n.gi]?.id || "";
       return `<details class="${n.sec ? "sec" : "grp"}" data-key="${esc(n.key)}" data-d="${depth}" style="--d:${depth}"${isOpen(n, depth) ? " open" : ""}>` +
-        `<summary${nid ? ` data-g="${esc(nid)}"` : ""}${nid && nid === S.selGroup ? ` class="sel"` : ""} title="${esc(`${n.g ? gLabel(n) : M.sectionTitle(n.sec, ref)} · ${t.tree.head}`)}">${head}${fb}${gdot(nid)}<span class="n">${num(n.n)}</span></summary>${body}</details>`;
+        `<summary${nid ? ` data-g="${esc(nid)}"` : ""}${nid && nid === S.selGroup ? ` class="sel"` : ""} title="${esc(`${n.g ? gLabel(n) : M.sectionTitle(n.sec, n.year)} · ${t.tree.head}`)}">${head}${fb}${gdot(nid)}<span class="n">${num(n.n)}</span></summary>${body}</details>`;
     }
     const cur = lvl(fold);
     const levels = rows.length ? `<span class="levels" role="group" aria-label="${esc(t.tree.label)}">` + LEVELS.map((L, i) =>
@@ -132,7 +133,7 @@ export function createTree(ctx, elList, filters) {
     if (!filtered) {
       for (const s of M.SER) {
         const y = ctx.refOf(s), c = s.at(y);
-        if (!c || (ref && !s.years.includes(ref)) || top.has(`s${c.s}`)) continue;
+        if (!c || (ref && !s.years.includes(ref)) || top.has(M.sectionId(c.s, y))) continue;
         (moved.get(c.s) || moved.set(c.s, new Set()).get(c.s)).add(c.secAt(y));
       }
       /* under "All items" such a section (10 in 1383, whose two items are
@@ -157,7 +158,7 @@ export function createTree(ctx, elList, filters) {
       }
     }
     for (const kind of ["m", "y"]) {
-      const nodes = [...top.values()].filter(n => secKind(n.sec) === kind).sort((a, b) => a.sec - b.sec);
+      const nodes = [...top.values()].filter(n => secKind(n.sec, n.year) === kind).sort((a, b) => a.sec - b.sec);
       const gone = [...moved].filter(([n]) => secKind(n) === kind);
       if (!nodes.length && !gone.length) continue;
       const nums = nodes.map(n => n.sec);

@@ -40,8 +40,8 @@ def test_combined_clothing_preserves_questionnaire_and_canonical_codes():
 
 
 def test_missing_year_does_not_create_an_empty_classification():
-    with pytest.raises(ValueError, match="1382"):
-        questionnaire(1382, RESULTS)
+    with pytest.raises(ValueError, match="1381"):
+        questionnaire(1381, RESULTS)
 
 
 FOOD = Category("food", "Food", "خوراک")

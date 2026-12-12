@@ -31,8 +31,8 @@ questionnaire has the columns of the extracted one, ``description`` the
 normalized label, and next to it ``printed``, the label as the PDF prints it,
 and ``intended``, the label as the form meant it (``printed`` with the row
 corrections and the typos fixed, written as printed).  No two normalized
-descriptions differ only in how they are written
-(:func:`.labels.unsettled`), so the stages after this one compare them as
+descriptions in the same classification differ only in how they are written
+(:func:`.labels.unsettled_by_scheme`), so the stages after this one compare them as
 they are.
 
 (the files are described in :mod:`.fixes`).  A step runs once per distinct
@@ -62,7 +62,7 @@ from .. import CORRECTED, CSV_COLUMNS, EXTRACTED, SUPPORTED_YEARS, csv_io
 from ..usage import CODE_USAGE
 from .corrections import CORRECTIONS, check_occurrence, corrected_questionnaires, load_corrections, verify
 from .fixes import CANONICAL, HAND, TYPOS, WORDS, WRITING, Fix, Fixes, read_hand
-from .labels import LABELS, LabelFix, apply_labels, read_labels, unsettled
+from .labels import LABELS, LabelFix, apply_labels, read_labels, unsettled_by_scheme
 from .misreads import MISREADS, read_misreads
 from .rules import house_style
 from .wordings import WORDINGS, apply_wordings, read_wordings
@@ -307,7 +307,7 @@ def main(
     idle = [w.code for w, n in zip(wordings, wording_hits, strict=True) if not n]
     if idle:
         print("wordings that change no description: " + ", ".join(idle))
-    left = unsettled(df["label"])
+    left = unsettled_by_scheme(df)
     if left:
         print(f"{len(left)} groups of descriptions differ only in how they are written ({labels} decides):")
         for group in left:

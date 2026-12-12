@@ -9,6 +9,7 @@ from ..api.category import Category
 from ..api.change import Change, Flow, Kind
 from ..api.collections import Collection
 from ..api.item import Item
+from ..classifications import same_scheme
 
 if TYPE_CHECKING:
     from ..api.codebook import Codebook
@@ -105,7 +106,7 @@ class ChangeLog:
             if key not in self.index.outgoing
         }
         for year, code in sorted(starts.keys() | stops.keys()):
-            if year - 1 not in self.cb.years or year not in self.cb.years:
+            if year - 1 not in self.cb.years or year not in self.cb.years or not same_scheme(year - 1, year):
                 continue
             old, new = stops.get((year, code)), starts.get((year, code))
             before = Collection([self._endpoint(old, kind, -1)] if old else [])

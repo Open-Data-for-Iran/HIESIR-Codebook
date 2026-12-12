@@ -48,6 +48,8 @@ def test_heatmap_counts_as_the_explorer(tmp_path):
     hooks = _hooks()
     data = _collect()
     heat = hooks.year_changes(data)
+    assert data["schemeStarts"] == [1382, 1383]
+    assert 1383 not in heat["totals"]
     (tmp_path / "data.json").write_text(explorer.to_json(data), encoding="utf-8")
     script = tmp_path / "heat.mjs"
     script.write_text(JS.replace("CORE/", (explorer.WEB / "src" / "core").as_uri() + "/"), encoding="utf-8")

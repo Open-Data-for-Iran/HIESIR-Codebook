@@ -475,3 +475,130 @@
 13,"06314 A, 06315 A",خدمات بیمارستانی,Hospital services,a made header (not printed): the label of 0631 A above it,the header above,false
 13,"06314, 06315",خدمات بیمارستانی,Hospital services,a made header (not printed): the label of 0631 above it,the header above,false
 11,11201 M,خدمات تامین جا (مهمانسراها، هتل و مسافرخانه و نظایر آن),"Accommodation services (guesthouses, hotels, inns and the like)",a made header (not printed): the label of 1120 M above it,the header above,false
+1,11,آرد، رشته، غلات، نان و فرآوردهای آن,"Flour, noodles, cereals, bread and related products",,,false
+1,111,آرد و رشته,Flour and noodles,,,false
+1,112,غلات,Cereals,,,false
+1,113,انواع نان,Bread,,,false
+1,114,بیسکویت و کیک,Biscuits and cakes,,,false
+1,12,گوشت,Meat,,,false
+1,"121, 122",گوشت دام,Livestock meat,,,false
+1,123,گوشت پرندگان,Poultry,,,false
+1,124,گوشت ماهی و میگو,Fish and shrimp,,,false
+1,13,شیر و فرآورده‌های آن و تخم‌مرغ,"Milk, dairy products and eggs",,,false
+1,131,شیر,Milk,,,false
+1,"132, 133",فرآورده‌های شیر,Dairy products,,,false
+1,134,تخم پرندگان,Eggs,,,false
+1,14,روغن‌ها و چربی‌ها,Oils and fats,,,false
+1,141,روغن‌ها و چربی‌های حیوانی,Animal oils and fats,,,false
+1,142,روغن‌های نباتی,Vegetable oils,,,false
+1,15,میوه‌ها و سبزی‌ها,Fruit and vegetables,,,false
+1,151,میوه‌های درختی (به جز مرکبات),Non-citrus tree fruit,,,false
+1,152,مرکبات,Citrus fruit,,,false
+1,153,میوه‌های جالیزی,Melons,,,false
+1,154,سبزی‌های برگی,Leaf vegetables,,,false
+1,155,سبزی‌های بوته‌ای,Fruiting vegetables,,,false
+1,156,سبزی‌های ریشه‌ای,Root vegetables,,,false
+1,157,میوه‌ها و سبزی‌های آماده (برای مصرف در منزل),Prepared fruit and vegetables for home consumption,,,false
+1,16,خشکبار، آجیل و حبوب,"Dried fruit, nuts and pulses",,,false
+1,"161, 162",خشکبار، آجیل,Dried fruit and nuts,,,false
+1,163,حبوب,Pulses,,,false
+1,17,قند، شکر، شیرینی‌ها، چای، قهوه، کاکائو,"Sugar, confectionery, tea, coffee and cocoa",,,false
+1,171,قند و شکر,Sugar,,,false
+1,"172, 173",شیرینی‌ها و مرباها,Confectionery and preserves,,,false
+1,174,چای، قهوه و کاکائو,"Tea, coffee and cocoa",,,false
+1,18,ادویه‌ها، چاشنی و سایر ترکیب‌های خوراکی,"Spices, condiments and other food preparations",,,false
+1,181,انواع ادویه,Spices,,,false
+1,182,چاشنی‌ها و سایر ترکیب‌های خوراکی,Condiments and other food preparations,,,false
+1,19,نوشابه، غذاهای آماده و دخانیات,"Beverages, prepared food and tobacco",,,false
+1,191,نوشابه‌ها برای مصرف در داخل و خارج از منزل,Beverages consumed at home or away,,,false
+1,"192, 193",غذاهای آماده برای مصرف در داخل و خارج از منزل,Prepared meals consumed at home or away,,,false
+1,194,تنقلات مصرف شده در خارج از منزل,Snacks consumed away from home,,,false
+1,195,دخانیات,Tobacco,,,false
+2,21,پوشاک (بچگانه، دخترانه و زنانه، پسرانه و مردانه) و تعمیر و نگهداری,Clothing,,,false
+2,211,پوشاک بچگانه (کمتر از 6 سال),Clothing for children under six,,,false
+2,"212, 213",پوشاک دخترانه و زنانه,Girls' and women's clothing,,,false
+2,"214, 215",پوشاک پسرانه و مردانه,Boys' and men's clothing,,,false
+2,216,اجناس مورد لزوم برای تهیه پوشاک و خدمات مربوط به تعمیر و نگهداری پوشاک,Clothing materials and services,,,false
+2,22,انواع کفش و هزینه تعمیرات آن,Footwear and repairs,,,false
+2,221,کفش بچگانه (کمتر از 6 سال),Footwear for children under six,,,false
+2,222,کفش دخترانه و زنانه,Girls' and women's footwear,,,false
+2,223,کفش پسرانه و مردانه,Boys' and men's footwear,,,false
+2,224,تعمیرات انواع کفش و لوازم مربوط,Footwear repairs and accessories,,,false
+3,31,هزینه‌های مسکن,Housing expenses,,,false
+3,311,اجاره بهای مسکن (اقامتگاه اصلی و اقامتگاه دوم),Rent for primary and secondary residences,,,false
+3,32,هزینه آب و فاضلاب، سوخت و روشنایی,"Water, sewerage, fuel and lighting",,,false
+3,"321, 322",هزینه آب و فاضلاب، سوخت و روشنایی (اقامتگاه اصلی و اقامتگاه دوم),"Water, sewerage, fuel and lighting for residences",,,false
+4,42,لوازم و اثاث منزل,Household furnishings,,,false
+4,"421, 422",لوازم پارچه‌ای و غیر پارچه‌ای منزل,Textile and non-textile furnishings,,,false
+4,44,ظروف، لوازم آشپزخانه و سایر لوازم منزل و تعمیرات آن‌ها,"Tableware, kitchen utensils and other household articles",,,false
+4,441,ظروف میوه‌خوری و غذاخوری و وسایل چایخوری,Tableware and tea sets,,,false
+4,442,لوازم آشپزخانه,Kitchen utensils,,,false
+4,"443, 444",لوازم متفرقه منزل و هزینه نگهداری آن‌ها,Miscellaneous household articles and maintenance,,,false
+4,45,کالاها و لوازم مصرفی بی‌دوام و کم دوام منزل,Non-durable and semi-durable household supplies,,,false
+4,451,کالاهای مصرفی بی‌دوام,Non-durable household supplies,,,false
+4,452,کالاهای مصرفی کم دوام منزل,Semi-durable household supplies,,,false
+4,46,هزینه خدمات خانگی,Domestic services,,,false
+4,461,هزینه خدمات مستمر خانگی,Regular domestic services,,,false
+4,462,هزینه خدمات غیر مستمر خانگی,Occasional domestic services,,,false
+5,51,هزینه‌های بهداشتی و درمانی,Health care,,,false
+5,511,هزینه‌های دارویی و لوازم طبی و درمانی,Medicines and medical supplies,,,false
+5,512,لوازم و وسایل طبی شخصی,Personal medical equipment,,,false
+5,513,هزینه خدمات پزشکی,Medical services,,,false
+5,514,سایر هزینه‌های بهداشتی و درمانی,Other health care expenses,,,false
+5,52,هزینه‌های بیمه‌های درمانی، اجتماعی و حوادث,"Health, social and accident insurance",,,false
+5,521,هزینه‌های بیمه‌های درمانی، اجتماعی و حوادث,"Health, social and accident insurance",,,false
+6,61,هزینه‌های حمل و نقل,Transport expenses,,,false
+6,615,هزینه‌های سوخت، نگهداری و تعمیرات جزیی وسایل نقلیه شخصی,"Fuel, maintenance and minor vehicle repairs",,,false
+6,616,هزینه‌های مسافرت و حمل و نقل بین شهری خانوار,Intercity travel and transport,,,false
+6,617,هزینه‌های حمل و نقل داخل شهری خانوار,Urban transport,,,false
+6,618,بیمه باروتصادفات (ناشی از حمل و نقل) و سایر هزینه‌های حمل و نقل,Freight and accident insurance,,,false
+6,62,هزینه‌های ارتباطات,Communication expenses,,,false
+6,621,هزینه‌های ارتباطات,Communication expenses,,,false
+7,71,هزینه‌های تفریحات و سرگرمیها,Recreation and entertainment,,,false
+7,714,هزینه‌های مربوط به تفریح و سرگرمی و تعمیر لوازم آن‌ها,Recreational goods and repairs,,,false
+7,715,خدمات تفریحی و فرهنگی,Recreational and cultural services,,,false
+7,72,هزینه تحصیلی، آموزشی و مطالعه,"Education, training and reading",,,false
+7,722,روزنامه، مجله، کتاب و سایر هزینه‌های آموزشی (به استثنای هزینه‌های اصلی تحصیلی),"Newspapers, magazines, books and other educational expenses",,,false
+7,723,لوازم‌التحریر، لوازم نقاشی و لوازم هنری,Stationery and art supplies,,,false
+8,81,هزینه خدمات شخصی و وسایل آرایشی,Personal services and beauty products,,,false
+8,811,خدمات بهداشتی و آرایشی شخصی,Personal hygiene and beauty services,,,false
+8,812,وسایل و لوازم آرایشی,Cosmetic and grooming equipment,,,false
+8,813,سایر لوازم آرایشی و تعمیر آن‌ها,Other beauty accessories and repairs,,,false
+8,82,لوازم شخصی و زینتی,Personal articles and jewellery,,,false
+8,822,لوازم شخصی,Personal articles,,,false
+8,83,هزینه هتل، مسافرخانه و مسافرت (بدون تور و با تور),"Hotels, guesthouses and travel with or without tours",,,false
+8,831,هزینه هتل و مسافرخانه (بدون تور),Hotels and guesthouses outside package tours,,,false
+9,312,هزینه‌های مربوط به خدمات مسکن شخصی (اقامتگاه اصلی و اقامتگاه دوم),Services for owner-occupied primary and secondary residences,,,false
+9,"313, 314",تعمیرات مسکن شخصی (اقامتگاه اصلی و اقامتگاه دوم),Repairs to owner-occupied primary and secondary residences,,,false
+9,315,هزینه‌های مربوط به تعمیرات و خدمات مسکن غیرشخصی (اقامتگاه اصلی و اقامتگاه دوم),Repairs and services for rented and other housing,,,false
+9,41,مبلمان، اثاث، فرش، کفپوش و نظایر آن و تعمیرات آن‌ها,"Furniture, furnishings, carpets and floor coverings",,,false
+9,411,فرش و کفپوش,Carpets and floor coverings,,,false
+9,412,مبلمان,Furniture,,,false
+9,413,اثاث منزل,Household furnishings,,,false
+9,414,هزینه تهیه و تعمیرات مبلمان، اثاث و فرش,"Acquisition and repair of furniture, furnishings and carpets",,,false
+9,43,وسایل حرارتی و پخت و پز، یخچال و سایر وسایل عمده,"Heating and cooking appliances, refrigerators and other household equipment",,,false
+9,431,وسایل حرارتی و پخت و پز و وسایل مشابه,Heating and cooking appliances,,,false
+9,"432, 433",یخچال، ماشین لباسشویی و وسایل مشابه,"Refrigerators, washing machines and similar appliances",,,false
+9,611,وسایل حمل و نقل شخصی (برای استفاده اعضای خانوار),Personal vehicles for household members,,,false
+9,612,هزینه‌های مربوط به وسایل حمل و نقل شخصی,Personal vehicle expenses,,,false
+9,613,لوازم و وسایل حمل و نقل شخصی,Personal vehicle accessories,,,false
+9,614,تعمیرات اساسی، صافکاری، تودوزی و نقاشی وسایل نقلیه شخصی,"Major vehicle repairs, bodywork, upholstery and painting",,,false
+9,622,وسایل و لوازم مربوط به ارتباطات,Communication equipment,,,false
+9,711,رادیو، تلویزیون، ویدیو، ویدیو سی‌دی، ضبط‌صوت و تعمیرات آن‌ها,"Radio, television, video, VCD and audio equipment and repairs",,,false
+9,712,وسایل عکاسی، موسیقی و نظایر آن (جهت استفاده خانوار),Photographic and musical equipment for household use,,,false
+9,713,لوازم ورزش و بازی، حیوان‌های خانگی و هزینه نگهداری آن‌ها,"Sports and games equipment, pets and upkeep",,,false
+9,721,هزینه‌های اصلی تحصیلی,Main education expenses,,,false
+9,821,لوازم زینتی,Jewellery and ornaments,,,false
+9,823,هزینه‌های کالاهای تزئینی منزل و عتیقه‌جات که در جای دیگر ذکر نشده,Decorative household goods and antiques,,,false
+9,832,هزینه مسافرت‌های دستجمعی (همراه تور),Package tours,,,false
+9,84,هزینه‌های خدمات مالی و حقوقی (غیر شغلی),Non-business financial and legal services,,,false
+9,841,هزینه‌های خدمات مالی و حقوقی,Financial and legal services,,,false
+9,85,هزینه‌های مذهبی خانوار,Religious household expenses,,,false
+9,851,وجوهات شرعیه، بریه و اعانات و هدایا,"Religious payments, charitable contributions, donations and gifts",,,false
+9,86,هزینه‌های متفرقه که در جای دیگر ذکر نشده,Miscellaneous expenses not elsewhere classified,,,false
+9,"861, 862",هزینه‌های متفرقه که در جای دیگر ذکر نشده,Miscellaneous expenses not elsewhere classified,,,false
+10,33,سرمایه‌گذاری خانوار در ساختمان,Household investment in buildings,,,false
+10,"331, 332",سرمایه‌گذاری خانوار در ساختمان به منظور سکونت شخصی (اقامتگاه اصلی و اقامتگاه دوم),"Building investment for own occupancy, primary and secondary residences",,,false
+10,"333, 334",سرمایه‌گذاری خانوار در ساختمان به منظور کسب درامد,Building investment for income generation,,,false
+10,34,سرمایه‌گذاری خانوار در بخش کشاورزی و طرح‌های آبادانی و عمرانی,Household investment in agriculture and development projects,,,false
+10,"341, 342",سرمایه‌گذاری خانوار در بخش کشاورزی و طرح‌های آبادانی و عمرانی,Household investment in agriculture and development projects,,,false

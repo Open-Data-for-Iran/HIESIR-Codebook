@@ -126,6 +126,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from .. import CORRECTED, CURATED_GROUPS, GROUPS, ITEMS, csv_io
+from ..classifications import LAST_OLD_SCHEME_YEAR, same_scheme
 from ..usage import CODE_USAGE, Share, correct_codes, load_code_corrections, load_share
 from .changes import DETAILS, DROPPED, KEPT, UNRELATED, check_confidence, decision_order
 from .compare import MAX_GAP, YEARS, compare, relate
@@ -214,16 +215,39 @@ def _slug(code: str) -> str:
     return "+".join(c.replace(" ", "") for c in code.split(", "))
 
 
-def complete_levels(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+def complete_levels(rows: list[dict[str, str]], *, year: int | None = None) -> list[dict[str, str]]:
     """One questionnaire with the headers it does not print made: below a
     header of level 2 or 3 with items right under it and no header below,
     a header of each level down to 4, its code the prefixes of its items
     (4 digits at level 3, 5 at level 4, with the header's M or A on each),
     its label the header's, ``made`` set."""
+    # In 1382 the annual section resumes categories printed under monthly sections.
+    # Reuse the original parent for membership without inventing a printed row.
+    parents = {
+        r["code"]: r
+        for r in rows
+        if year == LAST_OLD_SCHEME_YEAR
+        and r["kind"] == "header"
+        and r["level"] == "2"
+        and re.fullmatch(r"\d{2}", r["code"])
+    }
+    active = None
     out: list[dict[str, str]] = []
     i = 0
     while i < len(rows):
         r = rows[i]
+        if r["kind"] == "section":
+            active = None
+        elif r["kind"] == "header" and r["level"] == "2":
+            active = r["code"]
+        elif parents and r["kind"] == "header" and r["level"] == "3":
+            prefixes = {code[:2] for code in codes_of(r["code"])}
+            if len(prefixes) != 1 or not prefixes <= parents.keys():
+                raise ValueError(f"Missing or ambiguous parent for {r['code']}")
+            parent = next(iter(prefixes))
+            if parent != active:
+                out.append({**parents[parent], "made": "1"})
+                active = parent
         out.append(r)
         i += 1
         if r["kind"] != "header" or int(r["level"]) >= max(LEVELS):
@@ -251,6 +275,8 @@ def build_lines(rows_by_year: dict[int, list[dict[str, str]]], max_gap: int = MA
     lines: list[Line] = []
     current: dict[tuple[int, str], Line] = {}
     for yi, year in enumerate(years):
+        if yi and not same_scheme(years[yi - 1], year):
+            current.clear()
         window = set(years[max(0, yi - max_gap - 1) : yi + 1])
         stack: dict[int, Line] = {}
         for r in rows_by_year[year]:
@@ -936,7 +962,7 @@ def main(
     max_gap
         Questionnaires a group may skip.
     """
-    rows = {y: complete_levels(csv_io.read(source / f"questionnaire_{y}.csv")) for y in YEARS}
+    rows = {y: complete_levels(csv_io.read(source / f"questionnaire_{y}.csv"), year=y) for y in YEARS}
     series = read_series(items / "series.csv")
     item_changes = read_changes(items / "changes.csv")
     steps = item_steps(series, item_changes)

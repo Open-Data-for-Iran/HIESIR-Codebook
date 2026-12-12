@@ -20,7 +20,7 @@ export function createGroupCard(ctx) {
     // the headings above it, read from an item under it
     const path = gi !== null && memR.length ? memR[0].groupsAt(R) : [];
     const above = gi !== null ? path.slice(0, path.indexOf(gi)) : [];
-    let h = `<div class="crumbs fa">` + (n.kind === "g" ? [gLink(`s${sec}`, esc(M.sectionTitle(sec, R))), ...above.map(i => M.nodeOfG[i] ? gLink(M.nodeOfG[i].id, esc(M.groupLabel(i, R))) : esc(M.groupLabel(i, R)))]
+    let h = `<div class="crumbs fa">` + (n.kind === "g" ? [gLink(M.sectionId(sec, R), esc(M.sectionTitle(sec, R))), ...above.map(i => M.nodeOfG[i] ? gLink(M.nodeOfG[i].id, esc(M.groupLabel(i, R))) : esc(M.groupLabel(i, R)))]
       .map(x => `<span>${x}</span>`).join("") : "") + `</div>`;
     h += `<div class="title fa">${esc(nodeLabel(n, R))}${locateBtns(t)}</div>`;
     // codes by period: 0444 1384–1389 → 0443 1390–1403

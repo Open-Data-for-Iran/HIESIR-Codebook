@@ -1,4 +1,4 @@
-"""Read a local results directory or an unpacked 0.3.x through 0.6.x release offline."""
+"""Read a local results directory or an unpacked 0.3.x through 0.7.x release offline."""
 
 from __future__ import annotations
 
@@ -67,8 +67,8 @@ def _manifest(path: Path, strict: bool) -> tuple[str, dict[str, list[str]]]:
     if not isinstance(data, dict) or data.get("name") != NAME:
         raise ValueError(f"{path}: expected package name {NAME}")
     version = data.get("version")
-    if not isinstance(version, str) or not re.fullmatch(r"0\.[3456]\.[0-9]+", version):
-        raise ValueError(f"{path}: unsupported version {version!r}, expected 0.3.x through 0.6.x")
+    if not isinstance(version, str) or not re.fullmatch(r"0\.[34567]\.[0-9]+", version):
+        raise ValueError(f"{path}: unsupported version {version!r}, expected 0.3.x through 0.7.x")
     layout = _layout(path.parent, version)
     headers = {}
     try:

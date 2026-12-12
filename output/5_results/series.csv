@@ -176,7 +176,7 @@ S-011721-1383,1,011721,1383,1403,,month,,,,انواع خیار,Cucumbers
 S-011722-1383,1,011722,1383,1403,,month,,,,انواع کدو,Squash and zucchini
 S-011723-1383,1,011723,1383,1403,,month,,,,انواع بادنجان,Eggplants
 S-011724-1383,1,011724,1383,1403,,month,,,,گوجه‌فرنگی,Tomatoes
-S-011725-1383,1,011725,1383,1403,,month,,,,نخود فرنگی، بامیه، لوبیا سبز و باقالا سبز,"Green peas, okra, green beans and green broad beans"
+S-011725-1383,1,011725,1383,1403,,month,,,,نخودفرنگی، بامیه، لوبیا سبز و باقالا سبز,"Green peas, okra, green beans and green broad beans"
 S-011726-1383,1,011726,1383,1403,,month,,,,انواع فلفل سبز و فلفل دلمه,Green chili peppers and bell peppers
 S-011727-1383,1,011727,1383,1403,,month,,,,سایر انواع سبزی‌های بوته‌ای که در بالا اشاره نشده,Other fruit-bearing vegetables not mentioned above
 S-011731-1383,1,011731,1383,1403,,month,,,,انواع سیب‌زمینی (پشندی، آلفا، استانبولی و نظایر آن),"Potatoes (Pashandi, Alpha, Estanbuli and the like)"
@@ -272,6 +272,189 @@ S-012216-1383,1,012216,1383,1403,,month,,,,انواع شربت و کنستانت
 S-012217-1383,1,012217,1383,1388,,month,,C0039,,افشره یا آب سبزی,Vegetable juice or extract
 S-012218-1383,1,012218,1383,1389,,month,,C0037,,سایر انواع نوشابه و یخ,Other drinks and ice
 S-012218-1390,1,012218,1390,1403,,month,C0037,,,یخ,Ice
+S-11110-1382,1,11110,1382,1382,,month,,,,آرد گندم,Wheat flour
+S-11120-1382,1,11120,1382,1382,,month,,,,نشاسته، آرد برنج، آرد جو، آرد نخودچی و سایر انواع آرد,"Starch, rice, barley, chickpea and other flours"
+S-11131-1382,1,11131,1382,1382,,month,,,,ماکارونی و ورمیشل (رشته‌فرنگی),Macaroni and vermicelli
+S-11142-1382,1,11142,1382,1382,,month,,,,رشته آشی و پلویی,Noodles for soup (ash) and rice (polo)
+S-11211-1382,1,11211,1382,1382,,month,,,,برنج صدری، دمسیاه و استخوانی,"Rice: Sadri, Domsiah and Ostokhani"
+S-11222-1382,1,11222,1382,1382,,month,,,,برنج طارم,Rice: Tarom
+S-11233-1382,1,11233,1382,1382,,month,,,,برنج بی‌نام,Rice: Binam
+S-11244-1382,1,11244,1382,1382,,month,,,,برنج چمپا و آشی,Rice: Champa and soup rice (ashi)
+S-11255-1382,1,11255,1382,1382,,month,,,,برنج خارجی درجه یک,"Imported rice, grade one"
+S-11266-1382,1,11266,1382,1382,,month,,,,برنج خارجی درجه دو,"Imported rice, grade two"
+S-11277-1382,1,11277,1382,1382,,month,,,,برنج گرده، خرده و سایر انواع برنج,"Round-grain, broken and other rice"
+S-11288-1382,1,11288,1382,1382,,month,,,,گندم، بلغور و ترخینه,"Wheat, bulgur and tarkhineh"
+S-11299-1382,1,11299,1382,1382,,month,,,,ذرت، ارزن، جو و سایر غلات آسیاب نشده,"Maize, millet, barley and other unmilled cereals"
+S-11313-1382,1,11313,1382,1382,,month,,,,نان تافتون,Bread: taftoon
+S-11324-1382,1,11324,1382,1382,,month,,,,نان لواش,Bread: lavash
+S-11335-1382,1,11335,1382,1382,,month,,,,نان سنگک,Bread: sangak
+S-11346-1382,1,11346,1382,1382,,month,,,,نان بربری,Bread: barbari
+S-11357-1382,1,11357,1382,1382,,month,,,,نان ماشینی (لواش، تافتون، سنگک، بربری و سایر انواع نان ماشینی),"Machine-made flatbreads including lavash, taftoon, sangak and barbari"
+S-11368-1382,1,11368,1382,1382,,month,,,,نان فانتزی، رژیمی، باگت و نظایر آن,"Speciality breads, diet bread and baguettes"
+S-11379-1382,1,11379,1382,1382,,month,,,,نان خشک، روغنی، شیرمال، کلوچه و سایر انواع نان,"Dry bread, enriched bread, shirmal, kolucheh and other bread"
+S-11380-1382,1,11380,1382,1382,,month,,,,اجرت آسیاب کردن گندم و پخت نان در منزل,Wheat milling and bread baking at home
+S-11415-1382,1,11415,1382,1382,,month,,,,انواع بیسکویت و ویفر,Biscuits and wafers
+S-11426-1382,1,11426,1382,1382,,month,,,,انواع کیک ساده,Plain cakes
+S-12112-1382,1,12112,1382,1382,,month,,,,گوشت گوسفند، بره، بز و بزغاله,"Mutton, lamb and goat meat"
+S-12123-1382,1,12123,1382,1382,,month,,,,گوشت گاو و گوساله,Beef and veal
+S-12134-1382,1,12134,1382,1382,,month,,,,گوشت شتر,Camel meat
+S-12145-1382,1,12145,1382,1382,,month,,,,جگر، دل، قلوه، سیرابی، شیردان، کله‌پاچه، زبان، مغز و نظایر آن,"Liver, heart, kidney, tripe, head, trotters, tongue, brain and other offal"
+S-12156-1382,1,12156,1382,1382,,month,,,,گوسفند، بره، بز و بزغاله (به صورت زنده),"Live sheep, lambs, goats and kids"
+S-12167-1382,1,12167,1382,1382,,month,,,,گاو و گوساله (به صورت زنده),Cattle and calves (live)
+S-12178-1382,1,12178,1382,1382,,month,,,,گوشت قورمه، نمک سود و نظایر آن و سایر انواع گوشت دام که در بالا اشاره نشده,"Preserved, salted and other livestock meat"
+S-12189-1382,1,12189,1382,1382,,month,,,,کالباس، همبرگر، کنسرو زبان و سایر گوشت‌های کنسرو شده,"Cold cuts, hamburgers, canned tongue and other canned meat"
+S-12190-1382,1,12190,1382,1382,,month,,,,سوسیس,Sausages
+S-12214-1382,1,12214,1382,1382,,month,,,,استخوان قلم (گاو و گوسفند),Marrow bones (beef and mutton)
+S-12225-1382,1,12225,1382,1382,,month,,,,گوشت شکار,Game meat
+S-12316-1382,1,12316,1382,1382,,month,,,,گوشت مرغ، خروس و جوجه (ماشینی),Chicken meat (industrial)
+S-12327-1382,1,12327,1382,1382,,month,,,,گوشت مرغ، خروس و جوجه (غیر ماشینی),Chicken meat (non-industrial)
+S-12338-1382,1,12338,1382,1382,,month,,,,گوشت بوقلمون، غاز و اردک,"Turkey, goose and duck meat"
+S-12349-1382,1,12349,1382,1382,,month,,,,مرغ‌و خروس، جوجه، اردک، بوقلمون و غاز (به صورت زنده),"Live chickens, ducks, turkeys and geese"
+S-12350-1382,1,12350,1382,1382,,month,,,,گوشت پرندگان شکاری (کبک، اردک، کبوتر و نظایر آن),"Meat of game birds (partridge, duck, pigeon and the like)"
+S-12360-1382,1,12360,1382,1382,,month,,,,دل، جگر، سنگدان و سایر قسمت‌های پرندگان,"Poultry hearts, livers, gizzards and other parts"
+S-12371-1382,1,12371,1382,1382,,month,,,,سایر انواع گوشت پرندگان که در بالا اشاره نشده,Other poultry meat not mentioned above
+S-12418-1382,1,12418,1382,1382,,month,,,,انواع ماهی تازه و یخ‌زده (دریایی، پرورشی، رودخانه‌ای),"Fresh and frozen sea, farmed and river fish"
+S-12429-1382,1,12429,1382,1382,,month,,,,انواع ماهی دودی و شور و اشپیل (تخم ماهی),"Smoked fish, salted fish and roe"
+S-12430-1382,1,12430,1382,1382,,month,,,,انواع کنسرو ماهی,Canned fish
+S-12440-1382,1,12440,1382,1382,,month,,,,میگو (تازه، یخ‌زده، نمک‌سود),"Fresh, frozen and salted shrimp"
+S-12450-1382,1,12450,1382,1382,,month,,,,خاویار,Caviar
+S-13115-1382,1,13115,1382,1382,,month,,,,شیر پاستوریزه,Pasteurized milk
+S-13126-1382,1,13126,1382,1382,,month,,,,شیر معمولی (غیرپاستوریزه) و آغوز,Raw (unpasteurized) milk and colostrum
+S-13137-1382,1,13137,1382,1382,,month,,,,انواع شیر خشک,Powdered milk
+S-13217-1382,1,13217,1382,1382,,month,,,,سر شیر و خامه معمولی,Clotted cream and ordinary cream
+S-13228-1382,1,13228,1382,1382,,month,,,,خامه پاستوریزه,Pasteurized cream
+S-13239-1382,1,13239,1382,1382,,month,,,,انواع بستنی,Ice cream
+S-13240-1382,1,13240,1382,1382,,month,,,,ماست پاستوریزه,Pasteurized yoghurt
+S-13250-1382,1,13250,1382,1382,,month,,,,ماست معمولی (غیرپاستوریزه) ماست کیسه‌ای و ماست موسیر,"Ordinary (unpasteurized) yogurt, strained yogurt and shallot yogurt"
+S-13261-1382,1,13261,1382,1382,,month,,,,دوغ معمولی,"Doogh (yogurt drink), ordinary"
+S-13272-1382,1,13272,1382,1382,,month,,,,پنیر ایرانی (شامل پنیر پیتزا),Iranian cheese including pizza cheese
+S-13283-1382,1,13283,1382,1382,,month,,,,پنیر خارجی و پاستوریزه (شامل پنیر پیتزا),Foreign and pasteurized cheese including pizza cheese
+S-13294-1382,1,13294,1382,1382,,month,,,,کره پاستوریزه (بسته‌بندی شده),Packaged pasteurized butter
+S-13319-1382,1,13319,1382,1382,,month,,,,کره معمولی (غیرپاستوریزه),Unpasteurized butter
+S-13320-1382,1,13320,1382,1382,,month,,,,انواع کشک,Kashk
+S-13330-1382,1,13330,1382,1382,,month,,,,قره قوروت و سایر انواع لبنیات که در بالا اشاره نشده,Qareh qurut and other dairy products
+S-13410-1382,1,13410,1382,1382,,month,,,,تخم‌مرغ ماشینی,Eggs (industrial)
+S-13421-1382,1,13421,1382,1382,,month,,,,تخم‌مرغ غیر ماشینی,Eggs (non-industrial)
+S-13432-1382,1,13432,1382,1382,,month,,,,تخم اردک، غاز، بوقلمون و سایر انواع پرندگان,"Duck, goose, turkey and other bird eggs"
+S-14118-1382,1,14118,1382,1382,,month,,,,انواع روغن حیوانی,Animal fats and ghee
+S-14129-1382,1,14129,1382,1382,,month,,,,دنبه و پیه,Tail fat and suet
+S-14210-1382,1,14210,1382,1382,,month,,,,انواع روغن نباتی جامد و مارگارین,Solid vegetable oil (shortening) and margarine
+S-14220-1382,1,14220,1382,1382,,month,,,,روغن زیتون,Olive oil
+S-14231-1382,1,14231,1382,1382,,month,,,,سایر انواع روغن‌نباتی مایع (ذرت، کنجد، آفتابگردان و نظایر آن),"Other liquid vegetable oils (corn, sesame, sunflower and the like)"
+S-15110-1382,1,15110,1382,1382,,month,,,,سیب درختی,Apples
+S-15121-1382,1,15121,1382,1382,,month,,,,گلابی,Pears
+S-15132-1382,1,15132,1382,1382,,month,,,,زرد آلو، آلو، گوجه,"Apricots, plums and green plums"
+S-15143-1382,1,15143,1382,1382,,month,,,,هلو، شلیل و شفتالو,Peaches and nectarines
+S-15154-1382,1,15154,1382,1382,,month,,,,آلبالو و گیلاس,Sour cherries and sweet cherries
+S-15165-1382,1,15165,1382,1382,,month,,,,توت، شاه‌توت، توت‌فرنگی و تمشک,"Mulberries, black mulberries, strawberries and raspberries"
+S-15176-1382,1,15176,1382,1382,,month,,,,انواع انگور و غوره,Grapes and unripe grapes
+S-15187-1382,1,15187,1382,1382,,month,,,,انار، ازگیل، انجیر، به، خرمالو، زالزالک، زغال‌اخته و سایر انواع میوه‌های درختی,"Pomegranates, medlars, figs, quinces, persimmons, hawthorn, cornelian cherries and other tree fruit"
+S-15198-1382,1,15198,1382,1382,,month,,,,موز و نارگیل تازه,Bananas and fresh coconut
+S-15199-1382,1,15199,1382,1382,,month,,,,خرمای تازه (رطب، خارک و نظایر آن),Fresh dates
+S-15212-1382,1,15212,1382,1382,,month,,,,پرتقال,Oranges
+S-15223-1382,1,15223,1382,1382,,month,,,,لیموشیرین,Sweet lemons (limetta)
+S-15234-1382,1,15234,1382,1382,,month,,,,نارنگی,Tangerines
+S-15245-1382,1,15245,1382,1382,,month,,,,کیوی,Kiwi fruit
+S-15256-1382,1,15256,1382,1382,,month,,,,لیموترش، نارنج، ترنج، بالنگ، گریپ‌فروت و سایر انواع مرکبات,"Lemons, sour oranges, bergamot, citron, grapefruit and other citrus fruit"
+S-15314-1382,1,15314,1382,1382,,month,,,,خربزه,Melons (kharbozeh)
+S-15325-1382,1,15325,1382,1382,,month,,,,هندوانه,Watermelons
+S-15336-1382,1,15336,1382,1382,,month,,,,طالبی، گرمک، دستنبو و سایر انواع میوه‌های جالیزی,"Cantaloupes, garmak, dastanbu and other melons"
+S-15416-1382,1,15416,1382,1382,,month,,,,کاهو,Lettuce
+S-15427-1382,1,15427,1382,1382,,month,,,,انواع کلم (گل گلم، کلم قمری و کلم برگ)، ریواس، کرفس، کنگر و برگ مو,"Cabbages, cauliflower, kohlrabi, rhubarb, celery, cardoon and vine leaves"
+S-15438-1382,1,15438,1382,1382,,month,,,,انواع سبزی خوردن,Fresh herbs for eating (sabzi khordan)
+S-15449-1382,1,15449,1382,1382,,month,,,,انواع سبزی (آش، پلو، کوکو، خورش، دلمه و نظایر آن),"Cooking herbs (for ash, polo, kuku, stew, dolma and the like)"
+S-15450-1382,1,15450,1382,1382,,month,,,,قارچ,Mushrooms
+S-15518-1382,1,15518,1382,1382,,month,,,,خیار,Cucumbers
+S-15529-1382,1,15529,1382,1382,,month,,,,انواع کدو,Squash and zucchini
+S-15530-1382,1,15530,1382,1382,,month,,,,انواع بادنجان,Eggplants
+S-15540-1382,1,15540,1382,1382,,month,,,,گوجه‌فرنگی,Tomatoes
+S-15551-1382,1,15551,1382,1382,,month,,,,نخودفرنگی، بامیه، لوبیا سبز، باقلا سبز، فلفل سبز و نظایر آن,"Peas, okra, green beans, fresh broad beans and green peppers"
+S-15562-1382,1,15562,1382,1382,,month,,,,سایر انواع سبزی‌های بوته‌ای که در بالا اشاره نشده است,Other fruiting vegetables
+S-15610-1382,1,15610,1382,1382,,month,,,,انواع سیب‌زمینی (پشندی، آلفا، استانبولی و نظایر آن),Potatoes
+S-15620-1382,1,15620,1382,1382,,month,,,,پیاز,Onions
+S-15631-1382,1,15631,1382,1382,,month,,,,سیرخشک,Dried garlic
+S-15642-1382,1,15642,1382,1382,,month,,,,هویج (ایرانی و فرنگی) چغندر، شلغم، سیب‌زمینی ترشی و سایر انواع سبزی‌های ریشه‌ای,"Carrots, beets, turnips, Jerusalem artichokes and other root vegetables"
+S-15711-1382,1,15711,1382,1382,,month,,,,کمپوت میوه,Canned fruit
+S-15722-1382,1,15722,1382,1382,,month,,,,انواع سبزی خشک شده,Dried herbs and vegetables
+S-15731-1382,1,15731,1382,1382,,month,,,,سبزی‌های بسته‌بندی شده آماده,Packaged ready-to-use vegetables
+S-15733-1382,1,15733,1382,1382,,month,,,,سبزی‌های کنسرو شده (نخود سبز، لوبیا سبز، ذرت و نظایر آن),"Canned vegetables including peas, beans and maize"
+S-15744-1382,1,15744,1382,1382,,month,,,,هزینه خدمات آماده‌سازی انواع سبزی‌ها (پاک کردن، خردکردن و نظایر آن),"Vegetable cleaning, chopping and other preparation services"
+S-16113-1382,1,16113,1382,1382,,month,,,,برگه (هلو و زرد آلو),Dried peaches and apricots
+S-16124-1382,1,16124,1382,1382,,month,,,,کشمش و مویز,Raisins
+S-16135-1382,1,16135,1382,1382,,month,,,,انجیرخشک و توت خشک، انواع آلو، آلوچه وآلبالوخشک، جوزقند و لواشک,"Dried figs, mulberries, plums, sour cherries, jowzqand and fruit leather"
+S-16146-1382,1,16146,1382,1382,,month,,,,انواع خرمای خشک,Dried dates
+S-16157-1382,1,16157,1382,1382,,month,,,,گردو و مغز گردو,"Walnuts, shelled or unshelled"
+S-16168-1382,1,16168,1382,1382,,month,,,,فندق و مغز آن,Hazelnuts and their kernels
+S-16179-1382,1,16179,1382,1382,,month,,,,پسته و مغز آن,Pistachios and their kernels
+S-16180-1382,1,16180,1382,1382,,month,,,,بادام و مغز بادام,"Almonds, shelled or unshelled"
+S-16190-1382,1,16190,1382,1382,,month,,,,انواع تخمه (کدو، هندوانه، آفتابگردان),"Pumpkin, watermelon and sunflower seeds"
+S-16215-1382,1,16215,1382,1382,,month,,,,انواع آجیل مخلوط,Mixed nuts (ajil)
+S-16226-1382,1,16226,1382,1382,,month,,,,گندم، شاه‌دانه و برنج بوداده، پفک و چیپس و کنجد,"Roasted wheat, hemp seeds and rice, puffed snacks, chips and sesame"
+S-16237-1382,1,16237,1382,1382,,month,,,,نارگیل (خشک)، بادام هندی، مغز هسته زرد آلو، قیسی و سایر اقسام خشکبار,"Dried coconut, cashews, apricot kernels, dried apricots and other nuts and dried fruit"
+S-16317-1382,1,16317,1382,1382,,month,,,,نخود,Chickpeas
+S-16328-1382,1,16328,1382,1382,,month,,,,لپه نخود,Split chickpeas
+S-16339-1382,1,16339,1382,1382,,month,,,,انواع لوبیا و سویا,Beans and soya beans
+S-16340-1382,1,16340,1382,1382,,month,,,,نخود و لوبیا (مخلوط),Mixed chickpeas and beans
+S-16350-1382,1,16350,1382,1382,,month,,,,عدس,Lentils
+S-16361-1382,1,16361,1382,1382,,month,,,,ماش و سایر اقسام حبوب، باقلاخشک و لپه باقلا,"Mung beans, dried and split broad beans and other pulses"
+S-17116-1382,1,17116,1382,1382,,month,,,,قند (حبه‌ای، کله‌ای، کلوخه‌ای، پودر و خاک قند),"Cube, loaf, lump and powdered sugar"
+S-17127-1382,1,17127,1382,1382,,month,,,,شکر,Granulated sugar
+S-17218-1382,1,17218,1382,1382,,month,,,,عسل (شهد و با موم),"Honey, with or without comb"
+S-17229-1382,1,17229,1382,1382,,month,,,,شیره (انگور، خرما و نظایر آن),"Syrup (grape, date and the like)"
+S-17230-1382,1,17230,1382,1382,,month,,,,انواع مربا,Jams
+S-17240-1382,1,17240,1382,1382,,month,,,,حلوا ارده شکری و ارده، مسقطی، ژله، باسلق و نظایر آن,"Sesame halva, tahini, masghati, jelly and baslogh"
+S-17251-1382,1,17251,1382,1382,,month,,,,گز و سوهان,Gaz and sohan
+S-17262-1382,1,17262,1382,1382,,month,,,,باقلوا، زولبیا، بامیه، پشمک و نظایر آن,"Baklava, zulbia, bamieh and pashmak"
+S-17273-1382,1,17273,1382,1382,,month,,,,انواع شیرینی تر و کیک,Fresh pastries and cakes
+S-17284-1382,1,17284,1382,1382,,month,,,,انواع شیرینی خشک,Dry pastries (cookies)
+S-17295-1382,1,17295,1382,1382,,month,,,,شربت‌های غیر طبی و سرکه شیره,Non-medicinal syrups (sharbat) and serkeh-shireh
+S-17310-1382,1,17310,1382,1382,,month,,,,انواع شکلات,Chocolates
+S-17320-1382,1,17320,1382,1382,,month,,,,آب‌نبات و پولکی، نبات، نقل، شکر پنیر و سایر انواع شیرینی,"Hard candy and poulaki, rock candy, noghl, shekar-panir and other sweets"
+S-17331-1382,1,17331,1382,1382,,month,,,,آدامس، سقز و نظایر آن,"Chewing gum, mastic (saghghez) and the like"
+S-17411-1382,1,17411,1382,1382,,month,,,,انواع چای داخلی و مخلوط,Domestic and blended tea
+S-17422-1382,1,17422,1382,1382,,month,,,,انواع چای خارجی,Imported tea
+S-17433-1382,1,17433,1382,1382,,month,,,,قهوه، نسکافه، کاکائو و ترکیبات مشابه,"Coffee, Nescafé, cocoa and similar preparations"
+S-18119-1382,1,18119,1382,1382,,month,,,,انواع نمک (سنگ و کوبیده),Rock and ground salt
+S-18120-1382,1,18120,1382,1382,,month,,,,فلفل,Pepper
+S-18130-1382,1,18130,1382,1382,,month,,,,زردچوبه,Turmeric
+S-18141-1382,1,18141,1382,1382,,month,,,,فلفل، زردچوبه مخلوط,Pepper and mixed turmeric
+S-18152-1382,1,18152,1382,1382,,month,,,,زعفران,Saffron
+S-18163-1382,1,18163,1382,1382,,month,,,,دارچین، هل و زنجبیل,"Cinnamon, cardamom and ginger"
+S-18174-1382,1,18174,1382,1382,,month,,,,لیموعمانی، زرشک، جوهر لیمو، گردغوره، سماق، زیره، کاری، خردل و سایر انواع ادویه,"Dried lime, barberries, citric acid, sour grape powder, sumac, cumin, curry, mustard and other spices"
+S-18210-1382,1,18210,1382,1382,,month,,,,رب و سس گوجه‌فرنگی,Tomato paste and ketchup
+S-18221-1382,1,18221,1382,1382,,month,,,,آب‌لیمو,Lemon juice
+S-18232-1382,1,18232,1382,1382,,month,,,,انواع سس (مایونز، سالاد و نظایر آن),"Mayonnaise, salad dressing and other sauces"
+S-18243-1382,1,18243,1382,1382,,month,,,,سرکه و آب‌غوره,Vinegar and verjuice
+S-18254-1382,1,18254,1382,1382,,month,,,,ترشی، زیتون، خیارشور، مخلوط شور و نظایر آن,"Pickles, olives, pickled cucumbers, mixed pickles and the like"
+S-18265-1382,1,18265,1382,1382,,month,,,,تمرهندی، رب انار، گلاب و سایر چاشنی‌ها,"Tamarind, pomegranate paste, rose water and other condiments"
+S-19111-1382,1,19111,1382,1382,,month,,,,انواع نوشابه‌های گازدار، دوغ و ماءالشعیر,"Carbonated drinks, doogh and malt beverages"
+S-19122-1382,1,19122,1382,1382,,month,,,,انواع آب‌میوه,Fruit juices
+S-19133-1382,1,19133,1382,1382,,month,,,,سایر انواع نوشابه و یخ,Other drinks and ice
+S-19144-1382,1,19144,1382,1382,,month,,,,آب معدنی، آب بطری، گالنی,"Mineral and bottled water, including large containers"
+S-19155-1382,1,19155,1382,1382,,month,,,,انواع کنستانتره,Concentrates
+S-19213-1382,1,19213,1382,1382,,month,,,,انواع چلوکباب,Rice with kebab
+S-19224-1382,1,19224,1382,1382,,month,,,,انواع چلو خورش,Rice with stew
+S-19235-1382,1,19235,1382,1382,,month,,,,جوجه‌کباب، جوجه سوخاری، ماهی سوخاری، مرغ بریان، پیتزا و نظایر آن,"Chicken kebab, fried chicken, fried fish, roast chicken and pizza"
+S-19246-1382,1,19246,1382,1382,,month,,,,انواع کباب کوبیده، برگ و چنجه,"Koobideh, barg and chenjeh kebabs"
+S-19257-1382,1,19257,1382,1382,,month,,,,جگر، دل و قلوه، کله‌پاچه، سیرابی و نظایر آن,"Prepared liver, heart, kidneys, head, trotters and tripe"
+S-19268-1382,1,19268,1382,1382,,month,,,,ابگوشت (دیزی),Abgoosht (dizi)
+S-19279-1382,1,19279,1382,1382,,month,,,,انواع ساندویچ و سالاد,Sandwiches and salads
+S-19280-1382,1,19280,1382,1382,,month,,,,انواع غذاهای کنسرو شده (حلیم بادنجان، لوبیا، خورش قیمه و نظایر آن),"Canned meals (eggplant halim, beans, gheimeh stew and the like)"
+S-19290-1382,1,19290,1382,1382,,month,,,,غذاهای مخصوص کودکان (شامل غذاهای کمکی کودکان),Children's foods including complementary foods
+S-19315-1382,1,19315,1382,1382,,month,,,,چلو گوشت، چلومرغ، زرشک‌پلو با مرغ، لوبیاپلو، باقلاپلو، شیرین‌پلو، ته‌چین و نظایر آن,"Rice dishes with meat, chicken, barberries, beans, sweet rice and tahchin"
+S-19326-1382,1,19326,1382,1382,,month,,,,حلیم، آش و سایر غذاهای آماده,"Halim, ash and other prepared meals"
+S-19417-1382,1,19417,1382,1382,,month,,,,انواع نان شیرینی، کیک و بیسکویت,"Sweet breads, cakes and biscuits"
+S-19428-1382,1,19428,1382,1382,,month,,,,انواع میوه و کمپوت,Fruit and compotes
+S-19439-1382,1,19439,1382,1382,,month,,,,انواع بستنی و فالوده,Ice cream and faloodeh
+S-19440-1382,1,19440,1382,1382,,month,,,,چای، قهوه و کاکائو,"Tea, coffee and cocoa"
+S-19450-1382,1,19450,1382,1382,,month,,,,چغندر پخته (لبو)، شلغم، سیب‌زمینی، باقلا پخته، بلال و نظایر آن,"Cooked beetroot (laboo), turnips, potatoes, cooked broad beans, corn on the cob and the like"
+S-19461-1382,1,19461,1382,1382,,month,,,,سایر انواع تنقلات مصرف شده در خارج از منزل,Other snacks consumed outside the home
+S-19519-1382,1,19519,1382,1382,,month,,,,انواع سیگار ایرانی (بجز بهمن و بیستون),Iranian cigarettes excluding Bahman and Bisotun
+S-19520-1382,1,19520,1382,1382,,month,,,,سیگار بهمن و بیستون,Bahman and Bisotun cigarettes
+S-19530-1382,1,19530,1382,1382,,month,,,,انواع سیگار خارجی,Foreign cigarettes
+S-19541-1382,1,19541,1382,1382,,month,,,,انواع توتون، تنباکو و کاغذ سیگار,"Tobacco (toutoun, tanbaku) and cigarette paper"
+S-19552-1382,1,19552,1382,1382,,month,,,,قلیان (در خارج از منزل),Hookah (ghalyan) outside the home
+S-19563-1382,1,19563,1382,1382,,month,,,,سایر انواع مواد دخانی که در بالا اشاره نشده است,Other tobacco products
 S-021111-1383,2,021111,1383,1403,,month,,,,سایر نوشیدنی‌هایی که در جای دیگر ذکر نشده است,Other beverages not mentioned elsewhere
 S-022111-1383,2,022111,1383,1389,,month,,C0040,,انواع سیگار ایرانی بجز بهمن (مانند سیگار 57، سیگار اشنو، سیگار هما و نظایر آن),"Iranian cigarettes except Bahman (e.g. 57, Oshnu, Homa and the like)"
 S-022111-1390,2,022111,1390,1403,,month,C0040,,,انواع سیگار ایرانی,Iranian cigarettes
@@ -281,6 +464,60 @@ S-022113-1386,2,022113,1386,1403,,month,C0041,,,انواع سیگار خارجی
 S-022114-1383,2,022114,1383,1385,,month,,C0041,,سیگار وینستون,Winston cigarettes
 S-022115-1383,2,022115,1383,1403,,month,,,,انواع توتون، تنباکو و کاغذ سیگار,"Tobacco (toutoun, tanbaku) and cigarette paper"
 S-023111-1383,2,023111,1383,1403,,month,,,,سایر انواع مواد دخانی که در بالا اشاره نشده,Other tobacco products not mentioned above
+S-21113-1382,2,21113,1382,1382,,month,,,,بلوز، شلوار، کت، ژاکت تنها، شلوار تنها و نظایر آن,"Blouses, trousers, coats and jackets"
+S-21124-1382,2,21124,1382,1382,,month,,,,انواع قنداق و انواع کهنه آماده پارچه‌ای,Swaddling clothes and ready-made cloth nappies
+S-21135-1382,2,21135,1382,1382,,month,,,,شلوار لاستیکی و پلاستیکی,Rubber and plastic pants
+S-21146-1382,2,21146,1382,1382,,month,,,,پتو بچگانه,Baby blankets
+S-21157-1382,2,21157,1382,1382,,month,,,,انواع پیراهن، زیرپیراهن و لباس‌خواب (کش‌باف و پارچه‌ای),"Shirts, undershirts and nightwear (knitted and woven)"
+S-21168-1382,2,21168,1382,1382,,month,,,,انواع دستکش و جوراب بچگانه (غیر طبی)، پیش‌بند، روسری، کلاه، چارقد، روبان و گل‌های زینتی برای لباس بچه و سایر انواع پوشاک,"Children's gloves, socks, bibs, scarves, hats, ribbons, decorative flowers and other clothing"
+S-21179-1382,2,21179,1382,1382,,month,,,,انواع پارچه,Fabrics
+S-21180-1382,2,21180,1382,1382,,month,,,,کانوا,Canvas (embroidery)
+S-21190-1382,2,21190,1382,1382,,month,,,,اجرت دوخت یا بافت اقلام فوق,Sewing or knitting the above articles
+S-21215-1382,2,21215,1382,1382,,month,,,,انواع پالتو پوست,Fur coats
+S-21226-1382,2,21226,1382,1382,,month,,,,انواع پالتو معمولی، کاپشن، بارانی و شنل,"Ordinary coats, jackets, raincoats and capes"
+S-21237-1382,2,21237,1382,1382,,month,,,,کت و دامن، شلوار,"Skirt suits, trousers"
+S-21248-1382,2,21248,1382,1382,,month,,,,مانتو و روپوش,Manteaus and smocks
+S-21259-1382,2,21259,1382,1382,,month,,,,انواع پیراهن و بلوز,Dresses and blouses
+S-21260-1382,2,21260,1382,1382,,month,,,,هزینه کرایه لباس و تور و تاج عروس,"Rental of bridal clothing, veils and tiaras"
+S-21270-1382,2,21270,1382,1382,,month,,,,لباس ورزشی (اسکی، کوهنوردی و نظایر آن),Sports clothing including ski and mountaineering wear
+S-21281-1382,2,21281,1382,1382,,month,,,,انواع لباس زیر، لباس‌خواب، روبدوشامبر، پیژاما و گرمکن غیرورزشی,"Underwear, nightwear, dressing gowns, pyjamas and non-sports tracksuits"
+S-21292-1382,2,21292,1382,1382,,month,,,,روسری، چارقد، مقنعه و مانند آن,"Headscarves, charghads and maghnaehs"
+S-21317-1382,2,21317,1382,1382,,month,,,,انواع جوراب (غیر طبی) یقه، روبان، تل و گل‌های زینتی برای لباس، انواع دستکش (به استثنای دستکش کار),"Non-medical socks, collars, ribbons, hairbands, decorative flowers and non-work gloves"
+S-21328-1382,2,21328,1382,1382,,month,,,,چرم، پوست و جیر (طبیعی و مصنوعی),"Leather, fur and suede (natural and synthetic)"
+S-21339-1382,2,21339,1382,1382,,month,,,,انواع پارچه‌های پشمی، نخی، ابریشمی، نایلونی,"Wool, cotton, silk and nylon fabrics"
+S-21340-1382,2,21340,1382,1382,,month,,,,کانوا,Canvas (embroidery)
+S-21350-1382,2,21350,1382,1382,,month,,,,شال، دستمال دست و گردن، انواع کلاه و کمربند، پیش‌بند (برای استفاده در خانه) و سایر انواع پوشاک,"Shawls, handkerchiefs, neckerchiefs, hats, belts, aprons and other clothing"
+S-21361-1382,2,21361,1382,1382,,month,,,,اجرت دوخت یا بافت هرنوع پوشاک دخترانه و زنانه,Sewing and knitting women's and girls' clothing
+S-21372-1382,2,21372,1382,1382,,month,,,,خرید لباس عروس، تور، تاج و نظایر آن,"Bridal gowns, veils and tiaras"
+S-21383-1382,2,21383,1382,1382,,month,,,,اجرت دوخت لباس عروس,Bridal gown tailoring
+S-21419-1382,2,21419,1382,1382,,month,,,,کت و شلوار، پالتو، بارانی، کاپشن، کت تنها و جلیقه,"Suits, overcoats, raincoats, jackets, single jackets and waistcoats"
+S-21420-1382,2,21420,1382,1382,,month,,,,شلوار,Trousers
+S-21430-1382,2,21430,1382,1382,,month,,,,عبا، قبا، پوستین و جلیقه پوستی,"Aba, qaba, sheepskin coats and fur vests"
+S-21441-1382,2,21441,1382,1382,,month,,,,لباس ورزشی (فوتبال، اسکی، کوهنوردی، شنا و نظایر آن),"Sportswear (football, skiing, mountaineering, swimming and the like)"
+S-21452-1382,2,21452,1382,1382,,month,,,,انواع پیراهن، بلوز و پلوور,"Shirts, blouses and pullovers"
+S-21463-1382,2,21463,1382,1382,,month,,,,روپوش مدرسه و لباس‌کار (غیر شغلی),School smocks and work clothes (not for work)
+S-21474-1382,2,21474,1382,1382,,month,,,,زیرپیراهن، زیر شلوار، پیژاما و روبدوشامبر و گرمکن غیرورزشی,"Undershirts, long underwear, pyjamas, dressing gowns and non-sports tracksuits"
+S-21485-1382,2,21485,1382,1382,,month,,,,انواع جوراب (غیر طبی) انواع دستکش (به استثنای دستکش کار),Non-medical socks and non-work gloves
+S-21496-1382,2,21496,1382,1382,,month,,,,چرم، پوست و جیر (طبیعی و مصنوعی),"Leather, fur and suede (natural and synthetic)"
+S-21510-1382,2,21510,1382,1382,,month,,,,انواع پارچه‌های پشمی، نخی، ابریشمی، نایلون و کانوا,"Wool, cotton, silk and nylon fabrics and knitting yarn"
+S-21521-1382,2,21521,1382,1382,,month,,,,شال گردن، شال کمر، مچ بند، ساق‌بند، انواع کلاه و دستمال دست و گردن، کمربند، بند شلوار کراوات، پاپیون و سایر انواع پوشاک مردانه که در بالا اشاره نشده است,"Scarves, sashes, wristbands, gaiters, hats, handkerchiefs, belts, braces, ties and other menswear"
+S-21532-1382,2,21532,1382,1382,,month,,,,اجرت دوخت و یا بافت هرنوع پوشاک پسرانه و مردانه,Sewing and knitting men's and boys' clothing
+S-21612-1382,2,21612,1382,1382,,month,,,,انواع نخ خیاطی و گلدوزی، کش و لایی، مویی، زیپ و نظایر آن,"Sewing and embroidery threads, elastic, interfacing and zips"
+S-21623-1382,2,21623,1382,1382,,month,,,,انواع لوازم خیاطی نظیر قیچی، سوزن، سنجاق قفلی وقزن، انگشتانه، دکمه، قلاب و میل بافتنی و نظایر آن,"Sewing scissors, needles, safety pins, hooks, thimbles, buttons and knitting needles"
+S-21634-1382,2,21634,1382,1382,,month,,,,مزدلباسشویی، خشکشویی، اطوکشی، شستشوی کلاه و رنگ کردن لباس,"Laundry, dry cleaning, ironing, hat cleaning and clothes dyeing"
+S-21645-1382,2,21645,1382,1382,,month,,,,تعمیر و رفوی لباس,Repair and darning of clothing
+S-22116-1382,2,22116,1382,1382,,month,,,,انواع کفش چرمی و جیر,Leather and suede shoes
+S-22127-1382,2,22127,1382,1382,,month,,,,انواع کفش پلاستیکی و لاستیکی,Plastic and rubber shoes
+S-22138-1382,2,22138,1382,1382,,month,,,,سایر انواع کفش نظیر کتانی و گیوه,Other footwear including canvas shoes and giveh
+S-22218-1382,2,22218,1382,1382,,month,,,,کفش چرمی، شورو، جیر، ورنی، چکمه و پوتین و انواع کفش ورزشی,"Leather, kidskin, suede and patent leather shoes, boots and sports shoes"
+S-22229-1382,2,22229,1382,1382,,month,,,,گالش، کفش و پوتین (لاستیکی و پلاستیکی)، سرپایی و نظایر آن,"Galoshes, rubber and plastic footwear, boots and slippers"
+S-22230-1382,2,22230,1382,1382,,month,,,,سایر انواع کفش نظیر کتانی و گیوه,Other footwear including canvas shoes and giveh
+S-22310-1382,2,22310,1382,1382,,month,,,,کفش چرمی، شورو، جیر، ورنی، چکمه و پوتین و انواع کفش ورزشی,"Leather, kidskin, suede and patent leather shoes, boots and sports shoes"
+S-22320-1382,2,22320,1382,1382,,month,,,,گالش، کفش و پوتین (لاستیکی و پلاستیکی)، سرپایی و نظایر آن,"Galoshes, rubber and plastic footwear, boots and slippers"
+S-22331-1382,2,22331,1382,1382,,month,,,,سایر انواع کفش نظیر کتانی و گیوه,Other footwear including canvas shoes and giveh
+S-22411-1382,2,22411,1382,1382,,month,,,,اجرت واکس زدن انواع کفش,Shoe polishing fee
+S-22422-1382,2,22422,1382,1382,,month,,,,کلیه تعمیرات انواع کفش، پاپوش و سایر هزینه‌های مشابه,Footwear repairs and similar services
+S-22433-1382,2,22433,1382,1382,,month,,,,بند کفش، کفی کفش و سایر لوازم مربوط,"Shoelaces, insoles and other footwear accessories"
 S-031111-1383,3,031111,1383,1403,,month,,,,پارچه فاستونی (کت و شلوار),Worsted fabric (for suits)
 S-031112-1383,3,031112,1383,1403,,month,,,,پارچه چادر مشکی,Black chador fabric
 S-031113-1383,3,031113,1383,1386,,month,,C0042,,پارچه چادر نخی,Cotton chador fabric
@@ -380,6 +617,28 @@ S-032141-1383,3,032141,1383,1403,,month,,,,انواع کفش اطفال,Infants'
 S-032211-1383,3,032211,1383,1403,,month,,,,اجرت واکس زدن انواع کفش,Shoe polishing fee
 S-032212-1383,3,032212,1383,1403,,month,,,,کلیه تعمیرات کفش، پاپوش و سایر هزینه‌های مشابه,All repairs of shoes and footwear and similar expenses
 S-032221-1383,3,032221,1383,1403,,month,,,,بند کفش، کفی کفش، تخت کفش و نظایر آن,"Shoelaces, insoles, shoe soles and the like"
+S-31117-1382,3,31117,1382,1382,,month,,,,برآورد ارزش اجاری محل سکونت شخصی اعم از عرصه و اعیان,Imputed rent of owner-occupied dwelling including land and building
+S-31128-1382,3,31128,1382,1382,,month,,,,برآورد ارزش اجاری پلاژ، خانه‌های ییلاقی و کوهستانی شخصی,"Imputed rent of owned beach, summer and mountain homes"
+S-31139-1382,3,31139,1382,1382,,month,,,,اجاره بهای محل سکونت اجاری,Rent paid for rented dwelling
+S-31140-1382,3,31140,1382,1382,,month,,,,برآورد ارزش اجاری محل سکونت مجانی,Imputed rent of rent-free dwelling
+S-31150-1382,3,31150,1382,1382,,month,,,,برآورد ارزش اجاری محل سکونت در برابر خدمات,Imputed rent of dwelling provided in exchange for services
+S-31161-1382,3,31161,1382,1382,,month,,,,اجاره بهای پلاژ، خانه‌های ییلاقی، کوهستانی و نظایر آن,"Rent of beach, summer and mountain homes"
+S-31172-1382,3,31172,1382,1382,,month,,,,برآورد ارزش اجاری سایر انواع نحوه تصرف محل سکونت (شامل رهنی و نظایر آن),Imputed rent for other tenure arrangements including deposits
+S-32110-1382,3,32110,1382,1382,,month,,,,آب لوله‌کشی,Piped water and water bill
+S-32120-1382,3,32120,1382,1382,,month,,,,برق,Electricity charges
+S-32131-1382,3,32131,1382,1382,,month,,,,گاز لوله‌کشی (گاز طبیعی),Piped natural gas
+S-32142-1382,3,32142,1382,1382,,month,,,,گاز مایع (در انواع کپسول‌های معمولی و پیک‌نیکی),Liquefied gas (in regular and camping cylinders)
+S-32153-1382,3,32153,1382,1382,,month,,,,نفت سفید,Kerosene
+S-32164-1382,3,32164,1382,1382,,month,,,,گازوییل (نفت گاز),Diesel fuel
+S-32175-1382,3,32175,1382,1382,,month,,,,نفت سیاه، نفت مشعل و سایر سوخت‌های مایع,"Heavy fuel oil, burner oil and other liquid fuels"
+S-32186-1382,3,32186,1382,1382,,month,,,,ذغال چوب و خاکه ذغال,Charcoal and charcoal dust
+S-32197-1382,3,32197,1382,1382,,month,,,,زغال‌سنگ,Coal
+S-32211-1382,3,32211,1382,1382,,month,,,,هیزم، چوب، خرده چوب، پوشال و نظایر آن,"Firewood, wood chips and shavings"
+S-32222-1382,3,32222,1382,1382,,month,,,,سوخت حیوانی,Animal dung fuel
+S-32233-1382,3,32233,1382,1382,,month,,,,سایر هزینه‌های آب,Other water expenses
+S-32244-1382,3,32244,1382,1382,,month,,,,سایر هزینه‌های سوخت و روشنایی,Other fuel and lighting expenses
+S-32255-1382,3,32255,1382,1382,,month,,,,هزینه‌های جاری فاضلاب,Current sewerage charges
+S-32266-1382,3,32266,1382,1382,,month,,,,هزینه‌های مربوط به جریمه و وصل مجدد آب و برق و گاز,"Water, electricity and gas penalties and reconnection fees"
 S-041111-1383,4,041111,1383,1403,,month,,,,اجاره‌بهای محل سکونت (غیر مبله),Rent of dwelling (unfurnished)
 S-041112-1383,4,041112,1383,1403,,month,,,,اجاره‌بهای محل سکونت (مبله),Rent of dwelling (furnished)
 S-041113-1383,4,041113,1383,1403,,month,,,,اجاره‌بهای یک اتاق در هتل یا پانسیون شبانه‌روزی,Rent of a room in a hotel or boarding house
@@ -432,6 +691,69 @@ S-045412-1383,4,045412,1383,1403,,month,,,,زغال چوب و خاک زغال,Ch
 S-045413-1383,4,045413,1383,1383,,month,,C0064,,هیزم، چوب، خرده چوب، ذغال و نظایر آن,"Firewood, wood, wood chips, charcoal and the like"
 S-045413-1384,4,045413,1384,1403,,month,C0064,,,هیزم، چوب، خرده چوب و نظایر آن,"Firewood, wood, wood chips and the like"
 S-045414-1383,4,045414,1383,1403,,month,,,,سوخت‌های حیوانی,Animal-based fuels (dung)
+S-42113-1382,4,42113,1382,1382,,month,,,,روتختی، روبالشی، چادرشب، روفرشی و نظایر آن,"Bedspreads, pillowcases, chadorshab and carpet covers"
+S-42124-1382,4,42124,1382,1382,,month,,,,انواع پتو (غیر از پتوی بچگانه),Blankets excluding baby blankets
+S-42135-1382,4,42135,1382,1382,,month,,,,لحاف، تشک، بالش و متکا,"Quilts, mattresses, pillows and bolsters"
+S-42146-1382,4,42146,1382,1382,,month,,,,پشه‌بند، شمد، ملحفه، پرده، حوله، سفره، رومیزی پارچه‌ای (آماده),"Ready-made mosquito nets, light covers, sheets, curtains, towels and table linen"
+S-42157-1382,4,42157,1382,1382,,month,,,,سفره، رومیزی، پرده نایلونی و پلاستیکی,Nylon and plastic tablecloths and curtains
+S-42168-1382,4,42168,1382,1382,,month,,,,کیسه حمام، لیف، لنگ و سایر لوازم پارچه‌ای منزل,"Bath mitts, sponges, wraps and other household textiles"
+S-42179-1382,4,42179,1382,1382,,month,,,,جاسیگاری، زیرسیگاری و جادستمالی,"Cigarette holders, ashtrays and tissue holders"
+S-42180-1382,4,42180,1382,1382,,month,,,,جالباسی، چوب رختی، چوب پرده، گیره پرده,"Coat stands, clothes hangers, curtain rods and clips"
+S-42190-1382,4,42190,1382,1382,,month,,,,پارچه، تور، نوار و کانوا برای تهیه لوازم فوق,"Fabric, netting, tape and canvas for making the articles above"
+S-42215-1382,4,42215,1382,1382,,month,,,,پشم، پنبه، پرو کرک برای تهیه لوازم فوق,"Wool, cotton, feathers and down for household furnishings"
+S-42226-1382,4,42226,1382,1382,,month,,,,ابر، اسفنج، مشمع، نایلون، کاور لباس و سایر لوازم موردنیازجهت تهیه لوازم فوق,"Foam, sponges, oilcloth, nylon, garment covers and other materials"
+S-42237-1382,4,42237,1382,1382,,month,,,,اجرت دوخت یا بافت لوازم فوق و هزینه تعمیرات آن‌ها,"Sewing, knitting and repair of household textiles"
+S-44119-1382,4,44119,1382,1382,,month,,,,انواع ظروف چینی و سفالی (کاسه، بشقاب، نعلبکی، دیس، قوری، نمکدان، شکرپاش و نظایر آن),Porcelain and earthenware tableware
+S-44120-1382,4,44120,1382,1382,,month,,,,انواع ظروف استیل، آلومینیومی، مسی، رویی (کاسه، بشقاب، سینی، دیس، کتری، نمکدان، شکرپاش و نظایر آن),"Steel, aluminium, copper and zinc tableware"
+S-44130-1382,4,44130,1382,1382,,month,,,,ظروف میوه و آجیل‌خوری (چوبی یا حصیری),Fruit and nut bowls (wooden or wicker)
+S-44141-1382,4,44141,1382,1382,,month,,,,ظروف کریستال، بلوری و پیرکس (لیوان، استکان، پارچ، فنجان، کاسه، بشقاب، دیس، ماهی‌تابه، قابلمه، نمکدان، شکرپاش و نظایر آن),"Crystal, glass and Pyrex ware (glasses, tea glasses, jugs, cups, bowls, plates, platters, frying pans, pots, salt shakers, sugar bowls and the like)"
+S-44152-1382,4,44152,1382,1382,,month,,,,ظروف غذاخوری و میوه‌خوری پلاستیکی و ملامین,Plastic and melamine tableware and fruit dishes
+S-44163-1382,4,44163,1382,1382,,month,,,,قاشق، چنگال و کارد غذاخوری، مرباخوری، چایخوری و میوه‌خوری (فلزی),"Metal table, dessert, tea and fruit cutlery"
+S-44210-1382,4,44210,1382,1382,,month,,,,دیک، قابلمه، تابه، ظروف خوراکپزی رویی,"Zinc pots, pans and cookware"
+S-44221-1382,4,44221,1382,1382,,month,,,,دیک، قابلمه، تابه و ظروف خوراکپزی فلزی غیر رویی (آلمینیومی، مسی، استیل و تفلون),"Other metal cookware including aluminium, copper, steel and non-stick pans"
+S-44232-1382,4,44232,1382,1382,,month,,,,کارد آشپزخانه، آبگردان، کفگیر، ملاقه، دربازکن، ساطور، قندشکن، سیخ کباب و انواع رنده آشپزخانه,"Kitchen knives, skimmers, ladles, openers, cleavers, sugar cutters, skewers and graters"
+S-44243-1382,4,44243,1382,1382,,month,,,,منقل، گوشت‌کوب، قالب کیک، هاون، خاک‌انداز و سایر انواع ظروف فلزی آشپزخانه,"Braziers, meat pounders, cake tins, mortars, dustpans and other metal kitchenware"
+S-44254-1382,4,44254,1382,1382,,month,,,,لوازم چوبی و حصیری آشپزخانه از قبیل سبد، آبکش، دم‌کنی، گوشت‌کوب و نظایر آن,"Wooden and wicker kitchen articles such as baskets, colanders, rice-pot lid covers (damkoni), meat pounders and the like"
+S-44265-1382,4,44265,1382,1382,,month,,,,ظروف خوراکپزی سفالی و سنگی (دیزی، گمج و نظایر آن),Earthenware and stone cookware
+S-44276-1382,4,44276,1382,1382,,month,,,,یخدان، ترموس آب، فلاسک، دبه، سطل، قیف، خاک‌انداز و سایر لوازم پلاستیکی آشپزخانه,"Cool boxes, water thermoses, flasks, jerrycans, buckets, funnels, dustpans and other plastic kitchen articles"
+S-44312-1382,4,44312,1382,1382,,month,,,,گرماسنج (جهت تعیین درجه حرارت هوا),Air thermometers
+S-44323-1382,4,44323,1382,1382,,month,,,,انواع لامپ برق (معمولی، شمعی، گازی، فلورسنت و لامپ‌های کم‌مصرف),Electric light bulbs and tubes including energy-saving lamps
+S-44334-1382,4,44334,1382,1382,,month,,,,کلید، پریز، دوشاخه، سیم، فازمتر، چراغ‌قوه و سایر وسایل سیم‌کشی منزل,"Switches, sockets, plugs, wire, voltage testers, torches and electrical accessories"
+S-44345-1382,4,44345,1382,1382,,month,,,,چراغ لامپا، گردسوز، فانوس، زنبوری، چراغ روشنایی گازی و لوازم مربوط به آن‌ها,"Oil lamps, round-wick lamps, lanterns, pressure lamps, gas lamps and their accessories"
+S-44356-1382,4,44356,1382,1382,,month,,,,ترازو، متروسایروسایل اندازه‌گیری,"Scales, tape measures and other measuring equipment"
+S-44367-1382,4,44367,1382,1382,,month,,,,شیشه شیر، پستانک، سرشیشه برای بچه,"Baby bottles, pacifiers and teats"
+S-44378-1382,4,44378,1382,1382,,month,,,,انواع طشت، لگن، جانفتی و بشکه نفت (فلزی),"Metal tubs, basins, fuel cans and drums"
+S-44389-1382,4,44389,1382,1382,,month,,,,انواع طشت، لگن، بشکه و جانفتی (پلاستیکی),"Plastic tubs, basins, drums and fuel cans"
+S-44390-1382,4,44390,1382,1382,,month,,,,لوازم غیر برقی باغبانی، بنایی، نجاری، نقاشی، بیل، کلنگ، ماله، اره، چکش، قلم‌مو، پارو و نظایر آن,"Non-electric gardening, building, carpentry and painting tools"
+S-44414-1382,4,44414,1382,1382,,month,,,,انواع درخت، بوته، بذر، نشا، کود گیاهی و حیوانی و خاک برگ برای باغچه و هزینه‌های مربوط به آن,"Garden trees, shrubs, seeds, seedlings, compost, manure and associated costs"
+S-44436-1382,4,44436,1382,1382,,month,,,,انواع گلدان‌های سرامیک و سفالی,Ceramic and earthenware vases
+S-44447-1382,4,44447,1382,1382,,month,,,,انواع گلدان‌های چینی، بلوری و کریستال,"Porcelain, glass and crystal vases"
+S-44458-1382,4,44458,1382,1382,,month,,,,انواع آچار، پیچ‌گوشتی، انبردست و نظایر آن,"Spanners, screwdrivers and pliers"
+S-44469-1382,4,44469,1382,1382,,month,,,,سایر انواع لوازم متفرقه منزل که دربالا ذکر نشده است,Other miscellaneous household equipment
+S-44470-1382,4,44470,1382,1382,,month,,,,هزینه آبکاری، سفید کردن مس، رنگرزی کلیه لوازم منزل و سایر هزینه‌های تعمیر و نگهداری اثاثیه منزل,"Plating, copper tinning, dyeing and other household equipment repairs and maintenance"
+S-45111-1382,4,45111,1382,1382,,month,,,,کبریت,Matches
+S-45122-1382,4,45122,1382,1382,,month,,,,انواع صابون دستشویی و حمام,Hand and bath soaps
+S-45133-1382,4,45133,1382,1382,,month,,,,انواع شامپو و نرم‌کننده,Shampoo and conditioner
+S-45144-1382,4,45144,1382,1382,,month,,,,روشور و سدر,Rushur and sedr (sidr leaf powder)
+S-45155-1382,4,45155,1382,1382,,month,,,,انواع صابون رختشویی,Laundry soap
+S-45166-1382,4,45166,1382,1382,,month,,,,انواع مایعات و پودرهای پاک‌کننده,Cleaning liquids and powders
+S-45177-1382,4,45177,1382,1382,,month,,,,انواع محلول‌ها و مواد برای لکه‌گیری و رنگ کردن لباس نظیر لاجورد، نیل، نشاسته، آمونیاک، بنزین، تینر و نظایر آن,"Stain removers, dyes, laundry blue, starch and solvents"
+S-45188-1382,4,45188,1382,1382,,month,,,,ملزومات کاغذی از قبیل دستمال، پوشک، کاغذ توالت، نوار بهداشتی، حوله، لیوان، بشقاب و سایر انواع کالاهای مصرفی بی‌دوام,"Paper goods, nappies, sanitary pads, disposable tableware and other non-durable supplies"
+S-45213-1382,4,45213,1382,1382,,month,,,,داروهای حشره‌کش، سموم، کود شیمیایی، الکل صنعتی، مواد ضدعفونی‌کننده، شمع، واکس و مواد مشابه,"Insecticides, pesticides, fertilizers, industrial alcohol, disinfectants, candles and polish"
+S-45235-1382,4,45235,1382,1382,,month,,,,سیم ظرفشویی، اسکاچ، ابر، ماهوت‌پاک‌کن، فرچه و برس مخصوص واکس,"Scourers, sponges, clothes brushes and shoe brushes"
+S-45246-1382,4,45246,1382,1382,,month,,,,طلق، توری چراغ، لوله و حباب چراغ,"Lamp shades, mantles, chimneys and globes"
+S-45257-1382,4,45257,1382,1382,,month,,,,فتیله، طناب، ریسمان، نخ غیر خیاطی، جارو، زمین شور گونی، گردگیر و نظایر آن,"Wicks, ropes, twine, brooms, floor mops, sacks and dusters"
+S-45268-1382,4,45268,1382,1382,,month,,,,میخ، پیچ و مهره، واشر، قلاب، دستگیره، قفل، تله موش، جاصابونی و نظایر آن,"Nails, bolts, washers, hooks, handles, locks, mousetraps and soap dishes"
+S-45279-1382,4,45279,1382,1382,,month,,,,دستکش لاستیکی و پلاستیکی (برای استفاده در منزل),Rubber and plastic household gloves
+S-45280-1382,4,45280,1382,1382,,month,,,,کیسه زباله و کیسه فریزر,Garbage bags and freezer bags
+S-45290-1382,4,45290,1382,1382,,month,,,,سایر کالاهای کم دوام منزل که دربالا اشاره نشده است,Other non-durable household goods
+S-46114-1382,4,46114,1382,1382,,month,,,,اجرت مستخدم، آشپز، راننده، رختشوی، باغبان و سرایدار منزل,"Wages of domestic staff, cooks, drivers, laundry workers, gardeners and caretakers"
+S-46125-1382,4,46125,1382,1382,,month,,,,هزینه پرستار (در منزل),Home nursing and care
+S-46216-1382,4,46216,1382,1382,,month,,,,اجرت میراب، شبگرد، رفتگر، برف‌روب و شیشه‌پاک‌کن,"Water distribution, night watch, sweeping, snow removal and window cleaning"
+S-46227-1382,4,46227,1382,1382,,month,,,,هزینه سمپاشی,Pest control spraying
+S-46238-1382,4,46238,1382,1382,,month,,,,هزینه سایر خدمات غیر مستمر خانگی (نظافتچی، آشپز، باغبان و نظایر آن),"Other occasional domestic services (cleaner, cook, gardener and the like)"
+S-46249-1382,4,46249,1382,1382,,month,,,,هزینه پرستار (در منزل),Home nursing and care
+S-46261-1382,4,46261,1382,1382,,month,,,,هزینه مربوط به فعالیت تخلیه چاه و لوله بازکنی,Cesspit emptying and drain cleaning
 S-052111-1383,5,052111,1383,1403,,month,,,,انواع پرده پارچه‌ای,Fabric curtains
 S-052112-1383,5,052112,1383,1403,,month,,,,روتختی، روبالشی، چادرشب، ملحفه، روفرشی، شمد، پشه‌بند و نظایر آن,"Bedspreads, pillowcases, chador-shab (Caspian handwoven wraps), sheets, carpet covers, light covers, mosquito nets and the like"
 S-052113-1383,5,052113,1383,1403,,month,,,,انواع پتو (غیر از پتوی برقی),Blankets (other than electric blankets)
@@ -567,13 +889,55 @@ S-056217-1383,5,056217,1383,1385,,month,,C0091,,هزینه سمپاشی,Pest con
 S-056218-1383,5,056218,1383,1383,,month,,C0092,,هزینه سایر خدمات غیر مستمر خانگی (نظافتچی، آشپز، باغبان و نظایر آن),"Other occasional domestic services (cleaner, cook, gardener and the like)"
 S-056218-1384,5,056218,1384,1385,,month,C0092,C0091,,هزینه سایر خدمات غیر مستمر خانگی (نظافتچی، آشپز و نظایر آن),"Other occasional domestic services (cleaner, cook and the like)"
 S-056219-1383,5,056219,1383,1385,,month,,C0091,,خشکشویی و لباسشویی و رنگرزی ملحفه و لوازم پارچه‌ای خانگی,"Dry cleaning, laundry and dyeing of sheets and household textiles"
+S-51114-1382,5,51114,1382,1382,,month,,,,داروهای درمانی، تقویتی و قرص‌های مسکن و نظایر آن,"Medicines, supplements and painkillers"
+S-51125-1382,5,51125,1382,1382,,month,,,,داروهای گیاهی و خانگی (گل گاوزبان، شیر خشت، ترنجبین و نظایر آن),"Herbal and home remedies (borage, shir-khesht (cotoneaster manna), taranjabin (camelthorn manna) and the like)"
+S-51136-1382,5,51136,1382,1382,,month,,,,روغن‌های طبی (گلسیرین، پارافین، وازلین و نظایر آن),"Medicinal oils including glycerine, paraffin and petroleum jelly"
+S-51147-1382,5,51147,1382,1382,,month,,,,انواع عرقیات (بیدمشک، کاسنی، نعناع و نظایر آن),"Herbal distillates (araghiat: willow, chicory, mint and the like)"
+S-51158-1382,5,51158,1382,1382,,month,,,,قرص و وسایل مورداستفاده در تنظیم خانواده,Contraceptive pills and devices
+S-51169-1382,5,51169,1382,1382,,month,,,,پتو برقی، دستگاه بخور برقی و نظایر آن,Electric blankets and electric humidifiers
+S-51170-1382,5,51170,1382,1382,,month,,,,میزان‌الحراره، کیسه آبجوش، دستگاه سنجش فشارخون، کپسول اکسیژن و نظایر آن,"Clinical thermometers, hot-water bottles, blood pressure monitors and oxygen cylinders"
+S-51180-1382,5,51180,1382,1382,,month,,,,لوازم کمک‌های اولیه (باند، پنبه طبی، وسایل پانسمان و نظایر آن),First-aid and dressing supplies
+S-51216-1382,5,51216,1382,1382,,month,,,,عینک و لنز طبی,Prescription glasses and contact lenses
+S-51219-1382,5,51219,1382,1382,,month,,,,سمعک,Hearing aids
+S-51227-1382,5,51227,1382,1382,,month,,,,اعضا مصنوعی بدن (دست، پا، دندان، چشم و نظایر آن),"Prostheses including limbs, dentures and artificial eyes"
+S-51238-1382,5,51238,1382,1382,,month,,,,وسایل ماساژ طبی، کمربند، زانوبند، قوزبند، کرست، جوراب، کفش طبی، عصا و نظایر آن,"Therapeutic massage devices, orthopaedic supports, medical stockings, footwear and walking sticks"
+S-51249-1382,5,51249,1382,1382,,month,,,,وسایل چرخدار موتوری و غیر موتوری برای معلولین (ویلچر),Powered and manual wheelchairs
+S-51250-1382,5,51250,1382,1382,,month,,,,هزینه تعمیرات و نگهداری اقلام فوق,Repair and maintenance of the above equipment
+S-51318-1382,5,51318,1382,1382,,month,,,,ویزیت پزشک عمومی,General practitioner visit
+S-51329-1382,5,51329,1382,1382,,month,,,,ویزیت پزشک متخصص، جراح,Specialist and surgeon consultations
+S-51330-1382,5,51330,1382,1382,,month,,,,ویزیت ماما، شنوایی سنج، بینایی سنج و نظایر آن,"Midwife, audiologist, optometrist visits and the like"
+S-51331-1382,5,51331,1382,1382,,month,,,,ارتوپد,Orthopaedist
+S-51335-1382,5,51335,1382,1382,,month,,,,هزینه جراحی لثه,Gum surgery
+S-51338-1382,5,51338,1382,1382,,month,,,,هزینه ارتدنسی,Orthodontic treatment
+S-51340-1382,5,51340,1382,1382,,month,,,,هزینه پر کردن، نصب دندان و روکش دندان (دولتی),"Fillings, tooth fitting and crowns (public)"
+S-51345-1382,5,51345,1382,1382,,month,,,,هزینه پر کردن، نصب دندان و روکش دندان (خصوصی),"Fillings, tooth fitting and crowns (private)"
+S-51351-1382,5,51351,1382,1382,,month,,,,هزینه کشیدن دندان و جرم‌گیری دندان (دولتی),Tooth extraction and scaling (public)
+S-51356-1382,5,51356,1382,1382,,month,,,,هزینه کشیدن دندان و جرم‌گیری دندان (خصوصی),Tooth extraction and scaling (private)
+S-51362-1382,5,51362,1382,1382,,month,,,,رادیولوژی، سونوگرافی، رادیوتراپی، انواع اسکن، MRI، اندوسکوپی و نظایر آن,"Radiology, ultrasound, radiotherapy, scans, MRI, endoscopy and the like"
+S-51365-1382,5,51365,1382,1382,,month,,,,فیزیوتراپی,Physiotherapy
+S-51373-1382,5,51373,1382,1382,,month,,,,هزینه خدمات آزمایشگاهی (آزمایش و تجزیه خون و نظایر آن),Laboratory services including blood tests
+S-51384-1382,5,51384,1382,1382,,month,,,,واکسیناسیون، تزریق، پانسمان، بخور و نظایر آن,"Vaccinations, injections, dressing and inhalation therapy"
+S-51395-1382,5,51395,1382,1382,,month,,,,دستمزد شکسته‌بند، قابله و حکیم (تجربی),"Traditional bonesetters, midwives and healers"
+S-51410-1382,5,51410,1382,1382,,month,,,,هزینه بیمارستان، زایشگاه، بیمارستان و آسایشگاه‌های روانی (دولتی),"Public hospital, maternity and psychiatric care"
+S-51414-1382,5,51414,1382,1382,,month,,,,هزینه بیمارستان، زایشگاه، بیمارستان و آسایشگاه‌های روانی (خصوصی),"Private hospital, maternity and psychiatric care"
+S-51420-1382,5,51420,1382,1382,,month,,,,هزینه کلینیک و درمانگاه (دولتی),Public clinics and outpatient centres
+S-51422-1382,5,51422,1382,1382,,month,,,,هزینه کلینیک و درمانگاه (خصوصی),Private clinics and outpatient centres
+S-51431-1382,5,51431,1382,1382,,month,,,,کرایه آمبولانس برای حمل مریض,Ambulance fares
+S-51442-1382,5,51442,1382,1382,,month,,,,ختنه اطفال و سوراخ کردن گوش و سایر هزینه‌های بهداشتی و درمانی ذکر نشده در خارج از بیمارستان و به طور سرپایی,"Child circumcision, ear piercing and other outpatient care"
+S-52117-1382,5,52117,1382,1382,,month,,,,حق بیمه استعلاجی و بهداشتی مربوط به خدمات درمانی که بوسیله خانوار مستقیما پرداخت شده و یا از حقوق اعضا خانوار کسر شده است,Health insurance premiums paid directly or deducted from wages
+S-52128-1382,5,52128,1382,1382,,month,,,,حق بیمه‌های اجتماعی مربوط به درمان (سهم مستخدم),Social insurance contributions for medical care (employee share)
+S-52139-1382,5,52139,1382,1382,,month,,,,حق بیمه‌های اجتماعی مربوط به درمان (سهم کارفرما),Social insurance contributions for medical care (employer share)
+S-52140-1382,5,52140,1382,1382,,month,,,,حق بیمه برای سایر انواع بیمه درمانی (البرز، دانا، آسیا و نظایر آن),"Premiums for other health insurance (Alborz, Dana, Asia and the like)"
+S-52151-1382,5,52151,1382,1382,,month,,,,حق بیمه‌های پرداختی توسط سازمان‌های عمومی و نهادها برای اشخاص,Insurance premiums paid by public bodies and institutions for individuals
+S-52162-1382,5,52162,1382,1382,,month,,,,حق بیمه حوادث (انفرادی یا دستجمعی) مثل دانش آموزان و نظایر آن,Individual and group accident insurance including student insurance
+S-52173-1382,5,52173,1382,1382,,month,,,,حق بیمه عمر,Life insurance premiums
 S-061111-1383,6,061111,1383,1394,,month,,C0093,,داروهای درمانی، تقویتی، قرص‌های مسکن، انواع سرم و نظایر آن,"Therapeutic drugs, tonics, painkillers, IV fluids and the like"
 S-061112-1383,6,061112,1383,1394,,month,,C0094,,داروهای گیاهی و خانگی (گل گاوزبان، شیر خشت، ترنجبین و نظایر آن),"Herbal and home remedies (borage, shir-khesht (cotoneaster manna), taranjabin (camelthorn manna) and the like)"
 S-061113-1383,6,061113,1383,1385,,month,,C0095,,گلسیرین,Glycerine
 S-061114-1383,6,061114,1383,1385,,month,,C0095,,پارافین، وازلین و نظایر آن,"Paraffin, Vaseline and the like"
 S-061114-1386,6,061114,1386,1394,,month,C0095,C0096,,گلسیرین، پارافین، وازلین و نظایر آن,"Glycerine, paraffin, Vaseline and the like"
 S-061115-1383,6,061115,1383,1394,,month,,C0094,,انواع عرقیات (بیدمشک، کاسنی، نعناع و نظایر آن),"Herbal distillates (araghiat: willow, chicory, mint and the like)"
-S-061116-1383,6,061116,1383,1403,,month,,,,داروهای مورد استفاده در تنظیم خانواده (قرص، کپسول و آمپول),"Family planning drugs (pills, capsules and injections)"
+S-061116-1383,6,061116,1383,1403,,month,,,,داروهای مورداستفاده در تنظیم خانواده (قرص، کپسول و آمپول),"Family planning drugs (pills, capsules and injections)"
 S-061117-1383,6,061117,1383,1394,,month,,C0097,,هزینه دارو جهت بیماری‌های خاص (تالاسمی و نظایر آن),Drugs for special diseases (thalassemia and the like)
 S-061117-1395,6,061117,1395,1403,,month,C0097,,,هزینه دارو جهت بیماری‌های خاص (تالاسمی، سرطان، MS و نظایر آن),"Drugs for special diseases (thalassemia, cancer, MS and the like)"
 S-061118-1384,6,061118,1384,1394,,month,,C0096,,انواع محلول‌های شوینده و نگهدارنده (بتادین، ساولن و نظایر آن),"Cleansing and preserving solutions (Betadine, Savlon and the like)"
@@ -589,11 +953,11 @@ S-061213-1383,6,061213,1383,1385,,month,,C0098,,کیسه آبجوش، کیسه �
 S-061214-1383,6,061214,1383,1388,,month,,C0101,,کپسول اکسیژن,Oxygen cylinders
 S-061215-1383,6,061215,1383,1394,,month,,C0100,,لوازم کمک‌های اولیه (باند، پنبه طبی، وسایل پانسمان، الکل طبی و نظایر آن),"First-aid supplies (bandages, medical cotton, dressings, medical alcohol and the like)"
 S-061216-1383,6,061216,1383,1394,,month,,C0100,,سرنگ تزریق,Syringes
-S-061217-1383,6,061217,1383,1403,,month,,,,وسایل مورد استفاده در تنظیم خانواده,Family planning devices
+S-061217-1383,6,061217,1383,1403,,month,,,,وسایل مورداستفاده در تنظیم خانواده,Family planning devices
 S-061218-1383,6,061218,1383,1403,,month,,,,جوراب طبی، زانوبند، قوزبند، کرست طبی و نظایر آن,"Medical stockings, knee supports, posture braces, medical corsets and the like"
 S-061219-1389,6,061219,1389,1394,,month,,C0260,,شارژ و تعمیر کپسول اکسیژن,Recharging and repair of oxygen cylinders
 S-061221-1395,6,061221,1395,1403,,month,C0100,,,سرنگ تزریق، لوازم کمک‌های اولیه (باند، پنبه طبی، وسایل پانسمان، الکل طبی و نظایر آن)، تب‌سنج، کیسه آبجوش، کیسه یخ و نظایر آن,"Syringes, first-aid supplies (bandages, medical cotton, dressings, medical alcohol and the like), thermometers, hot-water bottles, ice packs and the like"
-S-061311-1383,6,061311,1383,1394,,month,,C0102,,دستگاه سنجش فشار خون,Blood pressure monitors
+S-061311-1383,6,061311,1383,1394,,month,,C0102,,دستگاه سنجش فشارخون,Blood pressure monitors
 S-061312-1383,6,061312,1383,1394,,month,,C0103,,عینک و لنز طبی,Corrective glasses and contact lenses
 S-061312-1395,6,061312,1395,1403,,month,C0103,,,عینک، شیشه عینک، لنز طبی و تعمیرات وسایل آن,"Glasses, spectacle lenses, contact lenses and their repair"
 S-061313-1383,6,061313,1383,1394,,month,,C0103,,سمعک,Hearing aids
@@ -614,7 +978,7 @@ S-061332-1383,6,061332,1383,1385,,month,,C0107,,هزینه تعمیر سمعک,R
 S-061333-1383,6,061333,1383,1385,,month,,C0107,,هزینه تعمیر اعضا مصنوعی بدن و وسایل ماساژ طبی و نظایر آن,"Repair of artificial body parts, medical massage devices and the like"
 S-061334-1383,6,061334,1383,1394,,month,,C0106,,هزینه تعمیر وسایل چرخدار موتوری و غیر موتوری برای معلولین,Repair of motorized and non-motorized wheeled devices for the disabled
 S-061335-1384,6,061335,1384,1394,,month,,C0108,,سایر وسایل و تجهیزات درمانی,Other therapeutic appliances and equipment
-S-061336-1395,6,061336,1395,1403,,month,C0102,,,دستگاه سنجش فشار خون، لوازم تست یا سنجش طبی و سایر لوازم برای درمان عمومی و ارتوپدی در منزل و تعمیرات آن‌ها,"Blood pressure monitors, medical test or measurement kits and other appliances for general and orthopaedic care at home, and their repair"
+S-061336-1395,6,061336,1395,1403,,month,C0102,,,دستگاه سنجش فشارخون، لوازم تست یا سنجش طبی و سایر لوازم برای درمان عمومی و ارتوپدی در منزل و تعمیرات آن‌ها,"Blood pressure monitors, medical test or measurement kits and other appliances for general and orthopaedic care at home, and their repair"
 S-061337-1395,6,061337,1395,1403,,month,C0103,,,اعضا مصنوعی بدن (دست، پا، چشم، دندان مصنوعی و نظایر آن)، وسایل ارتوپدی و سمعک و تعمیرات این وسایل,"Artificial body parts (hands, legs, eyes, dentures and the like), orthopaedic devices and hearing aids, and their repair"
 S-061338-1395,6,061338,1395,1403,,month,C0108,,,سایر وسایل و تجهیزات درمانی,Other therapeutic appliances and equipment
 S-062111-1383,6,062111,1383,1394,,month,,C0109,,ویزیت پزشک عمومی,General practitioner visit
@@ -771,6 +1135,42 @@ S-064111-1384,6,064111,1384,1394,,month,,C0148,,هزینه ترک اعتیاد,A
 S-064112-1395,6,064112,1395,1403,,month,C0148,,,هزینه ترک اعتیاد شامل ویزیت پزشک، دارو و پرستاری معتادان برای درمان و دوره مراقبت بعد از درمان در منزل,"Addiction treatment, incl. doctor visits, drugs and nursing for treatment and aftercare, at home"
 S-064113-1395,6,064113,1395,1403,,month,C0148,,,هزینه ترک اعتیاد شامل ویزیت پزشک، دارو و پرستاری معتادان برای درمان و دوره مراقبت بعد از درمان در آسایشگاه‌ها نظیر کمپ و نظایر آن,"Addiction treatment, incl. doctor visits, drugs and nursing for treatment and aftercare, in residential centres such as camps and the like"
 S-064114-1395,6,064114,1395,1403,,month,C0148,,,هزینه ترک اعتیاد شامل ویزیت پزشک، دارو و پرستاری معتادان برای درمان و دوره مراقبت بعد از درمان در بیمارستان,"Addiction treatment, incl. doctor visits, drugs and nursing for treatment and aftercare, in hospital"
+S-61515-1382,6,61515,1382,1382,,month,,,,بنزین,Petrol
+S-61526-1382,6,61526,1382,1382,,month,,,,گازوییل و سایر سوخت‌ها,Diesel and other fuels
+S-61537-1382,6,61537,1382,1382,,month,,,,روغن موتور، روغن ترمز، واسکازین، ضدیخ، گریس و نظایر آن,"Motor oil, brake fluid, gear oil, antifreeze and grease"
+S-61548-1382,6,61548,1382,1382,,month,,,,فیلتر روغن و هوا، شمع، پلاتین و سایر قطعات یدکی مشابه,"Oil and air filters, spark plugs, contact points and similar spare parts"
+S-61559-1382,6,61559,1382,1382,,month,,,,اجرت تعمیرات جزیی (بازدید فنی، لنت‌کوبی، تنظیم موتور، ترمز و فرمان، تعمیر فنر، کمک‌فنر و نظایر آن),"Minor vehicle repairs, inspections, tuning, brakes, steering and suspension"
+S-61560-1382,6,61560,1382,1382,,month,,,,سرویس و شستشوی اتومبیل، پنچرگیری، تنظیم باد، آپارات لاستیک و هزینه شارژ باطری,"Car servicing and washing, tyre repairs, inflation and battery charging"
+S-61571-1382,6,61571,1382,1382,,month,,,,گاز مصرفی اتومبیل,Vehicle gas (CNG/LPG)
+S-61617-1382,6,61617,1382,1382,,month,,,,کرایه قطار,Rail fares
+S-61628-1382,6,61628,1382,1382,,month,,,,کرایه هواپیما,Air fares
+S-61639-1382,6,61639,1382,1382,,month,,,,کرایه کشتی، قایق و نظایر آن (غیر تفریحی),Non-recreational ship and boat fares
+S-61640-1382,6,61640,1382,1382,,month,,,,کرایه اتوبوس و مینی‌بوس,Bus and minibus fares
+S-61650-1382,6,61650,1382,1382,,month,,,,کرایه سواری و وانت (پلاک قرمز),Licensed passenger car and pickup fares
+S-61661-1382,6,61661,1382,1382,,month,,,,هزینه مسافرکش شخصی,Private passenger transport fares
+S-61672-1382,6,61672,1382,1382,,month,,,,هزینه حمل بار,Freight charges
+S-61719-1382,6,61719,1382,1382,,month,,,,هزینه اتوبوس و مینی‌بوس,Bus and minibus expenses
+S-61720-1382,6,61720,1382,1382,,month,,,,کرایه دربستی اتوبوس و مینی‌بوس,Bus and minibus charter
+S-61730-1382,6,61730,1382,1382,,month,,,,هزینه تاکسی (سرویس، نارنجی، تلفنی، خطی، آژانس) و وانت,Taxi and pickup truck fares
+S-61741-1382,6,61741,1382,1382,,month,,,,هزینه مسافرکش شخصی,Private passenger transport fares
+S-61752-1382,6,61752,1382,1382,,month,,,,هزینه ایاب و ذهاب به محل کار و یا تحصیل که یکجا پرداخت می‌شود,Lump-sum commuting costs for work or education
+S-61763-1382,6,61763,1382,1382,,month,,,,حمل بار توسط وسایل حمل و نقل جاده‌ای (بارکش شهری) و وانت,Urban road freight and pickup transport
+S-61774-1382,6,61774,1382,1382,,month,,,,کرایه پارکینگ، گاراژ و انعام ماشین پا,Parking and garage charges and parking attendant tips
+S-61785-1382,6,61785,1382,1382,,month,,,,عوارض جاده‌ای (اتوبان),Road tolls (motorway)
+S-61796-1382,6,61796,1382,1382,,month,,,,هزینه مترو,Metro fares
+S-61810-1382,6,61810,1382,1382,,month,,,,بیمه باروتصادفات (ناشی از حمل و نقل),Freight and transport accident insurance
+S-61821-1382,6,61821,1382,1382,,month,,,,سایر هزینه‌های حمل و نقل,Other transport expenses
+S-62110-1382,6,62110,1382,1382,,month,,,,هزینه محمولات پستی شامل تمبر، پاکت، بسته‌بندی و ارسال (دولتی و خصوصی),"Public and private postage, stamps, envelopes and packaging"
+S-62121-1382,6,62121,1382,1382,,month,,,,هزینه مکالمه تلفن در داخل منزل شامل تماس داخل شهری، بین شهری و خارج از کشور,"Local, long-distance and international telephone calls from home"
+S-62132-1382,6,62132,1382,1382,,month,,,,هزینه مکالمه تلفن در خارج از منزل شامل تماس داخل شهری، بین شهری و خارج از کشور و بهای خرید کارت تلفن,Calls outside the home and telephone cards
+S-62135-1382,6,62135,1382,1382,,month,,,,هزینه مکالمه تلفن همراه,Mobile phone calls
+S-62143-1382,6,62143,1382,1382,,month,,,,هزینه تلگراف و تلکس,Telegrams and telex
+S-62154-1382,6,62154,1382,1382,,month,,,,هزینه تعمیر و نصب دستگاه تلفن و تلفن همراه,Telephone and mobile phone installation and repair
+S-62165-1382,6,62165,1382,1382,,month,,,,هزینه اجاره تلفن و برآورد ارزش کارمزد ودیعه بابت اجاره تلفن,Telephone rental and imputed fee on the deposit for telephone rental
+S-62176-1382,6,62176,1382,1382,,month,,,,هزینه تعمیر و نگهداری و سرویس رایانه,Computer maintenance and repair
+S-62187-1382,6,62187,1382,1382,,month,,,,هزینه حق اشتراک بابت استفاده از اینترنت و کارت اینترنت (داخل منزل),Internet subscription and internet cards (at home)
+S-62190-1382,6,62190,1382,1382,,month,,,,هزینه استفاده از اینترنت (خارج از منزل),Internet use (outside the home)
+S-62198-1382,6,62198,1382,1382,,month,,,,هزینه‌های جریمه، وصل مجدد تلفن و سایر هزینه‌های مربوط به ارتباطات خانوار,"Telephone penalties, reconnection and other household communication expenses"
 S-072211-1383,7,072211,1383,1403,,month,,,,انواع بنزین,Petrol (gasoline)
 S-072212-1383,7,072212,1383,1403,,month,,,,گازوییل,Diesel oil
 S-072213-1383,7,072213,1383,1403,,month,,,,گاز مصرفی اتومبیل,Vehicle gas (CNG/LPG)
@@ -815,6 +1215,34 @@ S-073611-1389,7,073611,1389,1403,,month,C0155,,,حمل و نقل با واگن�
 S-073612-1383,7,073612,1383,1388,,month,,C0155,,خدمات جا به جایی و انبارداری,Removal and storage services
 S-073613-1383,7,073613,1383,1388,,month,,C0155,,خدمات باربران و دفاتر نگهداری بار مسافران و ارسال آن,Porter services and passenger luggage storage and forwarding offices
 S-073614-1383,7,073614,1383,1388,,month,,C0155,,حق‌العمل نمایندگی‌های مسافرتی اگر جداگانه قیمت‌گذاری شده باشد,Travel agency commissions if separately priced
+S-71417-1382,7,71417,1382,1382,,month,,,,فیلم خام برای عکاسی و نوار خام فیلم‌برداری و دیسک خام,"Blank photographic film, videotapes and discs"
+S-71428-1382,7,71428,1382,1382,,month,,,,انواع نوارهای صوتی و تصویری (غیر آموزشی) و صفحه گرامافون، دیسک‌های صوتی و تصویری,"Non-educational audio and video recordings, records and discs"
+S-71439-1382,7,71439,1382,1382,,month,,,,کرایه و تکثیر نوار ویدیو و دیسک‌های صوتی و تصویری و نظایر آن,Rental and copying of tapes and audiovisual discs
+S-71440-1382,7,71440,1382,1382,,month,,,,توپ پینگ‌پونگ و تنیس، بدمینتون، توپ‌های پلاستیکی، انواع تور والیبال و پینک پنگ و نظایر آن,"Table tennis, tennis and badminton supplies, plastic balls and sports nets"
+S-71450-1382,7,71450,1382,1382,,month,,,,اسباب‌بازی بچه از قبیل سه‌چرخه، روروئک، عروسک و نظایر آن,"Children's toys including tricycles, walkers and dolls"
+S-71461-1382,7,71461,1382,1382,,month,,,,آلبوم عکس، هرنوع کلکسیون و هزینه نگهداری آن,"Photo albums, collections and upkeep"
+S-71472-1382,7,71472,1382,1382,,month,,,,گل شاخه‌ای و سبد گل، گل طبیعی به صورت شاخه‌ای، گلدان و سبد,"Cut flowers, potted flowers and flower baskets"
+S-71483-1382,7,71483,1382,1382,,month,,,,باطری و سایر لوازم مربوط به تفریحات و سرگرمیها,Batteries and other recreational accessories
+S-71519-1382,7,71519,1382,1382,,month,,,,بلیت سینما، تاتر و تماشاخانه,Cinema and theatre tickets
+S-71520-1382,7,71520,1382,1382,,month,,,,بلیت مسابقات ورزشی، ورودی و حق عضویت در باشگاه‌های ورزشی,"Sporting event tickets, sports club admission and membership"
+S-71530-1382,7,71530,1382,1382,,month,,,,بلیت موزه، نمایشگاه، بناهای تاریخی، باغ‌وحش، پارک بازی، شهربازی، حق عضویت در مؤسسات اجتماعی و فرهنگی,"Museums, exhibitions, monuments, zoos, amusement parks and cultural memberships"
+S-71541-1382,7,71541,1382,1382,,month,,,,هزینه جشن‌ها (به استثنای جشن‌های مذهبی و عروسی) شامل کرایه محل، ظروف، اثاث و روشنایی، فیلم‌برداری، عکاسی و نظایر آن,"Non-religious celebrations excluding weddings, venue and equipment hire, photography and filming"
+S-71552-1382,7,71552,1382,1382,,month,,,,هزینه ظهور فیلم و چاپ عکس,Film processing and photo printing
+S-71563-1382,7,71563,1382,1382,,month,,,,کرایه وسایل ورزشی، تفریحی و بازی‌های رایانه‌ای (لوازم اسکی، قایق، اسب و نظایر آن),"Sports, recreational and computer game rentals"
+S-71574-1382,7,71574,1382,1382,,month,,,,هزینه‌های پرداختی برای فراگیری هر نوع ورزش,Lessons for learning any sport
+S-72216-1382,7,72216,1382,1382,,month,,,,روزنامه,Newspapers
+S-72227-1382,7,72227,1382,1382,,month,,,,مجله و فصلنامه,Magazines and quarterlies
+S-72238-1382,7,72238,1382,1382,,month,,,,انواع کتاب‌های غیر درسی و کرایه کتاب,Non-textbooks and book rental
+S-72249-1382,7,72249,1382,1382,,month,,,,هزینه‌های آموزشی خیاطی، بافتنی، گلسازی، آشپزی، نقاشی، عکاسی، موسیقی، تعمیر رادیو و تلویزیون و نظایر آن,"Classes in sewing, crafts, cooking, arts, music, photography and electronics repair"
+S-72318-1382,7,72318,1382,1382,,month,,,,خودنویس، خودکار، روان‌نویس، ماژیک، اتود، راپیدوگراف، پانتوگراف و نظایر آن,"Fountain pens, ballpoints, markers, mechanical pencils and drafting instruments"
+S-72329-1382,7,72329,1382,1382,,month,,,,انواع مدادهای رنگی,Coloured pencils
+S-72330-1382,7,72330,1382,1382,,month,,,,انواع مداد معمولی (مشکی),Ordinary (graphite) pencils
+S-72340-1382,7,72340,1382,1382,,month,,,,انواع خط‌کش، گونیا، نقاله، شابلون و نظایر آن,"Rulers, set squares, protractors, stencils and the like"
+S-72351-1382,7,72351,1382,1382,,month,,,,کاغذ و دفتر,Paper and notebooks
+S-72362-1382,7,72362,1382,1382,,month,,,,مدادتراش، پاک‌کن، جامدادی، منگنه، گیره، سنجاق و نظایر آن,"Pencil sharpeners, erasers, pencil cases, staplers, clips and pins"
+S-72373-1382,7,72373,1382,1382,,month,,,,وسایل نقاشی، مجسمه‌سازی و گوبلن‌بافی (رنگ روغن، آبرنگ، قلم‌مو، بوم، مقوا، خمیر، موم، نخ گوبلن و نظایر آن),"Painting, sculpture and tapestry supplies"
+S-72384-1382,7,72384,1382,1382,,month,,,,انواع نوار ماشین‌حساب و ماشین‌تحریر و کاربن و نظایر آن,"Calculator and typewriter ribbons, carbon paper and the like"
+S-72395-1382,7,72395,1382,1382,,month,,,,مرکب، جوهر، لاک غلط‌گیری و سایر لوازم‌التحریر که در بالا ذکر نشده,"Ink, correction fluid and other stationery"
 S-081111-1383,8,081111,1383,1403,,month,,,,هزینه مرسولات پستی شامل تمبر و ارسال و نظایر آن,"Postal items, incl. stamps and sending"
 S-081112-1383,8,081112,1383,1388,,month,,C0156,,پاکت‌نامه,Envelopes
 S-081112-1389,8,081112,1389,1403,,month,C0156,,,پاکت‌نامه و هزینه بسته‌بندی مرسولات پستی,Envelopes and packaging of postal items
@@ -840,6 +1268,33 @@ S-083121-1389,8,083121,1389,1403,,month,C0161,,,هزینه‌های جریمه �
 S-083122-1383,8,083122,1383,1383,,month,,C0162,,هزینه‌های وصل مجدد تلفن,Telephone reconnection charges
 S-083122-1384,8,083122,1384,1388,,month,C0162,C0161,,هزینه‌های وصل مجدد تلفن ثابت و همراه,Fixed and mobile telephone reconnection charges
 S-083123-1383,8,083123,1383,1403,,month,,,,سایر هزینه‌های مربوط به ارتباطات خانوار,Other household communication expenses
+S-81115-1382,8,81115,1382,1382,,month,,,,استحمام (در خارج از منزل شامل حمام، سونا و آبگرم معدنی نیز می‌باشد),"Bathing outside the home, saunas and mineral baths"
+S-81126-1382,8,81126,1382,1382,,month,,,,اصلاح سر و صورت آقایان,Men's haircut and shave
+S-81137-1382,8,81137,1382,1382,,month,,,,آرایش، توالت، آرایش عروس و گریم در سالن‌های زیبایی و سایر هزینه‌های آرایشی خانم‌ها,"Women's salon treatments, bridal make-up and other beauty services"
+S-81217-1382,8,81217,1382,1382,,month,,,,ماشین اصلاح سر و صورت، تیغ سلمانی، خودتراش، تیغ، سنجاق سر، ناخن‌گیر، سوهان، آئینه جیبی و سایر وسایل مشابه غیر برقی,"Non-electric grooming tools, razors, hairpins, nail clippers, files and pocket mirrors"
+S-81228-1382,8,81228,1382,1382,,month,,,,ماشین اصلاح سر و صورت، سشوار، فرزن، ریش‌تراش و سایر وسایل مشابه برقی,"Electric clippers, hairdryers, curlers and shavers"
+S-81239-1382,8,81239,1382,1382,,month,,,,انواع مسواک,Toothbrushes
+S-81240-1382,8,81240,1382,1382,,month,,,,خمیر ریش و پودرهای مخصوص برای اصلاح صورت,Shaving creams and powders
+S-81250-1382,8,81250,1382,1382,,month,,,,لوازم آرایش بانوان (پودر، ریمل، مداد، رژلب، سرمه و نظایر آن) پودر، روغن و کرم برای بچه، حنا,"Cosmetics, baby powder, baby oil, baby cream and henna"
+S-81261-1382,8,81261,1382,1382,,month,,,,عطر، ادوکلن، لوسیون، انواع فیکساتور، اسپری برای جلوگیری از بوی بدن و نظایر آن,"Perfumes, colognes, lotions, fixatives and deodorants"
+S-81272-1382,8,81272,1382,1382,,month,,,,کرم دست و صورت,Hand and face cream
+S-81283-1382,8,81283,1382,1382,,month,,,,رنگ مو,Hair dye
+S-81319-1382,8,81319,1382,1382,,month,,,,خمیردندان، گرد دندان، خلال و نخ‌دندان,"Toothpaste, tooth powder, toothpicks and dental floss"
+S-81320-1382,8,81320,1382,1382,,month,,,,برس، فرچه، شانه، کلاه‌گیس، مو، مژه مصنوعی، لنز غیر طبی و سایر لوازم آرایشی و خرید وسایل جهت تعمیر آن‌ها,"Brushes, combs, wigs, false eyelashes, cosmetic lenses and repair materials"
+S-81330-1382,8,81330,1382,1382,,month,,,,هزینه تعمیرات اقلام فوق‌الذکر,Repair of the above articles
+S-82210-1382,8,82210,1382,1382,,month,,,,تسبیح، مهر، سوزنی و جانماز,"Prayer beads, prayer stones (mohr), suzani and prayer mats"
+S-82220-1382,8,82220,1382,1382,,month,,,,انواع عینک‌های غیر طبی و چتر,Non-prescription glasses and umbrellas
+S-82231-1382,8,82231,1382,1382,,month,,,,چوب سیگار و چپق، قوطی سیگار، پیپ، قلیان و اقلام مشابه,"Cigarette holders, cases, pipes and water pipes"
+S-82242-1382,8,82242,1382,1382,,month,,,,فندک، چاقوی جیبی، جاسویچی و نظایر آن,"Lighters, pocket knives and key rings"
+S-82253-1382,8,82253,1382,1382,,month,,,,انواع چمدان، ساک، کیف پول و جعبه توالت و آرایش,"Suitcases, travel bags, wallets and vanity cases"
+S-82264-1382,8,82264,1382,1382,,month,,,,انواع کیف‌دستی,Handbags
+S-82275-1382,8,82275,1382,1382,,month,,,,سایر لوازم شخصی که در جای دیگر ذکر نشده و خرید وسایل جهت نگهداری و ساخت لوازم فوق,Other personal articles and materials for making and maintaining them
+S-82286-1382,8,82286,1382,1382,,month,,,,هزینه تعمیرات اقلام فوق‌الذکر,Repair of the above articles
+S-83110-1382,8,83110,1382,1382,,month,,,,هزینه پرداختی در هتل و متل (شامل کرایه اتاق، غذا، نوشابه، سرویس و انعام),"Hotels and motels including rooms, meals, drinks, services and tips"
+S-83121-1382,8,83121,1382,1382,,month,,,,هزینه پرداختی در مسافرخانه (شامل کرایه اتاق، غذا، نوشابه، سرویس و انعام),"Guesthouses including rooms, meals, drinks, services and tips"
+S-83132-1382,8,83132,1382,1382,,month,,,,هزینه پرداختی در غیر از هتل، متل و مسافرخانه (نظیر اتاق، چادر، کمپینگ و نظایر آن),"Accommodation other than hotels, motels and guesthouses (rooms, tents, camping and the like)"
+S-83143-1382,8,83143,1382,1382,,month,,,,هزینه پرداختی به آسایشگاه (سالمندان و معلولان),Residential care for older people and people with disabilities
+S-83154-1382,8,83154,1382,1382,,month,,,,هزینه بابت پانسیون (اطفال، دانشجویان، سالمندان، معلولان),"Boarding for children, students, older people and people with disabilities"
 S-091216-1383,9,091216,1383,1403,,month,,,,تجهیزات ظهور فیلم و چاپ عکس (غیر شغلی),Film developing and photo printing equipment (non-professional)
 S-091411-1383,9,091411,1383,1403,,month,,,,انواع فیلم دوربین فیلم‌برداری,Video camera film
 S-091412-1383,9,091412,1383,1403,,month,,,,انواع فیلم عکاسی,Purchase of photographic film
@@ -933,8 +1388,208 @@ S-095426-1383,9,095426,1383,1388,,month,,C0180,,کتاب و دفتر نقاشی,
 S-095427-1383,9,095427,1383,1403,,month,,,,انواع وسایل مجسمه‌سازی و گل‌سازی شامل خمیر موم و نظایر آن,"Sculpting and flower-making supplies, incl. wax paste and the like"
 S-095428-1383,9,095428,1383,1403,,month,,,,وسایل گوبلن‌بافی و گلدوزی شامل نخ، گوبلن و نظایر آن,"Gobelin tapestry and embroidery supplies, incl. thread, gobelin canvas and the like"
 S-095435-1384,9,095435,1384,1403,,month,,,,سایر هزینه‌های لوازم‌التحریر,Other stationery expenses
+S-31219-1382,9,31219,1382,1382,,12_months,,,,عوارض شهرداری و نوسازی و هزینه‌های مشابه,Municipal and urban renewal charges
+S-31220-1382,9,31220,1382,1382,,12_months,,,,حق بیمه پرداخت شده برای منزل شخصی,Home insurance premiums
+S-31230-1382,9,31230,1382,1382,,12_months,,,,کارمزد پرداختی بابت وام مسکن و سایر هزینه‌های مربوط به اخذ وام,Housing loan commissions and other borrowing costs
+S-31241-1382,9,31241,1382,1382,,12_months,,,,مالیات فروش مسکن شخصی,Tax on sale of personal housing
+S-31252-1382,9,31252,1382,1382,,12_months,,,,هزینه‌های دلالی و محضر برای واگذاری (فروش یا اجاره منزل شخصی),Brokerage and notary fees for selling or renting out owned housing
+S-31310-1382,9,31310,1382,1382,,12_months,,,,تعمیر کولر، آب گرمکن، درب بازکن، آسانسور، تهویه مطبوع، شوفاژ و سایر هزینه‌های مشابه,"Repairs to coolers, water heaters, door openers, lifts, air conditioning and heating"
+S-31321-1382,9,31321,1382,1382,,12_months,,,,رنگ,Paint
+S-31332-1382,9,31332,1382,1382,,12_months,,,,اجرت نقاشی ساختمان به صورت کنتراتی,Contract house painting
+S-31343-1382,9,31343,1382,1382,,12_months,,,,نصب کاغذدیواری و اگوستیک و سایر تزئینات مشابه,"Installation of wallpaper, acoustic panels and similar decoration"
+S-31354-1382,9,31354,1382,1382,,12_months,,,,شیشه و هزینه نصب آن,Glass and installation
+S-31365-1382,9,31365,1382,1382,,12_months,,,,سیمان، گچ و ماسه (جهت تعمیر ساختمان، چادر، کپر، زاغه و نظایر آن),"Cement, plaster and sand for dwelling repairs"
+S-31376-1382,9,31376,1382,1382,,12_months,,,,موزائیک، کاشی و آجر (جهت تعمیر ساختمان، چادر، کپر، زاغه و نظایر آن),"Mosaic flooring, tiles and bricks for dwelling repairs"
+S-31387-1382,9,31387,1382,1382,,12_months,,,,سایر مصالح (جهت تعمیر ساختمان، چادر، کپر، زاغه و نظایر آن),Other dwelling repair materials
+S-31398-1382,9,31398,1382,1382,,12_months,,,,آسفالت، قیرگونی، تعمیرات شیروانی، کاهگل و نظایر آن,"Asphalting, waterproofing, pitched roof repairs and mud plastering"
+S-31412-1382,9,31412,1382,1382,,12_months,,,,درب، پنجره و نرده ساختمان و تعمیر آن‌ها,"Doors, windows, railings and their repair"
+S-31423-1382,9,31423,1382,1382,,12_months,,,,تعمیر قنات، چاه و لایروبی آن‌ها و هزینه‌های مشابه,Repair and dredging of qanats and wells
+S-31434-1382,9,31434,1382,1382,,12_months,,,,هزینه‌های مربوط به لوله آب، گاز و سیم‌کشی برق,Water and gas pipes and electrical wiring
+S-31445-1382,9,31445,1382,1382,,12_months,,,,اجرت کارگر ساده ساختمان برای انجام تعمیرات جزیی,Unskilled labour for minor building repairs
+S-31456-1382,9,31456,1382,1382,,12_months,,,,اجرت کارگر متخصص برای تعمیرات جزیی,Skilled labour for minor repairs
+S-31467-1382,9,31467,1382,1382,,12_months,,,,هزینه‌های عمومی نگهداری آپارتمان که یک جاپرداخت می‌شود (نظیر شارژ),Lump-sum apartment maintenance charges
+S-31478-1382,9,31478,1382,1382,,12_months,,,,سایر هزینه‌های مربوط به تزئینات و تعمیرات جزیی محل سکونت,Other decoration and minor dwelling repairs
+S-31514-1382,9,31514,1382,1382,,12_months,,,,هزینه محضر (مربوط به محل سکونت اجاری و نظایر آن),Notary fees for rented accommodation
+S-31525-1382,9,31525,1382,1382,,12_months,,,,هزینه دلالی و نظایر آن (مربوط به محل سکونت اجاری و نظایر آن),Brokerage fees for rented accommodation
+S-31536-1382,9,31536,1382,1382,,12_months,,,,هزینه مربوط به تعمیرات و سایر هزینه‌های انجام شده در مسکن (اجاری، در برابر خدمت، رایگان و نظایر آن),"Repairs and other expenses for rented, service-provided or rent-free housing"
+S-31547-1382,9,31547,1382,1382,,12_months,,,,هزینه‌های عمومی نگهداری آپارتمان که یک جاپرداخت می‌شود (شارژ),Lump-sum apartment maintenance charges
+S-41110-1382,9,41110,1382,1382,,12_months,,,,قالی، قالیچه، پشتی، فرش دیواری و تابلوی فرشی، زیلو، گلیم و نمد (دستباف),"Handwoven carpets, rugs, cushions, wall hangings, zilu, kilims and felt"
+S-41121-1382,9,41121,1382,1382,,12_months,,,,قالی، قالیچه، پشتی و نظایر آن (ماشینی),"Machine-made carpets, rugs and cushions"
+S-41132-1382,9,41132,1382,1382,,12_months,,,,موکت و سایر انواع کفپوش ماشینی,Wall-to-wall carpet and other machine-made floor coverings
+S-41143-1382,9,41143,1382,1382,,12_months,,,,حصیر و سایر انواع کفپوش و زیرانداز,Mats and other floor coverings
+S-41212-1382,9,41212,1382,1382,,12_months,,,,تختخواب، میزتوالت، کمد، مبل، کاناپه، بوفه، میزتحریر، قفسه کتاب، قفسه لباس و میز و صندلی (چوبی),"Wooden beds, dressing tables, wardrobes, sofas, cabinets, desks, shelves, tables and chairs"
+S-41223-1382,9,41223,1382,1382,,12_months,,,,تختخواب، میزتوالت، کمد، قفسه، کاناپه، بوفه، میزتحریر، قفسه کتاب و میز و صندلی (فلزی),"Metal beds, dressing tables, wardrobes, cabinets, sofas, desks, shelves, tables and chairs"
+S-41314-1382,9,41314,1382,1382,,12_months,,,,صندوق لباس، قفسه ظروف آشپزخانه و نظایر آن (فلزی),Metal clothes chests and kitchen shelving
+S-41325-1382,9,41325,1382,1382,,12_months,,,,قفسه آشپزخانه، کرسی، حصیرسایبان و نظایر آن (چوبی و حصیری),"Wooden and wicker kitchen cabinets, korsi and shade mats"
+S-41336-1382,9,41336,1382,1382,,12_months,,,,ساعت دیواری و رومیزی,Wall and table clocks
+S-41347-1382,9,41347,1382,1382,,12_months,,,,پرده‌کرکره,Venetian blinds
+S-41358-1382,9,41358,1382,1382,,12_months,,,,آئینه، شمعدان، تابلوهای نقاشی و گوبلن، مجسمه، قاب عکس، گل و گیاه مصنوعی و سایر اثاث منزل,"Mirrors, candlesticks, paintings, tapestries, statues, frames, artificial plants and other furnishings"
+S-41416-1382,9,41416,1382,1382,,12_months,,,,لوازم موردنیازجهت تهیه اقلام فوق (شامل مواد اولیه),Materials for making the above furnishings
+S-41427-1382,9,41427,1382,1382,,12_months,,,,هزینه ساخت و کلیه تعمیرات مربوط به اقلام فوق,Making and repairing the above furnishings
+S-41438-1382,9,41438,1382,1382,,12_months,,,,هزینه شستشوی اثاث منزل,Cleaning household furnishings
+S-41449-1382,9,41449,1382,1382,,12_months,,,,اجاره مبلمان و سایر انواع اثاث منزل,Furniture and furnishings rental
+S-43116-1382,9,43116,1382,1382,,12_months,,,,اجاق‌گاز معمولی و فردار، مایکروویو,Gas cookers with or without ovens and microwave ovens
+S-43127-1382,9,43127,1382,1382,,12_months,,,,دیگ زودپز,Pressure cookers
+S-43138-1382,9,43138,1382,1382,,12_months,,,,چراغ خوراکپزی نفتی، بخاری نفتی، سماور نفتی و گازی، کباب پزگازی، گازپیک نیک و بخاری گازی و هیزم سوز و لوازم آن شامل (لوله، زانو و نظایر آن),"Kerosene cookers and heaters, samovars, gas grills, camping stoves, gas and wood heaters and fittings"
+S-43149-1382,9,43149,1382,1382,,12_months,,,,سیلندر گاز مایع و رگلاتور آن,LPG cylinders and their regulators
+S-43150-1382,9,43150,1382,1382,,12_months,,,,سماور برقی,Electric samovars
+S-43160-1382,9,43160,1382,1382,,12_months,,,,پلوپز برقی، آرام پزبرقی و بخاری برقی، قهوه جوش، کتری، دستگاه تست نان و نظایر آن (برقی),"Electric rice cookers, slow cookers, heaters, coffee makers, kettles and toasters"
+S-43171-1382,9,43171,1382,1382,,12_months,,,,هزینه تعمیر و نصب وسایل فوق,Repair and installation of the appliances above
+S-43218-1382,9,43218,1382,1382,,12_months,,,,یخچال,Refrigerators
+S-43229-1382,9,43229,1382,1382,,12_months,,,,فریزر و یخچال‌فریزر,Freezers and fridge-freezers
+S-43230-1382,9,43230,1382,1382,,12_months,,,,ماشین لباسشویی، ماشین ظرفشویی,Washing machines and dishwashers
+S-43240-1382,9,43240,1382,1382,,12_months,,,,آب‌میوه‌گیری، مخلوط‌کن، آسیاب، چرخ‌گوشت، جارو و اطو (برقی),"Electric juicers, blenders, grinders, mincers, vacuum cleaners and irons"
+S-43251-1382,9,43251,1382,1382,,12_months,,,,آب‌میوه‌گیری، مخلوط‌کن، آسیاب، چرخ‌گوشت و اطو (غیر برقی),"Non-electric juicers, blenders, grinders, mincers and irons"
+S-43262-1382,9,43262,1382,1382,,12_months,,,,چرخ خیاطی و ماشین بافتنی,Sewing and knitting machines
+S-43273-1382,9,43273,1382,1382,,12_months,,,,چراغ الکتریکی (لوستر، رومیزی، پایه‌دار، دیواری و نظایر آن),"Electric lamps (table, floor and wall chandeliers and the like)"
+S-43284-1382,9,43284,1382,1382,,12_months,,,,پنکه رومیزی، سقفی و هواکش و انواع کولر متحرک,"Table, ceiling and exhaust fans and portable coolers"
+S-43310-1382,9,43310,1382,1382,,12_months,,,,صندوق نسوز و کپسول آتش‌نشانی، دستگاه چمن‌زنی و دستگاه تصفیه آب,"Fireproof safes, fire extinguishers, lawnmowers and water purifiers"
+S-43320-1382,9,43320,1382,1382,,12_months,,,,ژنراتور برق، ترانسفورماتور و سایر وسایل مشابه که در بالا اشاره نشده است,"Electric generators, transformers and similar equipment"
+S-43331-1382,9,43331,1382,1382,,12_months,,,,لوازم جهت تعمیر و نصب وسایل فوق,Parts for repairing and installing the appliances above
+S-43342-1382,9,43342,1382,1382,,12_months,,,,هزینه تعمیر و نصب وسایل فوق,Repair and installation of the appliances above
+S-43353-1382,9,43353,1382,1382,,12_months,,,,هزینه‌های مربوط به خرید جهیزیه (درصورتیکه در جای دیگر به طور جداگانه ثبت نشده باشد),Bridal household goods not recorded separately elsewhere
+S-61118-1382,9,61118,1382,1382,,12_months,,,,اتومبیل دست اول خارجی (شامل کلیه حقوق گمرکی و عوارض پرداخت شده و هزینه شماره‌گذاری و نظایر آن),"New imported car including customs duties, taxes and registration"
+S-61129-1382,9,61129,1382,1382,,12_months,,,,اتومبیل دست دوم خارجی (شامل عوارض پرداخت شده، حقوق گمرکی، هزینه شماره‌گذاری و نظایر آن),"Used imported car including customs duties, taxes and registration"
+S-61130-1382,9,61130,1382,1382,,12_months,,,,اتومبیل دست اول داخلی (شامل عوارض پرداخت شده و هزینه شماره‌گذاری و نظایر آن),New domestically produced car including taxes and registration
+S-61140-1382,9,61140,1382,1382,,12_months,,,,اتومبیل دست دوم داخلی (شامل عوارض پرداخت شده و نظایر آن),Used domestic car (incl. levies paid and the like)
+S-61151-1382,9,61151,1382,1382,,12_months,,,,موتورسیکلت دنده‌ای و گازی,Geared motorcycles and mopeds
+S-61162-1382,9,61162,1382,1382,,12_months,,,,دوچرخه و سایر وسایل حمل و نقل شخصی,Bicycles and other personal transport
+S-61210-1382,9,61210,1382,1382,,12_months,,,,هزینه‌های محضر برای خرید و فروش وسایل نقلیه شخصی,Notary fees for buying and selling personal vehicles
+S-61220-1382,9,61220,1382,1382,,12_months,,,,هزینه‌های دلالی برای خرید و فروش وسایل نقلیه شخصی,Brokerage fees for buying and selling personal vehicles
+S-61231-1382,9,61231,1382,1382,,12_months,,,,حق بیمه وسایل نقلیه شخصی و هزینه مربوط به خسارت وارده به دیگران,Vehicle insurance and damages paid to third parties
+S-61242-1382,9,61242,1382,1382,,12_months,,,,هزینه اخذ یا تعویض گواهینامه رانندگی,Obtaining or renewing a driving licence
+S-61253-1382,9,61253,1382,1382,,12_months,,,,جریمه تخلفات رانندگی، مالیات وسایل نقلیه شخصی و هزینه‌های مشابه پرداخت شده به دولت,"Traffic fines, vehicle taxes and similar government charges"
+S-61264-1382,9,61264,1382,1382,,12_months,,,,تعلیم رانندگی و سایر هزینه‌های مربوط به تهیه وسایل نقلیه شخصی,Driving lessons and other personal vehicle acquisition expenses
+S-61311-1382,9,61311,1382,1382,,12_months,,,,لاستیک رویی وتویی اتومبیل,Car tyres and inner tubes
+S-61322-1382,9,61322,1382,1382,,12_months,,,,لاستیک رویی وتویی موتورسیکلت، دوچرخه پایی و موتوردار,"Motorcycle, bicycle and motorized bicycle tyres and tubes"
+S-61333-1382,9,61333,1382,1382,,12_months,,,,لوازم و قطعات یدکی اتومبیل,Car accessories and spare parts
+S-61344-1382,9,61344,1382,1382,,12_months,,,,چادر، فرش، زینت‌آلات و کپسول آتش‌نشانی و هزینه دوسوخته کردن وسایل نقلیه,"Vehicle covers, mats, decorative accessories, fire extinguishers and dual-fuel conversion"
+S-61355-1382,9,61355,1382,1382,,12_months,,,,باطری اتومبیل و موتورسیکلت,Car and motorcycle batteries
+S-61366-1382,9,61366,1382,1382,,12_months,,,,باربند، زنجیر چرخ و قفل فرمان، دزدگیر، کلاه ایمنی وکمربندایمنی,"Roof racks, tyre chains, steering locks, alarms, helmets and seat belts"
+S-61377-1382,9,61377,1382,1382,,12_months,,,,سپر، ترک بند، قاب زنجیر، چراغ، دینام، زنگ، بوق و سایر وسایل موردنیازوسایل نقلیه,"Bumpers, carriers, chain guards, lights, dynamos, bells, horns and other vehicle accessories"
+S-61413-1382,9,61413,1382,1382,,12_months,,,,تعمیرات اساسی موتور اتومبیل و موتورسیکلت,Major car and motorcycle engine repairs
+S-61424-1382,9,61424,1382,1382,,12_months,,,,صافکاری، نقاشی و تودوزی اتومبیل,"Car body repairs, painting and upholstery"
+S-62211-1382,9,62211,1382,1382,,12_months,,,,رایانه و لوازم سخت افزاری و نرم‌افزاری مربوط و هزینه‌های ارتقاء سیستم های سخت افزاری,"Computers, hardware, software and hardware upgrades"
+S-62222-1382,9,62222,1382,1382,,12_months,,,,دستگاه تلفن، تلفن همراه، دستگاه فراخوان (پیجر)، دستگاه منشی تلفنی و سایر دستگاه‌های ارتباطی مربوط,"Telephones, mobile phones, pagers, answering machines and other communication equipment"
+S-71111-1382,9,71111,1382,1382,,12_months,,,,انواع رادیو,Radios
+S-71122-1382,9,71122,1382,1382,,12_months,,,,تلویزیون سیاه و سفید,Black-and-white television
+S-71133-1382,9,71133,1382,1382,,12_months,,,,تلویزیون رنگی,Colour television
+S-71144-1382,9,71144,1382,1382,,12_months,,,,ضبط‌صوت و رادیو ضبط، رادیوگرام و ویدیو، ویدیو سی‌دی,"Tape recorders, radio cassette players, radiograms, video and VCD players"
+S-71155-1382,9,71155,1382,1382,,12_months,,,,رادیو، ضبط و پخش صوت و نظایر آن برای اتومبیل شخصی,Car radios and audio equipment
+S-71166-1382,9,71166,1382,1382,,12_months,,,,آنتن، بلندگو، میکروفن و لوازم یدکی برای تعمیر وسایل فوق,"Antennas, speakers, microphones and spare parts"
+S-71177-1382,9,71177,1382,1382,,12_months,,,,تعمیر لوازم فوق,Repair of the above equipment
+S-71213-1382,9,71213,1382,1382,,12_months,,,,دوربین عکاسی، فیلم‌برداری، تلسکوپ، لنز، فلاش، سه پایه، (دوربین، تلسکوپ و نظایر آن) دستگاه‌های نمایش فیلم و اسلاید و پروژکتور، مبدل و نظایر آن,"Cameras, telescopes, lenses, flashes, tripods, film and slide projectors and converters"
+S-71224-1382,9,71224,1382,1382,,12_months,,,,انواع آلات و لوازم موسیقی,Musical instruments and accessories
+S-71235-1382,9,71235,1382,1382,,12_months,,,,ماشین‌تحریر و ماشین‌حساب,Typewriters and calculators
+S-71246-1382,9,71246,1382,1382,,12_months,,,,ابزار برقی برای نجاری و فلزکاری در خانه (مته، اره، سمباده برقی و نظایر آن),"Electric tools for carpentry and metalwork at home (drills, saws, electric sanders and the like)"
+S-71257-1382,9,71257,1382,1382,,12_months,,,,لوازم یدکی اقلام فوق,Spare parts for the above equipment
+S-71268-1382,9,71268,1382,1382,,12_months,,,,تعمیر اقلام فوق,Repair of the above equipment
+S-71315-1382,9,71315,1382,1382,,12_months,,,,لوازم کوهنوردی و شکار (چادر، تفنگ، دوربین چشمی، کیسه خواب، کوله‌پشتی و نظایر آن),Mountaineering and hunting equipment
+S-71326-1382,9,71326,1382,1382,,12_months,,,,انواع توپ والیبال، فوتبال، بسکتبال و نظایر آن,"Volleyballs, footballs, basketballs and the like"
+S-71337-1382,9,71337,1382,1382,,12_months,,,,لوازم اسکی، اسکیت و بدن‌سازی، میز و راکت پینگ‌پنگ، تنیس، بدمینتون، کلاه ورزشی، کیسه بوکس و سایر لوازم ورزشی (به استثنای کفش و لباس),"Skiing, skating, fitness, racket sports, boxing and other sports equipment excluding footwear and clothing"
+S-71348-1382,9,71348,1382,1382,,12_months,,,,پرندگان، ماهی های تزئینی، حیوان‌های خانگی و اسب (برای سرگرمی) قفس، آکواریم و هزینه نگهداری حیوان‌ها فوق‌الذکر,"Pet birds, ornamental fish, pets and leisure horses, cages, aquariums and animal care"
+S-71359-1382,9,71359,1382,1382,,12_months,,,,سایر انواع وسایل بازی و سرگرمی و لوازم یدکی برای تعمیر اقلام فوق,Other games and recreation equipment and spare parts
+S-71360-1382,9,71360,1382,1382,,12_months,,,,تعمیر اقلام فوق,Repair of the above articles
+S-72114-1382,9,72114,1382,1382,,12_months,,,,ثبت‌نام و شهریه کودکستان، دبستان، راهنمایی، دبیرستان، هنرستان، پیش‌دانشگاهی و نظایر آن,"Enrolment and tuition for kindergarten, primary, secondary, vocational and pre-university education"
+S-72125-1382,9,72125,1382,1382,,12_months,,,,ثبت‌نام و شهریه دانشگاه‌ها، مؤسسات عالی آموزشی و ثبت‌نام کنکور,Higher education fees and university entrance examination registration
+S-72136-1382,9,72136,1382,1382,,12_months,,,,ثبت‌نام و شهریه مدارس شبانه و کلاس‌های تقویتی,Evening school and supplementary classes
+S-72147-1382,9,72147,1382,1382,,12_months,,,,هزینه پرداختی بابت معلم خصوصی,Private tutoring
+S-72158-1382,9,72158,1382,1382,,12_months,,,,شهریه مهدکودک,Nursery fees
+S-72162-1382,9,72162,1382,1382,,12_months,,,,پانسیون بچه,Children's boarding fees
+S-72169-1382,9,72169,1382,1382,,12_months,,,,کمک‌های نقدی به مدرسه (سوخت، انجمن اولیا و مربیان و نظایر آن),Cash contributions to schools
+S-72170-1382,9,72170,1382,1382,,12_months,,,,کتاب‌های درسی، فرهنگ لغت، حل‌المسائل و نظایر آن,"Textbooks, dictionaries and solution manuals"
+S-72180-1382,9,72180,1382,1382,,12_months,,,,کیف مدرسه,School bags
+S-72191-1382,9,72191,1382,1382,,12_months,,,,نوارضبط صوت، نوار ویدیو، دیسک و صفحه آموزشی، لوازم برای تهیه کاردستی، میکروسکوپ، لوازم آزمایشگاهی و سایر هزینه‌های تحصیلی,"Educational recordings, crafts materials, microscopes, laboratory supplies and other educational expenses"
+S-82118-1382,9,82118,1382,1382,,12_months,,,,گردنبند، گوشواره، دستبند، النگو، انگشتری و نظایر آن (اصلی),"Fine jewellery including necklaces, earrings, bracelets, bangles and rings"
+S-82129-1382,9,82129,1382,1382,,12_months,,,,ساعت و بند ساعت (جیبی و مچی),Pocket and wrist watches and watch straps
+S-82130-1382,9,82130,1382,1382,,12_months,,,,سکه طلا، نقره وسایرمسکوکات,"Gold, silver and other coins"
+S-82140-1382,9,82140,1382,1382,,12_months,,,,گردنبند، گوشواره، دستبند، النگو و نظایر آن (بدلی),Costume jewellery
+S-82151-1382,9,82151,1382,1382,,12_months,,,,سایر لوازم زینتی ذکر نشده و تعمیر لوازم فوق,Other ornaments and repair of the above articles
+S-82311-1382,9,82311,1382,1382,,12_months,,,,ظروف و کالاهای تزئینی و عتیقه‌جات,"Decorative tableware, decorative goods and antiques"
+S-82322-1382,9,82322,1382,1382,,12_months,,,,تعمیر اقلام فوق,Repair of the above articles
+S-83212-1382,9,83212,1382,1382,,12_months,,,,هزینه مسافرت‌های مذهبی دستجمعی در داخل کشور (شامل مسکن، غذا، حمل و نقل و راهنما),"Domestic group religious trips (incl. accommodation, food, transport and guide)"
+S-83223-1382,9,83223,1382,1382,,12_months,,,,هزینه مسافرت‌های دستجمعی تفریحی در داخل کشور (شامل مسکن، غذا، حمل و نقل و راهنما),"Domestic package holidays including lodging, food, transport and guides"
+S-83234-1382,9,83234,1382,1382,,12_months,,,,هزینه‌های حج و زیارت‌های خارج از کشور (شامل گذرنامه و سایر هزینه‌ها),Hajj and pilgrimages abroad including passport expenses
+S-83245-1382,9,83245,1382,1382,,12_months,,,,هزینه سایر مسافرت‌های دستجمعی در خارج از کشور (شامل مسکن، غذا، حمل و نقل و راهنما),"Other overseas package tours including lodging, food, transport and guides"
+S-84113-1382,9,84113,1382,1382,,12_months,,,,بیمه اثاث منزل در مقابل آتش‌سوزی، سرقت و حوادث دیگر,"Household contents insurance against fire, theft and other risks"
+S-84124-1382,9,84124,1382,1382,,12_months,,,,کارمزد بانکی و سایر هزینه‌ها برای وام‌های غیر مسکن خانوار,Bank fees and other expenses for non-housing household loans
+S-84135-1382,9,84135,1382,1382,,12_months,,,,حق‌الوکاله مشاور حقوقی و خدمات مشابه,Legal counsel and similar services
+S-84146-1382,9,84146,1382,1382,,12_months,,,,هزینه حواله‌های بانکی,Bank transfer charges
+S-84157-1382,9,84157,1382,1382,,12_months,,,,هزینه‌های مربوط به دعاوی در دادگاه (شامل خسارات پرداختی به اشخاص و سازمان‌ها),Court proceedings including damages paid to individuals and organizations
+S-84168-1382,9,84168,1382,1382,,12_months,,,,سایر هزینه‌های خدمات مالی و حقوقی,Other financial and legal services
+S-85116-1382,9,85116,1382,1382,,12_months,,,,خمس,Khums
+S-85127-1382,9,85127,1382,1382,,12_months,,,,زکات,Zakat
+S-85138-1382,9,85138,1382,1382,,12_months,,,,فطریه، کفاره و ردمظالم,"Fitriyeh, kaffareh and radd-e mazalem"
+S-85149-1382,9,85149,1382,1382,,12_months,,,,کمک به مساجد، کلیسا، کنیسه، تکایا، نهادهای انقلاب و ستادهای نمازجمعه، اماکن متبرکه و نظایر آن,"Donations to mosques, churches, synagogues, tekyehs, revolutionary institutions and Friday prayer headquarters, shrines and the like"
+S-85150-1382,9,85150,1382,1382,,12_months,,,,هزینه روضه‌خوان، مداح، مولودی خوان و نظایر آن,"Fees for rowzeh reciters, eulogists (maddah), mowludi singers and the like"
+S-86119-1382,9,86119,1382,1382,,12_months,,,,خرید انواع کارت، تقویم، سررسیدنامه و نظایر آن,"Cards, calendars and diaries"
+S-86120-1382,9,86120,1382,1382,,12_months,,,,تهیه اسناد ازدواج و طلاق، سفته و نظایر آن,"Marriage and divorce documents, promissory notes and similar documents"
+S-86130-1382,9,86130,1382,1382,,12_months,,,,تهیه شناسنامه، کارت کد ملی، ارزش تحصیلی، کارت پایان خدمت، گواهی مرگ، گذرنامه، اخذ ویزا، کوپن، دفترچه بیمه، هزینه‌های فتوکپی و نظایر آن,"Identity documents, certificates, passports, visas, insurance booklets, photocopying and similar expenses"
+S-86141-1382,9,86141,1382,1382,,12_months,,,,تهیه پروانه شکار، صید و نظایر آن (به منظور سرگرمی),"Hunting, fishing and similar licences (for recreation)"
+S-86152-1382,9,86152,1382,1382,,12_months,,,,هزینه آگهی و تبلیغات غیر شغلی خانوار و تبلیغات انتخاباتی,Non-business household advertising and election publicity
+S-86162-1382,9,86162,1382,1382,,12_months,,,,هزینه پرداخت شده برای امتحانات ورودی و استخدامی,Entrance and recruitment exam fees
+S-86174-1382,9,86174,1382,1382,,12_months,,,,کفن و دفن (به استثنای هزینه خرید آرامگاه خانوادگی),Burial expenses excluding family tomb purchase
+S-86185-1382,9,86185,1382,1382,,12_months,,,,هزینه پرداخت شده برای خدمات وجشنهاوعزاداریهاشامل کرایه مکان و نظایر آن,Celebration and mourning services including venue hire
+S-86196-1382,9,86196,1382,1382,,12_months,,,,سایر هزینه‌های جشنهاوعزاداریها شامل خوراک، گل، پارچه‌نویسی و سایر لوازم بی‌دوام مصرف شده,"Food, flowers, banners and other non-durable goods for celebrations and mourning"
+S-86210-1382,9,86210,1382,1382,,12_months,,,,هدایای نقدی پرداخت شده به مؤسسات دولتی,Cash gifts to government institutions
+S-86221-1382,9,86221,1382,1382,,12_months,,,,هدایای نقدی پرداخت شده به مؤسسات غیردولتی,Cash gifts to non-government institutions
+S-86232-1382,9,86232,1382,1382,,12_months,,,,هزینه عوارض فرودگاه (پرواز داخلی و خارجی) و عوارض خروج از کشور,Airport charges and international departure taxes
+S-86243-1382,9,86243,1382,1382,,12_months,,,,هزینه خرید آرامگاه خانوادگی,Purchase of a family tomb
+S-86254-1382,9,86254,1382,1382,,12_months,,,,حق بیمه تامین اجتماعی غیر درمانی (سهم مستخدم),Non-medical social security contributions (employee share)
+S-86265-1382,9,86265,1382,1382,,12_months,,,,حق بیمه تامین اجتماعی غیر درمانی (سهم کارفرما),Non-medical social security contributions (employer share)
+S-86276-1382,9,86276,1382,1382,,12_months,,,,هزینه خرید خدمت سربازی,Military service buyout
+S-86287-1382,9,86287,1382,1382,,12_months,,,,پرداخت‌های انتقالی نقدی به خانوارهای دیگر,Cash transfers to other households
+S-86298-1382,9,86298,1382,1382,,12_months,,,,حق بازنشستگی کارکنان مشمول (خدمات درمانی) سهم دولت,Pension contributions of employees covered by medical services (government share)
 S-105112-1383,10,105112,1383,1383,,month,,C0181,,هزینه آموزش کلاس‌های فنی و حرفه‌ای (الکترونیک، کامپیوتر، تراشکاری و نظایر آن),"Technical and vocational classes (electronics, computers, lathe work and the like)"
 S-105113-1383,10,105113,1383,1383,,month,,C0182,,هزینه آموزش کلاس‌های آشپزی و نظایر آن,Cooking classes and the like
+S-33112-1382,10,33112,1382,1382,,12_months,,,,ایجاد ساختمان (اقامتگاه اصلی و اقامتگاه دوم) به استثنای ارزش زمین,"Construction of buildings (main and second residence), excluding land value"
+S-33123-1382,10,33123,1382,1382,,12_months,,,,هزینه‌های مربوط به اخذ پروانه ساختمان,Obtaining building permits
+S-33134-1382,10,33134,1382,1382,,12_months,,,,خرید یا فروش ساختمان (اقامتگاه اصلی و اقامتگاه دوم) به استثنای ارزش زمین,"Purchase or sale of buildings (main and second residence), excluding land value"
+S-33145-1382,10,33145,1382,1382,,12_months,,,,خرید زمین جهت ایجاد ساختمان یا ارزش زمین خریداری شده یا فروش رفته,"Purchase of land for construction, or value of land bought or sold"
+S-33156-1382,10,33156,1382,1382,,12_months,,,,هزینه دلالی برای خرید یا فروش منزل شخصی و یا زمین,Brokerage fees for buying or selling a personal home or land
+S-33167-1382,10,33167,1382,1382,,12_months,,,,هزینه محضر و سایر هزینه‌های مربوط به خرید یا فروش منزل شخصی و یا زمین,Notary and other fees for buying or selling a personal home or land
+S-33178-1382,10,33178,1382,1382,,12_months,,,,هزینه تهیه سند مالکیت,Obtaining a title deed
+S-33179-1382,10,33179,1382,1382,,12_months,,,,مالیات مربوط به خرید منزل شخصی,Tax on purchase of a personal home
+S-33189-1382,10,33189,1382,1382,,12_months,,,,عوارض پرداختی برای ایجاد ساختمان و جریمه پرداختی بابت اضافه بنا,Levies for construction and fines for excess building
+S-33190-1382,10,33190,1382,1382,,12_months,,,,تغییرات و اضافات اساسی در ساختمان، تاسیسات و محوطه,"Major alterations and additions to the building, installations and grounds"
+S-33214-1382,10,33214,1382,1382,,12_months,,,,انواع کولرآبی ثابت و آبگرمکن، درب بازکن، دزدگیر ساختمان، تانکر آب و گازوییل و هزینه نصب آن‌ها برای ساختمان (اقامتگاه اصلی و اقامتگاه دوم),"Fixed evaporative coolers and water heaters, door openers, building alarms, water and diesel tanks and their installation for the building (main and second residence)"
+S-33225-1382,10,33225,1382,1382,,12_months,,,,هزینه نصب تلفن,Telephone installation
+S-33236-1382,10,33236,1382,1382,,12_months,,,,هزینه لوله‌کشی آب، نصب کنتور و سایر هزینه‌های مربوط به آن,"Water piping, meter installation and related costs"
+S-33247-1382,10,33247,1382,1382,,12_months,,,,هزینه نصب کنتور برق و سایر هزینه‌های مربوط به آن,Electricity meter installation and related costs
+S-33258-1382,10,33258,1382,1382,,12_months,,,,هزینه نصب کنتور و لوله‌کشی گاز,Gas meter installation and gas piping
+S-33269-1382,10,33269,1382,1382,,12_months,,,,سایر هزینه‌های مربوط به سرمایه‌گذاری در ساختمان,Other costs of investment in the building
+S-33316-1382,10,33316,1382,1382,,12_months,,,,ایجاد ساختمان به استثنای ارزش زمین,"Construction of buildings, excluding land value"
+S-33327-1382,10,33327,1382,1382,,12_months,,,,هزینه‌های مربوط به اخذ پروانه ساختمان,Obtaining building permits
+S-33338-1382,10,33338,1382,1382,,12_months,,,,خرید یا فروش ساختمان به استثنای ارزش زمین,"Purchase or sale of buildings, excluding land value"
+S-33349-1382,10,33349,1382,1382,,12_months,,,,خرید زمین جهت ایجاد ساختمان یا ارزش زمین خریداری شده یا فروش رفته,"Purchase of land for construction, or value of land bought or sold"
+S-33350-1382,10,33350,1382,1382,,12_months,,,,هزینه دلالی برای خرید یا فروش ساختمان و یا زمین,Brokerage fees for buying or selling a building or land
+S-33360-1382,10,33360,1382,1382,,12_months,,,,هزینه محضر و سایر هزینه‌های مربوط به خرید یا فروش ساختمان و یا زمین,Notary and other fees for buying or selling a building or land
+S-33362-1382,10,33362,1382,1382,,12_months,,,,عوارض پرداختی برای ایجاد ساختمان و جریمه پرداختی بابت اضافه بنا,Levies for construction and fines for excess building
+S-33371-1382,10,33371,1382,1382,,12_months,,,,هزینه تهیه سند مالکیت,Obtaining a title deed
+S-33382-1382,10,33382,1382,1382,,12_months,,,,مالیات مربوط به ایجاد ساختمان,Tax on construction
+S-33393-1382,10,33393,1382,1382,,12_months,,,,تغییرات و اضافات در ساختمان,Alterations and additions to the building
+S-33418-1382,10,33418,1382,1382,,12_months,,,,انواع کولرآبی ثابت و آبگرمکن، درب بازکن دزدگیر، تانکر آب و گازوییل و هزینه نصب آن‌ها برای ساختمان,"Fixed evaporative coolers, water heaters, door openers, alarms, water and diesel tanks and installation"
+S-33420-1382,10,33420,1382,1382,,12_months,,,,هزینه نصب کنتور برق و سایر هزینه‌های مربوط به آن,Electricity meter installation and related costs
+S-33429-1382,10,33429,1382,1382,,12_months,,,,هزینه نصب تلفن ثابت,Fixed telephone installation
+S-33440-1382,10,33440,1382,1382,,12_months,,,,هزینه لوله‌کشی آب، نصب کنتور و سایر هزینه‌های مربوط به آن,"Water piping, meter installation and related costs"
+S-33451-1382,10,33451,1382,1382,,12_months,,,,هزینه نصب کنتور و لوله‌کشی گاز,Gas meter installation and gas piping
+S-33462-1382,10,33462,1382,1382,,12_months,,,,سایر هزینه‌های مربوط به سرمایه‌گذاری در ساختمان,Other costs of investment in the building
+S-34115-1382,10,34115,1382,1382,,12_months,,,,هزینه تسطیح زمین کشاورزی و دایر کردن زمین‌های بایر,Levelling of farmland and reclaiming barren land
+S-34126-1382,10,34126,1382,1382,,12_months,,,,هزینه حفرجوی، چاه، کانال، قنات و هزینه لایروبی قنات و چاه,"Digging of ditches, wells, canals and qanats, and dredging of qanats and wells"
+S-34127-1382,10,34127,1382,1382,,12_months,,,,هزینه مراحل کاشت و داشت تا مرحله بهره‌دهی باغات و نهالستان‌ها,Planting and tending orchards and nurseries until they bear
+S-34148-1382,10,34148,1382,1382,,12_months,,,,خرید یا فروش دام‌های سرمایه‌ای (شیرده),Purchase or sale of capital livestock (dairy)
+S-34159-1382,10,34159,1382,1382,,12_months,,,,خرید یا فروش دام‌های سرمایه‌ای (باربر و کار),Purchase or sale of capital livestock (draught and work)
+S-34160-1382,10,34160,1382,1382,,12_months,,,,خرید یا فروش دام‌های سرمایه‌ای (اصلاح نژاد),Purchase or sale of capital livestock (breeding)
+S-34170-1382,10,34170,1382,1382,,12_months,,,,ارزش خودیاری خانوار در طرح‌های آبادانی و عمرانی و مؤسسات عمومی (کمک‌های نقدی، ارزش کالاهای پرداخت شده و برآورد ارزش خدمت ارائه شده توسط خانوار),"Value of household self-help contributions to development projects and public institutions (cash, value of goods given and estimated value of services provided by the household)"
+S-34181-1382,10,34181,1382,1382,,12_months,,,,هزینه ایجاد ساختمان غیر مسکونی کشاورزی (طویله، انباری، کاهدان و نظایر آن),"Construction of non-residential farm buildings (stables, storerooms, straw barns and the like)"
+S-34192-1382,10,34192,1382,1382,,12_months,,,,هزینه خرید یا فروش ماشین‌آلات عمده و لوازم بادوام کشاورزی از قبیل تراکتور، کمباین، وسیله نقلیه، موتورآب، بذرپاش، کودپاش، گاوآهن، دیسک و خرمنکوب,"Purchase or sale of major farm machinery and durables such as tractors, combines, vehicles, water pumps, seeders, fertilizer spreaders, ploughs, disc harrows and threshers"
+S-34217-1382,10,34217,1382,1382,,12_months,,,,هزینه دلالی و محضر برای خرید یا فروش وسایل نقلیه (غیر از سواری و شغلی),Brokerage and notary fees for buying or selling vehicles (other than cars and business vehicles)
+S-34228-1382,10,34228,1382,1382,,12_months,,,,هزینه تعمیرات اساسی تراکتور، کمباین، تیلر، خرمنکوب، بذرپاش، کودپاش، گاوآهن، دیسک وسایل نقلیه، موتور آب و نظایر آن,"Major repairs of tractors, combines, tillers, threshers, seeders, fertilizer spreaders, ploughs, disc harrows, vehicles, water pumps and the like"
+S-34239-1382,10,34239,1382,1382,,12_months,,,,هزینه خرید یا فروش ابزار کشاورزی نظیر بیل، بیلچه، کلنگ، تیشه، اره، داس، قیچی و سطل,Purchase or sale of agricultural hand tools
+S-34240-1382,10,34240,1382,1382,,12_months,,,,هزینه خرید یا فروش کندو,Purchase or sale of beehives
+S-34250-1382,10,34250,1382,1382,,12_months,,,,ارزش کالاهایی که خانوار در 12 ماه گذشته به خارج از کشور ارسال داشته است,Value of goods the household sent abroad in the past 12 months
+S-34261-1382,10,34261,1382,1382,,12_months,,,,برآورد ارزش کالاهایی که خانوار در 12 ماه گذشته از خارج کشور دریافت داشته است,Estimated value of goods the household received from abroad in the past 12 months
+S-34272-1382,10,34272,1382,1382,,12_months,,,,خرید سهام، اوراق قرضه و نظایر آن,"Purchase of shares, bonds and the like"
 S-111111-1383,11,111111,1383,1403,,month,,,,چلوکباب برگ و چنجه,Chelow kabab barg and chenjeh (rice with fillet or chunk kebab)
 S-111112-1383,11,111112,1383,1403,,month,,,,چلوکباب کوبیده,Chelow kabab koobideh (rice with minced kebab)
 S-111113-1383,11,111113,1383,1403,,month,,,,چلو خورشت,Chelow khoresh (rice with stew)
@@ -943,7 +1598,7 @@ S-111115-1383,11,111115,1383,1403,,month,,,,کباب کوبیده,Kabab koobideh
 S-111116-1383,11,111116,1383,1403,,month,,,,کباب برگ و چنجه (بدون برنج),Kabab barg and chenjeh (without rice)
 S-111117-1383,11,111117,1383,1403,,month,,,,جوجه‌کباب، جوجه سوخاری، ماهی سوخاری، مرغ بریان و نظایر آن,"Chicken kebab, fried chicken, fried fish, roast chicken and the like"
 S-111118-1383,11,111118,1383,1403,,month,,,,پیتزا و نظایر آن,Pizza and the like
-S-111119-1383,11,111119,1383,1403,,month,,,,چلو گوشت، چلو مرغ، زرشک‌پلو با مرغ، لوبیا پلو، باقالا پلو، شیرین‌پلو، ته‌چین و نظایر آن,"Rice with meat, rice with chicken, zereshk polo with chicken, lubia polo, baghali polo, shirin polo, tahchin and the like"
+S-111119-1383,11,111119,1383,1403,,month,,,,چلو گوشت، چلومرغ، زرشک‌پلو با مرغ، لوبیاپلو، باقالا پلو، شیرین‌پلو، ته‌چین و نظایر آن,"Rice with meat, rice with chicken, zereshk polo with chicken, lubia polo, baghali polo, shirin polo, tahchin and the like"
 S-111121-1383,11,111121,1383,1403,,month,,,,جگر، دل و قلوه، کله‌پاچه، سیرابی و نظایر آن,"Liver, heart and kidneys, head and trotters, tripe and the like"
 S-111122-1383,11,111122,1383,1403,,month,,,,حلیم، آش و نظایر آن,"Halim, ash (thick soup) and the like"
 S-111123-1383,11,111123,1383,1403,,month,,,,ساندویچ سوسیس,Sausage sandwiches
@@ -966,8 +1621,8 @@ S-111141-1383,11,111141,1383,1385,,month,,C0185,,انواع نان و شیرین
 S-111141-1386,11,111141,1386,1403,,month,C0185,,,انواع نان شیرینی، کیک و بیسکویت,"Sweet breads, cakes and biscuits"
 S-111142-1383,11,111142,1383,1403,,month,,,,انواع میوه و کمپوت,Fruit and compotes
 S-111143-1383,11,111143,1383,1403,,month,,,,انواع بستنی و فالوده,Ice cream and faloodeh
-S-111144-1383,11,111144,1383,1389,,month,,C0186,,چغندرپخته (لبو)، شلغم، سیب‌زمینی، باقلا پخته، بلال و نظایر آن,"Cooked beetroot (laboo), turnips, potatoes, cooked broad beans, corn on the cob and the like"
-S-111144-1390,11,111144,1390,1403,,month,C0186,,,چغندرپخته (لبو)، شلغم، سیب‌زمینی، باقلا پخته، بلال، انواع ذرت و نظایر آن,"Cooked beetroot (laboo), turnips, potatoes, cooked broad beans, corn on the cob, corn and the like"
+S-111144-1383,11,111144,1383,1389,,month,,C0186,,چغندر پخته (لبو)، شلغم، سیب‌زمینی، باقلا پخته، بلال و نظایر آن,"Cooked beetroot (laboo), turnips, potatoes, cooked broad beans, corn on the cob and the like"
+S-111144-1390,11,111144,1390,1403,,month,C0186,,,چغندر پخته (لبو)، شلغم، سیب‌زمینی، باقلا پخته، بلال، انواع ذرت و نظایر آن,"Cooked beetroot (laboo), turnips, potatoes, cooked broad beans, corn on the cob, corn and the like"
 S-111145-1383,11,111145,1383,1403,,month,,,,پفک نمکی و چیپس,Cheese puffs and chips
 S-111146-1383,11,111146,1383,1403,,month,,,,سایر انواع تنقلات مصرف شده در خارج از منزل,Other snacks consumed outside the home
 S-111147-1383,11,111147,1383,1403,,month,,,,سرویس میز و انعام,Table service and tips
@@ -996,8 +1651,8 @@ S-121213-1383,12,121213,1383,1385,,month,,C0188,,لامپ‌های خورشید�
 S-121214-1383,12,121214,1383,1385,,month,,C0188,,مسواک برقی,Electric toothbrushes
 S-121215-1383,12,121215,1383,1403,,month,,,,هزینه تعمیر وسایل فوق,Repair of the appliances above
 S-121311-1383,12,121311,1383,1403,,month,,,,تیغ صورت تراشی,Razor blades
-S-121312-1383,12,121312,1383,1389,,month,,C0189,,ماشین اصلاح سر و صورت، خود تراش، فرچه، ناخن‌گیر، قیچی موزنی، موچین، سوهان ناخن، برس ناخن و آئینه جیبی,"Hair clippers, razors, shaving brushes, nail clippers, hair-thinning scissors, tweezers, nail files, nail brushes and pocket mirrors"
-S-121312-1390,12,121312,1390,1403,,month,C0189,,,خود تراش، فرچه، ناخن‌گیر، قیچی موزنی، موچین، سوهان ناخن، برس ناخن و آئینه جیبی,"Razors, shaving brushes, nail clippers, hair-thinning scissors, tweezers, nail files, nail brushes and pocket mirrors"
+S-121312-1383,12,121312,1383,1389,,month,,C0189,,ماشین اصلاح سر و صورت، خودتراش، فرچه، ناخن‌گیر، قیچی موزنی، موچین، سوهان ناخن، برس ناخن و آئینه جیبی,"Hair clippers, razors, shaving brushes, nail clippers, hair-thinning scissors, tweezers, nail files, nail brushes and pocket mirrors"
+S-121312-1390,12,121312,1390,1403,,month,C0189,,,خودتراش، فرچه، ناخن‌گیر، قیچی موزنی، موچین، سوهان ناخن، برس ناخن و آئینه جیبی,"Razors, shaving brushes, nail clippers, hair-thinning scissors, tweezers, nail files, nail brushes and pocket mirrors"
 S-121313-1383,12,121313,1383,1385,,month,,C0190,,شانه ساده زنانه,Women's plain combs
 S-121313-1386,12,121313,1386,1403,,month,C0190,,,شانه و برس,Combs and brushes
 S-121314-1383,12,121314,1383,1385,,month,,C0190,,شانه ساده مردانه,Men's plain combs
@@ -1102,7 +1757,7 @@ S-043122-1386,13,043122,1386,1403,,12_months,C0220,,,انواع رنگ (روغن
 S-043123-1383,13,043123,1383,1385,,12_months,,C0220,,رنگ پلاستیکی,Emulsion (plastic) paint
 S-043124-1383,13,043124,1383,1403,,12_months,,,,تینر، روغن جلا، بتونه و سایر لوازم به کار رفته غیر فلزی,"Thinner, varnish, putty and other non-metal materials used"
 S-043125-1383,13,043125,1383,1403,,12_months,,,,قلم‌مو,Paintbrushes
-S-043126-1383,13,043126,1383,1403,,12_months,,,,کاغذ دیواری، چسب کاغذ دیواری و مواد کفسابی,"Wallpaper, wallpaper paste and floor sanding materials"
+S-043126-1383,13,043126,1383,1403,,12_months,,,,کاغذدیواری، چسب کاغذدیواری و مواد کفسابی,"Wallpaper, wallpaper paste and floor sanding materials"
 S-043127-1383,13,043127,1383,1385,,12_months,,C0221,,لوله آب، شیرآب، اتصالات لوله‌کشی فلزی,"Water pipes, taps, metal plumbing fittings"
 S-043127-1386,13,043127,1386,1403,,12_months,C0221,,,لوله آب، شیرآب، اتصالات لوله‌کشی فلزی و غیر فلزی,"Water pipes, taps, metal and non-metal plumbing fittings"
 S-043128-1383,13,043128,1383,1385,,12_months,,C0221,,لوله آب، اتصالات لوله‌کشی غیر فلزی,"Water pipes, non-metal plumbing fittings"
@@ -1117,7 +1772,7 @@ S-043211-1383,13,043211,1383,1384,,12_months,,C0223,,تعمیر کولر، آب 
 S-043211-1385,13,043211,1385,1403,,12_months,C0223,,,تعمیر کولر، آب گرمکن، درب بازکن، آسانسور، تهویه مطبوع، شوفاژ، پکیج و نظایر آن,"Repair of evaporative coolers, water heaters, door openers, lifts, air conditioning, central heating, combi boilers and the like"
 S-043212-1383,13,043212,1383,1403,,12_months,,,,اجرت نقاشی ساختمان به صورت کنتراتی (با مصالح),Contract house painting (with materials)
 S-043213-1383,13,043213,1383,1403,,12_months,,,,اجرت نقاشی ساختمان به صورت کنتراتی (بدون مصالح),Contract house painting (without materials)
-S-043214-1383,13,043214,1383,1403,,12_months,,,,اجرت نصب کاغذ دیواری و اگوستیک و سایر تزئینات مشابه,"Installation of wallpaper, acoustic panels and similar decorations"
+S-043214-1383,13,043214,1383,1403,,12_months,,,,اجرت نصب کاغذدیواری و اگوستیک و سایر تزئینات مشابه,"Installation of wallpaper, acoustic panels and similar decorations"
 S-043215-1383,13,043215,1383,1403,,12_months,,,,اجرت نصب شیشه همراه با شیشه,Glass fitting including glass
 S-043216-1383,13,043216,1383,1403,,12_months,,,,هزینه آسفالت بام (قیرگونی، ایزوگام و نظایر آن),"Roof asphalting (tar and burlap, Isogam bitumen membrane and the like)"
 S-043217-1383,13,043217,1383,1403,,12_months,,,,هزینه تعمیرات شیروانی و سایر هزینه‌های تعمیر بام,Repair of pitched roofs and other roof repairs
@@ -1125,9 +1780,9 @@ S-043218-1383,13,043218,1383,1403,,12_months,,,,تعمیر در و پنجره و
 S-043219-1383,13,043219,1383,1385,,12_months,,C0224,,تعمیر چاه و فاضلاب,Repair of wells and sewers
 S-043219-1386,13,043219,1386,1403,,12_months,C0224,,,تعمیر چاه و فاضلاب و اجرت مقنی,Repair of wells and sewers and well-digger wages
 S-043221-1383,13,043221,1383,1385,,12_months,,C0224,,اجرت مقنی,Well-digger (moghanni) wages
-S-043222-1383,13,043222,1383,1403,,12_months,,,,اجرت بنا برای تعمیرات جزئی,Mason wages for minor repairs
-S-043223-1383,13,043223,1383,1403,,12_months,,,,اجرت کارگر ساده برای تعمیرات جزئی,Unskilled labourer wages for minor repairs
-S-043224-1383,13,043224,1383,1403,,12_months,,,,هزینه مربوط به تعمیرات جزئی لوله آب، گاز و سیم‌کشی برق,Minor repairs of water and gas pipes and electrical wiring
+S-043222-1383,13,043222,1383,1403,,12_months,,,,اجرت بنا برای تعمیرات جزیی,Mason wages for minor repairs
+S-043223-1383,13,043223,1383,1403,,12_months,,,,اجرت کارگر ساده برای تعمیرات جزیی,Unskilled labourer wages for minor repairs
+S-043224-1383,13,043224,1383,1403,,12_months,,,,هزینه مربوط به تعمیرات جزیی لوله آب، گاز و سیم‌کشی برق,Minor repairs of water and gas pipes and electrical wiring
 S-043225-1384,13,043225,1384,1403,,12_months,,,,سایر هزینه‌های نگهداری و تعمیر واحد مسکونی,Other maintenance and repair of the dwelling
 S-044411-1383,13,044411,1383,1383,,12_months,,C0225,,هزینه عمومی نظافت راه‌پله و شوت زباله,Shared cleaning of stairwell and garbage chute
 S-044412-1383,13,044412,1383,1383,,12_months,,C0226,,هزینه عمومی روشنایی، گرما و نگهداری آسانسور,"Shared lighting, heating and lift maintenance"

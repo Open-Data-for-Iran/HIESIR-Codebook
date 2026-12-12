@@ -8,7 +8,8 @@ from textwrap import wrap
 from typing import TYPE_CHECKING
 
 from ..api.category import Category
-from .formatting import event_label, event_notes, sides, title
+from ..classifications import LAST_OLD_SCHEME_YEAR
+from .formatting import classification_warning, event_label, event_notes, sides, title
 
 if TYPE_CHECKING:
     from ..api.history import History
@@ -41,6 +42,8 @@ def _svg(h: History) -> str:
     width = left + step * len(years) + 24
     bottom = 102 + 30 * max(1, len(lanes))
     events = []
+    if warning := classification_warning(h):
+        events.append((min(last, max(first, LAST_OLD_SCHEME_YEAR + 1)), warning, "#a23131"))
     for c in h.visible_changes:
         description = " · ".join([event_label(c), sides(c), *event_notes(h, c)])
         events.append((c.year, description, "#80551a"))

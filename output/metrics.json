@@ -1,8 +1,9 @@
 {
   "questionnaires": {
-    "years": 21,
-    "items": 22864,
+    "years": 22,
+    "items": 23519,
     "items_by_year": {
+      "1382": 655,
       "1383": 1239,
       "1384": 1281,
       "1385": 1286,
@@ -27,9 +28,9 @@
     }
   },
   "misreads": {
-    "total": 7,
-    "labels": 11,
-    "caption": 5,
+    "total": 8,
+    "labels": 12,
+    "caption": 6,
     "lost_mark": 1,
     "split_glyphs": 1
   },
@@ -43,18 +44,18 @@
     "retext_header": 1
   },
   "labels": {
-    "total": 28261,
-    "canonical": 2934,
-    "punctuation": 3533,
-    "typos": 126,
-    "intended": 235,
-    "writing": 730,
+    "total": 29053,
+    "canonical": 3127,
+    "punctuation": 3851,
+    "typos": 130,
+    "intended": 240,
+    "writing": 755,
     "wordings": 163,
-    "autocorrect": 3485,
-    "decisions": 90
+    "autocorrect": 4109,
+    "decisions": 91
   },
   "label_decisions": {
-    "total": 51
+    "total": 52
   },
   "typos": {
     "total": 36
@@ -66,21 +67,21 @@
     "total": 43
   },
   "canonical": {
-    "total": 1119
+    "total": 1247
   },
   "autocorrect": {
-    "total": 367,
-    "compound": 60,
-    "folded": 4,
-    "glued_vav": 56,
-    "glued_words": 38,
-    "joined_plural": 6,
-    "learned": 155,
-    "spaced_suffix": 14,
+    "total": 789,
+    "compound": 80,
+    "folded": 8,
+    "glued_vav": 190,
+    "glued_words": 146,
+    "joined_plural": 20,
+    "learned": 284,
+    "spaced_suffix": 27,
     "variant": 34
   },
   "series": {
-    "total": 1723,
+    "total": 2378,
     "asked_last_year": 1042
   },
   "changes": {
@@ -113,7 +114,7 @@
   },
   "code_reuse": 6,
   "groups": {
-    "total": 1079,
+    "total": 1206,
     "made": 314,
     "flows": {
       "total": 188,

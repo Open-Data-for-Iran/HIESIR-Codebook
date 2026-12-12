@@ -1,5 +1,9 @@
 # Architecture and data decisions
 
+## Classification boundary in data 0.7.0
+
+The 1382 questionnaire adds annual records to the existing tables. Keep its 3+2 digit codes separate from 1383 onward when building series, header histories and change candidates. A code match alone cannot establish continuity. Default questionnaire histories stay within the reference classification. Explicit requests across the boundary show missing years and a warning. Research classifications can span both.
+
 The production pipeline records what was observed, corrected and inferred.
 Researchers can open the published data without a checkout, PDFs or matching
 software. A history explains links over time. Establishing which expenditures
