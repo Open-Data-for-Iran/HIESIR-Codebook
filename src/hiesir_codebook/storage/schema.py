@@ -13,6 +13,8 @@ def _list(one: str) -> str:
 # column -> (type, what it means, constraints); a file may mean something else
 # by a column (OVERRIDES)
 FIELDS: dict[str, tuple[str, str, dict]] = {
+    "agent": ("string", "Person or model that made the decision.", {"required": True}),
+    "checked": ("boolean", "Whether a person has checked the decision.", {"required": True}),
     "year": ("integer", "Survey year, in the Iranian (Solar Hijri) calendar.", {"required": True}),
     "expenditure_code": (
         "string",

@@ -95,6 +95,12 @@ class Item:
                 return category
         raise KeyError((self.year, self.code, level))
 
+    def previous(self, *, change: bool = False) -> Collection[Item]:
+        return self._cb._changes.adjacent(self, -1, change)
+
+    def next(self, *, change: bool = False) -> Collection[Item]:
+        return self._cb._changes.adjacent(self, 1, change)
+
     def categories_in(self, classification: str, *, status: Status = "full") -> Collection[Category]:
         """Membership across all branches of a registered annual scheme."""
         scheme = self._cb.classification(classification, year=self.year)

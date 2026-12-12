@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+from functools import cached_property
 from pathlib import Path
 from typing import Literal
 
@@ -9,6 +11,7 @@ from ..classifications import Classification
 from ..storage.index import Index
 from ..storage.loader import Tables, load
 from .category import Category
+from .change import Change, ChangeLog, Origin
 from .collections import Collection
 from .item import Item
 from .questionnaire import Questionnaire
@@ -57,6 +60,44 @@ class Codebook:
     def __getitem__(self, year: int) -> Questionnaire:
         self._index.check_year(year)
         return Questionnaire(self, year)
+
+    @cached_property
+    def _changes(self) -> ChangeLog:
+        return ChangeLog(self)
+
+    def change(self, change_id: str) -> Change:
+        """Look up a recorded item, header or composition link in this release."""
+        return self._changes.by_id[change_id]
+
+    def changes(
+        self,
+        year: int | None = None,
+        *,
+        years: Iterable[int] | None = None,
+        kind: Kind | None = None,
+        type: str | None = None,
+        checked: bool | None = None,
+        origin: Origin | None = None,
+    ) -> tuple[Change, ...]:
+        """Events by destination year. Request origin='composition' for all raw flows."""
+        if year is not None and years is not None:
+            raise ValueError("Specify either year or years")
+        if kind not in (None, "item", "category"):
+            raise ValueError("kind must be 'item' or 'category'")
+        if origin not in (None, "decision", "composition", "observation"):
+            raise ValueError("origin must be 'decision', 'composition' or 'observation'")
+        selected = set(years) if years is not None else set(self._years(year))
+        for y in selected:
+            self._index.check_year(y)
+        return tuple(
+            event
+            for event in self._changes.events
+            if event.year in selected
+            and (kind is None or event.kind == kind)
+            and (type is None or event.type == type)
+            and (checked is None or event.checked is checked)
+            and (event.origin == origin if origin else not event.header_ids)
+        )
 
     def _item_at(self, offset: int) -> Item:
         row = self._items.row(offset, named=True)

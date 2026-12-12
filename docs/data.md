@@ -10,7 +10,7 @@ See [Codebook concepts](concepts.md) for annual keys, raw-code corrections and a
 ## Quick start
 
 Open the results from the repository root, or pass the path to an unpacked
-0.3.x data release containing `datapackage.json`. This reads local files only.
+0.3.x or 0.4.x data release containing `datapackage.json`. This reads local files only.
 
 ```python
 from hiesir_codebook import Codebook

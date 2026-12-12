@@ -23,6 +23,8 @@ class Index:
             raise ValueError("years.csv: no year has status 'covered'")
 
         groups = {r["group_id"]: r for r in tables.groups.iter_rows(named=True)}
+        self.group_ids: dict[ItemKey, str] = {}
+        group_observations: dict[str, set[ItemKey]] = defaultdict(set)
         self.pdf_urls = {
             year: url for year, url in tables.pdfs.select("year", "url").iter_rows() if year in self.years
         }
@@ -46,12 +48,20 @@ class Index:
             if series_codes.get(sid) != code:
                 raise ValueError(f"items.csv: {year} {code} disagrees with series_id {sid}")
             annual[year].append(row)
+            for level in (2, 3, 4):
+                gid = row[f"group_l{level}"]
+                if gid:
+                    key = year, groups[gid]["code"]
+                    if self.group_ids.setdefault(key, gid) != gid:
+                        raise ValueError(f"groups.csv: ambiguous annual category {key}")
+                    group_observations[gid].add(key)
             self.annual_offsets[year].append(offset)
             self.items[year, code] = offset
             numeric[year, int(code)].append(code)
             observations[sid].append((year, code))
         self.numeric = {key: tuple(sorted(values)) for key, values in numeric.items()}
         self.observations = {sid: tuple(sorted(keys)) for sid, keys in observations.items()}
+        self.group_observations = {gid: tuple(sorted(keys)) for gid, keys in group_observations.items()}
         self.classifications = {
             ("questionnaire", year): questionnaire_from_rows(year, rows, groups)
             for year, rows in annual.items()

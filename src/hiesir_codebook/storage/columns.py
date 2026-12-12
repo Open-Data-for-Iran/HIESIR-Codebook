@@ -75,6 +75,8 @@ CHANGE_COLUMNS = [
     "note",
     "from_label_fa",
     "to_label_fa",
+    "agent",
+    "checked",
 ]
 CHANGE_SERIES_COLUMNS = ["change_id", "side", "series_id"]
 GROUP_HEADER_CHANGE_GROUPS_COLUMNS = ["change_id", "side", "group_id"]
@@ -121,6 +123,8 @@ GROUP_HEADER_CHANGE_COLUMNS = [
     "to_code",
     "from_label_fa",
     "to_label_fa",
+    "agent",
+    "checked",
 ]
 YEAR_COLUMNS = ["year", "status", "pdfs", "items", "note_en", "note_fa"]
 PDF_COLUMNS = ["year", "area", "name", "kind", "bytes", "sha256", "url"]

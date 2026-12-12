@@ -82,6 +82,12 @@ class Category:
             self._cb.item(self.year, code) for code in self._scheme.codes(self.code, status=status)
         )
 
+    def previous(self, *, change: bool = False) -> Collection[Category]:
+        return self._cb._changes.adjacent(self, -1, change)
+
+    def next(self, *, change: bool = False) -> Collection[Category]:
+        return self._cb._changes.adjacent(self, 1, change)
+
     @property
     def source(self) -> Source | None:
         if self.classification != "questionnaire":

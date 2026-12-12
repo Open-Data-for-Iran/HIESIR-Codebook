@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .category import Category
+    from .change import Change, Origin
     from .codebook import Codebook
     from .collections import Collection
     from .item import Item
@@ -23,6 +24,16 @@ class Questionnaire:
 
     def items(self) -> Collection[Item]:
         return self._cb.items(year=self.year)
+
+    def changes(
+        self,
+        *,
+        kind: Kind | None = None,
+        type: str | None = None,
+        checked: bool | None = None,
+        origin: Origin | None = None,
+    ) -> tuple[Change, ...]:
+        return self._cb.changes(self.year, kind=kind, type=type, checked=checked, origin=origin)
 
     def category(self, code: str, *, classification: str = "questionnaire") -> Category:
         return self._cb.category(self.year, code, classification=classification)

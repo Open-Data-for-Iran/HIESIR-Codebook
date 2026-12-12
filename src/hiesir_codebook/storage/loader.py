@@ -1,4 +1,4 @@
-"""Read a local results directory or an unpacked 0.3.x data release offline."""
+"""Read a local results directory or an unpacked 0.3.x or 0.4.x data release offline."""
 
 from __future__ import annotations
 
@@ -46,8 +46,8 @@ def _manifest(path: Path) -> tuple[str, dict[str, list[str]]]:
     if not isinstance(data, dict) or data.get("name") != NAME:
         raise ValueError(f"{path}: expected package name {NAME}")
     version = data.get("version")
-    if not isinstance(version, str) or not re.fullmatch(r"0\.3\.[0-9]+", version):
-        raise ValueError(f"{path}: unsupported version {version!r}, expected 0.3.x")
+    if not isinstance(version, str) or not re.fullmatch(r"0\.[34]\.[0-9]+", version):
+        raise ValueError(f"{path}: unsupported version {version!r}, expected 0.3.x or 0.4.x")
     headers = {}
     try:
         for resource in data["resources"]:
@@ -71,9 +71,13 @@ def _manifest(path: Path) -> tuple[str, dict[str, list[str]]]:
     return version, headers
 
 
-def _read(path: Path, declared: list[str] | None) -> pl.DataFrame:
+def _read(path: Path, declared: list[str] | None, version: str | None) -> pl.DataFrame:
     header = csv_io.columns(path)
     expected = BY_FILE[path.name]
+    if path.name in ("changes.csv", "group_header_changes.csv") and (
+        (version and version.startswith("0.3.")) or (version is None and "checked" not in header)
+    ):
+        expected = [column for column in expected if column not in ("checked", "agent")]
     if sorted(header) != sorted(expected):
         raise ValueError(f"{path}: expected columns {expected}, found {header}")
     if declared is not None and header != declared:
@@ -116,7 +120,7 @@ def load(folder: Path) -> tuple[str | None, Tables]:
         raise NotADirectoryError(f"Expected a results directory or unpacked release: {folder}")
     descriptor = folder / "datapackage.json"
     version, headers = _manifest(descriptor) if descriptor.exists() else (None, {})
-    frames = {file[:-4]: _read(folder / file, headers.get(file)) for file in BY_FILE}
+    frames = {file[:-4]: _read(folder / file, headers.get(file), version) for file in BY_FILE}
     for file, (_, _, relationships) in RESOURCES.items():
         for columns, target, keys in relationships:
             values = frames[file[:-4]].select(columns).drop_nulls()

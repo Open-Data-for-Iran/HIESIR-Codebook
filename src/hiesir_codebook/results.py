@@ -189,6 +189,26 @@ def read_alerts(path: Path, series_ids: list[str], years: list[int]) -> list[dic
     return rows
 
 
+def _attach_review(rows: list[dict], path: Path, kind: str) -> None:
+    """Match accepted decisions by complete participant sets, independent of ID and order."""
+
+    def key(row):
+        return frozenset(row[f"from_{kind}"].split()), frozenset(row[f"to_{kind}"].split())
+
+    decisions = {}
+    for row in csv_io.read(path):
+        if row["type"] == "unrelated":
+            continue
+        if key(row) in decisions or row["checked"] not in ("true", "false") or not row["agent"].strip():
+            raise ValueError(f"{path}: duplicate decision or invalid review fields for {row[f'from_{kind}']}")
+        decisions[key(row)] = row
+    for change in rows:
+        decision = decisions.get(key(change))
+        if decision is None or decision["type"] != change["type"]:
+            raise ValueError(f"{path}: no matching decision for {change['change_id']}")
+        change.update(agent=decision["agent"], checked=decision["checked"])
+
+
 def build(
     corrected: Path = CORRECTED,
     items: Path = ITEMS,
@@ -201,6 +221,8 @@ def build(
     code_corrections: Path = CURATED_DATA / "code_corrections.csv",
     years: list[int] = YEARS,
     alerts: Path = CURATED_RESULTS / "alerts.csv",
+    item_decisions: Path = CURATED_ITEMS / "changes.csv",
+    header_decisions: Path = CURATED_GROUPS / "header_changes.csv",
 ) -> dict[str, tuple[list[str], list[dict[str, str]]]]:
     """Every results table, by file name: (columns, rows)."""
     series = read_series(items / "series.csv", years)
@@ -368,6 +390,8 @@ def build(
         }
         for c in csv_io.read(groups / "header_changes.csv")
     ]
+    _attach_review(out_changes, item_decisions, "series")
+    _attach_review(out_group_header_changes, header_decisions, "group")
     out_group_header_change_groups = [
         {"change_id": c["change_id"], "side": side, "group_id": g}
         for c in out_group_header_changes
@@ -506,6 +530,8 @@ def main(
         data,
         curated_data / "code_corrections.csv",
         alerts=curated_results / "alerts.csv",
+        item_decisions=curated_items / "changes.csv",
+        header_decisions=curated_groups / "header_changes.csv",
     )
     for name, (header, rows) in tables.items():
         csv_io.write(out / name, header, rows)

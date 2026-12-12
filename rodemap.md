@@ -6,7 +6,7 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Steps 0 through 3 are complete. Continue with Step 4.
+Steps 0 through 4 are complete. Continue with Step 5.
 Treat each checkbox as a small change that can be reviewed
 independently. Mark a step complete when its acceptance check passes. Add tests
 alongside each change. The API examples below describe the target interface.
@@ -14,7 +14,7 @@ alongside each change. The API examples below describe the target interface.
 | Suggested Python release | Steps | Usable result |
 |---|---|---|
 | 0.2.0 | 0–3 | Browse a questionnaire and inspect an item or category |
-| 0.3.0 | 4–6 | Follow changes across years and inspect original wording |
+| 0.3.0 | 4–6.5 | Follow changes across years, inspect original wording and review usability |
 | 0.4.0 | 7–8 | Reconstruct exact selections and discover broader bundles |
 | 0.5.0 | 9–10 | Evaluate approximate comparisons and export mappings |
 | 1.0.0 | 11 | Install and use a documented, stable API |
@@ -225,26 +225,28 @@ their questionnaire paths. Tests also cover inferred and combined headers,
 missing pages, alerts, search across gaps and overlapping local definitions.
 See [annual browsing](docs/concepts.md) and [local schemes](docs/classifications.md).
 
-### Step 4 — Expose changes consistently
+### Step 4 — Expose changes consistently (complete)
 
 **Start in** `linking/changes.py`, `linking/groups.py`, `results.py`,
 `package.py` and new `api/change.py`.
 
-- [ ] Map item changes, category header decisions and category composition
+- [x] Map item changes, category header decisions and category composition
   flows into a common view. Preserve their distinct evidence and connect
   related records so a single event is not announced twice.
-- [ ] Resolve `before` and `after` to annual participants. Preserve all sides
+- [x] Resolve `before` and `after` to annual participants. Preserve all sides
   of a merge, split or regrouping as one relationship.
-- [ ] Expose year, type, detail, recall changes, notes and available evidence.
+- [x] Expose year, type, detail, recall changes, notes and available evidence.
   Carry review status, agent and confidence through the results where recorded.
   Keep absent review information distinguishable from an unchecked decision.
-- [ ] Derive introductions and disappearances where no link is established.
+- [x] Derive introductions and disappearances where no link is established.
   Distinguish questionnaire boundaries and missing observations from known breaks.
-- [ ] Implement `cb.change(id)`, filtered `cb.changes(...)`, `previous()`
+- [x] Implement `cb.change(id)`, filtered `cb.changes(...)`, `previous()`
   and `next()`. Return collections for navigation even with one participant.
 
-**Done when** the 1389 hamburger merge returns three items before and one after,
-and unrelated reuse of a code never creates a continuation.
+**Acceptance check** Run `uv run --locked pytest tests/test_change_api.py`.
+The 1389 hamburger merge returns three items before and one after. Unrelated
+reuse of `011247` creates no link. Data schema 0.4.0 adds review metadata to
+the two decision tables. The reader also accepts 0.3.x with unknown review status.
 
 ### Step 5 — Build History and historical traversal
 
@@ -286,6 +288,20 @@ under `output/2_corrected/`. Compare with `web/explorer/src/`.
 
 **Done when** a spacing-only change is invisible in the summary, discoverable
 in the full history and traceable to its source. Scope warnings remain visible.
+
+### Step 6.5 — External review of Phase II
+
+- [ ] Give a Python developer the experimental API and examples. Ask them to
+  review naming, return types, error handling and how easily new classifications
+  can be added.
+- [ ] Ask an HIES researcher to find an item, trace a merge in both directions,
+  investigate a reused code and inspect a minor wording difference using only
+  the public guides. Record where they needed internal concepts or assistance.
+- [ ] Triage feedback, revise examples and tests, and record unresolved
+  methodological questions for Step 7.
+
+**Done when** both perspectives have been reviewed and the exploration API
+is ready to support comparison work.
 
 ## Phase III — Comparison
 

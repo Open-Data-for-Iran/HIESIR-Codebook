@@ -3,8 +3,8 @@
 **Search across years. Choose a year to identify an item or category.**
 The year tells you which questionnaire, wording and membership you are starting from.
 
-The [offline Python API](data.md#quick-start) supports annual browsing and search.
-Change queries, histories and bundles are planned for later steps.
+The [offline Python API](data.md#quick-start) supports annual browsing, search
+and change queries. Histories and comparison bundles are planned for later steps.
 
 ## Browse one questionnaire
 
@@ -70,9 +70,45 @@ isolate just that item. The broader bundle is an alternative that expands
 the 1388 selection. History should show the merge and explain this trade-off.
 
 ```python
-print(cb.item(1389, "011241").category)
-print(cb.category(1388, "01124").items.to_frame())
+combined = cb.item(1389, "011241")
+print(combined.previous().to_frame())
+merges = cb[1389].changes(kind="item", type="merged")
+merge = next(c for c in merges if combined in c.after)
+print(merge.before, merge.after)
+print(cb.change(merge.id).note)
 ```
+
+`previous()` and `next()` return collections for the adjacent year. Use
+`cb.item(1395, "011241").previous(change=True)` to skip repeated observations
+and go straight to the last items before the merge. A link describes the whole
+transition. It does not imply that each participant equals every other one.
+Code `011247` illustrates unrelated reuse. The soup item in 1383 has no
+successor, even though another item has that code in 1384.
+
+## Filter changes and inspect evidence
+
+```python
+print(cb.changes(years=[1384, 1389], kind="item", type="recoded"))
+print(len(cb.changes(checked=False)))
+header = cb.changes(kind="category", origin="decision")[0]
+for flow in header.flows:
+    print(flow.change.id, flow.type, flow.from_share, flow.to_share, flow.exact)
+```
+
+The event year is the destination year. `cb.changes()` returns a tuple.
+Use `year` or `years` for selected transitions. Choose one source with `origin`.
+
+| Origin | Interpretation |
+|---|---|
+| `decision` | Item or header relationship. Inspect `detail`, `recall`, `note`, `decision`, `confidence`, `agent` and `checked`. |
+| `composition` | Calculated link between category contents. Inspect `score` and `header_ids`. The default listing nests linked flows under their header decisions. This filter returns every composition link. |
+| `observation` | An unlinked first appearance (`introduced`) or first year absent (`discontinued`). These events have no recorded ID. Coverage boundaries and internal gaps alone create no event. |
+
+Questionnaire categories follow header decisions first, then composition links
+when no decision exists in that direction. A local category has no recorded
+historical links. Review status in the 0.4.x decision tables distinguishes
+human-checked (`True`) from unchecked (`False`). Older 0.3.x releases and
+calculated events give `None` and are excluded from both review filters.
 
 ## Look up an item
 
