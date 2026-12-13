@@ -38,6 +38,15 @@ jobs:
               exit 1
             fi
           fi
+      # Restore the previous records even after a manifest or dependency change.
+      # Pytest checks the actual PDF hash and installed Dabir revision per year.
+      - name: Restore verified extraction hashes
+        uses: actions/cache@v4
+        with:
+          path: .pytest_cache/v/extraction
+          key: extraction-v1-${{ hashFiles('data/pdfs.csv', 'uv.lock') }}
+          restore-keys: |
+            extraction-v1-
       - name: Tests (output/ must be up to date; with the PDFs, 1_extracted/ too)
         run: uv run --no-sync pytest -m "slow or not slow"
       - name: Lint

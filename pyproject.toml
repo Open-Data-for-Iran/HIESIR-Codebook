@@ -56,10 +56,9 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# the slow tests re-extract every PDF (about 5 minutes): only when asked
-# (-m slow), and in CI, which runs everything
+# Check extraction on request (-m slow) and in CI. Cache verified years by PDF and Dabir.
 addopts = "-m 'not slow'"
-markers = ["slow: re-extracts every PDF (needs data/pdf/); run with -m slow"]
+markers = ["slow: verify PDF extractions (needs data/pdf/); run with -m slow"]
 
 [tool.uv.sources]
 dabir = { git = "https://github.com/Open-Data-for-Iran/Dabir.git", rev = "5fc8150746cd1a156f512ea656c7e6ca3f104262" }

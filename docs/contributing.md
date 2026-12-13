@@ -176,15 +176,22 @@ importing IPython. Restart it if a card does not show.
 
 ```bash
 uv run pytest                     # everything but the slow tests (under a minute)
-uv run pytest -m slow             # the slow ones: re-extract every PDF (about 5 minutes; needs data/pdf/)
+uv run pytest -m slow             # verify PDF extraction using the cache (needs data/pdf/)
+uv run pytest -m slow --cache-clear  # clear pytest's cache and re-extract all years
 uv run pytest -m "slow or not slow"   # all, as CI runs them
 uv run ruff check . && uv run ruff format --check .
 ```
 
-The slow tests re-extract every year and compare byte-for-byte with
-`output/1_extracted/`. `uv run pytest` skips them; run them with `-m slow`
-whenever extraction can change (Dabir, `misreads.csv`, the PDF reader), and
-CI runs them on every push. When an extractor change is intended, regenerate with
+The slow tests record each PDF's SHA-256 and the installed Dabir version and Git
+revision after a successful byte-for-byte comparison with `output/1_extracted/`.
+CI restores these records across runs. A changed PDF triggers extraction for that
+year. A Dabir change or an empty cache triggers extraction for every available year.
+On a cache hit the test still checks the questionnaire and report hashes.
+
+Changes to our own extraction code do not invalidate this cache. Run
+`uv run pytest -m slow --cache-clear` to test such changes locally. To force a
+fresh run in CI, delete the relevant `extraction-v1-` caches in GitHub Actions.
+When an extractor change is intended, regenerate with
 `uv run hiesir-codebook extract` and review the CSV diff before committing.
 Fast tests also check that `output/2_corrected/`, `output/3_items/`,
 and `output/4_groups/` are up to date; after changing `curated/` or the code, run

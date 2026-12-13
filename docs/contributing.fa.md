@@ -164,15 +164,22 @@ IPython شکست بخورند. اگر کارتی نمایش داده نشد، آ
 
 ```bash
 uv run pytest                     # everything but the slow tests (under a minute)
-uv run pytest -m slow             # the slow ones: re-extract every PDF (about 5 minutes; needs data/pdf/)
+uv run pytest -m slow             # verify PDF extraction using the cache (needs data/pdf/)
+uv run pytest -m slow --cache-clear  # clear pytest's cache and re-extract all years
 uv run pytest -m "slow or not slow"   # all, as CI runs them
 uv run ruff check . && uv run ruff format --check .
 ```
 
-آزمون‌های کند همه سال‌ها را دوباره استخراج و بایت‌به‌بایت با
-`output/1_extracted/` مقایسه می‌کنند. `uv run pytest` از آن‌ها می‌گذرد؛ هر بار که
-استخراج ممکن است تغییر کند (Dabir، `misreads.csv`، خواننده PDF) آن‌ها را با `-m slow`
-اجرا کنید، و CI در هر push اجرایشان می‌کند. وقتی تغییری در استخراج‌گر عمدی است، با
+آزمون‌های کند پس از مقایسهٔ موفق بایت‌به‌بایت با `output/1_extracted/`، هش SHA-256
+هر PDF و نسخه و شناسهٔ کامیت Dabir را ذخیره می‌کنند. CI این اطلاعات را در اجراهای
+بعدی بازیابی می‌کند. با تغییر PDF فقط همان سال و با تغییر Dabir یا خالی بودن
+حافظهٔ نهان همهٔ سال‌های موجود دوباره استخراج می‌شوند. در اجراهای دیگر هم هش
+پرسش‌نامه و گزارش هر سال بررسی می‌شود.
+
+تغییر کد استخراج این پروژه باعث استخراج دوباره نمی‌شود. برای آزمودن این تغییرات
+در محیط محلی `uv run pytest -m slow --cache-clear` را اجرا کنید. برای اجرای دوباره
+در CI، حافظه‌های نهان مرتبط با پیشوند `extraction-v1-` را در GitHub Actions
+حذف کنید. وقتی تغییری در استخراج‌گر عمدی است، با
 `uv run hiesir-codebook extract` دوباره بسازید و پیش از commit تفاوت‌های CSV را
 بازبینی کنید. آزمون‌های سریع هم بررسی می‌کنند که `output/2_corrected/`،
 `output/3_items/` و `output/4_groups/` به‌روز باشند؛ پس از تغییر `curated/` یا
