@@ -42,7 +42,8 @@ stretches a ``word`` row of ``writing.csv`` matches to that row, so a hand
 decision always wins.
 
 The ``autocorrect`` command (:mod:`.words`) writes ``canonical.csv`` and
-``words.csv`` from this same table; ``metrics`` counts what each column changes.
+``words.csv`` from this same table. ``label_changes.csv`` keeps yearly counts
+for the intermediate steps that the questionnaire CSVs do not retain.
 
 ``--check`` adds the code usage table
 (``data/code_usage.csv``): the evidence for each
@@ -58,7 +59,7 @@ from typing import NamedTuple
 
 import polars as pl
 
-from .. import CORRECTED, CSV_COLUMNS, EXTRACTED, SUPPORTED_YEARS, write_table
+from .. import CORRECTED, CSV_COLUMNS, EXTRACTED, SUPPORTED_YEARS, read_table, write_table
 from ..usage import CODE_USAGE
 from .corrections import CORRECTIONS, check_occurrence, corrected_questionnaires, load_corrections, verify
 from .fixes import CANONICAL, HAND, TYPOS, WORDS, WRITING, Fix, Fixes, read_hand
@@ -188,6 +189,24 @@ def labels(
     return df.select("year", key.alias("key"), pl.col("intended").alias("description"))
 
 
+def _label_changes(df: pl.DataFrame) -> pl.DataFrame:
+    """Count changed rows while the intermediate labels are still available."""
+
+    def changed(before: str, after: str) -> pl.Expr:
+        return pl.col(before) != pl.col(after)
+
+    return df.group_by("year").agg(
+        canonical=changed("intended", "canonical").sum(),
+        punctuation=changed("canonical", "house_style").sum(),
+        typos=changed("description", "typos").sum(),
+        # Both writing steps can change the same label. Count that row once.
+        writing=(changed("house_style", "letters") | changed("words", "spelling")).sum(),
+        wordings=changed("spelling", "label").sum(),
+        autocorrect=changed("letters", "words").sum(),
+        decisions=changed("typos", "intended").sum(),
+    )
+
+
 def correct(
     years: Iterable[int] = SUPPORTED_YEARS,
     extracted: Path = EXTRACTED,
@@ -222,6 +241,13 @@ def correct(
         rows = rows.with_columns(pl.col("label").alias("description"))
         columns = [c for c in COLUMNS if c in rows.columns]
         write_table(rows.select(columns), out / f"questionnaire_{year}.csv")
+    summary = out / "label_changes.csv"
+    counts = _label_changes(df)
+    if summary.exists() and set(years) != set(SUPPORTED_YEARS):
+        # A partial correction leaves the other years' questionnaires in place.
+        previous = read_table(summary).cast(counts.schema).filter(~pl.col("year").is_in(years))
+        counts = pl.concat([previous, counts])
+    write_table(counts.sort("year"), summary)
     return df
 
 

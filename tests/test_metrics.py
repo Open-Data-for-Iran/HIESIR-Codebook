@@ -19,9 +19,15 @@ def _compute():
     )
 
 
-def test_metrics_are_up_to_date():
+def test_metrics_are_up_to_date(monkeypatch):
     """output/metrics.json must match output/ and curated/; if this fails,
     run `uv run python -m hiesir_codebook.metrics` (or the whole build)."""
+    from hiesir_codebook.correction import correct
+
+    def unexpected_correction(*args, **kwargs):
+        pytest.fail("Metrics must read the saved correction outputs")
+
+    monkeypatch.setattr(correct, "corrected", unexpected_correction)
     assert metrics.to_json(_compute()) == (ROOT / "output" / "metrics.json").read_text(encoding="utf-8")
 
 

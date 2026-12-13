@@ -127,8 +127,8 @@ def test_corrected_is_up_to_date(tmp_path):
         ROOT / "curated" / "2_corrected" / "corrections.csv",
         (ROOT / "curated" / "2_corrected" / "typos.csv", ROOT / "curated" / "2_corrected" / "writing.csv"),
     )
-    for year in SUPPORTED_YEARS:
-        name = f"questionnaire_{year}.csv"
+    names = [f"questionnaire_{year}.csv" for year in SUPPORTED_YEARS]
+    for name in [*names, "label_changes.csv"]:
         assert (tmp_path / name).read_bytes() == (ROOT / "output" / "2_corrected" / name).read_bytes(), name
 
 
@@ -154,6 +154,9 @@ def test_build_applies_the_canonical_word_fixes(tmp_path):
         tmp_path / "words.csv",
     )
     out = tmp_path / "out"
+    # Rebuilding a single year must retain the other years' saved counts.
+    previous = read_table(ROOT / "output/2_corrected/label_changes.csv")
+    write_table(previous, out / "label_changes.csv")
     correct(
         [1383],
         extracted,
@@ -166,6 +169,9 @@ def test_build_applies_the_canonical_word_fixes(tmp_path):
         misreads=tmp_path / "no_misreads.csv",
     )
     assert read_table(out / "questionnaire_1383.csv").to_dicts()[0]["description"] == "سایر وسایل"
+    counts = read_table(out / "label_changes.csv")
+    assert counts.remove(year="1383").equals(previous.remove(year="1383"))
+    assert counts.filter(year="1383")["autocorrect"].item() == "1"
 
 
 # --- the hand fixes: typos.csv, writing.csv ---------------------------------------

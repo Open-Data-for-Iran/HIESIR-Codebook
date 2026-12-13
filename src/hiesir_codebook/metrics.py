@@ -33,8 +33,8 @@ from . import (
     read_table,
 )
 from .correction import corrections as step1
-from .correction.fixes import Fixes, read_hand
-from .correction.labels import LabelFix, read_labels
+from .correction.fixes import read_hand
+from .correction.labels import read_labels
 from .correction.misreads import Misread, read_misreads
 from .correction.wordings import read_wordings
 from .linking.changes import MANY, ONE_TO_ONE, code_reuse
@@ -121,28 +121,24 @@ def _content(rows: list[dict[str, str]]) -> dict[str, int]:
     }
 
 
-def _labels(extracted: Path, corrections: Path, fixes: Fixes, rows: list[LabelFix]) -> dict[str, int]:
-    """How many descriptions (items, headers and section titles, all years)
-    each label step of the correction changes: the columns of the traced table
-    compared one with the next."""
-    from .correction.correct import corrected
+def _questionnaires(folder: Path) -> tuple[dict[str, int], dict[str, int]]:
+    """Read each corrected questionnaire once and add the saved intermediate counts."""
+    item_years = {}
+    total = intended = 0
+    for year in SUPPORTED_YEARS:
+        rows = read_table(folder / f"questionnaire_{year}.csv")
+        item_years[str(year)] = (rows["kind"] == "item").sum()
+        total += rows.height
+        intended += (rows["printed"] != rows["intended"]).sum()
 
-    df = corrected(SUPPORTED_YEARS, extracted, corrections, fixes, labels=rows)
-
-    def changed(*pairs: tuple[str, str]) -> int:
-        return df.select(pl.any_horizontal(pl.col(a) != pl.col(b) for a, b in pairs).sum()).item()
-
-    return {
-        "rows": df.height,
-        "typos": changed(("description", "typos")),
-        "decisions": changed(("typos", "intended")),
-        "intended": df.select((pl.col("printed") != pl.col("intended")).sum()).item(),
-        "canonical": changed(("intended", "canonical")),
-        "punctuation": changed(("canonical", "house_style")),
-        "autocorrect": changed(("letters", "words")),
-        "writing": changed(("house_style", "letters"), ("words", "spelling")),
-        "wordings": changed(("spelling", "label")),
-    }
+    path = folder / "label_changes.csv"
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing {path}. Run hiesir-codebook correct to generate it.")
+    counts = read_table(path)
+    if sorted(counts["year"]) != sorted(item_years):
+        raise ValueError(f"{path}: expected one row per questionnaire. Run hiesir-codebook correct.")
+    steps = counts.drop("year").cast(pl.UInt32).sum().row(0, named=True)
+    return item_years, {"total": total, "intended": intended, **steps}
 
 
 def _misread_labels(extracted: Path, misreads: list[Misread]) -> int:
@@ -175,16 +171,10 @@ def compute(
 
     fixes = step1.load_corrections(corrections)
     misreads = read_misreads(curated / "misreads.csv")
-    label_fixes = Fixes.load(hand, auto, canonical)
     label_rows = read_labels(curated / "labels.csv")
-    changed = _labels(extracted, corrections, label_fixes, label_rows)
+    item_years, changed = _questionnaires(corrected)
     auto_rows = read_table(auto).to_dicts() if auto.exists() else []
     canonical_rows = read_table(canonical).to_dicts() if canonical.exists() else []
-
-    item_years = {}
-    for y in SUPPORTED_YEARS:
-        rows = _read(corrected / f"questionnaire_{y}.csv")
-        item_years[str(y)] = sum(r["kind"] == "item" for r in rows)
 
     series = read_series(items / "series.csv")
     # as changes.main: a pair already related by any change is no reuse
@@ -209,7 +199,7 @@ def compute(
             **dict(sorted(Counter(c.action for c in fixes).items())),
         },
         "labels": {
-            "total": changed["rows"],
+            "total": changed["total"],
             "canonical": changed["canonical"],
             "punctuation": changed["punctuation"],
             "typos": changed["typos"],
