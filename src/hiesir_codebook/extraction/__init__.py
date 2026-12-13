@@ -13,6 +13,8 @@ repaired, for review; both are tracked, so a change shows in the diff.
 
 from __future__ import annotations
 
+import json
+from importlib.metadata import distribution
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -130,15 +132,45 @@ def write_report(notes: list[Note], path: Path) -> None:
     write_rows(records, REPORT_COLUMNS, path)
 
 
-def build(year: int, data: Path = DATA_DIR, csv_dir: Path = EXTRACTED) -> Path:
-    """Extract one year's questionnaire to ``<csv_dir>/questionnaire_<year>.csv``
-    and its report to ``<csv_dir>/reports/report_<year>.csv``."""
+def dabir_version() -> list[str | None]:
+    """Git builds can share a package version across multiple revisions."""
+    package = distribution("dabir")
+    source = json.loads(package.read_text("direct_url.json") or "{}")
+    return [package.version, source.get("vcs_info", {}).get("commit_id")]
+
+
+def build(year: int, data: Path = DATA_DIR, csv_dir: Path = EXTRACTED, *, force: bool = False) -> Path:
+    """Reuse an intact questionnaire and report for the same PDF and Dabir build."""
     from .lines import Notes
-    from .parse import extract_year
+    from .parse import extract_year, pdf_path
+    from .pdfs import sha256
+
+    out = csv_dir / f"questionnaire_{year}.csv"
+    report = csv_dir / "reports" / f"report_{year}.csv"
+    manifest = csv_dir / "manifest.json"
+    records = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
+    inputs = {"pdf": sha256(pdf_path(year, data)), "dabir": dabir_version()}
+    previous = records.get(str(year), {})
+
+    def outputs() -> dict[str, str]:
+        return {out.name: sha256(out), report.name: sha256(report)}
+
+    if (
+        not force
+        and previous.get("inputs") == inputs
+        and out.is_file()
+        and report.is_file()
+        and previous.get("outputs") == outputs()
+    ):
+        return out
 
     notes = Notes()
     rows = extract_year(year, data, notes)
-    out = csv_dir / f"questionnaire_{year}.csv"
     write_csv(rows, out)
-    write_report(notes.items, csv_dir / "reports" / f"report_{year}.csv")
+    write_report(notes.items, report)
+    records[str(year)] = {"inputs": inputs, "outputs": outputs()}
+    # Publish the new record only after both CSVs have been written successfully.
+    pending = manifest.with_suffix(".json.tmp")
+    pending.write_text(json.dumps(records, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    pending.replace(manifest)
     return out

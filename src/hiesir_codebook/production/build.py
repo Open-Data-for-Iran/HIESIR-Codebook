@@ -8,7 +8,7 @@ from .. import DATA_DIR, EXTRACTED, SUPPORTED_YEARS
 def build_all(data: Path = DATA_DIR, extract_pdfs: bool = True) -> None:
     """Regenerate every stage of output/ in order.
 
-    extract (PDFs -> 1_extracted, skipped when the PDFs are not available)
+    refresh changed PDFs (reuse 1_extracted when the PDF and Dabir match or PDFs are absent)
     -> correct (+ curated/2_corrected -> 2_corrected) -> series and changes
     (-> 3_items) -> the groups (-> 4_groups) -> the results, with the English
     labels (-> 5_results) -> the figures of it all (-> metrics.json). The
@@ -32,7 +32,7 @@ def build_all(data: Path = DATA_DIR, extract_pdfs: bool = True) -> None:
 
         for y in SUPPORTED_YEARS:
             build(y, data, EXTRACTED)
-        print(f"extracted {len(SUPPORTED_YEARS)} years -> {EXTRACTED}")
+        print(f"checked {len(SUPPORTED_YEARS)} years in {EXTRACTED}, reusing unchanged extractions")
         print(f"what each left out or repaired: {EXTRACTED}/reports/report_<year>.csv")
     elif extract_pdfs:
         print(f"no {data / 'pdf'}: keeping {EXTRACTED} as it is")

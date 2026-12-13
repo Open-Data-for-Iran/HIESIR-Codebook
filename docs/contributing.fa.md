@@ -15,7 +15,7 @@ GitHub این فایل‌ها را در نمایش تفاوت‌ها جمع می
 
 ```bash
 uv run hiesir-codebook --help                # every command, each with its own --help
-uv run hiesir-codebook build                 # regenerate every stage of output/
+uv run hiesir-codebook build                 # reuse current extractions and rebuild later stages
 uv run hiesir-codebook build --no-extract    # keep 1_extracted/ (no PDFs needed)
 uv run hiesir-codebook pdfs download         # the PDFs from the release, checked against data/pdfs.csv
 uv run hiesir-codebook hazm download         # hazm's word list and data files -> data/hazm/, checked
@@ -24,6 +24,12 @@ uv run hiesir-codebook extract 1383 1403     # or just some years
 uv run hiesir-codebook correct --check       # correct and check against the raw data
 uv run hiesir-codebook check-structure       # check the corrected CSVs from the CSVs alone
 ```
+
+دستور `build` هش SHA-256 هر PDF و نسخه و شناسهٔ کامیت Dabir را با
+`output/1_extracted/manifest.json` می‌سنجد. اگر هش پرسش‌نامه و گزارش هم با مقادیر
+ثبت‌شده برابر باشد، از همان فایل‌ها استفاده می‌کند. اگر فایلی تغییر کرده یا
+موجود نباشد، استخراج همان سال تکرار می‌شود. پس از تغییر کد استخراج، با دستور
+`extract` استخراج را دوباره اجرا کنید و فایل manifest را همراه CSVها ثبت کنید.
 
 ## اصلاح داده‌ها {#fixing-the-data}
 

@@ -44,7 +44,7 @@ DATA = Group("Data", sort_key=4)
 def build(*, no_extract: bool = False, data: Path = DATA_DIR) -> None:
     """Regenerate every stage of output/, in order.
 
-    extract (PDFs -> 1_extracted, skipped when the PDFs are not there) -> correct
+    refresh extraction (reuse CSVs for unchanged PDFs and Dabir) -> correct
     (-> 2_corrected) -> series and changes (-> 3_items) -> groups (-> 4_groups)
     -> results (-> 5_results) -> metrics (-> metrics.json).
 
@@ -62,7 +62,7 @@ def build(*, no_extract: bool = False, data: Path = DATA_DIR) -> None:
 
 @app.command(group=STAGES, sort_key=0)
 def extract(years: list[int] | None = None, *, data: Path = DATA_DIR, csv_dir: Path = EXTRACTED) -> None:
-    """Extract the PDFs -> output/1_extracted/ (what each left out: reports/).
+    """Force extraction of the selected PDFs, even when their CSVs are current.
 
     Parameters
     ----------
@@ -76,7 +76,7 @@ def extract(years: list[int] | None = None, *, data: Path = DATA_DIR, csv_dir: P
     from .extraction import build as build_year
 
     for y in years or SUPPORTED_YEARS:
-        print(build_year(y, data, csv_dir), flush=True)
+        print(build_year(y, data, csv_dir, force=True), flush=True)
 
 
 # (name, import path, group, the line --help shows: a lazy command is not
