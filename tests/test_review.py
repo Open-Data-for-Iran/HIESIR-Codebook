@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from hiesir_codebook import csv_io
+from hiesir_codebook import read_table, write_rows
 from hiesir_codebook.review import KINDS, key_of, review_rows, set_checked
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +13,7 @@ def test_every_decision_is_shown_with_its_change(kind):
     """One row per curated decision, in its order, each with the change it
     decides on (a type and a year from the results or the suggestions)."""
     rows = review_rows(kind, ROOT)
-    curated = csv_io.read(ROOT / KINDS[kind][0])
+    curated = read_table(ROOT / KINDS[kind][0]).to_dicts()
     assert rows["key"].to_list() == [key_of(r, kind) for r in curated]
     assert rows.filter((rows["type"] == "") | (rows["year"] == "")).height == 0
     assert rows["checked"].to_list() == [r["checked"] == "true" for r in curated]
@@ -22,20 +22,21 @@ def test_every_decision_is_shown_with_its_change(kind):
 @pytest.fixture
 def item_decisions(tmp_path):
     path = tmp_path / KINDS["items"][0]
-    with csv_io.writer(path, ["from_series", "to_series", "note", "checked"]) as writer:
-        writer.writerow(["S-011122-1383", "S-011122-1384", "new, pending", "false"])
-        writer.writerow(["S-011125-1383", "S-011125-1384", "reviewed", "true"])
-        writer.writerow(["S-011154-1383", "S-011154-1384", "unselected", "false"])
+    records = []
+    records.append(["S-011122-1383", "S-011122-1384", "new, pending", "false"])
+    records.append(["S-011125-1383", "S-011125-1384", "reviewed", "true"])
+    records.append(["S-011154-1383", "S-011154-1384", "unselected", "false"])
+    write_rows(records, ["from_series", "to_series", "note", "checked"], path)
     return path
 
 
 def test_set_checked_changes_only_that_cell(tmp_path, item_decisions):
     path = item_decisions
     before = path.read_bytes()
-    rows = csv_io.read(path)
+    rows = read_table(path).to_dicts()
     keys = [key_of(r, "items") for r in rows[:2]]
     assert set_checked("items", keys, True, tmp_path) == 1
-    after = csv_io.read(path)
+    after = read_table(path).to_dicts()
     assert [r["checked"] for r in after] == ["true", "true", "false"]
     assert [{k: v for k, v in r.items() if k != "checked"} for r in after] == [
         {k: v for k, v in r.items() if k != "checked"} for r in rows
@@ -100,7 +101,7 @@ def test_detail_of_a_merge():
 @pytest.mark.parametrize("kind", ["items", "groups"])
 def test_every_decision_says_how_sure_its_agent_is(kind):
     """Each curated decision has a confidence from 0 to 1."""
-    rows = csv_io.read(ROOT / KINDS[kind][0])
+    rows = read_table(ROOT / KINDS[kind][0]).to_dicts()
     assert all(0 <= float(r["confidence"]) <= 1 for r in rows)
 
 

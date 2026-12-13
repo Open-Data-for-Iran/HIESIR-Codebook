@@ -1,5 +1,6 @@
 import pytest
 
+from hiesir_codebook import read_table
 from hiesir_codebook.extraction.lines import Line, Notes, Rule, Segment, VRule
 from hiesir_codebook.extraction.parse import (
     DROP_NO_CODE,
@@ -232,7 +233,6 @@ def test_item_continued_on_the_next_page_is_joined():
 
 
 def test_report_groups_repeated_notes(tmp_path):
-    from hiesir_codebook import csv_io
     from hiesir_codebook.extraction import Note, write_report
 
     notes = [
@@ -247,7 +247,7 @@ def test_report_groups_repeated_notes(tmp_path):
     ]
     path = tmp_path / "report.csv"
     write_report(notes, path)
-    rows = csv_io.read(path)
+    rows = read_table(path).to_dicts()
     assert [(r["page"], r["y"], r["text"], r["count"], r["pages"]) for r in rows] == [
         ("6", "98.9", "کد", "3", "6-8"),  # 1-based, first met, one row for the heading on every page
         ("10", "", "ا", "42", "10-11"),

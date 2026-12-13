@@ -33,7 +33,7 @@ from pathlib import Path
 
 import polars as pl
 
-from . import CURATED_DATA, DATA_DIR, csv_io
+from . import CURATED_DATA, DATA_DIR, read_table
 
 Occurrence = dict[int, dict[int, int]]  # {year: {code: households}}
 Share = dict[int, dict[int, float]]  # {year: {code: percent of expenditure}}
@@ -52,7 +52,8 @@ CODE_CORRECTIONS = CURATED_DATA / "code_corrections.csv"
 def read_usage(path: Path = CODE_USAGE) -> pl.DataFrame:
     """The table with its columns typed (an empty cell is null); a missing
     column, a value of the wrong type or a year and code twice is an error."""
-    missing = [c for c in COLUMNS if c not in csv_io.columns(path)]
+    columns = pl.scan_csv(path, infer_schema=False).collect_schema()
+    missing = [c for c in COLUMNS if c not in columns]
     if missing:
         raise ValueError(f"{path.name}: no column {', '.join(missing)} (expected {', '.join(COLUMNS)})")
     df = pl.read_csv(path, columns=list(COLUMNS), schema_overrides=SCHEMA).select(COLUMNS)
@@ -89,7 +90,7 @@ def load_code_corrections(path: Path = CODE_CORRECTIONS) -> CodeCorrections:
     if not path.exists():
         return {}
     out: CodeCorrections = {}
-    for r in csv_io.read_frame(path).iter_rows(named=True):
+    for r in read_table(path).iter_rows(named=True):
         right = r["expenditure_code"].strip()
         out.setdefault(int(r["year"]), {})[int(r["data_code"])] = int(right) if right else None
     return out

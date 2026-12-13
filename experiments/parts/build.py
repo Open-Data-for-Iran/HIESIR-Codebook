@@ -7,14 +7,16 @@ from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
-from hiesir_codebook import csv_io
+import polars as pl
+
+from hiesir_codebook import read_table, write_table
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 
 def rows(table):
-    return csv_io.read(ROOT / "output/5_results" / f"{table}.csv")
+    return read_table(ROOT / "output/5_results" / f"{table}.csv").to_dicts()
 
 
 def entries(value):
@@ -23,7 +25,7 @@ def entries(value):
 
 def load_readings(curated=ROOT / "curated"):
     readings = {}
-    for row in csv_io.read(curated / "2_corrected/parts.csv"):
+    for row in read_table(curated / "2_corrected/parts.csv").iter_rows(named=True):
         label = row["label_fa"]
         if not label or label in readings or not row["members"]:
             raise ValueError(f"Missing or duplicate reading for {label}")
@@ -60,7 +62,7 @@ def load_readings(curated=ROOT / "curated"):
             "example_residual": row["example_residual"],
             "unresolved": row["unresolved"],
         }
-    rules = csv_io.read(curated / "3_items/composition_rules.csv")
+    rules = read_table(curated / "3_items/composition_rules.csv").to_dicts()
     index = {}
     for number, rule in enumerate(rules, 1):
         key = rule["case"], rule["level"], rule["heading"]
@@ -100,7 +102,7 @@ def load_readings(curated=ROOT / "curated"):
         bindings[key] = reading
     if len(used) != len(rules):
         raise ValueError(f"Unused composition rules: {sorted(set(range(1, len(rules) + 1)) - used)}")
-    for row in csv_io.read(curated / "3_items/part_inferences.csv"):
+    for row in read_table(curated / "3_items/part_inferences.csv").iter_rows(named=True):
         key = int(row["year"]), row["code"]
         reading = bindings[key]
         if not row["residual"] or reading["residual"] != row["residual"]:
@@ -338,7 +340,7 @@ def survey(readings, out):
                 "annotated": str(label in annotated).lower(),
             }
         )
-    csv_io.write(out / "inventory.csv", list(inventory[0]), inventory)
+    write_table(pl.DataFrame(inventory, schema=list(inventory[0])), out / "inventory.csv")
     print(len(inventory), "labels", dict(counts))
 
 

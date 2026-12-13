@@ -3,7 +3,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from hiesir_codebook import CSV_COLUMNS, SUPPORTED_YEARS, csv_io
+from hiesir_codebook import CSV_COLUMNS, SUPPORTED_YEARS, read_table, write_table
 from hiesir_codebook.correction.correct import correct
 from hiesir_codebook.correction.corrections import Correction, apply_corrections
 from hiesir_codebook.correction.fixes import Fix, FixList, read_hand
@@ -87,10 +87,12 @@ def test_description_match_ignores_spacing():
 
 
 def test_add_section(tmp_path):
-    csv_io.write(
+    write_table(
+        pl.DataFrame(
+            [_row(2, "section", "", "", "دخانیات"), _row(2, "item", "0221", "12", "سیگار بهمن")],
+            schema=CSV_COLUMNS,
+        ),
         tmp_path / "questionnaire_2.csv",
-        CSV_COLUMNS,
-        [_row(2, "section", "", "", "دخانیات"), _row(2, "item", "0221", "12", "سیگار بهمن")],
     )
     rows = _frame([_row(1, "item", "0111", "11", "برنج"), _row(3, "item", "0312", "11", "پیراهن")])
     out = apply_corrections(1, rows, [Correction(1, "add_section", "", "2", "2", "page blank")], tmp_path)
@@ -136,16 +138,20 @@ def test_build_applies_the_canonical_word_fixes(tmp_path):
     extracted = tmp_path / "extracted"
     row = dict.fromkeys(CSV_COLUMNS, "")
     row |= {"section": "1", "kind": "item", "code": "0111", "sub": "11", "expenditure_code": "011111"}
-    csv_io.write(extracted / "questionnaire_1383.csv", CSV_COLUMNS, [row | {"description": "سایر وسائل"}])
-    csv_io.write(
-        tmp_path / "corrections.csv",
-        ["year", "action", "expenditure_code", "description", "value", "reason"],
-        [],
+    write_table(
+        pl.DataFrame([row | {"description": "سایر وسائل"}], schema=CSV_COLUMNS),
+        extracted / "questionnaire_1383.csv",
     )
-    csv_io.write(
+    write_table(
+        pl.DataFrame([], schema=["year", "action", "expenditure_code", "description", "value", "reason"]),
+        tmp_path / "corrections.csv",
+    )
+    write_table(
+        pl.DataFrame(
+            [{"find": "وسائل", "replace": "وسایل", "kind": "folded", "uses": "1", "evidence": "test"}],
+            schema=["find", "replace", "kind", "uses", "evidence"],
+        ),
         tmp_path / "words.csv",
-        ["find", "replace", "kind", "uses", "evidence"],
-        [{"find": "وسائل", "replace": "وسایل", "kind": "folded", "uses": "1", "evidence": "test"}],
     )
     out = tmp_path / "out"
     correct(
@@ -159,7 +165,7 @@ def test_build_applies_the_canonical_word_fixes(tmp_path):
         labels=tmp_path / "no_labels.csv",
         misreads=tmp_path / "no_misreads.csv",
     )
-    assert csv_io.read(out / "questionnaire_1383.csv")[0]["description"] == "سایر وسایل"
+    assert read_table(out / "questionnaire_1383.csv").to_dicts()[0]["description"] == "سایر وسایل"
 
 
 # --- the hand fixes: typos.csv, writing.csv ---------------------------------------
@@ -215,18 +221,27 @@ def test_guard_leaves_a_hand_decision_alone():
 def test_spelling_rows_need_a_reason_and_a_known_match(tmp_path):
     path = tmp_path / "typos.csv"
     columns = ["find", "replace", "match", "years", "reason"]
-    csv_io.write(
-        path, columns, [{"find": "بجز", "replace": "به جز", "match": "", "years": "", "reason": " "}]
+    write_table(
+        pl.DataFrame(
+            [{"find": "بجز", "replace": "به جز", "match": "", "years": "", "reason": " "}], schema=columns
+        ),
+        path,
     )
     with pytest.raises(ValueError, match="reason"):
         read_hand(path)
-    csv_io.write(
-        path, columns, [{"find": "بجز", "replace": "به جز", "match": "all", "years": "", "reason": "x"}]
+    write_table(
+        pl.DataFrame(
+            [{"find": "بجز", "replace": "به جز", "match": "all", "years": "", "reason": "x"}], schema=columns
+        ),
+        path,
     )
     with pytest.raises(ValueError, match="'word' or 'text'"):
         read_hand(path)
-    csv_io.write(
-        path, columns, [{"find": "بجز", "replace": "به جز", "match": "", "years": "1390", "reason": "x"}]
+    write_table(
+        pl.DataFrame(
+            [{"find": "بجز", "replace": "به جز", "match": "", "years": "1390", "reason": "x"}], schema=columns
+        ),
+        path,
     )
     (fx,) = read_hand(path)
     assert (fx.match, fx.years, fx.kind) == ("word", frozenset({1390}), "x")
@@ -234,8 +249,14 @@ def test_spelling_rows_need_a_reason_and_a_known_match(tmp_path):
 
 def test_hand_fixes_read_typos_then_writing(tmp_path):
     columns = ["find", "replace", "match", "years", "reason"]
-    csv_io.write(tmp_path / "typos.csv", columns, [{"find": "a", "replace": "b", "reason": "typo"}])
-    csv_io.write(tmp_path / "writing.csv", columns, [{"find": "c", "replace": "d", "reason": "glued"}])
+    write_table(
+        pl.DataFrame([{"find": "a", "replace": "b", "reason": "typo"}], schema=columns),
+        tmp_path / "typos.csv",
+    )
+    write_table(
+        pl.DataFrame([{"find": "c", "replace": "d", "reason": "glued"}], schema=columns),
+        tmp_path / "writing.csv",
+    )
     fixes = read_hand((tmp_path / "typos.csv", tmp_path / "writing.csv"))
     assert [fx.find for fx in fixes] == ["a", "c"]
 

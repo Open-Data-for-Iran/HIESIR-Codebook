@@ -16,7 +16,7 @@ import math
 import re
 from pathlib import Path
 
-from . import CURATED_CORRECTED, RESULTS, csv_io
+from . import CURATED_CORRECTED, RESULTS, read_table
 from .classifications import same_scheme
 from .linking.compare import YEARS
 
@@ -29,7 +29,7 @@ CSS = WEB / "styles" / "explorer.css"  # @imports the partials; bundle_css() inl
 
 
 def _read(path: Path) -> list[dict[str, str]]:
-    return csv_io.read(path)
+    return read_table(path).to_dicts()
 
 
 def _box(r: dict[str, str]) -> list[int] | None:

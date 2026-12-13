@@ -66,7 +66,7 @@ from pathlib import Path
 
 import polars as pl
 
-from .. import CORRECTED, CURATED_CORRECTED, SUPPORTED_YEARS, csv_io
+from .. import CORRECTED, CURATED_CORRECTED, SUPPORTED_YEARS, read_table
 from ..extraction.layout import LAST_OLD_SCHEME_YEAR, header_level
 from ..usage import correct_codes, load_code_corrections, load_occurrence
 from ..utils import collapse_whitespace, parse_years
@@ -80,7 +80,7 @@ _BOX = ("page", "top", "bottom", "left", "right")
 
 
 def read_questionnaire(folder: Path, year: int) -> pl.DataFrame:
-    return csv_io.read_frame(folder / f"questionnaire_{year}.csv")
+    return read_table(folder / f"questionnaire_{year}.csv")
 
 
 def _collapsed(column: str) -> pl.Expr:
@@ -112,7 +112,7 @@ class Correction:
 
 
 def load_corrections(path: Path = CORRECTIONS) -> list[Correction]:
-    df = csv_io.read_frame(path)
+    df = read_table(path)
     bad = df.filter(~pl.col("action").is_in(ACTIONS))
     if bad.height:
         raise ValueError(f"unknown action {bad['action'][0]!r} in {path}")
@@ -256,7 +256,7 @@ class HeaderException:
 def load_header_exceptions(path: Path = HEADER_EXCEPTIONS) -> list[HeaderException]:
     if not path.exists():
         return []
-    df = csv_io.read_frame(path).with_columns(pl.col("header", "item_code").str.strip_chars())
+    df = read_table(path).with_columns(pl.col("header", "item_code").str.strip_chars())
     return [
         HeaderException(r["header"], r["item_code"], parse_years(r["years"]), r["reason"])
         for r in df.iter_rows(named=True)

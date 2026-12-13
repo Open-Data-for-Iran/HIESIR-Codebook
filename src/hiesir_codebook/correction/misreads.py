@@ -37,7 +37,7 @@ from pathlib import Path
 
 import polars as pl
 
-from .. import CURATED_CORRECTED, csv_io
+from .. import CURATED_CORRECTED, read_table
 from ..utils import collapse_whitespace, parse_years
 
 MISREADS = CURATED_CORRECTED / "misreads.csv"
@@ -61,7 +61,7 @@ def read_misreads(path: Path = MISREADS) -> list[Misread]:
         return []
     out = [
         Misread(parse_years(r["years"]), r["code"].strip(), r["find"], r["replace"], r["kind"], r["reason"])
-        for r in csv_io.read_frame(path).iter_rows(named=True)
+        for r in read_table(path).iter_rows(named=True)
     ]
     for m in out:
         if not m.code or not m.find or not m.reason.strip():

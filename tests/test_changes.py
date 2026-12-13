@@ -1,3 +1,4 @@
+from hiesir_codebook import read_table
 from hiesir_codebook.linking.changes import Decision, apply_decisions, code_reuse, definite, find_changes
 from hiesir_codebook.linking.compare import Item
 from hiesir_codebook.linking.series import build_series
@@ -298,7 +299,6 @@ def test_curated_decisions_in_order():
     the rows of one item are together."""
     from pathlib import Path
 
-    from hiesir_codebook import csv_io
     from hiesir_codebook.linking.changes import decision_order
 
     root = Path(__file__).resolve().parents[1] / "curated"
@@ -306,12 +306,11 @@ def test_curated_decisions_in_order():
         (root / "3_items" / "changes.csv", ("from_series", "to_series")),
         (root / "4_groups" / "header_changes.csv", ("from_group", "to_group")),
     ):
-        rows = csv_io.read(path)
+        rows = read_table(path).to_dicts()
         assert rows == decision_order(rows, key), f"{path}: rows out of order"
 
 
 def test_suggestions_apart_from_results(tmp_path):
-    from hiesir_codebook import csv_io
     from hiesir_codebook.linking.changes import (
         Decision,
         build_changes,
@@ -338,8 +337,8 @@ def test_suggestions_apart_from_results(tmp_path):
     assert not stale
     write_changes(changes, tmp_path / "changes.csv")
     write_suggested(changes, tmp_path / "suggested")
-    final = csv_io.read(tmp_path / "changes.csv")
-    found = csv_io.read(tmp_path / "suggested" / "changes.csv")
+    final = read_table(tmp_path / "changes.csv").to_dicts()
+    found = read_table(tmp_path / "suggested" / "changes.csv").to_dicts()
     # the results: only what curated/ states, numbered, with its detail and how it relates to the suggestion
     assert [(r["change_id"], r["from_series"], r["decision"], r["detail"]) for r in final] == [
         ("C0001", "011-1", "amend", "")

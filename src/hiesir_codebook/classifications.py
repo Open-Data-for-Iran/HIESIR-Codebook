@@ -13,7 +13,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Literal
 
-from . import RESULTS, csv_io
+from . import RESULTS, read_table
 
 LAST_OLD_SCHEME_YEAR = 1382
 
@@ -163,9 +163,9 @@ class Classification:
 
 def questionnaire(year: int, results: Path = RESULTS) -> Classification:
     """Read actual annual paths. A historical group's parent can vary by year."""
-    groups = {row["group_id"]: row for row in csv_io.read(results / "groups.csv")}
-    rows = (row for row in csv_io.read(results / "items.csv") if int(row["year"]) == year)
-    return questionnaire_from_rows(year, rows, groups)
+    groups = {row["group_id"]: row for row in read_table(results / "groups.csv").iter_rows(named=True)}
+    items = read_table(results / "items.csv").filter(year=str(year))
+    return questionnaire_from_rows(year, items.iter_rows(named=True), groups)
 
 
 def questionnaire_from_rows(year: int, rows: Iterable[dict], groups: dict[str, dict]) -> Classification:

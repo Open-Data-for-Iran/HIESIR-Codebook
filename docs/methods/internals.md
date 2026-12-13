@@ -82,9 +82,9 @@ across years, to `output/3_items/` and `output/4_groups/`).
   SHA-256), downloads them from the release and checks a copy against it.
 - `usage.py` reads the code usage table
   (`data/code_usage.csv`) for `correct.py` and `changes.py`.
-- `csv_io.py` reads and writes every CSV the same way: UTF-8 with a BOM (so
-  Excel shows the Persian text), LF line endings, every field a string (so a
-  code keeps its leading zero).
+- `read_table` in `__init__.py` reads CSV fields as Polars strings so codes keep
+  their leading zeros and blank cells stay empty. `write_table` and `write_rows`
+  use LF line endings and include a UTF-8 BOM by default so Excel shows Persian text.
 - `utils.py` holds the Persian text normalisation helpers, usable on their own:
   `normalize_persian` (letters, digits, tatweel, spacing), `to_ascii_digits` /
   `to_persian_digits`, `canonical` (presentation forms → base letters),

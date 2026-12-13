@@ -70,7 +70,7 @@ from pathlib import Path
 
 import polars as pl
 
-from .. import CORRECTED, CURATED_CORRECTED, csv_io
+from .. import CORRECTED, CURATED_CORRECTED, read_table
 from ..utils import ZWNJ, parse_years
 from .text import bare, whole
 
@@ -208,7 +208,7 @@ def _read(path: Path, columns: list[str]) -> pl.DataFrame:
     """``path`` as a table, or an empty one with ``columns`` when it is not there."""
     if not path.exists():
         return pl.DataFrame(schema=dict.fromkeys(columns, pl.String))
-    return csv_io.read_frame(path)
+    return read_table(path)
 
 
 def read_hand(paths: Path | Sequence[Path] = HAND) -> FixList:

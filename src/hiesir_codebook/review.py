@@ -43,7 +43,7 @@ from pathlib import Path
 
 import polars as pl
 
-from . import CURATED_GROUPS, CURATED_ITEMS, DATA_DIR, GROUPS, ITEMS, RESULTS, csv_io
+from . import CURATED_GROUPS, CURATED_ITEMS, DATA_DIR, GROUPS, ITEMS, RESULTS, read_table, write_table
 from .linking.changes import RECALL_FACTOR
 from .linking.compare import YEARS
 from .utils import _STOPWORDS, loose_key
@@ -95,9 +95,9 @@ def _sides(kind: str, root: Path) -> dict[str, tuple[str, str, str, str]]:
     """Each series or group id -> (code, years, label, level: a group's 2-4,
     empty for a series)."""
     if kind == "items":
-        rows = csv_io.read(root / ITEMS / "series.csv")
+        rows = read_table(root / ITEMS / "series.csv").to_dicts()
         return {r["series_id"]: (r["expenditure_code"], _years(r), r["text"], "") for r in rows}
-    rows = csv_io.read(root / GROUPS / "groups.csv")
+    rows = read_table(root / GROUPS / "groups.csv").to_dicts()
     return {r["group_id"]: (r["code"], _years(r), r["label"], r["level"]) for r in rows}
 
 
@@ -166,7 +166,7 @@ def _built(kind: str, root: Path, stamp: tuple) -> tuple[dict, dict, dict, dict]
     found: dict[str, dict[str, str]] = {}
     path, folder, _ = KINDS[kind]
     for name in (path.name, f"suggested/{path.name}"):
-        for r in csv_io.read(root / folder / name):
+        for r in read_table(root / folder / name).iter_rows(named=True):
             found.setdefault(key_of(r, kind), r)
     if kind == "groups":
         # how much of the one header goes on under the other (Context.group_evidence)
@@ -193,7 +193,7 @@ def review_rows(kind: str, root: Path = Path()) -> pl.DataFrame:
     The part from the build is kept between calls (see :func:`_stamp`), so
     after an approval only the curated file is read again."""
     path, _, (a, b) = KINDS[kind]
-    decisions = csv_io.read(root / path)
+    decisions = read_table(root / path).to_dicts()
     sides, verdicts, replaces, found = _built(kind, root.resolve(), _stamp(kind, root, decisions))
 
     def side(ids: str, i: int) -> str:
@@ -241,8 +241,7 @@ def set_checked(kind: str, keys: list[str], checked: bool, root: Path = Path()) 
     them) in the curated file of ``kind``; returns how many rows changed.
     Every other cell, and the order of the rows, stays as it was."""
     path = root / KINDS[kind][0]
-    rows = csv_io.read(path)
-    header = list(rows[0]) if rows else []
+    rows = read_table(path).to_dicts()
     want, value, n = set(keys), "true" if checked else "false", 0
     unknown = want - {key_of(r, kind) for r in rows}
     if unknown:
@@ -252,7 +251,7 @@ def set_checked(kind: str, keys: list[str], checked: bool, root: Path = Path()) 
             r["checked"] = value
             n += 1
     if n:
-        csv_io.write(path, header, rows)
+        write_table(pl.DataFrame(rows), path)
     return n
 
 
@@ -348,18 +347,18 @@ class Context:
 
     @cached_property
     def series(self) -> dict[str, dict[str, str]]:
-        return {r["series_id"]: r for r in csv_io.read(self.root / ITEMS / "series.csv")}
+        return {r["series_id"]: r for r in read_table(self.root / ITEMS / "series.csv").iter_rows(named=True)}
 
     @cached_property
     def groups(self) -> dict[str, dict[str, str]]:
-        return {r["group_id"]: r for r in csv_io.read(self.root / GROUPS / "groups.csv")}
+        return {r["group_id"]: r for r in read_table(self.root / GROUPS / "groups.csv").iter_rows(named=True)}
 
     @cached_property
     def alerts(self) -> dict[str, list[dict[str, str]]]:
         """series id -> the alerts of ``5_results/alerts.csv`` that name it."""
         path = self.root / RESULTS / "alerts.csv"
         out: dict[str, list[dict[str, str]]] = {}
-        for r in csv_io.read(path) if path.exists() else []:
+        for r in read_table(path).iter_rows(named=True) if path.exists() else []:
             for x in r["series"].split():
                 out.setdefault(x, []).append(r)
         return out
@@ -373,10 +372,10 @@ class Context:
             return {}
         sides = {
             r["change_id"]: key_of(r, "groups")
-            for r in csv_io.read(self.root / GROUPS / "header_changes.csv")
+            for r in read_table(self.root / GROUPS / "header_changes.csv").iter_rows(named=True)
         }
         out: dict[str, list[dict[str, str]]] = {}
-        for r in csv_io.read(path):
+        for r in read_table(path).iter_rows(named=True):
             out.setdefault(sides[r["change_id"]], []).append(r)
         return out
 
@@ -384,19 +383,23 @@ class Context:
     def items(self) -> dict[tuple[int, str], dict[str, str]]:
         """(year, expenditure code) -> its row in ``5_results/items.csv``."""
         return {
-            (int(r["year"]), r["expenditure_code"]): r for r in csv_io.read(self.root / RESULTS / "items.csv")
+            (int(r["year"]), r["expenditure_code"]): r
+            for r in read_table(self.root / RESULTS / "items.csv").iter_rows(named=True)
         }
 
     @cached_property
     def headers(self) -> dict[tuple[int, str], dict[str, str]]:
         """(year, group id) -> its row in ``5_results/headers.csv``."""
-        return {(int(r["year"]), r["group_id"]): r for r in csv_io.read(self.root / RESULTS / "headers.csv")}
+        return {
+            (int(r["year"]), r["group_id"]): r
+            for r in read_table(self.root / RESULTS / "headers.csv").iter_rows(named=True)
+        }
 
     @cached_property
     def members(self) -> dict[str, dict[int, list[str]]]:
         """group id -> {year: the codes of the items under it}."""
         out: dict[str, dict[int, list[str]]] = {}
-        for r in csv_io.read(self.root / GROUPS / "members.csv"):
+        for r in read_table(self.root / GROUPS / "members.csv").iter_rows(named=True):
             for lv in ("level_2", "level_3", "level_4"):
                 if r[lv]:
                     out.setdefault(r[lv], {}).setdefault(int(r["year"]), []).append(r["expenditure_code"])
@@ -729,7 +732,7 @@ class Context:
         {(series it comes from, year)}."""
         succ: dict[str, set[tuple[str, int]]] = {}
         pred: dict[str, set[tuple[str, int]]] = {}
-        for r in csv_io.read(self.root / ITEMS / "changes.csv"):
+        for r in read_table(self.root / ITEMS / "changes.csv").iter_rows(named=True):
             y = int(r["year"])
             for s in r["from_series"].split():
                 for t in r["to_series"].split():

@@ -3,7 +3,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from hiesir_codebook import csv_io
+from hiesir_codebook import write_table
 from hiesir_codebook.correction.wordings import COLUMNS, WORDINGS, Wording, apply_wordings, read_wordings
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,10 +54,16 @@ def test_a_wording_must_find_the_item_once_in_each_year():
 
 def test_read_checks_the_rows(tmp_path):
     path = tmp_path / "wordings.csv"
-    csv_io.write(path, COLUMNS, [{"code": "091412", "years": "1383", "like": "1383", "reason": "x"}])
+    write_table(
+        pl.DataFrame([{"code": "091412", "years": "1383", "like": "1383", "reason": "x"}], schema=COLUMNS),
+        path,
+    )
     with pytest.raises(ValueError, match="like year"):
         read_wordings(path)
-    csv_io.write(path, COLUMNS, [{"code": "091412", "years": "1383", "like": "1387", "reason": " "}])
+    write_table(
+        pl.DataFrame([{"code": "091412", "years": "1383", "like": "1387", "reason": " "}], schema=COLUMNS),
+        path,
+    )
     with pytest.raises(ValueError, match="needs"):
         read_wordings(path)
     assert read_wordings(tmp_path / "none.csv") == []

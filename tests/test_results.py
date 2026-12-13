@@ -1,15 +1,19 @@
 from pathlib import Path
 
+import polars as pl
 import pytest
 
-from hiesir_codebook import SUPPORTED_YEARS, csv_io, results
+from hiesir_codebook import SUPPORTED_YEARS, read_table, results, write_table
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output" / "5_results"
 
 
 def _labels(path, key, rows):
-    csv_io.write(path, [key, "label_en", "note", "source"], [{key: k, "label_en": v} for k, v in rows])
+    write_table(
+        pl.DataFrame([{key: k, "label_en": v} for k, v in rows], schema=[key, "label_en", "note", "source"]),
+        path,
+    )
     return path
 
 
@@ -33,10 +37,12 @@ def test_two_labels_for_one_id_is_an_error(tmp_path):
 
 def test_labels_may_have_a_key_of_several_columns(tmp_path):
     path = tmp_path / "l.csv"
-    csv_io.write(
+    write_table(
+        pl.DataFrame(
+            [{"section": "10", "label_fa": "آموزش", "label_en": "Education"}],
+            schema=["section", "label_fa", "label_en"],
+        ),
         path,
-        ["section", "label_fa", "label_en"],
-        [{"section": "10", "label_fa": "آموزش", "label_en": "Education"}],
     )
     key = ("section", "label_fa")
     assert results.read_labels(path, key, [("10", "آموزش")]) == {("10", "آموزش"): "Education"}
@@ -46,7 +52,7 @@ def test_labels_may_have_a_key_of_several_columns(tmp_path):
 
 def _notes(path, *rows):
     header = ["years", "section", "note_en", "note_fa"]
-    csv_io.write(path, header, [dict(zip(header, r, strict=True)) for r in rows])
+    write_table(pl.DataFrame([dict(zip(header, r, strict=True)) for r in rows], schema=header), path)
     return path
 
 
@@ -87,18 +93,18 @@ def test_two_notes_for_one_section_and_year_is_an_error(tmp_path):
 
 
 def test_every_section_has_an_english_label():
-    assert all(r["label_en"] for r in csv_io.read(OUT / "sections.csv"))
+    assert all(r["label_en"] for r in read_table(OUT / "sections.csv").iter_rows(named=True))
 
 
 def test_every_item_has_one_series_and_group():
     """items.csv is the crosswalk: one row per year and code, each with a
     series and a group at every level, all of which exist."""
-    items = csv_io.read(OUT / "items.csv")
+    items = read_table(OUT / "items.csv").to_dicts()
     keys = [(r["year"], r["expenditure_code"]) for r in items]
     assert len(keys) == len(set(keys))
-    series = {r["series_id"]: r for r in csv_io.read(OUT / "series.csv")}
-    groups = {r["group_id"] for r in csv_io.read(OUT / "groups.csv")}
-    members = csv_io.read(ROOT / "output" / "4_groups" / "members.csv")
+    series = {r["series_id"]: r for r in read_table(OUT / "series.csv").iter_rows(named=True)}
+    groups = {r["group_id"] for r in read_table(OUT / "groups.csv").iter_rows(named=True)}
+    members = read_table(ROOT / "output" / "4_groups" / "members.csv").to_dicts()
     assert len(items) == len(members)
     for r in items:
         s = series[r["series_id"]]
@@ -111,8 +117,8 @@ def test_every_item_has_one_series_and_group():
 def test_a_series_starts_and_ends_with_its_changes():
     """starts and ends name the changes on each side of a series (a change
     breaks every series it names)."""
-    changes = csv_io.read(OUT / "changes.csv")
-    for s in csv_io.read(OUT / "series.csv"):
+    changes = read_table(OUT / "changes.csv").to_dicts()
+    for s in read_table(OUT / "series.csv").iter_rows(named=True):
         sid = s["series_id"]
         into = [
             c["change_id"]
@@ -128,10 +134,13 @@ def test_a_series_starts_and_ends_with_its_changes():
 
 
 def test_change_series_is_the_long_form_of_changes():
-    long = {(r["change_id"], r["side"], r["series_id"]) for r in csv_io.read(OUT / "change_series.csv")}
+    long = {
+        (r["change_id"], r["side"], r["series_id"])
+        for r in read_table(OUT / "change_series.csv").iter_rows(named=True)
+    }
     wide = {
         (c["change_id"], side, x)
-        for c in csv_io.read(OUT / "changes.csv")
+        for c in read_table(OUT / "changes.csv").iter_rows(named=True)
         for side in ("from", "to")
         for x in c[f"{side}_series"].split()
     }
@@ -139,8 +148,8 @@ def test_change_series_is_the_long_form_of_changes():
 
 
 def test_every_header_has_its_group():
-    groups = {r["group_id"]: r for r in csv_io.read(OUT / "groups.csv")}
-    for h in csv_io.read(OUT / "headers.csv"):
+    groups = {r["group_id"]: r for r in read_table(OUT / "groups.csv").iter_rows(named=True)}
+    for h in read_table(OUT / "headers.csv").iter_rows(named=True):
         g = groups[h["group_id"]]
         assert (g["section"], g["code"]) == (h["section"], h["code"])
         assert int(g["first_year"]) <= int(h["year"]) <= int(g["last_year"])
@@ -154,10 +163,10 @@ def test_recall_period():
 
 
 def test_years_cover_the_codebook():
-    years = {int(r["year"]): r for r in csv_io.read(OUT / "years.csv")}
+    years = {int(r["year"]): r for r in read_table(OUT / "years.csv").iter_rows(named=True)}
     covered = [y for y, r in years.items() if r["status"] == "covered"]
     assert covered == SUPPORTED_YEARS
-    items = csv_io.read(OUT / "items.csv")
+    items = read_table(OUT / "items.csv").to_dicts()
     assert sum(int(years[y]["items"]) for y in covered) == len(items)
 
 
@@ -183,7 +192,6 @@ def test_results_are_up_to_date(tmp_path):
 
 
 def test_alerts_are_checked_and_reach_their_series(tmp_path):
-    from hiesir_codebook import csv_io
     from hiesir_codebook.results import read_alerts
 
     head = "alert_id,year,series,title_en,title_fa,text_en,text_fa,agent,confidence,checked\n"
@@ -203,7 +211,10 @@ def test_alerts_are_checked_and_reach_their_series(tmp_path):
     assert read_alerts(tmp_path / "none.csv", [], [1397]) == []
     # the surgeon fees of 1397 reach every series they concern, the bills included
     root = Path(__file__).resolve().parents[1]
-    series = {r["series_id"]: r["alerts"] for r in csv_io.read(root / "output/5_results/series.csv")}
+    series = {
+        r["series_id"]: r["alerts"]
+        for r in read_table(root / "output/5_results/series.csv").iter_rows(named=True)
+    }
     assert series["S-063147-1397"] == series["S-063143-1395"] == "A0001"
 
 

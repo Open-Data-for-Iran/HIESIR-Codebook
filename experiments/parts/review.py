@@ -4,7 +4,9 @@ from collections import defaultdict
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from hiesir_codebook import csv_io
+import polars as pl
+
+from hiesir_codebook import read_table, write_table
 
 from .build import ROOT, compile_sample, load_readings
 
@@ -17,7 +19,7 @@ FILES = {
 
 def set_checked(path: Path, expected: dict, checked: bool):
     """Refuse a stale or ambiguous selection. Preserve other reviewers' edits."""
-    rows = csv_io.read(path)
+    rows = read_table(path).to_dicts()
     matches = [r for r in rows if r == expected]
     if len(matches) != 1:
         raise ValueError("The selected row changed or is duplicated. Refresh before reviewing again.")
@@ -25,7 +27,7 @@ def set_checked(path: Path, expected: dict, checked: bool):
     with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         temporary = Path(tmp.name)
     try:
-        csv_io.write(temporary, list(rows[0]), rows)
+        write_table(pl.DataFrame(rows, schema=list(rows[0])), temporary)
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)
@@ -36,7 +38,7 @@ class Review:
     def __init__(self, kind, curated=ROOT / "curated"):
         self.kind = kind
         self.path = curated / FILES[kind]
-        self.rows = csv_io.read(self.path)
+        self.rows = read_table(self.path).to_dicts()
         self.data = compile_sample(load_readings(curated))
         by_label = defaultdict(list)
         by_rule = defaultdict(list)

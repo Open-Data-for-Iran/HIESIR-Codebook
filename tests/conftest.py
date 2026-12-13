@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from hiesir_codebook import csv_io, package
+from hiesir_codebook import package, read_table, write_table
 from hiesir_codebook.storage.columns import LEGACY_BUNDLES
 from hiesir_codebook.storage.schema import table_schema
 
@@ -28,9 +28,9 @@ def legacy_release(tmp_path):
             for r in resources:
                 if r["name"] in {"changes", "group_header_changes"}:
                     table = folder / r["path"]
-                    columns = [k for k in csv_io.columns(table) if k not in {"agent", "checked"}]
-                    rows = [{k: row[k] for k in columns} for row in csv_io.read(table)]
-                    csv_io.write(table, columns, rows, bom=False)
+                    frame = read_table(table).drop("agent", "checked")
+                    columns = frame.columns
+                    write_table(frame, table, bom=False)
                     r["schema"] = table_schema(r["path"], columns)
         for name, columns in LEGACY_BUNDLES.items():
             shutil.copyfile(HERE / "fixtures/legacy_bundles" / name, folder / name)

@@ -3,7 +3,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from hiesir_codebook import SUPPORTED_YEARS, csv_io
+from hiesir_codebook import SUPPORTED_YEARS, read_table, write_table
 from hiesir_codebook.correction.correct import COLUMNS, corrected
 from hiesir_codebook.correction.labels import (
     LabelFix,
@@ -72,7 +72,7 @@ def test_every_row_needs_a_code_and_a_reason(tmp_path):
         {"years": "", "code": "011643", "find": "الف", "replace": "ب", "reason": ""},
         {"years": "", "code": "", "find": "الف", "replace": "ب", "reason": "why"},
     ):
-        csv_io.write(path, list(row), [row])
+        write_table(pl.DataFrame([row], schema=list(row)), path)
         with pytest.raises(ValueError, match="needs code, find and reason"):
             read_labels(path)
     assert read_labels(tmp_path / "none.csv") == []
@@ -100,12 +100,12 @@ def test_the_corrected_labels_are_settled_and_every_decision_is_used():
 def test_a_corrected_questionnaire_keeps_the_label_as_printed():
     year = SUPPORTED_YEARS[1]
     name = f"questionnaire_{year}.csv"
-    out = csv_io.read_frame(ROOT / "output" / "2_corrected" / name)
+    out = read_table(ROOT / "output" / "2_corrected" / name)
     assert out.columns == COLUMNS
     # the label as read, with the misreads put right (misreads.csv)
     from hiesir_codebook.correction.misreads import apply_misreads, read_misreads
 
-    read = csv_io.read_frame(ROOT / "output" / "1_extracted" / name)
+    read = read_table(ROOT / "output" / "1_extracted" / name)
     printed = set(apply_misreads(year, read, read_misreads())["description"])
     assert set(out["printed"]) - {""} <= printed
 
@@ -126,7 +126,7 @@ def test_intended_differs_from_printed_only_where_a_fix_says_so():
     )
     assert unexplained.height == 0, unexplained.select("year", "printed", "intended").rows()[:5]
     written = pl.concat(
-        csv_io.read_frame(ROOT / "output" / "2_corrected" / f"questionnaire_{y}.csv").select("intended")
+        read_table(ROOT / "output" / "2_corrected" / f"questionnaire_{y}.csv").select("intended")
         for y in SUPPORTED_YEARS
     )
     assert written["intended"].to_list() == df["intended"].to_list()

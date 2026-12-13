@@ -46,7 +46,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .. import CORRECTED, CURATED_ITEMS, ITEMS, csv_io
+from .. import CORRECTED, CURATED_ITEMS, ITEMS, read_table, write_rows
 from ..classifications import same_scheme
 from .compare import MAX_GAP, YEARS, Item, load_year, relate
 
@@ -58,8 +58,9 @@ def load_breaks(path: Path = BREAKS) -> list[dict[str, str]]:
     """The rows of ``curated/3_items/breaks.csv`` (none: no file)."""
     if not path.exists():
         return []
-    rows = csv_io.read(path)
-    missing = set(BREAK_COLUMNS) - set(csv_io.columns(path))
+    table = read_table(path)
+    rows = table.to_dicts()
+    missing = set(BREAK_COLUMNS) - set(table.columns)
     if missing:
         raise ValueError(f"{path}: no column {', '.join(sorted(missing))}")
     for r in rows:
@@ -142,17 +143,18 @@ def write_series(series: list[Series], path: Path, years: list[int]) -> None:
         "recall_period",
         "text",
     ]
-    with csv_io.writer(path, header) as w:
-        for s in sorted(series, key=lambda s: (s.section, s.code, s.years[0])):
-            missing = " ".join(map(str, missing_years(s, years)))
-            w.writerow([s.id, s.section, s.code, s.years[0], s.years[-1], missing, s.recall, s.text])
+    records = []
+    for s in sorted(series, key=lambda s: (s.section, s.code, s.years[0])):
+        missing = " ".join(map(str, missing_years(s, years)))
+        records.append([s.id, s.section, s.code, s.years[0], s.years[-1], missing, s.recall, s.text])
+    write_rows(records, header, path)
 
 
 def read_series(path: Path, years: list[int] = YEARS) -> list[Series]:
     """Series back from ``series.csv`` (years rebuilt from the span and the
     missing years)."""
     out = []
-    for r in csv_io.read(path):
+    for r in read_table(path).iter_rows(named=True):
         first, last = int(r["first_year"]), int(r["last_year"])
         missing = {int(y) for y in r["missing_years"].split()}
         ys = [y for y in years if first <= y <= last and y not in missing]

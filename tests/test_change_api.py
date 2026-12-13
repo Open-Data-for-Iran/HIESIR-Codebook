@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from hiesir_codebook import Category, Change, Codebook, Item, csv_io, package
+from hiesir_codebook import Category, Change, Codebook, Item, package, read_table, write_table
 from hiesir_codebook.classifications import Classification
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,9 +85,8 @@ def test_unrelated_code_reuse_and_observed_boundaries(cb):
 def test_missing_observation_does_not_invent_exit_and_return(tmp_path):
     folder = package.write(RESULTS, tmp_path, "test", "")
     path = folder / "items.csv"
-    rows = csv_io.read(path)
-    rows = [r for r in rows if (r["year"], r["expenditure_code"]) != ("1390", "011111")]
-    csv_io.write(path, csv_io.columns(path), rows, bom=False)
+    rows = read_table(path).remove(year="1390", expenditure_code="011111")
+    write_table(rows, path, bom=False)
     cb = Codebook(folder)
     assert not cb.item(1389, "011111").next()
     assert not cb.item(1391, "011111").previous()
@@ -111,7 +110,7 @@ def test_review_status_and_filters(cb):
         ("item", "3_items/changes.csv", "series"),
         ("category", "4_groups/header_changes.csv", "group"),
     ]:
-        rows = csv_io.read(ROOT / "curated" / path)
+        rows = read_table(ROOT / "curated" / path).to_dicts()
         accepted = [row for row in rows if row["type"] != "unrelated"]
         events = cb.changes(kind=kind, origin="decision")
         assert len(accepted) == len(events)

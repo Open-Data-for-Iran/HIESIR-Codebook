@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from hiesir_codebook import SUPPORTED_YEARS, explorer
+from hiesir_codebook import SUPPORTED_YEARS, explorer, read_table
 from hiesir_codebook.extraction import pdfs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -166,10 +166,9 @@ def test_every_printed_item_has_its_position():
     """Items carry their box on the page (top, bottom, left, right; 1382 is A3,
     the rest A4); only items that
     curated/2_corrected/corrections.csv copies into a year (no page) lack one."""
-    from hiesir_codebook import csv_io
 
     for f in sorted((ROOT / "output" / "2_corrected").glob("questionnaire_*.csv")):
-        for r in csv_io.read(f):
+        for r in read_table(f).iter_rows(named=True):
             if r["kind"] != "item":
                 continue
             assert bool(r["page"]) == bool(r["top"]) == bool(r["bottom"]), (f.name, r["expenditure_code"])

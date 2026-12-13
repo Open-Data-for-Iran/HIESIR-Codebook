@@ -2,15 +2,17 @@ from pathlib import Path
 
 import pytest
 
-from hiesir_codebook import SUPPORTED_YEARS, csv_io
+from hiesir_codebook import SUPPORTED_YEARS, read_table
 from hiesir_codebook.classifications import Assignment, Category, Classification, questionnaire
 
 RESULTS = Path(__file__).resolve().parents[1] / "output" / "5_results"
 
 
 def test_all_annual_paths_match_results():
-    groups = {row["group_id"]: row["code"] for row in csv_io.read(RESULTS / "groups.csv")}
-    rows = csv_io.read(RESULTS / "items.csv")
+    groups = {
+        row["group_id"]: row["code"] for row in read_table(RESULTS / "groups.csv").iter_rows(named=True)
+    }
+    rows = read_table(RESULTS / "items.csv").to_dicts()
     for year in SUPPORTED_YEARS:
         scheme = questionnaire(year, RESULTS)
         assert scheme.exhaustive and scheme.exclusive and scheme.hierarchical

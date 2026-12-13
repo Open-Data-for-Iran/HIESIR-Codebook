@@ -63,7 +63,7 @@ from pathlib import Path
 
 import polars as pl
 
-from .. import csv_io
+from .. import read_table, write_table
 from ..utils import ZWNJ
 from . import hazm_rules
 from .canonical import choose_wordings, folded_fixes, learned_fixes, unknown_words, variant_groups
@@ -279,11 +279,9 @@ def main(
         groups, found = find_all((typos, writing), words, canonical)
         found = found.with_columns(pl.col("uses").cast(pl.String))
         settled = canonical.exists() and words.exists()
-        settled = (
-            settled and groups.equals(csv_io.read_frame(canonical)) and found.equals(csv_io.read_frame(words))
-        )
-        csv_io.write_frame(groups, canonical)
-        csv_io.write_frame(found, words)
+        settled = settled and groups.equals(read_table(canonical)) and found.equals(read_table(words))
+        write_table(groups, canonical)
+        write_table(found, words)
         if settled:
             break
     else:

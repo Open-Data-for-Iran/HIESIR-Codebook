@@ -56,6 +56,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import polars as pl
+
 from . import (
     CORRECTED,
     CURATED_CORRECTED,
@@ -67,7 +69,8 @@ from . import (
     GROUPS,
     ITEMS,
     RESULTS,
-    csv_io,
+    read_table,
+    write_table,
 )
 from .classifications import LAST_OLD_SCHEME_YEAR
 from .extraction.pdfs import RELEASE_URL
@@ -102,7 +105,7 @@ def read_labels(path: Path, key: str | tuple[str, ...], ids: list) -> dict:
         return " ".join(i if isinstance(i, str) else "/".join(i) for i in ids[:10])
 
     labels: dict = {}
-    for r in csv_io.read(path):
+    for r in read_table(path).iter_rows(named=True):
         i = id_of(r)
         if i in labels:
             raise ValueError(f"{path.as_posix()}: {show([i])} has two English labels")
@@ -127,7 +130,7 @@ def read_section_notes(path: Path, printed: list[tuple[str, str]]) -> dict[tuple
     known = set(printed)
     notes: dict[tuple[str, str], tuple[str, str]] = {}
     problems = []
-    for r in csv_io.read(path):
+    for r in read_table(path).iter_rows(named=True):
         first, _, last = r["years"].partition("-")
         en, fa = r["note_en"].strip(), r["note_fa"].strip()
         if not (en and fa):
@@ -160,7 +163,7 @@ def read_alerts(path: Path, series_ids: list[str], years: list[int]) -> list[dic
     if not path.exists():
         return []
     known = set(series_ids)
-    rows = csv_io.read(path)
+    rows = read_table(path).to_dicts()
     problems, seen = [], set()
     for r in rows:
         a = r["alert_id"]
@@ -190,7 +193,7 @@ def _attach_review(rows: list[dict], path: Path, kind: str) -> None:
         return frozenset(row[f"from_{kind}"].split()), frozenset(row[f"to_{kind}"].split())
 
     decisions = {}
-    for row in csv_io.read(path):
+    for row in read_table(path).iter_rows(named=True):
         if row["type"] == "unrelated":
             continue
         if key(row) in decisions or row["checked"] not in ("true", "false") or not row["agent"].strip():
@@ -206,7 +209,7 @@ def _attach_review(rows: list[dict], path: Path, kind: str) -> None:
 def _questionnaire_corrections(path: Path) -> list[dict[str, str]]:
     """Index the manual corrections by their destination, even for duplicate printed codes."""
     rows = []
-    for row in csv_io.read(path):
+    for row in read_table(path).iter_rows(named=True):
         action = row["action"]
         recode = action in ("recode", "recode_header")
         code = row["value"] if recode else row["expenditure_code"]
@@ -244,8 +247,8 @@ def build(
 ) -> dict[str, tuple[list[str], list[dict[str, str]]]]:
     """Every results table, by file name: (columns, rows)."""
     series = read_series(items / "series.csv", years)
-    series_rows = csv_io.read(items / "series.csv")
-    group_rows = csv_io.read(groups / "groups.csv")
+    series_rows = read_table(items / "series.csv").to_dicts()
+    group_rows = read_table(groups / "groups.csv").to_dicts()
     en_series = read_labels(series_labels, "series_id", [r["series_id"] for r in series_rows])
     wording = {r["group_id"]: (r["section"], r["code"], r["label"]) for r in group_rows}
     en_wording = read_labels(
@@ -258,7 +261,10 @@ def build(
     for s in series:
         for y in s.years:
             series_of[y, s.code] = s.id
-    member = {(int(r["year"]), r["expenditure_code"]): r for r in csv_io.read(groups / "members.csv")}
+    member = {
+        (int(r["year"]), r["expenditure_code"]): r
+        for r in read_table(groups / "members.csv").iter_rows(named=True)
+    }
 
     # (section, code) -> [(years printed, group id)]: the group of a printed header
     printed: dict[tuple[str, str], list[tuple[set[int], str]]] = {}
@@ -269,7 +275,7 @@ def build(
 
     item_rows, section_rows, header_rows = [], [], []
     for y in years:
-        for r in csv_io.read(corrected / f"questionnaire_{y}.csv"):
+        for r in read_table(corrected / f"questionnaire_{y}.csv").iter_rows(named=True):
             if r["kind"] == "section":
                 section_rows.append(
                     {
@@ -336,7 +342,7 @@ def build(
     for r in section_rows:
         r["note_en"], r["note_fa"] = notes.get((r["year"], r["section"]), ("", ""))
 
-    item_changes = csv_io.read(items / "changes.csv")
+    item_changes = read_table(items / "changes.csv").to_dicts()
     # the changes that started and ended each series (a change breaks every
     # series it names)
     starts: dict[str, list[str]] = {}
@@ -398,7 +404,7 @@ def build(
             "to_label_fa": c["to_label"],
             "item_series": c["item_series"],
         }
-        for c in csv_io.read(groups / "changes.csv")
+        for c in read_table(groups / "changes.csv").iter_rows(named=True)
     ]
     out_group_header_changes = [
         {
@@ -406,7 +412,7 @@ def build(
             "from_label_fa": c["from_label"],
             "to_label_fa": c["to_label"],
         }
-        for c in csv_io.read(groups / "header_changes.csv")
+        for c in read_table(groups / "header_changes.csv").iter_rows(named=True)
     ]
     _attach_review(out_changes, item_decisions, "series")
     _attach_review(out_group_header_changes, header_decisions, "group")
@@ -418,12 +424,12 @@ def build(
     ]
     out_group_header_change_flows = [
         {k: f[k] for k in columns.GROUP_HEADER_CHANGE_FLOW_COLUMNS}
-        for f in csv_io.read(groups / "header_change_flows.csv")
+        for f in read_table(groups / "header_change_flows.csv").iter_rows(named=True)
     ]
     items_of: dict[int, int] = {}
     for r in item_rows:
         items_of[int(r["year"])] = items_of.get(int(r["year"]), 0) + 1
-    pdf_rows = csv_io.read(data / "pdfs.csv")
+    pdf_rows = read_table(data / "pdfs.csv").to_dicts()
     pdfs_of: dict[int, int] = {}
     kinds: dict[int, str] = {}
     for r in pdf_rows:
@@ -459,7 +465,7 @@ def build(
             "expenditure_code": r["expenditure_code"],
             "reason": r["reason"],
         }
-        for r in csv_io.read(code_corrections)
+        for r in read_table(code_corrections).iter_rows(named=True)
     ]
     out_code_usage = [
         {
@@ -468,7 +474,7 @@ def build(
             "households": r["occurrence"],
             "expenditure_share": r["expenditure_share"],
         }
-        for r in csv_io.read(data / "code_usage.csv")
+        for r in read_table(data / "code_usage.csv").iter_rows(named=True)
     ]
     rows = {
         "years.csv": year_rows,
@@ -547,7 +553,12 @@ def main(
         corrections=curated_corrected / "corrections.csv",
     )
     for name, (header, rows) in tables.items():
-        csv_io.write(out / name, header, rows)
+        # A Polars schema silently drops unexpected keys. Catch mistakes before publishing.
+        expected = set(header)
+        for row in rows:
+            if extra := row.keys() - expected:
+                raise ValueError(f"{name}: unexpected columns {sorted(extra)}")
+        write_table(pl.DataFrame(rows, schema=header), out / name)
     print(
         ", ".join(f"{len(rows)} {name[:-4].replace('_', ' ')}" for name, (_, rows) in tables.items())
         + f" -> {out.as_posix()}/"

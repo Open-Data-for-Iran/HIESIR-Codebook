@@ -58,7 +58,7 @@ from typing import NamedTuple
 
 import polars as pl
 
-from .. import CORRECTED, CSV_COLUMNS, EXTRACTED, SUPPORTED_YEARS, csv_io
+from .. import CORRECTED, CSV_COLUMNS, EXTRACTED, SUPPORTED_YEARS, write_table
 from ..usage import CODE_USAGE
 from .corrections import CORRECTIONS, check_occurrence, corrected_questionnaires, load_corrections, verify
 from .fixes import CANONICAL, HAND, TYPOS, WORDS, WRITING, Fix, Fixes, read_hand
@@ -221,7 +221,7 @@ def correct(
     for (year,), rows in df.group_by("year", maintain_order=True):
         rows = rows.with_columns(pl.col("label").alias("description"))
         columns = [c for c in COLUMNS if c in rows.columns]
-        csv_io.write_frame(rows.select(columns), out / f"questionnaire_{year}.csv")
+        write_table(rows.select(columns), out / f"questionnaire_{year}.csv")
     return df
 
 

@@ -2,20 +2,20 @@
 
 from pathlib import Path
 
-from hiesir_codebook import csv_io
+from hiesir_codebook import read_table
 from hiesir_codebook.classifications import questionnaire
 
 RESULTS = Path(__file__).resolve().parents[1] / "output" / "5_results"
 
 
 def test_numeric_lookup_examples_are_distinct_from_raw_corrections():
-    items = csv_io.read(RESULTS / "items.csv")
+    items = read_table(RESULTS / "items.csv").to_dicts()
     numeric = {(row["year"], int(row["expenditure_code"])): row["expenditure_code"] for row in items}
     assert len(numeric) == len(items)
     assert numeric["1389", 11241] == "011241"
     assert numeric["1383", 33112] == "33112"
     assert ("1383", 231) not in numeric
-    corrections = csv_io.read(RESULTS / "code_corrections.csv")
+    corrections = read_table(RESULTS / "code_corrections.csv").to_dicts()
     assert any(
         (r["year"], r["raw_code"], r["expenditure_code"]) == ("1383", "231", "023111") for r in corrections
     )
@@ -29,7 +29,7 @@ def test_annual_category_keys_preserve_combined_headers_and_suffixes():
 
 
 def test_merge_by_annual_participants_independent_of_build_number():
-    items = csv_io.read(RESULTS / "items.csv")
+    items = read_table(RESULTS / "items.csv").to_dicts()
     sides = {}
     for year, codes in [(1388, ["011241", "011242", "011243"]), (1389, ["011241"])]:
         q = questionnaire(year, RESULTS)
@@ -40,7 +40,7 @@ def test_merge_by_annual_participants_independent_of_build_number():
         }
     matches = [
         row
-        for row in csv_io.read(RESULTS / "changes.csv")
+        for row in read_table(RESULTS / "changes.csv").iter_rows(named=True)
         if row["year"] == "1389"
         and row["type"] == "merged"
         and set(row["from_series"].split()) == sides[1388]

@@ -16,7 +16,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from .. import DATA_DIR, EXTRACTED, csv_io
+from .. import DATA_DIR, EXTRACTED, write_rows
 
 if TYPE_CHECKING:
     from .lines import Note
@@ -70,24 +70,25 @@ def write_csv(rows: list[Row], path: Path) -> None:
     The section rows carry the full PDF title in ``description``; ``page``
     is the 1-based PDF page.  UTF-8 with BOM so Excel shows Persian text.
     """
-    with csv_io.writer(path, CSV_COLUMNS) as w:
-        for r in rows:
-            w.writerow(
-                [
-                    r.section,
-                    r.kind,
-                    r.level or "",
-                    r.code,
-                    r.sub or "",
-                    r.expenditure_code or "",
-                    r.desc,
-                    r.page + 1,
-                    "" if r.top is None else f"{r.top:.1f}",
-                    "" if r.bottom is None else f"{r.bottom:.1f}",
-                    "" if r.left is None else f"{r.left:.1f}",
-                    "" if r.right is None else f"{r.right:.1f}",
-                ]
-            )
+    records = []
+    for r in rows:
+        records.append(
+            [
+                r.section,
+                r.kind,
+                r.level or "",
+                r.code,
+                r.sub or "",
+                r.expenditure_code or "",
+                r.desc,
+                r.page + 1,
+                "" if r.top is None else f"{r.top:.1f}",
+                "" if r.bottom is None else f"{r.bottom:.1f}",
+                "" if r.left is None else f"{r.left:.1f}",
+                "" if r.right is None else f"{r.right:.1f}",
+            ]
+        )
+    write_rows(records, CSV_COLUMNS, path)
 
 
 REPORT_COLUMNS = ["page", "y", "reason", "text", "count", "pages"]
@@ -113,19 +114,20 @@ def write_report(notes: list[Note], path: Path) -> None:
     groups: dict[tuple[str, str], list[Note]] = {}
     for n in notes:
         groups.setdefault((n.reason, n.text), []).append(n)
-    with csv_io.writer(path, REPORT_COLUMNS) as w:
-        for (reason, text), ds in groups.items():
-            first = ds[0]
-            w.writerow(
-                [
-                    first.page + 1,
-                    "" if first.y is None else f"{first.y:.1f}",
-                    reason,
-                    text,
-                    sum(d.count for d in ds),
-                    _page_ranges([d.page + 1 for d in ds]),
-                ]
-            )
+    records = []
+    for (reason, text), ds in groups.items():
+        first = ds[0]
+        records.append(
+            [
+                first.page + 1,
+                "" if first.y is None else f"{first.y:.1f}",
+                reason,
+                text,
+                sum(d.count for d in ds),
+                _page_ranges([d.page + 1 for d in ds]),
+            ]
+        )
+    write_rows(records, REPORT_COLUMNS, path)
 
 
 def build(year: int, data: Path = DATA_DIR, csv_dir: Path = EXTRACTED) -> Path:

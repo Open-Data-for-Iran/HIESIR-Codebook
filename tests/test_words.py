@@ -6,7 +6,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from hiesir_codebook import csv_io, hazm_data
+from hiesir_codebook import hazm_data, read_table, write_table
 from hiesir_codebook.correction import canonical, words
 from hiesir_codebook.correction import hazm_rules as autocorrect
 from hiesir_codebook.correction.fixes import Fix, Fixes, FixList, read_words
@@ -249,8 +249,8 @@ def test_write_and_read(tmp_path):
     path = tmp_path / "words.csv"
     labels = _labels((1383, "ماهی ویخ زده"))
     df = words.bookkeeping(labels, find_fixes(labels, LEX), FixList())
-    csv_io.write_frame(df.with_columns(pl.col("uses").cast(pl.String)), path)
-    assert csv_io.read(path)[0] | {"evidence": ""} == {
+    write_table(df.with_columns(pl.col("uses").cast(pl.String)), path)
+    assert read_table(path).to_dicts()[0] | {"evidence": ""} == {
         "find": "ویخ",
         "replace": "و یخ",
         "kind": "glued_vav",
@@ -270,9 +270,9 @@ def test_automatic_fixes_are_up_to_date():
         pytest.skip("hazm data not downloaded (uv run hiesir-codebook hazm download)")
     groups, found = words.find_all()
     folder = ROOT / "output" / "2_corrected" / "autocorrect"
-    assert groups.rows() == csv_io.read_frame(folder / "canonical.csv").rows()
+    assert groups.rows() == read_table(folder / "canonical.csv").rows()
     found = found.with_columns(pl.col("uses").cast(pl.String))
-    assert found.rows() == csv_io.read_frame(folder / "words.csv").rows()
+    assert found.rows() == read_table(folder / "words.csv").rows()
 
 
 # --- the lexicon -------------------------------------------------------------------
@@ -280,7 +280,7 @@ def test_automatic_fixes_are_up_to_date():
 
 def test_curated_words_need_a_reason(tmp_path):
     path = tmp_path / "words.csv"
-    csv_io.write(path, ["word", "reason"], [{"word": "والک", "reason": ""}])
+    write_table(pl.DataFrame([{"word": "والک", "reason": ""}], schema=["word", "reason"]), path)
     with pytest.raises(ValueError, match="reason"):
         load_words(path)
 

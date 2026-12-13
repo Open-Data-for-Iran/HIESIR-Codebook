@@ -2,9 +2,10 @@
 
 import shutil
 
+import polars as pl
 import pytest
 
-from hiesir_codebook import csv_io
+from hiesir_codebook import read_table, write_table
 
 from .build import ROOT, compile_sample, fallback, load_readings, span
 from .review import FILES, Review, set_checked
@@ -106,9 +107,9 @@ def test_qualifiers_stay_intact_with_and_without_headings():
 @pytest.mark.parametrize("scope", ["", "missing"])
 def test_bad_qualifier_scope(curated, scope):
     path = curated / FILES["Descriptions"]
-    rows = csv_io.read(path)
+    rows = read_table(path).to_dicts()
     rows[29]["qualifier_scope"] = scope
-    csv_io.write(path, list(rows[0]), rows)
+    write_table(pl.DataFrame(rows, schema=list(rows[0])), path)
     with pytest.raises(ValueError, match="Invalid qualifier"):
         load_readings(curated)
 
@@ -144,16 +145,16 @@ def curated(tmp_path):
 
 def test_residual_scope(curated):
     path = curated / FILES["Descriptions"]
-    rows = csv_io.read(path)
+    rows = read_table(path).to_dicts()
     assert sum(bool(r["residual"]) for r in rows) == 6
     assert sum(bool(r["example_residual"]) for r in rows) == 12
     rice = rows[0]
     rice["example_residual"], rice["residual"] = rice["residual"], ""
-    csv_io.write(path, list(rice), rows)
+    write_table(pl.DataFrame(rows, schema=list(rice)), path)
     with pytest.raises(ValueError, match="Example residual without examples"):
         load_readings(curated)
     rice["examples"] = "گرده"
-    csv_io.write(path, list(rice), rows)
+    write_table(pl.DataFrame(rows, schema=list(rice)), path)
     with pytest.raises(ValueError, match="Stale inference"):
         load_readings(curated)
 
@@ -163,7 +164,7 @@ def test_residual_scope(curated):
 )
 def test_invalid_rules(curated, error):
     path = curated / FILES["Composition rules"]
-    rules = csv_io.read(path)
+    rules = read_table(path).to_dicts()
     if error == "duplicate rule":
         rules.append(rules[0])
     elif error == "Unused composition":
@@ -172,7 +173,7 @@ def test_invalid_rules(curated, error):
         rules[0]["phrase"] = ""
     else:
         rules[0]["members"] += "|"
-    csv_io.write(path, list(rules[0]), rules)
+    write_table(pl.DataFrame(rules, schema=list(rules[0])), path)
     with pytest.raises(ValueError, match=error):
         load_readings(curated)
 
@@ -202,7 +203,10 @@ def test_review_queue_and_reversible_approval(kind, tmp_path):
     selected = review.rows[0].copy()
     checked = selected["checked"] == "true"
     set_checked(path, selected, not checked)
-    assert csv_io.read(path) == [review.rows[0] | {"checked": str(not checked).lower()}, *review.rows[1:]]
+    assert read_table(path).to_dicts() == [
+        review.rows[0] | {"checked": str(not checked).lower()},
+        *review.rows[1:],
+    ]
     with pytest.raises(ValueError, match="Refresh"):
         set_checked(path, review.rows[0], checked)
     set_checked(path, selected, checked)
@@ -223,7 +227,7 @@ def test_widget_save_confirmation_and_stale_row(kind, tmp_path):
     checked = widget.cards[1]["checked"]
     widget.decision = {"number": 2, "checked": not checked, "at": 1}
     assert widget.response["error"] == ""
-    assert csv_io.read(target)[1]["checked"] == str(not checked).lower()
+    assert read_table(target).to_dicts()[1]["checked"] == str(not checked).lower()
     assert len(notices) == 1
     widget.decision = {"number": 2, "checked": checked, "at": 2}
     assert target.read_bytes() == original

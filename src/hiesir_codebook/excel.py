@@ -34,7 +34,7 @@ from typing import Any
 
 import polars as pl
 
-from . import CORRECTED, SUPPORTED_YEARS, csv_io
+from . import CORRECTED, SUPPORTED_YEARS, read_table
 from .linking.groups import complete_levels
 from .metadata import REPOSITORY, SITE
 
@@ -120,7 +120,7 @@ COLUMNS = [
 
 def read_year(year: int, source: Path = CORRECTED) -> pl.DataFrame:
     """The corrected questionnaire of ``year``, every column text."""
-    return csv_io.read_frame(source / f"questionnaire_{year}.csv")
+    return read_table(source / f"questionnaire_{year}.csv")
 
 
 def items_table(rows: pl.DataFrame, *, year: int | None = None) -> list[dict[str, Any]]:

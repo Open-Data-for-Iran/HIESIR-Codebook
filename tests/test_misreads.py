@@ -3,7 +3,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-from hiesir_codebook import CSV_COLUMNS, csv_io
+from hiesir_codebook import CSV_COLUMNS, write_table
 from hiesir_codebook.correction.corrections import Correction, apply_corrections
 from hiesir_codebook.correction.misreads import COLUMNS, MISREADS, Misread, apply_misreads, read_misreads
 
@@ -75,15 +75,21 @@ def test_stale_or_ambiguous_stops(misread):
 
 def test_read_checks_kind_and_reason(tmp_path):
     path = tmp_path / "misreads.csv"
-    csv_io.write(
-        path, COLUMNS, [{"years": "", "code": "1", "find": "x", "replace": "", "kind": "typo", "reason": "r"}]
+    write_table(
+        pl.DataFrame(
+            [{"years": "", "code": "1", "find": "x", "replace": "", "kind": "typo", "reason": "r"}],
+            schema=COLUMNS,
+        ),
+        path,
     )
     with pytest.raises(ValueError, match="unknown kind"):
         read_misreads(path)
-    csv_io.write(
+    write_table(
+        pl.DataFrame(
+            [{"years": "", "code": "1", "find": "x", "replace": "", "kind": "caption", "reason": " "}],
+            schema=COLUMNS,
+        ),
         path,
-        COLUMNS,
-        [{"years": "", "code": "1", "find": "x", "replace": "", "kind": "caption", "reason": " "}],
     )
     with pytest.raises(ValueError, match="needs"):
         read_misreads(path)
@@ -91,10 +97,12 @@ def test_read_checks_kind_and_reason(tmp_path):
 
 
 def test_copied_section_gets_its_year_misreads(tmp_path):
-    csv_io.write(
+    write_table(
+        pl.DataFrame(
+            [_row(2, "section", "", "", "دخانیات"), _row(2, "item", "0221", "12", "سیگار بهمن مبلغ")],
+            schema=CSV_COLUMNS,
+        ),
         tmp_path / "questionnaire_2.csv",
-        CSV_COLUMNS,
-        [_row(2, "section", "", "", "دخانیات"), _row(2, "item", "0221", "12", "سیگار بهمن مبلغ")],
     )
     rows = _frame([_row(1, "item", "0111", "11", "برنج"), _row(3, "item", "0312", "11", "پیراهن")])
     out = apply_corrections(

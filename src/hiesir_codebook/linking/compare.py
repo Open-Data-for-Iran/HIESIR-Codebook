@@ -33,7 +33,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from .. import SUPPORTED_YEARS, csv_io
+from .. import SUPPORTED_YEARS, read_table
 from ..correction.rules import AND_SO_ON
 from ..utils import loose_key, words
 
@@ -258,7 +258,7 @@ def recall_period(label: str) -> str:
 def load_year(year: int, source: Path) -> list[Item]:
     """The items of a corrected questionnaire, each with the recall period of
     its section."""
-    rows = csv_io.read(source / f"questionnaire_{year}.csv")
+    rows = read_table(source / f"questionnaire_{year}.csv").to_dicts()
     recall = {r["section"]: recall_period(r["description"]) for r in rows if r["kind"] == "section"}
     return [
         Item(

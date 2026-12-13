@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from hiesir_codebook import read_table
 from hiesir_codebook.linking.groups import (
     Decision,
     build_groups,
@@ -193,13 +194,12 @@ def test_header_changes_are_decided_in_curated():
 
 def test_curated_decides_every_header_change():
     """Every header change the code suggests has a row in curated/4_groups/."""
-    from hiesir_codebook import csv_io
 
     decided = {
         (r["from_group"], r["to_group"])
-        for r in csv_io.read(ROOT / "curated" / "4_groups" / "header_changes.csv")
+        for r in read_table(ROOT / "curated" / "4_groups" / "header_changes.csv").iter_rows(named=True)
     }
-    suggested = csv_io.read(ROOT / "output" / "4_groups" / "suggested" / "header_changes.csv")
+    suggested = read_table(ROOT / "output" / "4_groups" / "suggested" / "header_changes.csv").to_dicts()
     assert [
         (r["from_group"], r["to_group"]) for r in suggested if (r["from_group"], r["to_group"]) not in decided
     ] == []
@@ -266,23 +266,21 @@ def test_complete_levels_leaves_five_digit_items_alone():
 
 
 def test_every_six_digit_item_has_a_group_at_every_level_and_made_ones_say_so():
-    from hiesir_codebook import csv_io
 
-    members = csv_io.read(ROOT / "output/4_groups/members.csv")
+    members = read_table(ROOT / "output/4_groups/members.csv").to_dicts()
     six = [m for m in members if len(m["expenditure_code"]) == 6]
     assert six and all(m["level_2"] and m["level_3"] and m["level_4"] for m in six)
-    groups = {g["group_id"]: g for g in csv_io.read(ROOT / "output/4_groups/groups.csv")}
+    groups = {g["group_id"]: g for g in read_table(ROOT / "output/4_groups/groups.csv").iter_rows(named=True)}
     assert groups["G-07211+07212+07213+07214-1400"]["printed"] == "false"
     assert groups["G-0721-1400"]["printed"] == "true"
     assert groups["G-0961-1383"]["printed"] == "1399 1400 1401 1402 1403"
 
 
 def test_flows_say_how_much_of_each_group_went_and_which_leave_the_change():
-    from hiesir_codebook import csv_io
 
     flows = {
         (f["change_id"], f["from_code"], f["to_code"]): f
-        for f in csv_io.read(ROOT / "output/4_groups/header_change_flows.csv")
+        for f in read_table(ROOT / "output/4_groups/header_change_flows.csv").iter_rows(named=True)
     }
     assert {f["type"] for f in flows.values()} <= {"moved", "split_off", "merged_in", "part"}
     # 124 splits by recall period in 1384: each part is all of the header after

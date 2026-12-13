@@ -7,6 +7,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    import polars as pl
+
     from .api.category import Category
     from .api.change import Change
     from .api.codebook import Codebook
@@ -54,6 +58,31 @@ CURATED_DATA = CURATED / "data"  # code_corrections.csv: wrong codes in the raw 
 
 # Digitized annual coverage is wider than the linked classification.
 SUPPORTED_YEARS = list(range(1382, 1404))
+
+
+def read_table(path: Path) -> pl.DataFrame:
+    """Keep codes as text, including leading zeros, and read blank cells as empty strings."""
+    import polars as pl
+
+    return pl.read_csv(path, infer_schema=False, empty_string_is_null=False)
+
+
+def write_table(frame: pl.DataFrame, path: Path, *, bom: bool = True) -> None:
+    """Write LF-delimited CSV with bare empty cells and a BOM for Excel by default."""
+    import polars as pl
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    frame.with_columns(
+        pl.col(name).replace("", None) for name, dtype in frame.schema.items() if dtype == pl.String
+    ).write_csv(path, include_bom=bom)
+
+
+def write_rows(rows: list[list], columns: Sequence[str], path: Path, *, bom: bool = True) -> None:
+    """Use a text schema even when a report is empty or mixes numbers with blank cells."""
+    import polars as pl
+
+    frame = pl.DataFrame(rows, schema=dict.fromkeys(columns, pl.String), orient="row")
+    write_table(frame, path, bom=bom)
 
 
 # the extraction code lives in extraction/; its names are loaded when first

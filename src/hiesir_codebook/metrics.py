@@ -30,7 +30,7 @@ from . import (
     ITEMS,
     OUTPUT,
     SUPPORTED_YEARS,
-    csv_io,
+    read_table,
 )
 from .correction import corrections as step1
 from .correction.fixes import Fixes, read_hand
@@ -48,7 +48,7 @@ DECISIONS = ("confirm", "amend", "add", "replaced", "unrelated")
 
 
 def _read(path: Path) -> list[dict[str, str]]:
-    return csv_io.read(path)
+    return read_table(path).to_dicts()
 
 
 def _span(years: list[int]) -> str:
@@ -178,8 +178,8 @@ def compute(
     label_fixes = Fixes.load(hand, auto, canonical)
     label_rows = read_labels(curated / "labels.csv")
     changed = _labels(extracted, corrections, label_fixes, label_rows)
-    auto_rows = csv_io.read(auto) if auto.exists() else []
-    canonical_rows = csv_io.read(canonical) if canonical.exists() else []
+    auto_rows = read_table(auto).to_dicts() if auto.exists() else []
+    canonical_rows = read_table(canonical).to_dicts() if canonical.exists() else []
 
     item_years = {}
     for y in SUPPORTED_YEARS:

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from hiesir_codebook import Codebook, History, csv_io, package
+from hiesir_codebook import Codebook, History, package, read_table, write_table
 from hiesir_codebook.classifications import Assignment, Category, Classification
 
 RESULTS = Path(__file__).resolve().parents[1] / "output" / "5_results"
@@ -93,8 +93,8 @@ def test_code_reuse_is_a_stop_in_both_directions(cb):
 def test_internal_gap_is_visible_without_an_invented_event(tmp_path):
     folder = package.write(RESULTS, tmp_path, "test", "")
     path = folder / "items.csv"
-    rows = [r for r in csv_io.read(path) if (r["year"], r["expenditure_code"]) != ("1390", "011111")]
-    csv_io.write(path, csv_io.columns(path), rows, bom=False)
+    rows = read_table(path).remove(year="1390", expenditure_code="011111")
+    write_table(rows, path, bom=False)
     h = Codebook(folder).item(1389, "011111").history([1389, 1390, 1391])
     assert h.missing_years == (1390,)
     assert [i.year for i in h.items] == [1389, 1391]

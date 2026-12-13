@@ -4,7 +4,7 @@ import polars as pl
 import pytest
 from openpyxl import load_workbook
 
-from hiesir_codebook import CORRECTED, GROUPS, SUPPORTED_YEARS, csv_io
+from hiesir_codebook import CORRECTED, GROUPS, SUPPORTED_YEARS, read_table
 from hiesir_codebook.excel import ITEMS, QUESTIONNAIRE, items_table, read_year, write_workbook
 
 YEAR = 1403
@@ -47,9 +47,11 @@ def test_items_have_their_groups(book):
     assert all(i["commodity_code"] == int(i["expenditure_code"]) for i in items)
     assert list(items[0]) == [c for c, _, _ in ITEMS]
 
-    code = {g["group_id"]: g["code"] for g in csv_io.read(GROUPS / "groups.csv")}
+    code = {g["group_id"]: g["code"] for g in read_table(GROUPS / "groups.csv").iter_rows(named=True)}
     members = {
-        m["expenditure_code"]: m for m in csv_io.read(GROUPS / "members.csv") if m["year"] == str(YEAR)
+        m["expenditure_code"]: m
+        for m in read_table(GROUPS / "members.csv").iter_rows(named=True)
+        if m["year"] == str(YEAR)
     }
     for i in items:
         m = members[i["expenditure_code"]]

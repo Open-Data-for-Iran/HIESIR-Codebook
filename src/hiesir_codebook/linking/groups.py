@@ -125,10 +125,10 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from .. import CORRECTED, CURATED_GROUPS, GROUPS, ITEMS, csv_io
+from .. import CORRECTED, CURATED_GROUPS, GROUPS, ITEMS, read_table, write_rows, write_table
 from ..classifications import LAST_OLD_SCHEME_YEAR, same_scheme
 from ..usage import CODE_USAGE, Share, correct_codes, load_code_corrections, load_share
-from .changes import DETAILS, DROPPED, KEPT, UNRELATED, check_confidence, decision_order
+from .changes import DETAILS, DROPPED, KEPT, UNRELATED, check_confidence
 from .compare import MAX_GAP, YEARS, compare, relate
 from .series import Series, read_series
 
@@ -654,13 +654,14 @@ class Decision:
 def load_decisions(path: Path = DECISIONS) -> list[Decision]:
     if not path.exists():
         return []
+    table = read_table(path)
     out = [
         Decision(
             r["from_group"], r["to_group"], r["type"], r.get("detail", ""), r["note"], r.get("confidence", "")
         )
-        for r in csv_io.read(path)
+        for r in table.iter_rows(named=True)
     ]
-    has_confidence = "confidence" in csv_io.columns(path)
+    has_confidence = "confidence" in table.columns
     kinds = (*HEADER_TYPES, UNRELATED)
     for d in out:
         if d.type not in kinds:
@@ -828,14 +829,15 @@ def build_flows(
 def write_flows(flows: list[Flow], path: Path) -> None:
     columns = ["change_id", "group_change_id", "from_group", "to_group", "year", "type",
                "from_share", "to_share", "exact", "outside", "items", "from_code", "to_code"]  # fmt: skip
-    with csv_io.writer(path, columns) as w:
-        for f in flows:
-            gc = f.content
-            w.writerow(
-                [f.change.id, gc.id, gc.source.id, gc.target.id, gc.year, f.type,
-                 f"{f.from_share:.3f}", f"{f.to_share:.3f}", str(f.exact).lower(), f.outside, len(gc.items),
-                 gc.source.code, gc.target.code]
-            )  # fmt: skip
+    records = []
+    for f in flows:
+        gc = f.content
+        records.append(
+            [f.change.id, gc.id, gc.source.id, gc.target.id, gc.year, f.type,
+             f"{f.from_share:.3f}", f"{f.to_share:.3f}", str(f.exact).lower(), f.outside, len(gc.items),
+             gc.source.code, gc.target.code]
+        )  # fmt: skip
+    write_rows(records, columns, path)
 
 
 # --- files ---------------------------------------------------------------------
@@ -844,7 +846,10 @@ def write_flows(flows: list[Flow], path: Path) -> None:
 def read_changes(path: Path) -> list[ItemChange]:
     """The final item changes of ``output/3_items/changes.csv``: (from
     series, to series, year)."""
-    return [(r["from_series"].split(), r["to_series"].split(), int(r["year"])) for r in csv_io.read(path)]
+    return [
+        (r["from_series"].split(), r["to_series"].split(), int(r["year"]))
+        for r in read_table(path).iter_rows(named=True)
+    ]
 
 
 def read_share(path: Path = CODE_USAGE) -> Share:
@@ -869,20 +874,22 @@ def write_groups(groups: list[Group], path: Path, years: list[int] = YEARS) -> N
         "printed",
         "label",
     ]
-    with csv_io.writer(path, columns) as w:
-        for g in groups:
-            ys = g.years
-            missing = " ".join(str(y) for y in years if ys[0] <= y <= ys[-1] and y not in g.labels)
-            w.writerow(
-                [g.id, g.section, g.level, g.code, g.parents.get(ys[-1], ""), ys[0], ys[-1], missing,
-                 len(g.items[ys[-1]]), g.printed, g.label]
-            )  # fmt: skip
+    records = []
+    for g in groups:
+        ys = g.years
+        missing = " ".join(str(y) for y in years if ys[0] <= y <= ys[-1] and y not in g.labels)
+        records.append(
+            [g.id, g.section, g.level, g.code, g.parents.get(ys[-1], ""), ys[0], ys[-1], missing,
+             len(g.items[ys[-1]]), g.printed, g.label]
+        )  # fmt: skip
+    write_rows(records, columns, path)
 
 
 def write_members(placement: Placement, path: Path) -> None:
-    with csv_io.writer(path, ["year", "expenditure_code", *(f"level_{lv}" for lv in LEVELS)]) as w:
-        for (year, code), by_level in sorted(placement.items()):
-            w.writerow([year, code, *(by_level.get(lv, "") for lv in LEVELS)])
+    records = []
+    for (year, code), by_level in sorted(placement.items()):
+        records.append([year, code, *(by_level.get(lv, "") for lv in LEVELS)])
+    write_rows(records, ["year", "expenditure_code", *(f"level_{lv}" for lv in LEVELS)], path)
 
 
 def write_changes(changes: list[GroupChange], path: Path) -> None:
@@ -898,13 +905,14 @@ def write_changes(changes: list[GroupChange], path: Path) -> None:
         "from_items",
         "to_items",
     ]
-    with csv_io.writer(path, [*columns, "from_label", "to_label", "item_series"]) as w:
-        for ch in changes:
-            w.writerow(
-                [ch.id, ch.source.id, ch.target.id, ch.type, ch.year, f"{ch.score:.3f}", len(ch.items),
-                 len(ch.source.items[ch.before]), len(ch.target.items[ch.after]),
-                 ch.source.labels[ch.before], ch.target.labels[ch.after], " ".join(sorted(ch.items))]
-            )  # fmt: skip
+    records = []
+    for ch in changes:
+        records.append(
+            [ch.id, ch.source.id, ch.target.id, ch.type, ch.year, f"{ch.score:.3f}", len(ch.items),
+             len(ch.source.items[ch.before]), len(ch.target.items[ch.after]),
+             ch.source.labels[ch.before], ch.target.labels[ch.after], " ".join(sorted(ch.items))]
+        )  # fmt: skip
+    write_rows(records, [*columns, "from_label", "to_label", "item_series"], path)
 
 
 def write_header_changes(changes: list[HeaderChange], path: Path, suggested: bool = False) -> None:
@@ -914,25 +922,23 @@ def write_header_changes(changes: list[HeaderChange], path: Path, suggested: boo
     head = [] if suggested else ["change_id"]
     decision = [] if suggested else ["decision", "confidence", "note"]
     columns = ["from_group", "to_group", "type", "detail", "year"]
-    with csv_io.writer(
-        path, [*head, *columns, *decision, "from_code", "to_code", "from_label", "to_label"]
-    ) as w:
-        for ch in changes:
-            if not (ch.found is not None if suggested else ch.final):
-                continue
-            shown = ch.found if suggested and ch.found is not None else ch
-            w.writerow(
-                [*([] if suggested else [ch.id]), *ch.key,
-                 shown.type, shown.detail, ch.year,
-                 *([] if suggested else [ch.decision, ch.confidence, ch.note]),
-                 ch.from_code, ch.to_code, ch.from_label, ch.to_label]
-            )  # fmt: skip
+    records = []
+    for ch in changes:
+        if not (ch.found is not None if suggested else ch.final):
+            continue
+        shown = ch.found if suggested and ch.found is not None else ch
+        records.append(
+            [*([] if suggested else [ch.id]), *ch.key,
+             shown.type, shown.detail, ch.year,
+             *([] if suggested else [ch.decision, ch.confidence, ch.note]),
+             ch.from_code, ch.to_code, ch.from_label, ch.to_label]
+        )  # fmt: skip
+    write_rows(records, [*head, *columns, *decision, "from_code", "to_code", "from_label", "to_label"], path)
 
 
 def order_decisions(path: Path) -> None:
     """Keep the curated rows in the order of their ids."""
-    rows = csv_io.read(path)
-    csv_io.write(path, csv_io.columns(path), decision_order(rows, ("from_group", "to_group")))
+    write_table(read_table(path).sort("from_group", "to_group", maintain_order=True), path)
 
 
 def main(
@@ -962,7 +968,9 @@ def main(
     max_gap
         Questionnaires a group may skip.
     """
-    rows = {y: complete_levels(csv_io.read(source / f"questionnaire_{y}.csv"), year=y) for y in YEARS}
+    rows = {
+        y: complete_levels(read_table(source / f"questionnaire_{y}.csv").to_dicts(), year=y) for y in YEARS
+    }
     series = read_series(items / "series.csv")
     item_changes = read_changes(items / "changes.csv")
     steps = item_steps(series, item_changes)

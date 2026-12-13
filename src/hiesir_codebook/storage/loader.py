@@ -9,7 +9,6 @@ from pathlib import Path
 
 import polars as pl
 
-from .. import csv_io
 from .columns import BY_FILE, LEGACY_BUNDLES
 from .schema import NAME, RESOURCES, field, table_schema
 
@@ -51,9 +50,10 @@ def _layout(folder: Path, version: str | None) -> dict[str, list[str]]:
     if not corrections:
         del layout["questionnaire_corrections.csv"]
     for file in ("changes.csv", "group_header_changes.csv"):
-        if (version is None and "checked" not in csv_io.columns(folder / file)) or (
-            version and version.startswith("0.3.")
-        ):
+        if (
+            version is None
+            and "checked" not in pl.scan_csv(folder / file, infer_schema=False).collect_schema().names()
+        ) or (version and version.startswith("0.3.")):
             layout[file] = [name for name in layout[file] if name not in ("checked", "agent")]
     return layout
 
@@ -99,7 +99,7 @@ def _manifest(path: Path, strict: bool) -> tuple[str, dict[str, list[str]]]:
 
 
 def _read(path: Path, expected: list[str], problems: list[str], *, packaged: bool) -> pl.DataFrame:
-    header = csv_io.columns(path)
+    header = pl.scan_csv(path, infer_schema=False).collect_schema().names()
     if sorted(header) != sorted(expected) or (packaged and header != expected):
         raise ValueError(f"{path}: expected columns {expected}, found {header}")
     fields = [field(path.name, col) for col in header]

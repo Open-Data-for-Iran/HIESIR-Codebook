@@ -31,7 +31,7 @@ from pathlib import Path
 
 import polars as pl
 
-from .. import CURATED_CORRECTED, csv_io
+from .. import CURATED_CORRECTED, read_table
 from ..utils import parse_years
 
 WORDINGS = CURATED_CORRECTED / "wordings.csv"
@@ -51,7 +51,7 @@ def read_wordings(path: Path = WORDINGS) -> list[Wording]:
     if not path.exists():
         return []
     out = []
-    for r in csv_io.read_frame(path).iter_rows(named=True):
+    for r in read_table(path).iter_rows(named=True):
         years = parse_years(r["years"])
         if not r["code"].strip() or not years or not r["like"].strip() or not r["reason"].strip():
             raise ValueError(

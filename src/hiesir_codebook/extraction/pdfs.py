@@ -29,7 +29,7 @@ from pathlib import Path
 
 from cyclopts import App
 
-from .. import DATA_DIR, SUPPORTED_YEARS, csv_io
+from .. import DATA_DIR, SUPPORTED_YEARS, read_table, write_rows
 
 REPO = "Open-Data-for-Iran/HIESIR-Codebook"
 RELEASE_TAG = "questionnaires"
@@ -104,7 +104,8 @@ def sha256(path: Path) -> str:
 
 def load_manifest(path: Path = MANIFEST) -> list[Entry]:
     return [
-        Entry(r["name"], int(r["year"]), r["area"], int(r["bytes"]), r["sha256"]) for r in csv_io.read(path)
+        Entry(r["name"], int(r["year"]), r["area"], int(r["bytes"]), r["sha256"])
+        for r in read_table(path).iter_rows(named=True)
     ]
 
 
@@ -115,9 +116,10 @@ def write_manifest(folder: Path = PDF_DIR, path: Path = MANIFEST) -> list[Entry]
         if f.path.name != f.name:
             raise PdfError(f"{f.path.name}: not a release name (run `pdfs rename`)")
         entries.append(Entry(f.name, f.year, f.area, f.path.stat().st_size, sha256(f.path)))
-    with csv_io.writer(path, MANIFEST_COLUMNS, bom=False) as w:
-        for e in entries:
-            w.writerow([e.name, e.year, e.area, e.kind, e.bytes, e.sha256])
+    records = []
+    for e in entries:
+        records.append([e.name, e.year, e.area, e.kind, e.bytes, e.sha256])
+    write_rows(records, MANIFEST_COLUMNS, path, bom=False)
     return entries
 
 

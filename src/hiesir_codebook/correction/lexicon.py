@@ -27,7 +27,7 @@ from pathlib import Path
 
 import polars as pl
 
-from .. import CURATED_CORRECTED, csv_io, hazm_data
+from .. import CURATED_CORRECTED, hazm_data, read_table
 from ..utils import ZWNJ
 from .text import word_key
 
@@ -86,7 +86,7 @@ def load_words(path: Path = WORDS) -> pl.DataFrame:
     """``words.csv``: the correct words hazm lacks (``word``, ``reason``)."""
     if not path.exists():
         return pl.DataFrame(schema={"word": pl.String, "reason": pl.String})
-    df = csv_io.read_frame(path).with_columns(pl.col("word", "reason").str.strip_chars())
+    df = read_table(path).with_columns(pl.col("word", "reason").str.strip_chars())
     missing = df.filter((pl.col("word") == "") | (pl.col("reason") == ""))
     if missing.height:
         raise ValueError(f"{path}: every row needs a word and a reason ({missing['word'][0]})")

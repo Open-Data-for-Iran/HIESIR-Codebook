@@ -105,7 +105,7 @@ from dataclasses import dataclass, field, replace
 from functools import cache
 from pathlib import Path
 
-from .. import CURATED_ITEMS, ITEMS, REPORTS, csv_io
+from .. import CURATED_ITEMS, ITEMS, REPORTS, read_table, write_rows
 from ..classifications import same_scheme
 from ..usage import CODE_USAGE, Occurrence, load_occurrence
 from ..utils import loose_key, words
@@ -517,6 +517,7 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
     """The rows of ``curated/3_items/changes.csv``."""
     if not path.exists():
         return []
+    table = read_table(path)
     out = [
         Decision(
             frozenset(r["from_series"].split()),
@@ -526,9 +527,9 @@ def load_decisions(path: Path = DECISIONS) -> list[Decision]:
             r["note"],
             r.get("confidence", ""),
         )
-        for r in csv_io.read(path)
+        for r in table.iter_rows(named=True)
     ]
-    has_confidence = "confidence" in csv_io.columns(path)
+    has_confidence = "confidence" in table.columns
     kinds = (*TYPES, UNRELATED)
     for d in out:
         if d.type not in kinds:
@@ -799,20 +800,22 @@ def write_changes(changes: list[Change], path: Path) -> None:
         "score",
         "decision",
     ]
-    with csv_io.writer(path, [*header, "confidence", "note", "from_text", "to_text"]) as w:
-        for r in changes:
-            if r.final:
-                w.writerow([r.id, *_sides(r), r.decision, r.confidence, r.note, *_texts(r)])
+    records = []
+    for r in changes:
+        if r.final:
+            records.append([r.id, *_sides(r), r.decision, r.confidence, r.note, *_texts(r)])
+    write_rows(records, [*header, "confidence", "note", "from_text", "to_text"], path)
 
 
 def write_suggested(changes: list[Change], folder: Path) -> None:
     """What the code found, as it found it, in ``folder/changes.csv``: no id,
     no decision, no note."""
     header = ["from_series", "to_series", "type", "detail", "recall", "year", "score", "from_text", "to_text"]
-    with csv_io.writer(folder / "changes.csv", header) as w:
-        for r in changes:
-            if r.found is not None:
-                w.writerow([*_sides(r.found, r), *_texts(r)])
+    records = []
+    for r in changes:
+        if r.found is not None:
+            records.append([*_sides(r.found, r), *_texts(r)])
+    write_rows(records, header, folder / "changes.csv")
 
 
 def _sides(r: Change, at: Change | None = None) -> list:
@@ -825,7 +828,7 @@ def _sides(r: Change, at: Change | None = None) -> list:
         r.detail,
         r.recall,
         (at or r).year,
-        "" if r.score is None else r.score,
+        "" if r.score is None else str(r.score),
     ]
 
 
@@ -835,17 +838,39 @@ def _texts(r: Change) -> list[str]:
 
 def write_code_reuse(pairs: list[tuple[Series, Series, float]], path: Path) -> None:
     header = ["expenditure_code", "from_series", "to_series", "score", "from_text", "to_text"]
-    with csv_io.writer(path, header) as w:
-        for a, b, score in sorted(pairs, key=lambda p: (p[0].code, p[0].years[0])):
-            w.writerow([a.code, a.id, b.id, score, a.text, b.text])
+    records = []
+    for a, b, score in sorted(pairs, key=lambda p: (p[0].code, p[0].years[0])):
+        records.append([a.code, a.id, b.id, str(score), a.text, b.text])
+    write_rows(records, header, path)
 
 
 def write_evidence(changes: list[Change], series: list[Series], occ: Occurrence, path: Path) -> Counter:
     """One row per change with its household evidence and its decision;
     return the verdicts of the undecided ones."""
     todo: Counter = Counter()
-    with csv_io.writer(
-        path,
+    records = []
+    for r in changes:
+        e = evidence(r, occ, series)
+        if not r.decision:
+            todo[e.verdict if e else "no data"] += 1
+        records.append(
+            [*_sides(r)[:6], r.decision]
+            + (
+                [
+                    e.before_year,
+                    e.before,
+                    e.after,
+                    "" if e.group is None else e.group,
+                    str(e.ratio),
+                    e.verdict,
+                ]
+                if e
+                else ["", "", "", "", "", "no data"]
+            )
+            + [" | ".join(c.text for c in r.sources), " | ".join(c.text for c in r.targets)]
+        )
+    write_rows(
+        records,
         [
             "from_series",
             "to_series",
@@ -863,20 +888,8 @@ def write_evidence(changes: list[Change], series: list[Series], occ: Occurrence,
             "from_text",
             "to_text",
         ],
-    ) as w:
-        for r in changes:
-            e = evidence(r, occ, series)
-            if not r.decision:
-                todo[e.verdict if e else "no data"] += 1
-            w.writerow(
-                [*_sides(r)[:6], r.decision]
-                + (
-                    [e.before_year, e.before, e.after, "" if e.group is None else e.group, e.ratio, e.verdict]
-                    if e
-                    else ["", "", "", "", "", "no data"]
-                )
-                + [" | ".join(c.text for c in r.sources), " | ".join(c.text for c in r.targets)]
-            )
+        path,
+    )
     return todo
 
 

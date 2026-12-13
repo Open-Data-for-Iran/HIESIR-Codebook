@@ -34,7 +34,9 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import RESULTS, SUPPORTED_YEARS, csv_io
+import polars as pl
+
+from . import RESULTS, SUPPORTED_YEARS
 from .metadata import REPOSITORY, SITE
 from .storage.columns import BY_FILE
 from .storage.loader import load
@@ -54,7 +56,7 @@ def package(results: Path = RESULTS, commit: str = "", created: str = "") -> dic
     resources = []
     for file, columns in BY_FILE.items():
         title, _, _ = RESOURCES[file]
-        if csv_io.columns(results / file) != columns:
+        if pl.scan_csv(results / file, infer_schema=False).collect_schema().names() != columns:
             raise ValueError(f"{file}: unexpected columns or order")
         schema = table_schema(file, columns)
         resources.append(

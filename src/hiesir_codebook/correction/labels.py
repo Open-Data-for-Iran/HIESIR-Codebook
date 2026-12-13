@@ -42,7 +42,7 @@ from pathlib import Path
 
 import polars as pl
 
-from .. import CURATED_CORRECTED, csv_io
+from .. import CURATED_CORRECTED, read_table
 from ..classifications import LAST_OLD_SCHEME_YEAR
 from ..utils import loose_key, parse_years
 
@@ -66,7 +66,7 @@ def read_labels(path: Path = LABELS) -> list[LabelFix]:
         return []
     out = [
         LabelFix(parse_years(r["years"]), r["code"].strip(), r["find"], r["replace"], r["reason"])
-        for r in csv_io.read_frame(path).iter_rows(named=True)
+        for r in read_table(path).iter_rows(named=True)
     ]
     for fx in out:
         if not fx.code or not fx.find or not fx.reason.strip():
