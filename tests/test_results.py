@@ -9,6 +9,54 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output" / "5_results"
 
 
+def test_header_span_excludes_gaps_and_rejects_ambiguous_matches():
+    headers = pl.DataFrame({"kind": ["header"], "year": ["1391"], "section": ["01"], "code": ["011"]})
+    groups = pl.DataFrame(
+        {
+            "group_id": ["old", "new"],
+            "section": ["01", "01"],
+            "code": ["011", "011"],
+            "first_year": ["1390", "1391"],
+            "last_year": ["1392", "1391"],
+            "missing_years": ["1391", ""],
+        }
+    )
+    assert results._headers(headers, groups, [1391])["group_id"].to_list() == ["new"]
+    with pytest.raises(ValueError, match="1391 header 01 011: in 0 groups"):
+        results._headers(headers, groups.head(1), [1391])
+    with pytest.raises(ValueError, match="1391 header 01 011: in 2 groups"):
+        results._headers(headers, groups.with_columns(missing_years=pl.lit("")), [1391])
+
+
+def test_series_continuing_across_change_has_no_start_or_end():
+    changes = pl.DataFrame({"change_id": ["C1"], "from_series": ["A B"], "to_series": ["B C"]})
+    participants = results._participants(changes, "series")
+    assert participants["series_id"].to_list() == ["A", "B", "B", "C"]
+    series = pl.DataFrame({"series_id": ["C", "B", "A"]})
+    alerts = pl.DataFrame(schema={"series_id": pl.String, "alert_id": pl.String})
+    assert results._series_events(series, participants, alerts).rows() == [
+        ("C", "C1", "", ""),
+        ("B", "", "", ""),
+        ("A", "", "C1", ""),
+    ]
+
+
+def test_review_matches_sets_without_changing_the_published_order(tmp_path):
+    changes = pl.DataFrame(
+        {"change_id": ["C1"], "type": ["merged"], "from_series": ["B A"], "to_series": ["C"]}
+    )
+    decisions = changes.drop("change_id").with_columns(
+        from_series=pl.lit("A  B"), agent=pl.lit("editor"), checked=pl.lit("true")
+    )
+    path = tmp_path / "decisions.csv"
+    write_table(decisions, path)
+    reviewed = results._attach_review(changes, path, "series")
+    assert reviewed.select("from_series", "agent", "checked").row(0) == ("B A", "editor", "true")
+    write_table(pl.concat([decisions, decisions.with_columns(from_series=pl.lit("B A"))]), path)
+    with pytest.raises(ValueError, match="duplicate decision"):
+        results._attach_review(changes, path, "series")
+
+
 def _labels(path, key, rows):
     write_table(
         pl.DataFrame([{key: k, "label_en": v} for k, v in rows], schema=[key, "label_en", "note", "source"]),

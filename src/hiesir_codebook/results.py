@@ -75,7 +75,6 @@ from . import (
 from .classifications import LAST_OLD_SCHEME_YEAR
 from .extraction.pdfs import RELEASE_URL
 from .linking.compare import YEARS, recall_period
-from .linking.series import read_series
 from .storage import columns
 
 # status -> (note_en, note_fa)
@@ -93,34 +92,38 @@ YEAR_NOTES = {
 }
 
 
-def read_labels(path: Path, key: str | tuple[str, ...], ids: list) -> dict:
-    """The English label of each of ``ids`` from ``path`` (columns ``key``,
-    ``label_en``); every id must have one, and no row may name another id.
-    With several key columns, an id is the tuple of their values."""
+def _with_labels(table: pl.DataFrame, path: Path, *keys: str) -> pl.DataFrame:
+    """Validate each distinct wording once, then attach its translation to all occurrences."""
+    known = table.select(keys).unique(maintain_order=True)
+    labels = read_table(path).select(*keys, pl.col("label_en").str.strip_chars())
+    duplicate = labels.filter(pl.struct(keys).is_duplicated())
+    if duplicate.height:
+        raise ValueError(f"{path.as_posix()}: {'/'.join(duplicate.row(0)[:-1])} has two English labels")
+    translated = table.join(labels, on=keys, how="left", maintain_order="left")
+    missing = (
+        translated.filter(pl.col("label_en").fill_null("") == "").select(keys).unique(maintain_order=True)
+    )
+    gone = labels.join(known, on=keys, how="anti").select(keys).sort(keys)
 
-    def id_of(r: dict[str, str]):
-        return r[key] if isinstance(key, str) else tuple(r[k] for k in key)
+    def examples(rows: pl.DataFrame) -> str:
+        return " ".join("/".join(row) for row in rows.head(10).rows())
 
-    def show(ids) -> str:
-        return " ".join(i if isinstance(i, str) else "/".join(i) for i in ids[:10])
-
-    labels: dict = {}
-    for r in read_table(path).iter_rows(named=True):
-        i = id_of(r)
-        if i in labels:
-            raise ValueError(f"{path.as_posix()}: {show([i])} has two English labels")
-        labels[i] = r["label_en"].strip()
-    known = set(ids)
-    gone = sorted(k for k in labels if k not in known)
-    missing = [i for i in ids if not labels.get(i)]
     problems = []
-    if missing:
-        problems.append(f"no English label for {len(missing)}: {show(missing)}")
-    if gone:
-        problems.append(f"labels for {len(gone)} that no longer exist: {show(gone)}")
+    if missing.height:
+        problems.append(f"no English label for {missing.height}: {examples(missing)}")
+    if gone.height:
+        problems.append(f"labels for {gone.height} that no longer exist: {examples(gone)}")
     if problems:
         raise ValueError(f"{path.as_posix()}: " + "; ".join(problems))
-    return labels
+    return translated
+
+
+def read_labels(path: Path, key: str | tuple[str, ...], ids: list) -> dict:
+    """Return validated English labels keyed by a single ID or a tuple of fields."""
+    keys = [key] if isinstance(key, str) else list(key)
+    rows = [(i,) for i in ids] if isinstance(key, str) else ids
+    known = pl.DataFrame(rows, schema=dict.fromkeys(keys, pl.String), orient="row")
+    return dict(zip(ids, _with_labels(known, path, *keys)["label_en"], strict=True))
 
 
 def read_section_notes(path: Path, printed: list[tuple[str, str]]) -> dict[tuple[str, str], tuple[str, str]]:
@@ -157,15 +160,20 @@ def read_section_notes(path: Path, printed: list[tuple[str, str]]) -> dict[tuple
 
 
 def read_alerts(path: Path, series_ids: list[str], years: list[int]) -> list[dict[str, str]]:
+    """Return validated alert records, or an empty list when the file is absent."""
+    return _alerts(path, series_ids, years).to_dicts()
+
+
+def _alerts(path: Path, series_ids: list[str], years: list[int]) -> pl.DataFrame:
     """The alerts of ``path``, checked: an id ``A0001``, once; a year of the
     codebook; at least one series, each one that exists; a title and a text
     in both languages; an agent and a confidence.  None without the file."""
     if not path.exists():
-        return []
+        return pl.DataFrame(schema=dict.fromkeys(columns.ALERT_COLUMNS, pl.String))
     known = set(series_ids)
-    rows = read_table(path).to_dicts()
+    rows = read_table(path)
     problems, seen = [], set()
-    for r in rows:
+    for r in rows.iter_rows(named=True):
         a = r["alert_id"]
         if not re.fullmatch(r"A[0-9]{4}", a) or a in seen:
             problems.append(f"{a!r}: not an id A0001 or used twice")
@@ -186,47 +194,184 @@ def read_alerts(path: Path, series_ids: list[str], years: list[int]) -> list[dic
     return rows
 
 
-def _attach_review(rows: list[dict], path: Path, kind: str) -> None:
-    """Match accepted decisions by complete participant sets, independent of ID and order."""
-
-    def key(row):
-        return frozenset(row[f"from_{kind}"].split()), frozenset(row[f"to_{kind}"].split())
-
-    decisions = {}
-    for row in read_table(path).iter_rows(named=True):
-        if row["type"] == "unrelated":
-            continue
-        if key(row) in decisions or row["checked"] not in ("true", "false") or not row["agent"].strip():
-            raise ValueError(f"{path}: duplicate decision or invalid review fields for {row[f'from_{kind}']}")
-        decisions[key(row)] = row
-    for change in rows:
-        decision = decisions.get(key(change))
-        if decision is None or decision["type"] != change["type"]:
-            raise ValueError(f"{path}: no matching decision for {change['change_id']}")
-        change.update(agent=decision["agent"], checked=decision["checked"])
-
-
-def _questionnaire_corrections(path: Path) -> list[dict[str, str]]:
-    """Index the manual corrections by their destination, even for duplicate printed codes."""
-    rows = []
-    for row in read_table(path).iter_rows(named=True):
-        action = row["action"]
-        recode = action in ("recode", "recode_header")
-        code = row["value"] if recode else row["expenditure_code"]
-        original = row["expenditure_code"] if recode else row["description"]
-        if action == "add_section":
-            code, original = row["description"], ""
-        rows.append(
-            {
-                "year": row["year"],
-                "action": action,
-                "code": code,
-                "original": original,
-                "replacement": row["value"],
-                "reason": row["reason"],
-            }
+def _attach_review(changes: pl.DataFrame, path: Path, kind: str) -> pl.DataFrame:
+    """Match decisions by both participant sets, ignoring order and repeated IDs."""
+    keys = ["_from", "_to"]
+    participants = [
+        pl.col(f"{side}_{kind}")
+        .str.extract_all(r"\S+")
+        .list.unique()
+        .list.sort()
+        .list.join(" ")
+        .alias(f"_{side}")
+        for side in ("from", "to")
+    ]
+    decisions = read_table(path).filter(pl.col("type") != "unrelated").with_columns(participants)
+    invalid = decisions.filter(
+        pl.struct(keys).is_duplicated()
+        | ~pl.col("checked").is_in(["true", "false"])
+        | (pl.col("agent").str.strip_chars() == "")
+    )
+    if invalid.height:
+        raise ValueError(
+            f"{path}: duplicate decision or invalid review fields for {invalid[f'from_{kind}'][0]}"
         )
-    return rows
+    reviewed = changes.with_columns(participants).join(
+        decisions.select(*keys, "type", "agent", "checked"),
+        on=[*keys, "type"],
+        how="left",
+        maintain_order="left",
+    )
+    missing = reviewed.filter(pl.col("checked").is_null())
+    if missing.height:
+        raise ValueError(f"{path}: no matching decision for {missing['change_id'][0]}")
+    return reviewed.drop(keys)
+
+
+def _questionnaire_corrections(path: Path) -> pl.DataFrame:
+    """Index manual corrections by their destination, even for duplicate printed codes."""
+    recode = pl.col("action").is_in(["recode", "recode_header"])
+    section = pl.col("action") == "add_section"
+    return read_table(path).select(
+        "year",
+        "action",
+        code=pl.when(recode).then("value").when(section).then("description").otherwise("expenditure_code"),
+        original=pl.when(recode)
+        .then("expenditure_code")
+        .when(section)
+        .then(pl.lit(""))
+        .otherwise("description"),
+        replacement="value",
+        reason="reason",
+    )
+
+
+def _active_years(table: pl.DataFrame, years: list[int], *fields: str) -> pl.DataFrame:
+    """Expand inclusive spans, excluding gaps and years outside the requested release."""
+    return (
+        table.select(
+            *fields,
+            "missing_years",
+            year=pl.int_ranges(pl.col("first_year").cast(pl.Int32), pl.col("last_year").cast(pl.Int32) + 1),
+        )
+        .explode("year")
+        .filter(pl.col("year").is_in(years))
+        .with_columns(pl.col("year").cast(pl.String))
+        .filter(~pl.col("missing_years").str.extract_all(r"\S+").list.contains(pl.col("year")))
+        .drop("missing_years")
+    )
+
+
+def _items(
+    questions: pl.DataFrame, series: pl.DataFrame, members: pl.DataFrame, years: list[int]
+) -> pl.DataFrame:
+    key = ["year", "expenditure_code"]
+    active = _active_years(series, years, "expenditure_code", "series_id", "label_en")
+    items = (
+        questions.filter((pl.col("kind") == "item") & (pl.col("expenditure_code") != ""))
+        .join(active, on=key, how="left", validate="m:1", maintain_order="left")
+        .join(members, on=key, how="left", validate="m:1", maintain_order="left")
+        .rename({f"level_{n}": f"group_l{n}" for n in (2, 3, 4)})
+    )
+    # A blank level is valid. Only an unmatched left join produces a null.
+    for column, message in (("series_id", "series"), ("group_l2", "group (members.csv)")):
+        missing = items.filter(pl.col(column).is_null())
+        if missing.height:
+            year, code = missing.select(key).row(0)
+            raise ValueError(f"{year} {code}: an item in no {message}")
+    if items.height != active.height:
+        raise ValueError(f"{items.height} items but the series name {active.height}")
+    return items
+
+
+def _headers(questions: pl.DataFrame, groups: pl.DataFrame, years: list[int]) -> pl.DataFrame:
+    key = ["year", "section", "code"]
+    printed = (
+        _active_years(groups, years, "section", "code", "group_id")
+        .group_by(key)
+        .agg(pl.col("group_id").first(), count=pl.len())
+    )
+    headers = questions.filter(kind="header").join(printed, on=key, how="left", maintain_order="left")
+    invalid = headers.filter(pl.col("count").fill_null(0) != 1)
+    if invalid.height:
+        year, section, code, count = invalid.select(*key, "count").row(0)
+        raise ValueError(f"{year} header {section} {code}: in {count or 0} groups")
+    return headers.drop("count")
+
+
+def _sections(questions: pl.DataFrame, labels: Path, notes: Path) -> pl.DataFrame:
+    sections = _with_labels(questions.filter(kind="section"), labels, "section", "label_fa")
+    key = ["year", "section"]
+    by_section = read_section_notes(notes, sections.select(key).rows())
+    annotations = pl.DataFrame(
+        [(*k, *v) for k, v in by_section.items()],
+        schema=dict.fromkeys([*key, "note_en", "note_fa"], pl.String),
+        orient="row",
+    )
+    return sections.join(annotations, on=key, how="left", maintain_order="left").with_columns(
+        pl.col("note_en", "note_fa").fill_null(""),
+        recall_period=pl.Series([recall_period(label) for label in sections["label_fa"]], dtype=pl.String),
+    )
+
+
+def _participants(changes: pl.DataFrame, kind: str) -> pl.DataFrame:
+    """Keep each change's from side before its to side, including the original ID order."""
+    return (
+        changes.select(
+            "change_id",
+            side=pl.lit(["from", "to"]),
+            ids=pl.concat_list(f"from_{kind}", f"to_{kind}"),
+        )
+        .explode("side", "ids")
+        .with_columns(pl.col("ids").str.extract_all(r"\S+"))
+        .explode("ids")
+        .rename({"ids": f"{kind}_id"})
+    )
+
+
+def _series_events(series: pl.DataFrame, participants: pl.DataFrame, alerts: pl.DataFrame) -> pl.DataFrame:
+    # A series present on both sides continues through the change.
+    events = (
+        participants.filter(pl.col("side").n_unique().over("series_id", "change_id") == 1)
+        .group_by("series_id")
+        .agg(
+            starts=pl.col("change_id").filter(pl.col("side") == "to").str.join(" "),
+            ends=pl.col("change_id").filter(pl.col("side") == "from").str.join(" "),
+        )
+    )
+    warnings = alerts.group_by("series_id").agg(alerts=pl.col("alert_id").str.join(" "))
+    return (
+        series.join(events, on="series_id", how="left", maintain_order="left")
+        .join(warnings, on="series_id", how="left", maintain_order="left")
+        .with_columns(pl.col("starts", "ends", "alerts").fill_null(""))
+    )
+
+
+def _years(pdfs: pl.DataFrame, items: pl.DataFrame, years: list[int]) -> pl.DataFrame:
+    counts = pdfs.group_by("year").agg(pdfs=pl.len(), kind=pl.col("kind").last())
+    dates = pl.col("year").cast(pl.Int32)
+    calendar = pdfs.select(year=pl.int_range(dates.min(), dates.max() + 1).cast(pl.String))
+    covered = pl.col("year").is_in([str(y) for y in years])
+    status = (
+        pl.when(covered)
+        .then(pl.lit("covered"))
+        .when(pl.col("kind") == "scan")
+        .then(pl.lit("scan_only"))
+        .otherwise(pl.lit("no_pdf"))
+    )
+    old = covered & (pl.col("year") == str(LAST_OLD_SCHEME_YEAR))
+    notes = pl.when(old).then(pl.lit("old_code_scheme")).otherwise(status)
+    return (
+        calendar.join(counts, on="year", how="left", maintain_order="left")
+        .join(items.group_by("year").len("items"), on="year", how="left", maintain_order="left")
+        .with_columns(
+            status=status,
+            pdfs=pl.col("pdfs").fill_null(0).cast(pl.String),
+            items=pl.when(covered).then(pl.col("items").fill_null(0).cast(pl.String)).otherwise(pl.lit("")),
+            note_en=notes.replace_strict({k: v[0] for k, v in YEAR_NOTES.items()}),
+            note_fa=notes.replace_strict({k: v[1] for k, v in YEAR_NOTES.items()}),
+        )
+    )
 
 
 def build(
@@ -244,259 +389,64 @@ def build(
     item_decisions: Path = CURATED_ITEMS / "changes.csv",
     header_decisions: Path = CURATED_GROUPS / "header_changes.csv",
     corrections: Path = CURATED_CORRECTED / "corrections.csv",
-) -> dict[str, tuple[list[str], list[dict[str, str]]]]:
-    """Every results table, by file name: (columns, rows)."""
-    series = read_series(items / "series.csv", years)
-    series_rows = read_table(items / "series.csv").to_dicts()
-    group_rows = read_table(groups / "groups.csv").to_dicts()
-    en_series = read_labels(series_labels, "series_id", [r["series_id"] for r in series_rows])
-    wording = {r["group_id"]: (r["section"], r["code"], r["label"]) for r in group_rows}
-    en_wording = read_labels(
-        group_labels, ("section", "code", "label_fa"), list(dict.fromkeys(wording.values()))
+) -> dict[str, pl.DataFrame]:
+    """Build all release tables in their published column and row order."""
+    series = _with_labels(
+        read_table(items / "series.csv").rename({"text": "label_fa"}), series_labels, "series_id"
     )
-    en_group = {gid: en_wording[w] for gid, w in wording.items()}
-
-    # (year, code) -> series
-    series_of: dict[tuple[int, str], str] = {}
-    for s in series:
-        for y in s.years:
-            series_of[y, s.code] = s.id
-    member = {
-        (int(r["year"]), r["expenditure_code"]): r
-        for r in read_table(groups / "members.csv").iter_rows(named=True)
-    }
-
-    # (section, code) -> [(years printed, group id)]: the group of a printed header
-    printed: dict[tuple[str, str], list[tuple[set[int], str]]] = {}
-    for g in group_rows:
-        missing = {int(y) for y in g["missing_years"].split()}
-        span = set(range(int(g["first_year"]), int(g["last_year"]) + 1)) - missing
-        printed.setdefault((g["section"], g["code"]), []).append((span, g["group_id"]))
-
-    item_rows, section_rows, header_rows = [], [], []
-    for y in years:
-        for r in read_table(corrected / f"questionnaire_{y}.csv").iter_rows(named=True):
-            if r["kind"] == "section":
-                section_rows.append(
-                    {
-                        "year": str(y),
-                        "section": r["section"],
-                        "label_fa": r["description"],
-                        "label_en": "",
-                        "recall_period": recall_period(r["description"]),
-                        "page": r["page"],
-                        "note_en": "",
-                        "note_fa": "",
-                    }
-                )
-                continue
-            if r["kind"] == "header":
-                found = [gid for span, gid in printed.get((r["section"], r["code"]), ()) if y in span]
-                if len(found) != 1:
-                    raise ValueError(f"{y} header {r['section']} {r['code']}: in {len(found)} groups")
-                header_rows.append(
-                    {
-                        "year": str(y),
-                        "section": r["section"],
-                        "level": r["level"],
-                        "code": r["code"],
-                        "group_id": found[0],
-                        "label_fa": r["description"],
-                        **{k: r[k] for k in ("page", "top", "bottom", "left", "right")},
-                    }
-                )
-                continue
-            if r["kind"] != "item" or not r["expenditure_code"]:
-                continue
-            key = (y, r["expenditure_code"])
-            if key not in series_of:
-                raise ValueError(f"{y} {key[1]}: an item in no series")
-            if key not in member:
-                raise ValueError(f"{y} {key[1]}: an item in no group (members.csv)")
-            sid, m = series_of[key], member[key]
-            item_rows.append(
-                {
-                    "year": str(y),
-                    "expenditure_code": key[1],
-                    "section": r["section"],
-                    "code": r["code"],
-                    "sub": r["sub"],
-                    "printed": r["printed"],
-                    "intended": r["intended"],
-                    "label_fa": r["description"],
-                    "label_en": en_series[sid],
-                    "series_id": sid,
-                    "group_l2": m["level_2"],
-                    "group_l3": m["level_3"],
-                    "group_l4": m["level_4"],
-                    **{k: r[k] for k in ("page", "top", "bottom", "left", "right")},
-                }
-            )
-    if len(item_rows) != len(series_of):
-        raise ValueError(f"{len(item_rows)} items but the series name {len(series_of)}")
-    wordings = list(dict.fromkeys((r["section"], r["label_fa"]) for r in section_rows))
-    en_section = read_labels(section_labels, ("section", "label_fa"), wordings)
-    for r in section_rows:
-        r["label_en"] = en_section[r["section"], r["label_fa"]]
-    notes = read_section_notes(section_notes, [(r["year"], r["section"]) for r in section_rows])
-    for r in section_rows:
-        r["note_en"], r["note_fa"] = notes.get((r["year"], r["section"]), ("", ""))
-
-    item_changes = read_table(items / "changes.csv").to_dicts()
-    # the changes that started and ended each series (a change breaks every
-    # series it names)
-    starts: dict[str, list[str]] = {}
-    ends: dict[str, list[str]] = {}
-    for c in item_changes:
-        before, after = c["from_series"].split(), c["to_series"].split()
-        for x in after:
-            if x not in before:
-                starts.setdefault(x, []).append(c["change_id"])
-        for x in before:
-            if x not in after:
-                ends.setdefault(x, []).append(c["change_id"])
-    alert_rows = read_alerts(alerts, [r["series_id"] for r in series_rows], years)
-    alerts_of: dict[str, list[str]] = {}
-    for a in alert_rows:
-        for x in a["series"].split():
-            alerts_of.setdefault(x, []).append(a["alert_id"])
-    out_alerts = [{k: a[k] for k in columns.ALERT_COLUMNS} for a in alert_rows]
-    out_alert_series = [
-        {"alert_id": a["alert_id"], "series_id": x} for a in alert_rows for x in a["series"].split()
-    ]
-    out_series = [
-        {
-            **{k: s[k] for k in columns.SERIES_COLUMNS[:7]},
-            "starts": " ".join(starts.get(s["series_id"], [])),
-            "ends": " ".join(ends.get(s["series_id"], [])),
-            "alerts": " ".join(alerts_of.get(s["series_id"], [])),
-            "label_fa": s["text"],
-            "label_en": en_series[s["series_id"]],
-        }
-        for s in series_rows
-    ]
-    out_groups = [
-        {
-            **{k: g[k] for k in columns.GROUP_COLUMNS[:10]},
-            "label_fa": g["label"],
-            "label_en": en_group[g["group_id"]],
-        }
-        for g in group_rows
-    ]
-    out_changes = [
-        {
-            **{k: c[k] for k in columns.CHANGE_COLUMNS[:11]},
-            "from_label_fa": c["from_text"],
-            "to_label_fa": c["to_text"],
-        }
-        for c in item_changes
-    ]
-    out_change_series = [
-        {"change_id": c["change_id"], "side": side, "series_id": x}
-        for c in item_changes
-        for side in ("from", "to")
-        for x in c[f"{side}_series"].split()
-    ]
-    out_group_changes = [
-        {
-            **{k: c[k] for k in columns.GROUP_CHANGE_COLUMNS[:9]},
-            "from_label_fa": c["from_label"],
-            "to_label_fa": c["to_label"],
-            "item_series": c["item_series"],
-        }
-        for c in read_table(groups / "changes.csv").iter_rows(named=True)
-    ]
-    out_group_header_changes = [
-        {
-            **{k: c[k] for k in columns.GROUP_HEADER_CHANGE_COLUMNS[:11]},
-            "from_label_fa": c["from_label"],
-            "to_label_fa": c["to_label"],
-        }
-        for c in read_table(groups / "header_changes.csv").iter_rows(named=True)
-    ]
-    _attach_review(out_changes, item_decisions, "series")
-    _attach_review(out_group_header_changes, header_decisions, "group")
-    out_group_header_change_groups = [
-        {"change_id": c["change_id"], "side": side, "group_id": g}
-        for c in out_group_header_changes
-        for side in ("from", "to")
-        for g in c[f"{side}_group"].split()
-    ]
-    out_group_header_change_flows = [
-        {k: f[k] for k in columns.GROUP_HEADER_CHANGE_FLOW_COLUMNS}
-        for f in read_table(groups / "header_change_flows.csv").iter_rows(named=True)
-    ]
-    items_of: dict[int, int] = {}
-    for r in item_rows:
-        items_of[int(r["year"])] = items_of.get(int(r["year"]), 0) + 1
-    pdf_rows = read_table(data / "pdfs.csv").to_dicts()
-    pdfs_of: dict[int, int] = {}
-    kinds: dict[int, str] = {}
-    for r in pdf_rows:
-        pdfs_of[int(r["year"])] = pdfs_of.get(int(r["year"]), 0) + 1
-        kinds[int(r["year"])] = r["kind"]
-    year_rows = []
-    for y in range(min(pdfs_of), max(pdfs_of) + 1):
-        if y in years:
-            status = "covered"
-        elif kinds.get(y) == "scan":
-            status = "scan_only"
-        else:
-            status = "no_pdf"
-        notes = YEAR_NOTES["old_code_scheme" if status == "covered" and y == LAST_OLD_SCHEME_YEAR else status]
-        year_rows.append(
-            {
-                "year": str(y),
-                "status": status,
-                "pdfs": str(pdfs_of.get(y, 0)),
-                "items": str(items_of.get(y, 0)) if status == "covered" else "",
-                "note_en": notes[0],
-                "note_fa": notes[1],
-            }
-        )
-    out_pdfs = [
-        {**{k: r[k] for k in columns.PDF_COLUMNS[:6]}, "url": f"{RELEASE_URL}/{r['name']}"}
-        for r in sorted(pdf_rows, key=lambda r: (int(r["year"]), r["area"]))
-    ]
-    out_code_corrections = [
-        {
-            "year": r["year"],
-            "raw_code": r["data_code"],
-            "expenditure_code": r["expenditure_code"],
-            "reason": r["reason"],
-        }
-        for r in read_table(code_corrections).iter_rows(named=True)
-    ]
-    out_code_usage = [
-        {
-            "year": r["year"],
-            "raw_code": r["expenditure_code"],
-            "households": r["occurrence"],
-            "expenditure_share": r["expenditure_share"],
-        }
-        for r in read_table(data / "code_usage.csv").iter_rows(named=True)
-    ]
-    rows = {
-        "years.csv": year_rows,
-        "pdfs.csv": out_pdfs,
-        "sections.csv": section_rows,
-        "headers.csv": header_rows,
-        "items.csv": item_rows,
-        "series.csv": out_series,
-        "groups.csv": out_groups,
-        "changes.csv": out_changes,
-        "change_series.csv": out_change_series,
-        "group_changes.csv": out_group_changes,
-        "group_header_changes.csv": out_group_header_changes,
-        "group_header_change_groups.csv": out_group_header_change_groups,
-        "group_header_change_flows.csv": out_group_header_change_flows,
-        "alerts.csv": out_alerts,
-        "alert_series.csv": out_alert_series,
-        "code_corrections.csv": out_code_corrections,
-        "code_usage.csv": out_code_usage,
+    group_table = _with_labels(
+        read_table(groups / "groups.csv").rename({"label": "label_fa"}),
+        group_labels,
+        "section",
+        "code",
+        "label_fa",
+    )
+    questions = pl.concat(
+        [read_table(corrected / f"questionnaire_{y}.csv").with_columns(year=pl.lit(str(y))) for y in years]
+    ).rename({"description": "label_fa"})
+    item_table = _items(questions, series, read_table(groups / "members.csv"), years)
+    changes = _attach_review(
+        read_table(items / "changes.csv").rename({"from_text": "from_label_fa", "to_text": "to_label_fa"}),
+        item_decisions,
+        "series",
+    )
+    group_names = {"from_label": "from_label_fa", "to_label": "to_label_fa"}
+    header_changes = _attach_review(
+        read_table(groups / "header_changes.csv").rename(group_names),
+        header_decisions,
+        "group",
+    )
+    participants = _participants(changes, "series")
+    alert_table = _alerts(alerts, series["series_id"].to_list(), years)
+    alert_series = alert_table.select("alert_id", series_id=pl.col("series").str.extract_all(r"\S+")).explode(
+        "series_id"
+    )
+    pdfs = read_table(data / "pdfs.csv")
+    tables = {
+        "years.csv": _years(pdfs, item_table, years),
+        "pdfs.csv": pdfs.sort(pl.col("year").cast(pl.Int32), "area").with_columns(
+            url=pl.lit(f"{RELEASE_URL}/") + pl.col("name")
+        ),
+        "sections.csv": _sections(questions, section_labels, section_notes),
+        "headers.csv": _headers(questions, group_table, years),
+        "items.csv": item_table,
+        "series.csv": _series_events(series, participants, alert_series),
+        "groups.csv": group_table,
+        "changes.csv": changes,
+        "change_series.csv": participants,
+        "group_changes.csv": read_table(groups / "changes.csv").rename(group_names),
+        "group_header_changes.csv": header_changes,
+        "group_header_change_groups.csv": _participants(header_changes, "group"),
+        "group_header_change_flows.csv": read_table(groups / "header_change_flows.csv"),
+        "alerts.csv": alert_table,
+        "alert_series.csv": alert_series,
+        "code_corrections.csv": read_table(code_corrections).rename({"data_code": "raw_code"}),
+        "code_usage.csv": read_table(data / "code_usage.csv").rename(
+            {"expenditure_code": "raw_code", "occurrence": "households"}
+        ),
         "questionnaire_corrections.csv": _questionnaire_corrections(corrections),
     }
-    return {file: (columns.BY_FILE[file], data_rows) for file, data_rows in rows.items()}
+    return {name: frame.select(columns.BY_FILE[name]) for name, frame in tables.items()}
 
 
 def main(
@@ -552,14 +502,9 @@ def main(
         header_decisions=curated_groups / "header_changes.csv",
         corrections=curated_corrected / "corrections.csv",
     )
-    for name, (header, rows) in tables.items():
-        # A Polars schema silently drops unexpected keys. Catch mistakes before publishing.
-        expected = set(header)
-        for row in rows:
-            if extra := row.keys() - expected:
-                raise ValueError(f"{name}: unexpected columns {sorted(extra)}")
-        write_table(pl.DataFrame(rows, schema=header), out / name)
+    for name, frame in tables.items():
+        write_table(frame, out / name)
     print(
-        ", ".join(f"{len(rows)} {name[:-4].replace('_', ' ')}" for name, (_, rows) in tables.items())
+        ", ".join(f"{len(rows)} {name[:-4].replace('_', ' ')}" for name, rows in tables.items())
         + f" -> {out.as_posix()}/"
     )
