@@ -101,8 +101,8 @@ def short_codes(codes, limit: int = 8) -> str:
 
 def event_label(c: Change) -> str:
     labels = {
-        "label_broadened": "scope broadened",
-        "label_narrowed": "scope narrowed",
+        "label_broadened": "label broadened",
+        "label_narrowed": "label narrowed",
         "label_reworded": "reworded",
         "minor": "minor wording",
     }

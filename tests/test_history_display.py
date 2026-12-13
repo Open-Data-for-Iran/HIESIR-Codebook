@@ -35,7 +35,17 @@ def test_spacing_is_visible_only_in_annual_evidence(cb):
         summary.with_detail("everything")
 
 
-def test_rewording_minor_changes_and_scope(cb):
+@pytest.mark.parametrize("year", [1383, 1384])
+@pytest.mark.parametrize(("code", "direction"), [("011241", "broadened"), ("011224", "narrowed")])
+def test_label_change_does_not_assert_scope_change(cb, year, code, direction):
+    history = cb.item(year, code).history([1383, 1384])
+    assert [item.code for item in history.items] == [code, code]
+    for text in (str(history), history._repr_html_(), history.plot().svg):
+        assert f"label {direction}" in text
+        assert f"scope {direction}" not in text
+
+
+def test_rewording_minor_changes_and_merge(cb):
     for code, level in [("011125", "standard"), ("126211", "all")]:
         h = cb.item(1383, code).history([1383, 1384])
         assert len(h.changes) == 1 and not h.visible_changes
@@ -45,7 +55,7 @@ def test_rewording_minor_changes_and_scope(cb):
         h = cb.item(1395, "011241").history(detail=detail)
         assert h.changes == h.visible_changes
         for text in (str(h), h._repr_html_(), h.plot().svg):
-            assert "scope broadened" in text and "merged" in text
+            assert "label broadened" in text and "merged" in text
         alert = cb.item(1396, "063147").history([1396, 1398], detail=detail)
         for text in (str(alert), alert._repr_html_(), alert.plot().svg):
             assert "1397" in text and "Surgeon fees" in text
