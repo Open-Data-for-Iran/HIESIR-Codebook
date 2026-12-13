@@ -399,5 +399,40 @@ def _(context, found_table, html, mo):
     return
 
 
+@app.cell
+def _(ROOT, mo, pl):
+    from hiesir_codebook import Codebook
+
+    _cb = Codebook(ROOT / "output" / "5_results")
+    _rows = [
+        {
+            "transition": f"{_event.year - 1} → {_event.year}",
+            "status": _event.type,
+            "year": _item.year,
+            "code": _item.code,
+            "label": _item.label_fa,
+            "series": _item._row["series_id"],
+            "note": _event.note or "",
+        }
+        for _event in _cb.changes(kind="item", origin="observation")
+        for _item in (*_event.before, *_event.after)
+    ]
+    mo.accordion(
+        {
+            f"Unlinked item endpoints in the latest build ({len(_rows)})": mo.vstack(
+                [
+                    mo.md(
+                        "These entries have no recorded successor or predecessor. Their coverage "
+                        "remains unresolved. If the questionnaires establish a link, add the decision "
+                        "to `curated/3_items/changes.csv`, rebuild and review the decision above."
+                    ),
+                    mo.ui.table(pl.DataFrame(_rows), selection=None),
+                ]
+            )
+        }
+    )
+    return
+
+
 if __name__ == "__main__":
     app.run()
