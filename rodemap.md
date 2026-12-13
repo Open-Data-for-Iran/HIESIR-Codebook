@@ -6,7 +6,8 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Phase II is complete. Step 7 is next. The item parts pilot is paused.
+Steps 7 and 8 are complete. Step 9, bundle discovery and ranking, is next.
+The item parts pilot is paused.
 Reserve human usability review for the release candidate.
 Treat each checkbox as a small change that can be reviewed
 independently. Mark a step complete when its acceptance check passes. Add tests
@@ -16,8 +17,8 @@ alongside each change. The API examples below describe the target interface.
 |---|---|---|
 | 0.2.0 | 0–3 | Browse a questionnaire and inspect an item or category |
 | 0.3.0 | 4–6.7 | Follow changes across years, inspect original wording and review usability |
-| 0.4.0 | 7–8 | Reconstruct exact selections and discover broader bundles |
-| 0.5.0 | 9–10 | Evaluate approximate comparisons and export mappings |
+| 0.4.0 | 7–8 | Evaluate compatibility between two supplied annual selections |
+| 0.5.0 | 9–10 | Find comparable bundles, check joint selections and export mappings |
 | 1.0.0 | 11 | Install and use a documented, stable API |
 
 Python releases, data releases and schema versions evolve independently.
@@ -33,9 +34,18 @@ history = item.history()
 
 history.items
 history.changes
-history.bundles
 item.history(detail="all")
 
+# The researcher supplies both selections.
+source = [cb.item(1388, code) for code in ("011241", "011242", "011243")]
+target = [cb.item(1389, "011241")]
+result = cb.compatibility(source, target)
+result.relationship
+result.diagnostics()
+cb.compatibility_series(source, [target, item])
+
+# Planned search for selections across the requested years.
+history.bundles
 bundle = history.compare(years=[1388, 1389, 1395])
 bundle.codes(1388)
 bundle.diagnostics()
@@ -273,7 +283,7 @@ The [worked example](docs/concepts.md#follow-a-history-over-a-period) shows
 the 1384 broadening and 1389 merge from `011241` in 1395. From cutlets in
 1388, the other participants appear in `related_items` without their earlier
 changes. Use `cb.bundle_history(bundle_id)` for all contributors to an existing
-release bundle. Finding comparable bundles for a new query remains in Step 8.
+release bundle. Finding comparable bundles for a new query remains in Step 9.
 
 ### Step 6 — Show the right amount of detail (complete)
 
@@ -332,7 +342,7 @@ remaining production cleanup and assumptions for Step 7.
   The Step 0 counts above describe the original baseline.
 - [x] Keep the earlier classification separate in histories, the explorer
   and change counts. An explicit query across 1382–1383 shows the gap.
-- [ ] Use `33112` in 1382 and 1383 as a comparison test. The same code
+- [x] Use `33112` in 1382 and 1383 as a comparison test. The same code
   and label alone cannot establish a comparable sum. Require evidence
   before offering a crosswalk.
 
@@ -412,52 +422,57 @@ Step 7 must evaluate aggregate scope independently of textual similarity.
 
 ## Phase III — Comparison
 
-### Step 7 — Specify comparability before implementing it
+### Step 7 — Define compatibility between arbitrary annual selections (complete)
 
-#### Discussion agenda
+**Scope.** Given two independently specified sets of annual items,
+what can we establish about their common, missing and additional expenditure
+scope? Keep both inputs fixed during evaluation. Finding better selections
+is a separate operation that uses the same evaluator.
 
-Work through one question at a time. Record agreed rules in
-`docs/methods/comparability.md` and pair each rule with a test case.
-The examples below are proposals for discussion.
+#### Decisions
 
-1. **What must stay the same?** Fix the reference year's expenditure scope.
-   Test the 1389 merge in both directions and the 1384 change in wording.
-2. **What evidence establishes equivalence?** Separate recorded links,
-   review status and evidence of coverage. Decide how to handle uncertainty.
-3. **Which years can we reconstruct?** Examine a merge followed by a split,
-   gaps and omitted years. Distinguish a missing annual answer from failure
-   to construct one comparison for the whole interval.
-4. **What alternatives should we offer?** Compare expansion with restricting
-   the reference to a common subset. Decide how to present ties.
-5. **How should categories and small differences work?** Use the loss of
-   postcards from `0811` and the partial link from `044 M` to `056 M`.
-   Identify which differences can be measured. Leave threshold testing to Step 9.
-6. **What should the user see?** Decide how to report scope, recall,
-   reporting changes and uncertainty. Turn the agreed cases into fixtures
-   before implementing the solver.
+See [comparability](docs/methods/comparability.md) for examples and tests.
 
-**Opening case.** In the 0.6.0 data, C0013 links three 1388 codes
-(`011241`, `011242`, `011243`) to one 1389 code (`011241`). Assume for this
-exercise that the combined scope is conserved. Can we recover the 1389
-total in 1388? Can we recover 1388 cutlets alone in 1389? How far back
-does the answer hold when C0012 adds kebab loghmeh to the label in 1384?
-Both decisions await human review. The assumption applies only to this exercise.
+- Resolve each category to its items in its own year. Accept individual
+  items, multiple categories and arbitrary sets on either side.
+- Follow recorded recodes and wording changes unless coverage evidence
+  overrides them. Preserve reporting alerts, recall changes and review status.
+- Treat recorded merges, splits and regroupings as equivalent in aggregate
+  by default. A partial selection needs its own evidence. For example, the
+  1389 total can be recovered from all three 1388 items, but the link alone
+  cannot recover cutlets separately.
+- Assess each requested year against the reference. Preserve gaps and
+  distinguish annual results from coverage of the entire requested period.
+- Rank changes to a reference selection using reference-year expenditure-
+  weighted Jaccard similarity. Keep all ties visible. Tolerance affects
+  acceptance only. Defer default acceptance behavior until Step 9.
+- Classify the target relative to the source independently of weights.
+  Report both directional coverages and weighted Jaccard bounds. Reversing
+  the inputs with the same weight year preserves similarity.
+- Localize unlinked scope only when the affected items are observed in
+  the weighting year and there is confirmed common scope. Keep unknown
+  relationships explicit even when similarity can reach 100%.
+- Count exposure to multiple questionnaire changes once per weighting-year
+  item. Interpret exactness as scope equivalence only. Defer estimated
+  allocations and new transfer annotations.
 
 #### Implementation checklist
 
 **Start in** `docs/methods/comparability.md`, `curated/3_items/changes.csv`,
 `linking/changes.py`, `review.py` and `notebooks/review_changes.py`.
 
-- [ ] Define the scope relationship between the complete source and destination
-  selections as equivalent, broadened, narrowed, overlapping or unknown.
+- [x] Define the scope relationship between the complete source and destination
+  selections as equivalent, broadened, narrowed, overlapping, disjoint or unknown.
   Keep recall periods and reporting alerts as separate dimensions.
-- [ ] Map existing decisions to scope relationships where evidence permits.
+- [x] Map existing decisions to scope relationships where evidence permits.
   Extend curated fields only for judgments the current inputs cannot express.
   Route ambiguous transitions through the review notebook and publish their status.
-- [ ] Define strict reconstruction, allowed expansion, common subsets and the
-  treatment of unknown evidence. Specify how to rank expansions and present
-  multiple incomparable minima. Preserve the original reference by default.
-- [ ] Write small synthetic fixtures and expected annual selections in
+- [x] Specify the inputs, methods and result of evaluating a fixed pair.
+  Distinguish the compatibility of two annual selections from the similarity
+  of a proposed replacement to the original request.
+- [x] Define how to evaluate overlapping groups of changes without counting
+  the same expenditure twice. Document when bounds are valid.
+- [x] Write small synthetic fixtures and expected annual selections in
   `tests/fixtures/` and `tests/query/` before building the solver.
 
 | Fixture | Expected behavior |
@@ -469,20 +484,54 @@ Both decisions await human review. The assumption applies only to this exercise.
 | Regrouping | Preserve the complete aggregate relationship |
 | Broadened definition | Qualify the comparison even if the code is unchanged |
 | Changed recall or reporting | Retain the warning even with equivalent scope |
-| Multiple valid expansions | Show the alternatives and the reason for each |
+| Multiple equally ranked alternatives | Show every tie regardless of tolerance |
+| B + D becomes E + F | Test the whole aggregate and partial selections in both directions |
+| Stamped postcards disappear from 0811 | Separate a discontinued code from confirmed loss of scope |
+| Partial flow from 044 M to 056 M | Do not use flow shares directly as Jaccard bounds |
 
 **Done when** expected outcomes are documented for both directions of each
 relationship and unknown scope cannot silently pass as exact.
 
-### Step 8 — Derive exact bundles for the requested years
+### Step 8 — Evaluate two supplied selections (complete)
 
-**Start in** new `query/comparison.py` and `api/bundle.py`. Use annual items and
-complete change participants. Keep the comparison independent of display detail.
+The first implementation lives in `query/compatibility.py`. It uses existing
+aggregate links, source-year weights by default and optional target-year
+weights. Defer structured internal transfers and inferred allocations.
 
-- [ ] Implement `history.compare(years=..., expand=False, tolerance=0)`
-  and the equivalent shortcuts on items and categories.
-- [ ] Resolve the original selection first. With `expand=True`, find the
-  smallest justified expansion under the Step 7 rules. Report ties explicitly.
+**Verified in** `tests/query/test_compatibility.py` and
+`tests/query/test_comparability.py`. The tests check the full participants
+of every recorded item decision in both directions and enumerate small
+allocations to verify the bounds.
+
+- [x] Normalize each annual selection, deduplicate items and retain provenance.
+  Verify that category inputs agree with their explicit item sets.
+- [x] Implement the methods agreed in Step 7 behind one evaluation interface.
+  Separate scope evidence from weighting. Report affected items, changes,
+  review status, recall and reporting alerts alongside the measures.
+- [x] Validate any conservative bounds against feasible allocations on small
+  fixtures. Never assign a guessed share to an unresolved regrouping.
+- [x] Check both directions of the 1384 regrouping and 1386 postcard case.
+  Test the 1382–1383 boundary, unknown weights, repeated losses and new items.
+  Evaluate a supplied time series against its fixed reference without
+  multiplying adjacent-year similarities.
+
+**Done when** researchers can evaluate two arbitrary selections without a
+bundle search, trace each result to its evidence and distinguish measured
+values, guaranteed bounds and unknowns.
+
+### Step 9 — Discover and rank comparable bundles
+
+**Start in** `query/comparison.py` and `api/bundle.py`. Use Step 8 to
+evaluate candidates. Keep search constraints separate from acceptance.
+
+- [ ] Try strict reconstruction first. Explain unavailable years and identify
+  the items responsible. Support item, category and researcher-defined sets.
+- [ ] Search expansions, restrictions and combinations of both. Test cases
+  with no nonempty solution retaining any requested scope. Distinguish exact
+  equivalence across years from the cost of modifying the reference.
+- [ ] Rank alternatives by weighted Jaccard similarity to the request.
+  Show added and dropped items, all tied options and unscored alternatives.
+  Apply explicit tolerance to unrounded differences after discovery.
 - [ ] Populate `history.bundles` with meaningful alternatives. Show what each
   adds, the years it covers, the changes involved and any qualifications.
   Avoid redundant supersets. Use actual covered years so gaps stay visible.
@@ -491,44 +540,31 @@ complete change participants. Keep the comparison independent of display detail.
   alternatives when a strict request cannot be satisfied.
 - [ ] Verify against exhaustive enumeration on small fixtures. Explain where
   selections differ from the legacy examples, including the scope change in B0056.
-
-**Done when** the solver passes the Step 7 cases and respects shorter periods,
-nonconsecutive years and the reference definition. For an accepted 1389 merge,
-the 1395 hamburger selection returns `011241`, `011242`, `011243` in 1388
-and only `011241` in 1389.
-
-### Step 9 — Allow transparent approximate comparisons
-
-**Start in** `linking/groups.py`, `usage.py`, `code_usage.csv` and new
-`query/weights.py`, `query/approximate.py` and `query/diagnostics.py`.
-
-- [ ] Define the weighting base and denominators. Report reference coverage,
-  missing reference scope, additional target scope and unquantifiable differences
-  separately for each year. Keep missing evidence distinct from observed zero.
-- [ ] Add `tolerance` and `weights="expenditure"`. Check each requested year
-  against the reference. Do not compound scores between adjacent years.
-  Keep permission to expand independent of tolerance.
-- [ ] Show approximate alternatives in history while keeping programmatic
-  comparison strict by default. Offer the exact common subset separately when
-  it would drop part of the reference definition.
-- [ ] Test the 1386 disappearance of stamped postcards (`081114`) from
-  `0811`. Their prior share was about 0.11%. Verify the scope interpretation
-  before treating disappearance as an omission. Test repeated small losses,
-  unknown weights and a newly introduced item.
+- [ ] Check shorter periods and nonconsecutive years. For the recorded 1389
+  merge, the 1395 hamburger selection should return `011241`, `011242`,
+  `011243` in 1388 and only `011241` in 1389.
 - [ ] Evaluate thresholds of 0%, 0.1%, 0.5%, 1%, 2% and 5% across real
-  categories. Record coverage, expansion and unresolved cases. Support
+  categories. Record coverage, expansion and unresolved cases. Use the
+  results to decide behavior when no tolerance is supplied. Support
   validated custom weights for subpopulation analyses as a follow-up.
 
-**Done when** `bundle.diagnostics()` explains each discrepancy and a researcher
-can tell which assumptions change the result. Expenditure shares describe the
-size of observed differences and do not establish a bound on statistical bias.
+**Done when** the solver passes the Step 7 fixtures, changing tolerance
+leaves discovery and ranking unchanged, and `bundle.diagnostics()` explains
+each difference. Expenditure shares do not bound statistical bias.
 
 ## Phase IV — Integration and release
 
-### Step 10 — Export analysis-ready mappings
+### Step 10 — Evaluate joint selections and export analysis-ready mappings
 
 **Start in** `api/bundle.py`, `usage.py`, `excel.py` and `code_corrections.csv`.
 
+- [ ] Evaluate multiple supplied series together. Flag overlaps and omissions
+  for each year. When a partition is requested, enforce disjointness and
+  check coverage against the requested universe.
+- [ ] Test X = A + B and Y = C + D when B + D becomes E + F. Independent
+  expansions can count the same expenditure twice. Evaluate the original
+  categories first. Compare merging, separating a residual and restricting
+  both series. Decide how to rank joint alternatives and report infeasibility.
 - [ ] Implement `bundle.mapping()` with unique year and canonical code rows.
   Support optional labels and diagnostics. Preserve leading zeros.
 - [ ] Implement `mapping(raw=True)` for numeric household-data joins.
@@ -542,7 +578,8 @@ size of observed differences and do not establish a bound on statistical bias.
   Verify the totals and retain households with no spending when appropriate.
 
 **Done when** an exported mapping reproduces the in-memory selection and
-expected totals, including the raw-code correction case.
+expected totals, including the raw-code correction case. A disjoint partition
+counts each covered expenditure once and identifies excluded items.
 
 ### Step 11 — Align the explorer, documentation and distribution
 

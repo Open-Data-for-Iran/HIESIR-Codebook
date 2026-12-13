@@ -61,7 +61,13 @@ print(history.with_detail("all"))
 history.plot().save("history.svg")
 print(history.items.to_frame())
 print([(change.year, change.type) for change in history.changes])
+
+result = cb.compatibility(cb.item(1388, "011241"), cb.item(1389, "011241"))
+print(result.exact, result.source_coverage, result.target_coverage, result.similarity)
 ```
+
+See [comparability](docs/methods/comparability.md) for selection inputs,
+weighting years and the interpretation of bounds.
 
 ```bash
 uv run hiesir-codebook build --no-extract   # rebuild output/ after editing curated/

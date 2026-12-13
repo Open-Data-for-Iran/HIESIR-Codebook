@@ -20,6 +20,7 @@ nav:
       - methods/index.md
       - Corrections: methods/corrections.md
       - Matching items: methods/items.md
+      - Comparability: methods/comparability.md
       - Groups: methods/groups.md
       - The code: methods/internals.md
   - Contributing: contributing.md
