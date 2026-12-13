@@ -1,0 +1,32 @@
+{
+  "changes": [
+    {"year": 1389, "type": "merged", "before": ["A", "B"], "after": ["C"]},
+    {"year": 1390, "type": "split", "before": ["C"], "after": ["A", "B"]}
+  ],
+  "cases": [
+    {
+      "reference_year": 1388, "reference": ["A"], "confirmed_identity": ["A"],
+      "annual": {"1388": ["A"], "1389": null, "1390": ["A"]},
+      "missing": {"1389": "inseparable"},
+      "exact_all": false, "exact_endpoints": true
+    },
+    {
+      "reference_year": 1388, "reference": ["A"], "confirmed_identity": [],
+      "annual": {"1388": ["A"], "1389": null, "1390": null},
+      "missing": {"1389": "inseparable", "1390": "unconfirmed"},
+      "exact_all": false, "exact_endpoints": false
+    },
+    {
+      "reference_year": 1390, "reference": ["A"], "confirmed_identity": [],
+      "annual": {"1388": null, "1389": null, "1390": ["A"]},
+      "missing": {"1388": "unconfirmed", "1389": "inseparable"},
+      "exact_all": false, "exact_endpoints": false
+    },
+    {
+      "reference_year": 1388, "reference": ["A", "B"], "confirmed_identity": [],
+      "annual": {"1388": ["A", "B"], "1389": ["C"], "1390": ["A", "B"]},
+      "missing": {},
+      "exact_all": true, "exact_endpoints": true
+    }
+  ]
+}

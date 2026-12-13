@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
 from ..classifications import Classification
+from ..query.compatibility import Compatibility, Selection, evaluate, expenditure, selection
 from ..query.navigation import ChangeLog
 from ..query.search import search
 from ..storage.index import Index
@@ -64,6 +65,30 @@ class Codebook:
     def __getitem__(self, year: int) -> Questionnaire:
         self._index.check_year(year)
         return Questionnaire(self, year)
+
+    @cached_property
+    def _expenditure(self):
+        return expenditure(self)
+
+    def compatibility(
+        self, source: Selection, target: Selection, *, weight_year: int | None = None
+    ) -> Compatibility:
+        """Evaluate two fixed annual selections using source-year weights unless specified."""
+        return evaluate(self, source, target, weight_year)
+
+    def compatibility_series(
+        self, source: Selection, targets: Iterable[Selection]
+    ) -> dict[int, Compatibility]:
+        """Compare each supplied annual selection directly with one fixed reference."""
+        reference = selection(self, source)
+        results = {}
+        for target in targets:
+            result = self.compatibility(reference, target)
+            year = result.target[0].year
+            if year in results:
+                raise ValueError(f"Multiple target selections for {year}")
+            results[year] = result
+        return results
 
     @cached_property
     def _changes(self) -> ChangeLog:
