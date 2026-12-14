@@ -6,7 +6,7 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Steps 7 and 8 are complete. Step 9, bundle discovery and ranking, is next.
+Step 9.1 is complete. Step 9.2, strict reconstruction of a selection, is next.
 The item parts pilot is paused.
 Reserve human usability review for the release candidate.
 Treat each checkbox as a small change that can be reviewed
@@ -521,11 +521,40 @@ values, guaranteed bounds and unknowns.
 
 ### Step 9 — Discover and rank comparable bundles
 
-**Start in** `query/comparison.py` and `api/bundle.py`. Use Step 8 to
-evaluate candidates. Keep search constraints separate from acceptance.
+#### Step 9.1 — Find indivisible comparable bundles locally (complete)
+
+- [x] Starting with one annual item, follow recorded changes in both
+  directions within the span. Include every participant of each required
+  change until no more items are needed. Use no expenditure weights.
+- [x] Resolve only requested seeds. Reuse each discovered component within
+  a query. Keep ordinary history traversal independent.
+- [x] Return annual items for the requested years and evidence for the
+  intervening changes. Include the reference year in the search span even
+  if it is omitted from the output. Block a component on an unlinked
+  endpoint, a missing observation or a classification boundary.
+- [x] Check seed independence, exclusivity, exhaustive minimality on small
+  cases and the 1385–1395 medical equipment changes in both directions.
+
+The internal functions `local_closure` and `local_closures` live in
+`query/comparison.py`. For 1385 thermometers, the 1386 merge and 1389 split
+require all three original items through 1394. Extending through 1395 also
+requires first-aid supplies and syringes. Omitting the merged years does
+not restore separate identities without additional evidence.
+
+#### Step 9.2 — Reconstruct the requested selection
+
+Use the local components and the Step 8 evaluator. A failed full-span
+closure can still have valid shorter spans. Keep annual results separate
+from the existence of a single bundle for the entire request.
 
 - [ ] Try strict reconstruction first. Explain unavailable years and identify
   the items responsible. Support item, category and researcher-defined sets.
+
+#### Remaining Step 9 work — Alternatives, ranking and public API
+
+**Start in** `query/comparison.py` and `api/bundle.py`. Keep search constraints
+separate from acceptance.
+
 - [ ] Search expansions, restrictions and combinations of both. Test cases
   with no nonempty solution retaining any requested scope. Distinguish exact
   equivalence across years from the cost of modifying the reference.
