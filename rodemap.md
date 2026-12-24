@@ -6,7 +6,8 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Step 9.1 is complete. Step 9.2, strict reconstruction of a selection, is next.
+Steps 9.1 and 9.2 are complete. Searching for alternatives when a strict
+reconstruction fails is next.
 The item parts pilot is paused.
 Reserve human usability review for the release candidate.
 Treat each checkbox as a small change that can be reviewed
@@ -541,14 +542,25 @@ require all three original items through 1394. Extending through 1395 also
 requires first-aid supplies and syringes. Omitting the merged years does
 not restore separate identities without additional evidence.
 
-#### Step 9.2 — Reconstruct the requested selection
+#### Step 9.2 — Reconstruct the requested selection (complete)
 
 Use the local components and the Step 8 evaluator. A failed full-span
 closure can still have valid shorter spans. Keep annual results separate
 from the existence of a single bundle for the entire request.
 
-- [ ] Try strict reconstruction first. Explain unavailable years and identify
+- [x] Try strict reconstruction first. Explain unavailable years and identify
   the items responsible. Support item, category and researcher-defined sets.
+- [x] Separate a year whose items are known to combine requested and other
+  scope (`inseparable`) from one without enough evidence (`unconfirmed`).
+- [x] Check agreement with the Step 8 evaluator for every category in three
+  reference years and with exhaustive search on small sets in both directions.
+
+The internal function `reconstruct` lives in `query/comparison.py`. It moves
+outward from the reference year. Each `Obstacle` records the first year that
+fails, the requested items affected, the other reference-year items the links
+require, and the changes or blockers involved. Requesting 1388 cutlets gives
+`011242` through 1388. From 1389 the merge also requires `011241` and `011243`.
+The public bundle interface remains in the work below.
 
 #### Remaining Step 9 work — Alternatives, ranking and public API
 
