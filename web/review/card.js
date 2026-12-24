@@ -1,7 +1,7 @@
 /* The decision card of notebooks/review_changes.py (anywidget).
  *
  * model.get("cards"): one object per decision, as
- * hiesir_codebook.review.Context.detail() makes it. Each card shows the two
+ * review.cards.detail() makes it. Each card shows the two
  * sides (the words a label gained or lost marked), the usage of each side by
  * year, the neighbours before and after the change, the printed rows and the
  * note. Plain DOM and SVG, no dependencies.

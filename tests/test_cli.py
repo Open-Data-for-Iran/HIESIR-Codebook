@@ -50,6 +50,13 @@ def test_the_command_runs_from_the_repository_root(monkeypatch, capsys, tmp_path
     assert Path.cwd() == tmp_path.resolve()
 
 
+def test_without_the_build_extra_the_command_says_what_is_missing():
+    code = "import sys; sys.modules['cyclopts'] = None; import hiesir_codebook; hiesir_codebook.main([])"
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    assert r.returncode == 1
+    assert "build dependencies" in r.stderr and "Traceback" not in r.stderr
+
+
 @pytest.mark.parametrize("module", ["cli", "results", "package", "explorer", "metrics", "correction.correct"])
 def test_only_the_extraction_loads_the_pdf_libraries(module):
     """--help stays quick, and a stage that reads no PDF needs no PDF library."""

@@ -12,16 +12,16 @@ def _():
     import marimo as mo
     import polars as pl
 
-    from hiesir_codebook.review import Context
-
     ROOT = Path(__file__).resolve().parents[1]
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
     from experiments.parts.review import FILES, Review
     from experiments.parts.widget import PartCards
+    from review import Context, collapse, search
+    from review import printed as printed_row
 
     context = Context(ROOT)
-    return FILES, PartCards, Review, context, mo, pl
+    return FILES, PartCards, Review, collapse, context, mo, pl, printed_row, search
 
 
 @app.cell
@@ -100,7 +100,7 @@ def _(mo, pl, review, show):
 
 
 @app.cell
-def _(PartCards, announce, context, mo, printed, review, table):
+def _(PartCards, announce, context, mo, printed, printed_row, review, table):
     _ids = table.value["row"].to_list() if table.value is not None else []
     _widget = PartCards(review, _ids[:4], announce)
     cards = mo.ui.anywidget(_widget)
@@ -113,7 +113,7 @@ def _(PartCards, announce, context, mo, printed, review, table):
             if len(_examples) > 4:
                 _body.append(mo.md("PDF crops show the first four matches for this decision."))
             for _rec in _examples[:4]:
-                _img = context.printed("item", _rec["year"], _rec["code"], "")
+                _img = printed_row(context, "item", _rec["year"], _rec["code"], "")
                 _body.append(mo.md(f"**{_rec['year']} / {_rec['code']}**"))
                 _body.append(mo.image(_img) if _img else mo.md("PDF crop unavailable for this item."))
     mo.vstack(_body)
@@ -128,9 +128,9 @@ def _(mo):
 
 
 @app.cell
-def _(context, mo, query):
-    _hits = context.search(query.value) if query.value.strip() else None
-    mo.ui.table(context.collapse(_hits), selection=None, page_size=10, show_column_summaries=False) if (
+def _(collapse, context, mo, query, search):
+    _hits = search(context, query.value) if query.value.strip() else None
+    mo.ui.table(collapse(_hits), selection=None, page_size=10, show_column_summaries=False) if (
         _hits is not None and _hits.height
     ) else mo.md("No matching items or headings." if query.value.strip() else "")
     return

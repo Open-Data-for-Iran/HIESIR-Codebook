@@ -532,15 +532,20 @@ name = "hiesir-codebook"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "polars" },
+]
+
+[package.optional-dependencies]
+build = [
     { name = "cyclopts" },
     { name = "dabir" },
-    { name = "polars" },
     { name = "xlsxwriter" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "anywidget" },
+    { name = "hiesir-codebook", extra = ["build"] },
     { name = "marimo" },
     { name = "openpyxl" },
     { name = "pypdfium2" },
@@ -554,15 +559,17 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cyclopts", specifier = ">=5.5.2" },
-    { name = "dabir", git = "https://github.com/Open-Data-for-Iran/Dabir.git?rev=b5caca2e341a41c191ceb6845e8fdd07e83cca6c" },
+    { name = "cyclopts", marker = "extra == 'build'", specifier = ">=5.5.2" },
+    { name = "dabir", marker = "extra == 'build'", git = "https://github.com/Open-Data-for-Iran/Dabir.git?rev=b5caca2e341a41c191ceb6845e8fdd07e83cca6c" },
     { name = "polars", specifier = ">=2.1.0" },
-    { name = "xlsxwriter", specifier = ">=3.3.4" },
+    { name = "xlsxwriter", marker = "extra == 'build'", specifier = ">=3.3.4" },
 ]
+provides-extras = ["build"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "anywidget", specifier = ">=0.11.0" },
+    { name = "hiesir-codebook", extras = ["build"] },
     { name = "marimo", specifier = ">=0.25.2" },
     { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pypdfium2", specifier = ">=5.15.2" },

@@ -635,7 +635,7 @@ counts each covered expenditure once and identifies excluded items.
 - [ ] Implement explicit `hies.download(version=...)`, local version selection
   and offline `Codebook()` loading. Verify downloads and document supported
   schema versions, cache location and behavior when data is unavailable.
-- [ ] Separate optional production and rendering dependencies. Verify a clean
+- [x] Separate optional production and rendering dependencies. Verify a clean
   installation can query a release without extraction tools. Keep the existing
   production CLI and dependency setup working.
 - [ ] Have a Python developer and an HIES researcher try the near-final package

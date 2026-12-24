@@ -21,6 +21,10 @@ can be added together requires a reference definition and comparison rules.
 | How does a researcher ask a question? | [Public objects](src/hiesir_codebook/api/) and [annual classifications](src/hiesir_codebook/classifications.py) |
 | Which observations and events answer it? | [Queries](src/hiesir_codebook/query/) |
 | How much evidence should the user see? | [Displays](src/hiesir_codebook/display/) |
+| How does a person check a curated decision? | [Review tools](review/), used by the notebooks and kept out of the installed package |
+
+Installing the package brings only what reading a release needs. The pipeline's
+libraries are the `build` extra, which the `dev` group includes in a checkout.
 
 The offline reader and the release checker share type, constraint and key
 checks. The release checker additionally requires a matching descriptor and
@@ -77,7 +81,6 @@ The tracked inputs to `build --no-extract` include `output/1_extracted/`,
 separately by `autocorrect`. The [isolated build test](tests/test_production.py)
 checks that these inputs reproduce every published table byte for byte.
 
-Further cleanup can separate draft review tools from published-data lookup
-and matching heuristics from recorded decisions. Keep the draft review path
-usable before publication. Keep the explorer's correction inputs until its
+Further cleanup can separate matching heuristics from recorded decisions.
+Keep the draft review path usable before publication. Keep the explorer's correction inputs until its
 use of the original source fields has been checked.

@@ -3,7 +3,18 @@ from pathlib import Path
 import pytest
 
 from hiesir_codebook import read_table, write_rows
-from hiesir_codebook.review import KINDS, key_of, review_rows, set_checked
+from review import (
+    KINDS,
+    Context,
+    collapse,
+    detail,
+    key_of,
+    marked_words,
+    review_rows,
+    search,
+    set_checked,
+)
+from review.decisions import _stamp
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -49,8 +60,6 @@ def test_set_checked_changes_only_that_cell(tmp_path, item_decisions):
 
 
 def test_marked_words_ignore_spacing_and_mark_what_changed():
-    from hiesir_codebook.review import marked_words
-
     before = ["گوشت قورمه، نمک سود و نظایر آن"]
     after = ["گوشت قورمه، شکار، نمک‌سود"]
     (b,) = marked_words(before, after)
@@ -77,12 +86,11 @@ def test_detail_of_a_merge():
     usage only in each series' own years, its neighbours and the printed rows
     when the PDFs are there."""
     from hiesir_codebook.linking.compare import YEARS
-    from hiesir_codebook.review import Context
 
     key = "S-011241-1384 S-011242-1383 S-011243-1383 -> S-011241-1389"
     rows = review_rows("items", ROOT)
     row = rows.filter(rows["key"] == key).to_dicts()[0]
-    d = Context(ROOT).detail("items", row)
+    d = detail(Context(ROOT), "items", row)
     assert (d["year"], d["before"]) == (1389, 1388)
     assert [s["code"] for s in d["from"]] == ["011241", "011242", "011243"]
     assert [s["crop_year"] for s in d["from"] + d["to"]] == [1388, 1388, 1388, 1389]
@@ -121,8 +129,6 @@ def test_a_confidence_out_of_range_is_refused(tmp_path):
 def test_approval_keeps_the_build_cached():
     """The evidence is found once: an approval (``checked``) keeps the stamp,
     an edited decision changes it."""
-    from hiesir_codebook.review import _stamp
-
     rows = [{"from_series": "a", "to_series": "b", "note": "x", "checked": "false"}]
     first = _stamp("items", ROOT, rows)
     assert _stamp("items", ROOT, [rows[0] | {"checked": "true"}]) == first
@@ -134,14 +140,12 @@ def test_group_evidence_reads_each_direction():
     carries: the one education header of 1383 split into 101, 102, 103 and
     104 in 1384, one change, nearly all of either side; every curated header
     change has a verdict, and every item of its two sides what became of it."""
-    from hiesir_codebook.review import Context
-
     rows = review_rows("groups", ROOT)
     assert rows.filter(rows["verdict"] == "").height == 0
     ctx = Context(ROOT)
     row = rows.filter(rows["key"].str.starts_with("G-101+102+103+104-1383 -> ")).row(0, named=True)
     assert row["key"].split(" -> ")[1].split() == ["G-101-1384", "G-102-1384", "G-103-1384", "G-104-1384"]
-    card = ctx.detail("groups", row)
+    card = detail(ctx, "groups", row)
     e = card["evidence"]
     assert e["from_cover"] >= 0.9 and e["to_cover"] >= 0.9
     assert card["verdict"] == "fits"
@@ -152,13 +156,11 @@ def test_group_evidence_reads_each_direction():
 
 
 def test_search_the_questionnaires():
-    from hiesir_codebook.review import Context
-
     ctx = Context(ROOT)
-    found = ctx.collapse(ctx.search("0631 surg"))
+    found = collapse(search(ctx, "0631 surg"))
     assert found.height and all(c.startswith("0631") for c in found["code"])
-    assert ctx.search("car").filter(ctx.search("car")["label_en"].str.contains("(?i)macaroni")).height == 0
-    life = ctx.collapse(ctx.search("بیمه عمر", headers=False))
+    assert search(ctx, "car").filter(search(ctx, "car")["label_en"].str.contains("(?i)macaroni")).height == 0
+    life = collapse(search(ctx, "بیمه عمر", headers=False))
     assert life.filter(life["code"] == "125111")["years"].to_list() == ["1383", "1384–1403"]
 
 
@@ -166,14 +168,12 @@ def test_carried_items_say_where_they_go_only_when_it_tells():
     """In the 1384 education split each item of the one header before says
     which header after it goes to; the items after, all from that one
     header, say nothing, and neither does a one to one change."""
-    from hiesir_codebook.review import Context
-
     rows = review_rows("groups", ROOT)
     ctx = Context(ROOT)
 
     def tags(prefix: str) -> dict[str, dict[str, str]]:
         row = rows.filter(rows["key"].str.starts_with(prefix)).row(0, named=True)
-        card = ctx.detail("groups", row)
+        card = detail(ctx, "groups", row)
         return {
             side: {
                 i["code"]: i["tag"]

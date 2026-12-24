@@ -28,6 +28,7 @@ data/pdf ─extract─▶ 1_extracted ─correct─▶ 2_corrected ─match─�
 | `curated/` | hand-kept decisions, one row each with its reason | people |
 | `output/` | every stage's result, tracked so each change shows as a diff | the pipeline only |
 | `data/` | the PDFs (not in git: a GitHub release holds them, `pdfs.csv` lists their sizes and hashes, `hiesir-codebook pdfs download` fetches them) and the code usage table (in git) | nobody |
+| `review/` | the tools behind the review notebooks, not part of the installed package | people |
 | `docs/` | this documentation | people |
 
 ## Data model

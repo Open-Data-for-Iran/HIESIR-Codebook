@@ -98,6 +98,8 @@ def test_classifications_are_local_and_annual(release):
 def test_offline_without_production_imports(release, tmp_path):
     script = """
 import sys
+for module in ("cyclopts", "dabir", "xlsxwriter"):
+    sys.modules[module] = None  # the build extra, absent from a plain installation
 from hiesir_codebook import Codebook
 cb = Codebook(sys.argv[1])
 assert cb.classification(year=1389).categories_for("011241")[-1] == "01124"

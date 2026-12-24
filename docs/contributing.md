@@ -1,6 +1,7 @@
 # Contributing
 
-Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). In a checkout, uv also
+installs the pipeline's libraries (the `build` extra). The package alone needs only Polars.
 
 ## The pipeline
 

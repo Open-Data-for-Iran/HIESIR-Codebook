@@ -1,7 +1,7 @@
 """The decision card of ``notebooks/review_changes.py``: an anywidget.
 
 :class:`DecisionCards` draws, for each decision in ``cards`` (as
-:meth:`hiesir_codebook.review.Context.detail` gives them), the two sides
+:func:`review.cards.detail` gives them), the two sides
 with the words a label gained or lost, the usage of each side year by year
 (households first, or share of expenditure: switchable; a group change shows
 shares only), the neighbours before and after the change, the printed rows
@@ -17,7 +17,7 @@ from pathlib import Path
 import anywidget
 import traitlets
 
-WEB = Path(__file__).resolve().parents[2] / "web" / "review"
+WEB = Path(__file__).resolve().parents[1] / "web" / "review"
 
 
 class DecisionCards(anywidget.AnyWidget):

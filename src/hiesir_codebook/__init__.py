@@ -124,6 +124,14 @@ def __getattr__(name: str):
 
 def main(argv: list[str] | None = None) -> int:
     """The ``hiesir-codebook`` command (hiesir_codebook.cli)."""
-    from .cli import main as cli_main
+    try:
+        from .cli import main as cli_main
+    except ModuleNotFoundError as exc:
+        if exc.name != "cyclopts":
+            raise
+        raise SystemExit(
+            "The hiesir-codebook command needs the build dependencies. In a checkout of the "
+            "repository, uv installs them: uv run hiesir-codebook"
+        ) from None
 
     return cli_main(argv)

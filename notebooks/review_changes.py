@@ -7,19 +7,22 @@ app = marimo.App(width="full", app_title="Review changes")
 @app.cell
 def _():
     import html
+    import sys
     from pathlib import Path
 
     import marimo as mo
     import polars as pl
 
-    from hiesir_codebook.review import Context, review_rows, set_checked
-    from hiesir_codebook.review_widget import DecisionCards
-
     # the repository: this notebook lives in notebooks/
     ROOT = Path(__file__).resolve().parents[1]
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    import review
+    from review.widget import DecisionCards
+
     # the tables a decision is judged against: read once, kept while the notebook runs
-    context = Context(ROOT)
-    return DecisionCards, ROOT, context, html, mo, pl, review_rows, set_checked
+    context = review.Context(ROOT)
+    return DecisionCards, ROOT, context, html, mo, pl, review
 
 
 @app.cell
@@ -90,9 +93,9 @@ def _(mo):
 
 
 @app.cell
-def _(ROOT, decided, kind, refresh, review_rows):
+def _(ROOT, decided, kind, refresh, review):
     refresh.value
-    data = review_rows(kind.value, ROOT)
+    data = review.review_rows(kind.value, ROOT)
     # read again: the approvals made so far are in it
     decided[kind.value].clear()
     return (data,)
@@ -241,7 +244,7 @@ def _(
     kind,
     mo,
     patched,
-    set_checked,
+    review,
     set_tally,
     table,
 ):
@@ -251,7 +254,7 @@ def _(
     _now = patched(data, kind.value)
     _rows = _now.filter(_now["key"].is_in(_picked[:MAX_CARDS])).to_dicts()
     _rows.sort(key=lambda r: _picked.index(r["key"]))
-    _widget = DecisionCards(cards=[context.detail(kind.value, r) for r in _rows])
+    _widget = DecisionCards(cards=[review.detail(context, kind.value, r) for r in _rows])
     _kind = kind.value
 
     # a card's Approve or Take back: one decision, written at once
@@ -260,7 +263,7 @@ def _(
         if not d or "key" not in d:
             return
         key, checked = d["key"], bool(d["checked"])
-        set_checked(_kind, [key], checked, ROOT)
+        review.set_checked(_kind, [key], checked, ROOT)
         decided[_kind][key] = checked
         _widget.cards = [c | {"checked": checked} if c["key"] == key else c for c in _widget.cards]
         set_tally(lambda v: v + 1)
@@ -316,17 +319,17 @@ def _(by_year, mo, query, search_intro, with_headers, year_from, year_to):
 
 
 @app.cell
-def _(by_year, context, mo, pl, query, with_headers, year_from, year_to):
+def _(by_year, context, mo, pl, query, review, with_headers, year_from, year_to):
     PERIODS = {"month": "last month", "12_months": "last 12 months"}
     _lo, _hi = sorted((int(year_from.value), int(year_to.value)))
-    _found = context.search(query.value, (_lo, _hi), with_headers.value)
+    _found = review.search(context, query.value, (_lo, _hi), with_headers.value)
     if _found.height:
         _found = (
             _found.with_columns(
                 years=pl.col("year").cast(pl.String), first=pl.col("year"), last=pl.col("year")
             )
             if by_year.value
-            else context.collapse(_found)
+            else review.collapse(_found)
         ).with_columns(recall=pl.col("recall").replace(PERIODS))
     found_table = (
         mo.ui.table(
@@ -350,7 +353,7 @@ def _(by_year, context, mo, pl, query, with_headers, year_from, year_to):
 
 
 @app.cell
-def _(context, found_table, html, mo):
+def _(context, found_table, html, mo, review):
     # the rows selected as printed, in their first and last year: at most
     # eight images, each a page
     MAX_PRINTED = 8
@@ -358,7 +361,7 @@ def _(context, found_table, html, mo):
     _shots = [(r, y) for r in _sel for y in sorted({r["first"], r["last"]})]
 
     def _shot(r, y):
-        img = context.printed(r["kind"], y, r["code"], r["id"])
+        img = review.printed(context, r["kind"], y, r["code"], r["id"])
         cap = f"<b><code>{html.escape(r['code'])}</code> · {y}</b>"
         return (
             f'<figure><img src="{img}" alt="{html.escape(r["code"])} as printed in {y}">'

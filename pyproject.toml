@@ -9,10 +9,16 @@ authors = [
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
+# reading and querying a release; the pipeline needs the build extra
 dependencies = [
+    "polars>=2.1.0",
+]
+
+[project.optional-dependencies]
+# the hiesir-codebook command: extracting, building and exporting
+build = [
     "cyclopts>=5.5.2",
     "dabir",
-    "polars>=2.1.0",
     "xlsxwriter>=3.3.4",
 ]
 
@@ -29,10 +35,11 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "anywidget>=0.11.0",  # the decision card of notebooks/review_changes.py
+    "hiesir-codebook[build]",
+    "anywidget>=0.11.0",  # the decision card of review/
     "marimo>=0.25.2",  # notebooks for drafts (*_draft.py); not needed by the package
     "openpyxl>=3.1.5",
-    "pypdfium2>=5.15.2",  # crops of the printed page in the review notebook
+    "pypdfium2>=5.15.2",  # crops of the printed page in review/
     "pytest>=9.2.0",
     "ruff>=0.17.5",
 ]
@@ -56,6 +63,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# review/ is a tool of the repository, not part of the package
+pythonpath = ["."]
 # Check extraction on request (-m slow) and in CI. Cache verified years by PDF and Dabir.
 addopts = "-m 'not slow'"
 markers = ["slow: verify PDF extractions (needs data/pdf/); run with -m slow"]

@@ -1,6 +1,7 @@
 # مشارکت
 
-نیازمند Python 3.11 یا بالاتر و [uv](https://docs.astral.sh/uv/).
+نیازمند Python 3.11 یا بالاتر و [uv](https://docs.astral.sh/uv/). در نسخهٔ محلی مخزن، uv
+کتابخانه‌های مراحل ساخت (`build`) را هم نصب می‌کند. خود بسته فقط به Polars نیاز دارد.
 
 ## مراحل کار {#the-pipeline}
 
