@@ -14,8 +14,8 @@ cb = Codebook("output/5_results")
 before = cb.item(1388, "011241")
 after = cb.item(1389, "011241")
 result = cb.compatibility(before, after, weight_year=1388)
-print(result.exact)             # False
-print(result.source_coverage)   # Bounds(lower=1.0, upper=1.0)
+print(result.exact)  # False
+print(result.source_coverage)  # Bounds(lower=1.0, upper=1.0)
 print(result.similarity.lower)  # about 0.94394
 
 whole = [before, cb.item(1388, "011242"), cb.item(1388, "011243")]
@@ -93,8 +93,8 @@ scope relationship survives a missing weight.
 full = cb.compatibility(whole, after)
 info = full.diagnostics()
 print(info["source_count"], info["target_count"])  # 3 1
-print(info["by_type"]["merged"])                   # all three codes, share 1
-print(info["unchanged_share"])                     # 0
+print(info["by_type"]["merged"])  # all three codes, share 1
+print(info["unchanged_share"])  # 0
 print(info["pending_review"])
 
 annual = cb.compatibility_series(whole, [after, cb.item(1395, "011241")])
