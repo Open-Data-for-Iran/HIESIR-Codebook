@@ -161,7 +161,7 @@ def test_search_the_questionnaires():
     assert found.height and all(c.startswith("0631") for c in found["code"])
     assert search(ctx, "car").filter(search(ctx, "car")["label_en"].str.contains("(?i)macaroni")).height == 0
     life = collapse(search(ctx, "بیمه عمر", headers=False))
-    assert life.filter(life["code"] == "125111")["years"].to_list() == ["1383", "1384–1403"]
+    assert life.filter(life["code"] == "125111")["years"].to_list() == ["1383", "1384–1404"]
 
 
 def test_carried_items_say_where_they_go_only_when_it_tells():

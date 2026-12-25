@@ -60,7 +60,7 @@ def test_rewording_minor_changes_and_merge(cb):
         for text in (str(alert), alert._repr_html_(), alert.plot().svg):
             assert "1397" in text and "Surgeon fees" in text
     h = cb.item(1395, 11241).history()
-    assert [p.span for p in h.periods] == ["1383", "1384–1388", "1389–1403"]
+    assert [p.span for p in h.periods] == ["1383", "1384–1388", "1389–1404"]
     assert h.periods[1].codes == ("011241", "011242", "011243")
     for code, text in [("105112", "recall changed"), ("011932", "recoded"), ("082115", "split")]:
         assert text in str(cb.item(1383, code).history([1383, 1384]))

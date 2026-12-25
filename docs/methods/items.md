@@ -2,7 +2,7 @@
 
 The 1382 questionnaire uses an earlier classification. Each item has a single-year history. Even identical codes such as `33112` need an explicit crosswalk before they can be linked to 1383.
 
-`output/3_items/` follows each item through the 1383–1403 questionnaires as a
+`output/3_items/` follows each item through the 1383–1404 questionnaires as a
 *series*: one code with one label and one recall period, year after year,
 even when it is missing from a year. Whatever happens to an item between two
 years (a new label, a new code, another recall period, a merge, a split) is a *change*, and every change ends the series
@@ -97,7 +97,7 @@ The ready-to-cook hamburger shows both at work. Its first label is printed
 only in 1383; in 1384 it adds کباب لقمه, a relabel (broadened) that ends
 the first series and starts a second. In 1389 the cutlet and steak items
 stop and the hamburger label takes them in: a merge ends three series and
-starts one. To follow the hamburger from 1383 to 1403, follow the two
+starts one. To follow the hamburger from 1383 to 1404, follow the two
 changes: the label broadened once, and from 1389 the hamburger alone has
 no match in 1388, while the sum of the three does.
 

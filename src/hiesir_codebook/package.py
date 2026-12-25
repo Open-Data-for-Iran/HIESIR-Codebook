@@ -43,7 +43,7 @@ from .storage.loader import load
 from .storage.schema import NAME, RESOURCES, table_schema
 
 DATA_VERSION = "0.7.0"
-SPAN = f"{SUPPORTED_YEARS[0]}-{SUPPORTED_YEARS[-1]}"  # the years in the codebook: 1382-1403
+SPAN = f"{SUPPORTED_YEARS[0]}-{SUPPORTED_YEARS[-1]}"  # the years in the codebook: 1382-1404
 TAG = f"data-v{DATA_VERSION}"
 PACKAGE = Path("dist") / "package"
 

@@ -74,7 +74,7 @@ The same files can be downloaded from this site:
 | `5_results/change_series.csv` | series on one side of a change: `from_series` / `to_series` in long form | [Results](#results) |
 | `5_results/group_header_change_groups.csv` | group on one side of a header change: `from_group` / `to_group` in long form | [Results](#results) |
 | `4_groups/header_change_flows.csv`, `5_results/group_header_change_flows.csv` | what went where inside a header change: a group change, typed moved, split_off, merged_in or part by how much of each group it is | [What went where](methods/groups.md#what-went-where) |
-| `5_results/years.csv` | year from 1363 to 1403: `covered`, `scan_only` or `no_pdf`, with its PDFs and items, and a note on the status in English and Persian (`note_en`, `note_fa`) | [Results](#results) |
+| `5_results/years.csv` | year from 1363 to 1404: `covered`, `scan_only` or `no_pdf`, with its PDFs and items, and a note on the status in English and Persian (`note_en`, `note_fa`) | [Results](#results) |
 | `5_results/pdfs.csv` | questionnaire PDF: `data/pdfs.csv` with its download `url` | [Results](#results) |
 | `5_results/sections.csv`, `headers.csv` | section or group header as printed that year; a section with its `label_en` and `recall_period` (`month`, `12_months`), a header with its `group_id`; `page` and the box are empty where nothing was printed (1383 section 2: page 14 of that PDF is blank, the section is copied from 1384); a section with a note in English and Persian (`note_en`, `note_fa`) where there is something to know, from `curated/5_results/section_notes.csv` | [Results](#results) |
 | `5_results/alerts.csv`, `alert_series.csv` | alert: what to know before comparing series across a year when the questionnaire's text does not show it, in English and Persian; `alert_series.csv` names its series, and `series.csv` lists a series' alerts (`alerts`). Read them first: `A0001`, the surgeon fees of 063147 and 063148 reported with the hospital bill from 1397 | [Results](#results) |
@@ -172,7 +172,7 @@ not in the questionnaire, before → after the corrections.
 | 1385 | 0 | |
 | 1386 | 9 → 0 | Code typos on page 27 and elsewhere |
 | 1387–1389 | 0, 5, 1 | The ones left are reported by 1–2 households each |
-| 1390–1403 | 0 | 1395, 1396, 1399 and 1402 go through the glyph repair |
+| 1390–1404 | 0 | 1395, 1396, 1399 and 1402 go through the glyph repair |
 | 1363–1381 | n/a | Scanned images only; needs OCR |
 
 During development the extracts were also checked against the earlier
@@ -193,7 +193,7 @@ data/
   code_usage.csv
 ```
 
-The code usage table is in long format, one row per year and code (1363–1403):
+The code usage table is in long format, one row per year and code (1363–1404):
 `year`, `expenditure_code` (a number, as the raw data stores it: `11111`),
 `occurrence` (households that reported it) and `expenditure_share` (its percent
 of that year's expenditure; may be empty). It is made from the raw data by

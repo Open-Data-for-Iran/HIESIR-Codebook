@@ -127,10 +127,10 @@ def test_invalid_requests(cb, monkeypatch):
         alternatives(cb, seed, [1389])
 
 
-@pytest.mark.parametrize("reference", [1383, 1390, 1403])
+@pytest.mark.parametrize("reference", [1383, 1390, 1404])
 def test_every_category(cb, reference):
     """Each option is itself reconstructible, and exact requests need no alternative."""
-    years = range(1383, 1404)
+    years = range(1383, 1405)
     for category in cb.categories(reference):
         r = alternatives(cb, category, years)
         assert reconstruct(cb, category, years).available == any(o.unchanged for o in r.options)

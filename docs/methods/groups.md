@@ -147,7 +147,7 @@ change shows them under "What went where".
 The suffixes mark a COICOP group whose items are divided
 between the two recall periods: `M` in sections 1–12 (expenditure "in the
 past month") and `A` in section 13 (purchases "in the past 12 months"). In
-every year from 1383 to 1403, a group code printed in both parts carries `M`
+every year from 1383 to 1404, a group code printed in both parts carries `M`
 in the first and `A` in the second, and a group asked in only one part has no
 suffix. A few suffixed groups have no partner in the other part: `044 M`
 (1384), `063 A` / `0631 A` (1395) and `112 M` /

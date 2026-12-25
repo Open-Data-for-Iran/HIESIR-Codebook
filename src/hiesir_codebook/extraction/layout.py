@@ -53,7 +53,7 @@ def distances(year: int) -> Distances:
     return DISTANCES_BY_YEAR.get(year, DISTANCES)
 
 
-# field labels inside description cells (1386-1403: the insurance and loan rows)
+# field labels inside description cells (1386-1404: the insurance and loan rows)
 CELL_LABELS = ("تعداد افراد بیمه شده", "مبلغ وام", "محل اخذ وام", "محل اخذوام", "مبلغ رهن", "مبلغ رهن (ریال)")
 
 
@@ -75,7 +75,7 @@ QUIRKS = {
     ),
     "code_tail": Quirk(
         "repaired: a header code list wrapped onto the next line (و01184), joined",
-        _years("1386-1403"),
+        _years("1386-1404"),
     ),
     "code_head": Quirk(
         "repaired: a header code list split around its text (06312 و / 06313 M), joined",
@@ -96,11 +96,11 @@ QUIRKS = {
     ),
     "source_note": Quirk(
         "left out: a note of the allowed source codes (3 یا 4)",
-        _years("1382 1386-1403"),
+        _years("1382 1386-1404"),
     ),
     "cell_label": Quirk(
         "left out: a field label inside a description cell",
-        _years("1386-1403"),
+        _years("1386-1404"),
     ),
 }
 

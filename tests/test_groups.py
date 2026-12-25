@@ -273,7 +273,7 @@ def test_every_six_digit_item_has_a_group_at_every_level_and_made_ones_say_so():
     groups = {g["group_id"]: g for g in read_table(ROOT / "output/4_groups/groups.csv").iter_rows(named=True)}
     assert groups["G-07211+07212+07213+07214-1400"]["printed"] == "false"
     assert groups["G-0721-1400"]["printed"] == "true"
-    assert groups["G-0961-1383"]["printed"] == "1399 1400 1401 1402 1403"
+    assert groups["G-0961-1383"]["printed"] == "1399 1400 1401 1402 1403 1404"
 
 
 def test_flows_say_how_much_of_each_group_went_and_which_leave_the_change():

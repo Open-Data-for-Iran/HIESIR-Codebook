@@ -330,7 +330,7 @@ def hamburger(lang: str) -> Drawing:
         "hamburger",
         lang,
         276,
-        d_t(lang, "The ready-to-cook hamburger, 1383–1403", "همبرگر آماده برای طبخ، ۱۳۸۳ تا ۱۴۰۳"),
+        d_t(lang, "The ready-to-cook hamburger, 1383–1404", "همبرگر آماده برای طبخ، ۱۳۸۳ تا ۱۴۰۴"),
         d_t(
             lang,
             "The hamburger item's label broadens in 1384, a relabel that ends its first series and starts a"
@@ -354,7 +354,7 @@ def hamburger(lang: str) -> Drawing:
     item(12, 212, 348, 64, "S-011243-1383", "استیک آماده برای طبخ", "1383–1388")
     bus(d, 404, [(360, 70), (360, 168), (360, 244)], [(444, 157)], kind="accent")
     d.label(460, 70, d.t("merged ", "ادغام ") + d.year("1389"))  # beside the top of the bar
-    item(444, 115, 236, 84, "S-011241-1389", "همبرگر، کباب لقمه، کتلت|و استیک آماده برای طبخ", "1389–1403")
+    item(444, 115, 236, 84, "S-011241-1389", "همبرگر، کباب لقمه، کتلت|و استیک آماده برای طبخ", "1389–1404")
     return d
 
 
@@ -441,8 +441,8 @@ def clothing_split(lang: str) -> Drawing:
             meta("3", "1384–1388", "12"),
         ],
     )
-    d.node(448, 0, 232, 56, [("code", "G-0313M-1389"), meta("3", "1389–1403")])
-    d.node(448, 100, 232, 56, [("code", "G-0313A-1389"), meta("13", "1389–1403")], "accent")
+    d.node(448, 0, 232, 56, [("code", "G-0313M-1389"), meta("3", "1389–1404")])
+    d.node(448, 100, 232, 56, [("code", "G-0313A-1389"), meta("13", "1389–1404")], "accent")
     bus(d, 320, [(232, 78)], [(448, 28), (448, 128)])
     d.label(276, 62, d.t("split ", "تفکیک ") + d.year("1389"))
     d.label(384, 12, d.year(d.t("11 items · 0.998", "11 قلم · 0.998")))

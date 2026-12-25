@@ -93,7 +93,7 @@ def test_search_labels_codes_and_frames(cb):
     assert q.category("01111, 01112") in q.search("01112", kind="category")
     assert all(isinstance(c, Category) for c in q.search("011", kind="category"))
     matches = cb.search("011111", kind="item")
-    assert tuple(m.year for m in matches) == tuple(range(1383, 1404))
+    assert tuple(m.year for m in matches) == tuple(range(1383, 1405))
     frame = matches[-2:].to_frame()
     assert frame["code"].to_list() == ["011111", "011111"]
     assert frame["year"].to_list() == list(cb.years[-2:])

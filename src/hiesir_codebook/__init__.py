@@ -57,7 +57,7 @@ CURATED_RESULTS = CURATED / "5_results"  # section_notes.csv, alerts.csv
 CURATED_DATA = CURATED / "data"  # code_corrections.csv: wrong codes in the raw data
 
 # Digitized annual coverage is wider than the linked classification.
-SUPPORTED_YEARS = list(range(1382, 1404))
+SUPPORTED_YEARS = list(range(1382, 1405))
 
 
 def read_table(path: Path) -> pl.DataFrame:

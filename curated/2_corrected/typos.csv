@@ -34,4 +34,5 @@
 مربوط آن,مربوط به آن,word,1386,"به is missing: مربوط به آن, as every other year prints it"
 محصولات پستی,مرسولات پستی,word,1383,"typo: مرسولات پستی (postal items), as every later year prints it (081113)"
 اعضا خانوار,اعضای خانوار,word,,"typo: the ezafe of اعضای خانوار is missing (125311 from 1386, 051312)"
+حقوق‌اعضا خانوار,حقوق اعضای خانوار,word,1404,"the same missing ezafe in 125311, where 1404 joins حقوق and اعضا with a ZWNJ"
 محمولات پستی,مرسولات پستی,word,1383,"typo: مرسولات پستی (postal items), as every later year prints it (081111)"

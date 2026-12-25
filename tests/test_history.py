@@ -19,7 +19,7 @@ def test_hamburger_history_preserves_both_events(cb):
     reference = cb.item(1395, "011241")
     h = reference.history()
     assert isinstance(h, History) and h.reference is reference
-    assert h.years == tuple(range(1383, 1404)) and not h.missing_years
+    assert h.years == tuple(range(1383, 1405)) and not h.missing_years
     broadened, merged = h.changes
     assert (broadened.year, broadened.detail) == (1384, "label_broadened")
     assert (merged.year, merged.type) == (1389, "merged")
@@ -63,7 +63,7 @@ def test_sparse_years_keep_reference_and_intervening_evidence(cb):
     assert [i.year for i in h.items] == [1383] * 3 + [1385] * 3
     assert [c.year for c in h.changes] == [1384, 1389]
     assert not item.history([1395]).changes
-    assert not item.history(range(1390, 1404)).changes
+    assert not item.history(range(1390, 1405)).changes
     with pytest.raises(ValueError, match="1381"):
         item.history([1381])
     with pytest.raises(ValueError, match="year"):
@@ -173,7 +173,7 @@ def test_classification_boundary_keeps_even_matching_codes_separate(cb):
         assert not old.next() and not new.previous()
         assert old.history().years == (1382,)
         assert "No crosswalk" in str(old.history())
-        assert new.history().years == tuple(range(1383, 1404))
+        assert new.history().years == tuple(range(1383, 1405))
         for ref, missing in ((old, 1383), (new, 1382)):
             history = ref.history([1382, 1383])
             assert history.missing_years == (missing,)

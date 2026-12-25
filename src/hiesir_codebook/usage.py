@@ -1,7 +1,7 @@
 """The code usage table: how much households used each code, year by year.
 
 ``data/code_usage.csv`` is in long format, one row per year and code
-(1363-1403):
+(1363-1404):
 
 =====================  =========================================================
 ``year``               survey year

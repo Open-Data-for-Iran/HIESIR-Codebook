@@ -1,0 +1,113 @@
+﻿page,y,reason,text,count,pages
+6,88.4,text with no code line near it,طریق,31,6 8-16 29-30 43-61
+6,97.2,text not aligned to its column border (a label inside the cell?),کد,56,6-61
+6,106.0,text with no code line near it,تهیه,32,6-16 29-30 43-61
+6,734.8,text with no code line near it,در برابر خدمت,54,6-9 11-24 26-61
+6,740.9,text not aligned to its column border (a label inside the cell?),خرید,54,6-46 49-61
+6,747.7,text not aligned to its column border (a label inside the cell?),عمومی,52,6-9 11-24 26-46 49-61
+6,795.6,text with no code line near it,صفحه6 از 68,1,6
+7,97.3,text not aligned to its column border (a label inside the cell?),شرح هزینه,1,7
+7,795.6,text with no code line near it,صفحه7 از 68,1,7
+8,795.6,text with no code line near it,صفحه8 از 68,1,8
+9,795.6,text with no code line near it,صفحه9 از 68,1,9
+10,723.6,text not aligned to its column border (a label inside the cell?),در برابر,2,10 25
+10,736.4,text with no code line near it,خدمت عمومی,2,10 25
+10,795.6,text with no code line near it,صفحه10 از 68,1,10
+10,240.4,"repaired: a header code list wrapped onto the next line (و01184), joined",01162 ، 01161 / و 01163,1,10
+11,795.6,text with no code line near it,صفحه11 از 68,1,11
+12,795.6,text with no code line near it,صفحه12 از 68,1,12
+13,795.6,text with no code line near it,صفحه13 از 68,1,13
+13,386.8,"repaired: a header code list wrapped onto the next line (و01184), joined",01182،01183 / و 01184,1,13
+14,795.6,text with no code line near it,صفحه14 از 68,1,14
+14,411.5,"repaired: a header code list wrapped onto the next line (و01184), joined",01193 ،01192 / و 01194,1,14
+15,795.6,text with no code line near it,صفحه15 از 68,1,15
+16,795.6,text with no code line near it,صفحه16 از 68,1,16
+17,88.6,text not aligned to its column border (a label inside the cell?),هزینه,24,17-28 31-42
+17,106.0,text not aligned to its column border (a label inside the cell?),(ریال),24,17-28 31-42
+17,795.6,text with no code line near it,صفحه17 از 68,1,17
+18,795.6,text with no code line near it,صفحه18 از 68,1,18
+18,145.0,"repaired: a header code list wrapped onto the next line (و01184), joined",03124 M / و03123 M,1,18
+19,795.6,text with no code line near it,صفحه19 از 68,1,19
+20,795.6,text with no code line near it,صفحه20 از 68,1,20
+21,432.1,left out: a field label inside a description cell,مبلغ رهن (ریال),1,21
+21,795.6,text with no code line near it,صفحه21 از 68,1,21
+22,795.6,text with no code line near it,صفحه22 از 68,1,22
+23,795.6,text with no code line near it,صفحه23 از 68,1,23
+24,795.6,text with no code line near it,صفحه24 از 68,1,24
+25,795.6,text with no code line near it,صفحه25 از 68,1,25
+26,795.6,text with no code line near it,صفحه26 از 68,1,26
+27,795.6,text with no code line near it,صفحه27 از 68,1,27
+28,737.4,text with no code line near it,G : مراکز، درمانگاه و بیمارستان‌های متعلق به دانشگاه علوم پزشکی,2,28 47
+28,754.8,text with no code line near it,NG: سایر مراکز و بیمارستان ها(مراکز وابسته به سازمان تامین اجتماعی، نیروهای مسلح، شرکت نفت، دانشگاه آزاد،خصوصی‌و خیریه),1,28
+28,795.6,text with no code line near it,صفحه28 از 68,1,28
+29,692.3,text with no code line near it,G: مراکز، درمانگاه و بیمارستان‌های متعلق به دانشگاه علوم پزشکی,1,29
+29,709.7,text with no code line near it,NG: سایر مراکز و بیمارستان‌ها(مراکز وابسته به سازمان تامین اجتماعی، نیروهای مسلح، شرکت نفت، دانشگاه آزاد،خصوصی‌و خیریه),1,29
+29,795.6,text with no code line near it,صفحه29 از 68,1,29
+30,795.6,text with no code line near it,صفحه30 از 68,1,30
+31,795.6,text with no code line near it,صفحه31 از 68,1,31
+32,795.6,text with no code line near it,صفحه32 از 68,1,32
+33,795.6,text with no code line near it,صفحه33 از 68,1,33
+34,795.6,text with no code line near it,صفحه34 از 68,1,34
+35,795.6,text with no code line near it,صفحه35 از 68,1,35
+36,795.6,text with no code line near it,صفحه36 از 68,1,36
+37,144.4,text with no code line near it,هزینه‌های آموزش در بخش سیزده ثبت خواهد شد.,1,37
+37,795.6,text with no code line near it,صفحه37 از 68,1,37
+38,795.6,text with no code line near it,صفحه38 از 68,1,38
+39,795.6,text with no code line near it,صفحه39 از 68,1,39
+40,795.6,text with no code line near it,صفحه40 از 68,1,40
+41,795.6,text with no code line near it,صفحه41 از 68,1,41
+42,795.6,text with no code line near it,صفحه42 از 68,1,42
+43,795.6,text with no code line near it,صفحه43 از 68,1,43
+43,184.8,"repaired: a header code list wrapped onto the next line (و01184), joined",03124 A / و03123 A,1,43
+44,795.6,text with no code line near it,صفحه44 از 68,1,44
+44,485.8,"repaired: a header code list wrapped onto the next line (و01184), joined",05115، 05114 / و 05116,1,44
+45,795.6,text with no code line near it,صفحه45 از 68,1,45
+46,795.6,text with no code line near it,صفحه46 از 68,1,46
+47,662.8,text with no code line near it,خرید,2,47-48
+47,668.9,text with no code line near it,عمومی,2,47-48
+47,730.0,text with no code line near it,NG: سایر مراکز و بیمارستان‌ها ( مراکز وابسته به سازمان تامین اجتماعی، نیروهای مسلح، شرکت نفت، دانشگاه آزاد،خصوصی‌و خیریه),1,47
+47,795.6,text with no code line near it,صفحه47 از 68,1,47
+48,795.6,text with no code line near it,صفحه48 از 68,1,48
+49,795.6,text with no code line near it,صفحه49 از 68,1,49
+50,795.6,text with no code line near it,صفحه50 از 68,1,50
+51,795.6,text with no code line near it,صفحه51 از 68,1,51
+52,795.6,text with no code line near it,صفحه52 از 68,1,52
+53,795.6,text with no code line near it,صفحه53 از 68,1,53
+54,795.6,text with no code line near it,صفحه54 از 68,1,54
+55,619.3,left out: a note of the allowed source codes (3 یا 4),3 یا 4,1,55
+55,653.1,left out: a note of the allowed source codes (3 یا 4),یا 8,2,55-56
+55,795.6,text with no code line near it,صفحه55 از 68,1,55
+56,200.7,left out: a field label inside a description cell,تعداد افراد بیمه شده,5,56
+56,795.6,text with no code line near it,صفحه56 از 68,1,56
+56,550.1,left out: a note of the allowed source codes (3 یا 4),8,1,56
+57,221.2,left out: a field label inside a description cell,مبلغ وام,2,57
+57,795.6,text with no code line near it,صفحه57 از 68,1,57
+58,795.6,text with no code line near it,صفحه58 از 68,1,58
+59,795.6,text with no code line near it,صفحه59 از 68,1,59
+60,795.6,text with no code line near it,صفحه60 از 68,1,60
+61,795.6,text with no code line near it,صفحه61 از 68,1,61
+62,59.4,text with no code line near it,وام های دریافتی خانوار در 12 ماه گذشته,1,62
+62,95.3,text with no code line near it,آیا خانوار در دوازده ماه گذشته مبلغی بابت وام‌های دریافتی پرداخت کرده‌است؟ بلی,1,62
+62,111.8,text with no code line near it,شماره,1,62
+62,128.2,text with no code line near it,ردیف,1,62
+62,137.9,text with no code line near it,بانک ها و موسسات,1,62
+62,143.9,text not aligned to its column border (a label inside the cell?),عضو,1,62
+62,153.8,text with no code line near it,مالی و اعتباری 1,1,62
+62,159.1,text with no code line near it,دریافت,1,62
+62,164.2,text with no code line near it,ازدواج,1,62
+62,175.5,text with no code line near it,کننده وام,1,62
+62,180.1,text with no code line near it,دانشجویی,2,62
+62,187.2,text with no code line near it,بلی 1,1,62
+62,191.9,text not aligned to its column border (a label inside the cell?),است(ریال),1,62
+62,205.4,text with no code line near it,صندوق‌های,1,62
+62,214.9,text with no code line near it,خیر2,1,62
+62,217.3,text not aligned to its column border (a label inside the cell?),یا,1,62
+62,222.0,text with no code line near it,خانوادگی,1,62
+62,242.4,text with no code line near it,خرید و تعویض خودرو 5,1,62
+62,247.4,text with no code line near it,محل کار,1,62
+62,259.6,text with no code line near it,به بانک پرداخت شده,1,62
+62,267.8,text with no code line near it,تعمیر و ساخت مسکن 6,1,62
+62,274.1,text with no code line near it,سایر,2,62
+62,319.7,text with no code line near it,خود اشتغالی,1,62
+62,345.1,text with no code line near it,مضاربه‌ای,1,62
+62,548.8,text with no code line near it,صفحه62 از 68,1,62

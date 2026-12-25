@@ -1,7 +1,7 @@
 {
   "questionnaires": {
-    "years": 22,
-    "items": 23519,
+    "years": 23,
+    "items": 24561,
     "items_by_year": {
       "1382": 655,
       "1383": 1239,
@@ -24,7 +24,8 @@
       "1400": 1042,
       "1401": 1042,
       "1402": 1042,
-      "1403": 1042
+      "1403": 1042,
+      "1404": 1042
     }
   },
   "misreads": {
@@ -44,21 +45,21 @@
     "retext_header": 1
   },
   "labels": {
-    "total": 29053,
-    "canonical": 3127,
-    "punctuation": 3851,
-    "typos": 130,
-    "intended": 240,
-    "writing": 755,
+    "total": 30350,
+    "canonical": 3247,
+    "punctuation": 4023,
+    "typos": 133,
+    "intended": 243,
+    "writing": 788,
     "wordings": 163,
-    "autocorrect": 4109,
+    "autocorrect": 4257,
     "decisions": 91
   },
   "label_decisions": {
     "total": 52
   },
   "typos": {
-    "total": 36
+    "total": 37
   },
   "writing": {
     "total": 49
@@ -67,17 +68,17 @@
     "total": 43
   },
   "canonical": {
-    "total": 1247
+    "total": 1344
   },
   "autocorrect": {
-    "total": 789,
-    "compound": 80,
+    "total": 790,
+    "compound": 76,
     "folded": 8,
     "glued_vav": 190,
-    "glued_words": 146,
+    "glued_words": 144,
     "joined_plural": 20,
-    "learned": 284,
-    "spaced_suffix": 27,
+    "learned": 292,
+    "spaced_suffix": 26,
     "variant": 34
   },
   "series": {

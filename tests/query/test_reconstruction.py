@@ -145,9 +145,9 @@ def test_weights_are_unused(cb, monkeypatch):
     assert reconstruct(cb, cb.item(1395, "011241"), [1383]).available
 
 
-@pytest.mark.parametrize("reference", [1383, 1390, 1403])
+@pytest.mark.parametrize("reference", [1383, 1390, 1404])
 def test_every_category_agrees_with_closures_and_evaluator(cb, reference):
-    years = range(1383, 1404)
+    years = range(1383, 1405)
     for category in cb.categories(reference):
         r = reconstruct(cb, category, years)
         closures = local_closures(cb, category, years).values()

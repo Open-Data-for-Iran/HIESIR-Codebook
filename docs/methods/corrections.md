@@ -329,15 +329,15 @@ questionnaires against the code usage table:
   questionnaire lacks, or a code printed twice, points to a typo or an
   extraction miss.
 
-All corrections are backed by the data, and every year from 1382 to 1403
+All corrections are backed by the data, and every year from 1382 to 1404
 passes. The code usage table is in git, so a test runs this check in CI.
 
 The structure check (`hiesir-codebook check-structure`) needs
 no data: from the CSVs alone it finds codes printed twice, sub-codes or
 sections out of order, headers or items without text, malformed codes, and
 items that their header's code does not cover. The corrected questionnaires
-have none. A header's code lists the 5-digit prefixes of its items (1,020 of
-the 1,027 level-4 headers printed). One whose list is printed otherwise, while
+have none. A header's code lists the 5-digit prefixes of its items (1,065 of
+the 1,072 level-4 headers printed). One whose list is printed otherwise, while
 another year prints the same header, label and items by the rule, is a
 misprint that `corrections.csv` puts right (`recode_header`): `01192` (1383,
 items to `0119 3x`: `01192, 01193`) and `01192, 01193` (1384–1390, items to

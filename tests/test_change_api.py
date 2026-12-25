@@ -72,7 +72,7 @@ def test_unrelated_code_reuse_and_observed_boundaries(cb):
     soup = cb.item(1383, "011247")
     other = cb.item(1384, "011247")
     assert not soup.next() and not other.previous()
-    assert not soup.previous() and not cb.item(1403, "011111").next()
+    assert not soup.previous() and not cb.item(1404, "011111").next()
     assert not cb.changes(1383, origin="observation")
     events = cb.changes(1384, kind="item", origin="observation")
     assert any(c.type == "discontinued" and soup in c.before and not c.after for c in events)
