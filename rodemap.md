@@ -6,8 +6,8 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Steps 9.1 and 9.2 are complete. Searching for alternatives when a strict
-reconstruction fails is next.
+Steps 9.1 to 9.3 are complete. The public bundle interface and the default
+tolerance are next.
 The item parts pilot is paused.
 Reserve human usability review for the release candidate.
 Treat each checkbox as a small change that can be reviewed
@@ -562,17 +562,42 @@ require, and the changes or blockers involved. Requesting 1388 cutlets gives
 `011242` through 1388. From 1389 the merge also requires `011241` and `011243`.
 The public bundle interface remains in the work below.
 
-#### Remaining Step 9 work — Alternatives, ranking and public API
+#### Step 9.3 — Search and rank alternatives (complete)
 
-**Start in** `query/comparison.py` and `api/bundle.py`. Keep search constraints
-separate from acceptance.
-
-- [ ] Search expansions, restrictions and combinations of both. Test cases
+- [x] Search expansions, restrictions and combinations of both. Test cases
   with no nonempty solution retaining any requested scope. Distinguish exact
   equivalence across years from the cost of modifying the reference.
-- [ ] Rank alternatives by weighted Jaccard similarity to the request.
+- [x] Rank alternatives by weighted Jaccard similarity to the request.
   Show added and dropped items, all tied options and unscored alternatives.
   Apply explicit tolerance to unrounded differences after discovery.
+- [x] Check the best options and their ties against exhaustive search on
+  small families in both directions, including nonconsecutive years.
+
+The internal function `alternatives` lives in `query/alternatives.py`. Each
+requested item belongs to one indivisible component from Step 9.1. Components
+inside the request are always kept and blocked ones are always dropped.
+A component that needs unrequested items can be expanded or dropped, and
+every combination is listed. Weights affect only scores and order. Requests
+touching more than 12 such components raise an error. Categories over the
+full period in 1383, 1390 and 1403 touch at most four.
+
+First measurements, as the number of categories whose best option passes
+each tolerance over 1383–1403:
+
+| Reference | Categories | Exact | 0.1% | 0.5% | 1% | 2% | 5% | Unscored | No option |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1383 | 353 | 239 | 245 | 262 | 267 | 277 | 285 | 18 | 4 |
+| 1390 | 364 | 204 | 216 | 231 | 241 | 253 | 285 | 0 | 3 |
+| 1403 | 355 | 204 | 209 | 226 | 235 | 247 | 268 | 25 | 6 |
+
+Unscored categories lack a required reference-year weight. The remaining
+categories have a best option that differs by more than 5%. Most passing options drop items rather than add them.
+
+#### Remaining Step 9 work — Public API and default tolerance
+
+**Start in** `query/alternatives.py` and `api/bundle.py`. Keep search constraints
+separate from acceptance.
+
 - [ ] Populate `history.bundles` with meaningful alternatives. Show what each
   adds, the years it covers, the changes involved and any qualifications.
   Avoid redundant supersets. Use actual covered years so gaps stay visible.
