@@ -20,6 +20,7 @@ from .item import Item
 from .questionnaire import Questionnaire
 
 if TYPE_CHECKING:
+    from .bundle import Bundle
     from .history import Detail, History
 
 
@@ -97,6 +98,17 @@ class Codebook:
     def change(self, change_id: str) -> Change:
         """Look up a recorded item, header or composition link in this release."""
         return self._changes.by_id[change_id]
+
+    def bundles(self, source: Selection, years: Iterable[int]) -> tuple[Bundle, ...]:
+        """Find comparable selections for the requested years, ranked by reference similarity.
+
+        Ties share a rank. Unscored options come last. An empty tuple means
+        no comparable selection retains any requested item.
+        """
+        from ..query.alternatives import alternatives
+        from .bundle import Bundle
+
+        return tuple(Bundle(option) for option in alternatives(self, source, years).options)
 
     def bundle_history(
         self, bundle_id: str, years: Iterable[int] | None = None, *, detail: Detail = "summary"

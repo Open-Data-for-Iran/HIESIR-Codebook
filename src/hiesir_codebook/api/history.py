@@ -14,6 +14,7 @@ from .source import Alert
 if TYPE_CHECKING:
     from ..display.formatting import Period
     from ..display.timeline import Timeline
+    from .bundle import Bundle
 
 Detail = Literal["summary", "standard", "all"]
 
@@ -34,6 +35,13 @@ class History:
     def __post_init__(self):
         if self.detail not in ("summary", "standard", "all"):
             raise ValueError("detail must be 'summary', 'standard' or 'all'")
+
+    @property
+    def bundles(self) -> tuple[Bundle, ...]:
+        """Find ranked bundles for the original reference over the requested years."""
+        if isinstance(self.reference, str):
+            raise ValueError("Choose an annual item or category as the reference for bundle discovery")
+        return self.reference._cb.bundles(self.reference, self.years)
 
     def with_detail(self, detail: Detail) -> History:
         """Switch presentation without querying again or dropping evidence."""

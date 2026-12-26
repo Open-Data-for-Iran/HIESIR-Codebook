@@ -6,8 +6,8 @@ the codes to select in each requested year.
 
 ## How to work through this plan
 
-Steps 9.1 to 9.3 are complete. The public bundle interface and the default
-tolerance are next.
+Steps 9.1 to 9.4 are complete. Basic discovery and canonical mappings are
+available. Annual failure explanations are next. Acceptance rules remain proposals.
 The item parts pilot is paused.
 Reserve human usability review for the release candidate.
 Treat each checkbox as a small change that can be reviewed
@@ -45,8 +45,11 @@ result.relationship
 result.diagnostics()
 cb.compatibility_series(source, [target, item])
 
-# Planned search for selections across the requested years.
-history.bundles
+for option in item.history(years=[1388, 1389, 1395]).bundles:
+    print(option.rank, option.similarity, option.added, option.dropped)
+    print(option.mapping())
+
+# Planned acceptance, diagnostics and raw household mappings.
 bundle = history.compare(years=[1388, 1389, 1395])
 bundle.codes(1388)
 bundle.diagnostics()
@@ -593,26 +596,69 @@ each tolerance over 1383–1403:
 Unscored categories lack a required reference-year weight. The remaining
 categories have a best option that differs by more than 5%. Most passing options drop items rather than add them.
 
-#### Remaining Step 9 work — Public API and default tolerance
+#### Step 9.4 — Represent one comparable bundle (complete)
 
-**Start in** `query/alternatives.py` and `api/bundle.py`. Keep search constraints
-separate from acceptance.
+- [x] Add `Bundle` in `api/bundle.py`. Wrap the existing query results.
+  Expose `years`, `bundle[year]`, `codes(year)`, `items`, `changes` and
+  `alerts`. Return only requested years and retain intervening evidence.
+- [x] Show `added`, `dropped`, `similarity` and `rank` relative to the request.
+  Empty additions and drops mean unchanged scope. Return the canonical
+  year and code selection with `bundle.mapping()`.
+- [x] Test the 1395 hamburger reference over 1388 and 1389. Expect
+  `011241`, `011242`, `011243` in 1388 and only `011241` in 1389.
+  Accessing the omitted reference year should raise `KeyError`.
 
-- [ ] Populate `history.bundles` with meaningful alternatives. Show what each
-  adds, the years it covers, the changes involved and any qualifications.
-  Avoid redundant supersets. Use actual covered years so gaps stay visible.
-- [ ] Implement `bundle[year]`, `codes(year)`, `items`, `changes`, `alerts`,
-  `exact` and `expanded`. Raise `ComparisonUnavailable` with reasons and
-  alternatives when a strict request cannot be satisfied.
-- [ ] Verify against exhaustive enumeration on small fixtures. Explain where
-  selections differ from the legacy examples, including the scope change in B0056.
-- [ ] Check shorter periods and nonconsecutive years. For the recorded 1389
-  merge, the 1395 hamburger selection should return `011241`, `011242`,
-  `011243` in 1388 and only `011241` in 1389.
-- [ ] Evaluate thresholds of 0%, 0.1%, 0.5%, 1%, 2% and 5% across real
-  categories. Record coverage, expansion and unresolved cases. Use the
-  results to decide behavior when no tolerance is supplied. Support
-  validated custom weights for subpopulation analyses as a follow-up.
+#### Step 9.5 — Discover bundles and explain failures
+
+- [x] Make `history.bundles` discover options on demand for `history.years`.
+  Use the reference selection, including registered categories. Keep ordinary
+  history browsing independent of search. Give legacy string references a
+  clear message directing users to choose an annual reference.
+- [x] Provide the same search for arbitrary annual selections through
+  `cb.bundles(source, years)`. Preserve ties and unscored options, exclude
+  redundant supersets and report the existing 12-choice limit explicitly.
+- [ ] Expose annual reconstruction alongside full-period options. Show
+  recoverable years, gaps and the first obstacle for each affected group,
+  even when no full-period option exists. Test shorter and nonconsecutive
+  periods, including a merge followed by a split.
+
+#### Step 9.6 — Select a bundle and explain the decision
+
+- [ ] Add `history.compare(years=..., tolerance=None)` and the equivalent
+  `cb.compare(source, years, tolerance=None)`. Try strict reconstruction
+  first. With no tolerance, accept only unchanged scope, even when changing
+  a zero-weight item would give a similarity of 100%.
+- [ ] With an explicit tolerance, accept a unique best scored option within
+  the inclusive limit. If no option qualifies or first place is tied, raise
+  `ComparisonUnavailable` with reasons and all alternatives for inspection.
+  Test that changing tolerance leaves discovery and ranking unchanged.
+- [ ] Have `bundle.diagnostics()` explain retained, added and dropped items,
+  changes, alerts, reference-year weights, missing scores and the decision.
+  Keep the original request visible when the selected scope changes.
+
+#### Step 9.7 — Validate the public API and document the default
+
+- [ ] Run the Step 7 fixtures through the public API. Compare with exhaustive
+  search on small cases and explain differences from the legacy examples,
+  including the scope change in B0056.
+- [ ] Add a reproducible threshold report, including expansion, restriction,
+  mixed changes, ties and unresolved cases. Document strict and opt-in
+  examples. Leave validated custom weights for a follow-up and raw mappings
+  for Step 10.
+
+**Evidence for the proposed default.** Using the 1383–1404 span, count each
+reference-year category once. Threshold counts include exact selections.
+Unscored means options exist but none has a score. No first-place ties occurred.
+
+| Reference | Categories | Exact | 0% | 0.1% | 0.5% | 1% | 2% | 5% | Unscored | No option |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1383 | 353 | 239 | 239 | 245 | 262 | 267 | 277 | 285 | 18 | 4 |
+| 1390 | 364 | 204 | 204 | 216 | 231 | 241 | 253 | 285 | 0 | 3 |
+| 1404 | 355 | 204 | 204 | 212 | 225 | 235 | 248 | 272 | 21 | 6 |
+
+At 1%, 96 additional selections qualify. Of these, 86 only drop items,
+six only add items and four do both. A positive default would therefore
+silently narrow many requests. Require an explicit tolerance to change scope.
 
 **Done when** the solver passes the Step 7 fixtures, changing tolerance
 leaves discovery and ranking unchanged, and `bundle.diagnostics()` explains
@@ -631,8 +677,8 @@ each difference. Expenditure shares do not bound statistical bias.
   expansions can count the same expenditure twice. Evaluate the original
   categories first. Compare merging, separating a residual and restricting
   both series. Decide how to rank joint alternatives and report infeasibility.
-- [ ] Implement `bundle.mapping()` with unique year and canonical code rows.
-  Support optional labels and diagnostics. Preserve leading zeros.
+- [ ] Extend `bundle.mapping()` with optional labels and diagnostics.
+  Preserve unique year and canonical code rows and leading zeros.
 - [ ] Implement `mapping(raw=True)` for numeric household-data joins.
   Apply year-specific corrections, including 1383 raw code `231` for `023111`.
   Explicitly report unresolved codes. Test that joins never duplicate spending.

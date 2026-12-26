@@ -118,8 +118,44 @@ elicited. Neither a high similarity nor an exact relationship establishes
 stable reporting behavior. The review notebook lists unlinked endpoints
 separately from decisions awaiting human review.
 
-The examples below also describe planned bundle search and acceptance.
-The current evaluator leaves both selections unchanged.
+## Find comparable bundles
+
+Use an item or category history to find selections covering every requested
+year. For a custom selection, pass items from one reference year directly
+to the codebook.
+
+```python
+history = cb.item(1395, "011241").history(years=[1388, 1389])
+(bundle,) = history.bundles
+bundle.codes(1388)  # ('011241', '011242', '011243')
+bundle.codes(1389)  # ('011241',)
+bundle[1388].to_frame()
+bundle.mapping()
+
+request = [cb.item(1388, code) for code in ("011111", "011242")]
+for option in cb.bundles(request, years=[1388, 1389]):
+    print(option.rank, option.similarity, option.added, option.dropped)
+```
+
+Inspect additions and drops in the reference year before choosing a bundle.
+An unchanged request has neither. Ties share a rank. Unscored options come
+last with `rank` and `similarity` set to `None`. An empty tuple means no
+bundle can retain any requested item over the whole period. Search supports
+up to 12 independent groups that each require a choice to expand or drop.
+
+For registered categories, specify the period explicitly, for example
+`category.history(years=[1388, 1389]).bundles`. Their default history spans
+all covered years, including the 1382–1383 classification boundary. No
+bundle can cross that boundary without a crosswalk.
+
+`bundle.items` and `bundle.mapping()` cover only requested years. The mapping
+is a Polars table with one row per `year` and canonical string `code`.
+Raw household codes may require corrections before joining. Inspect
+`bundle.changes` and `bundle.alerts` for evidence across the intervening
+years, including the path back to the reference.
+
+The acceptance rules discussed below are planned. Choose among the returned
+options explicitly in the current API.
 
 ## Wording changes
 

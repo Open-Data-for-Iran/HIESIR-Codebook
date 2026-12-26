@@ -63,6 +63,11 @@ history.plot().save("history.svg")
 print(history.items.to_frame())
 print([(change.year, change.type) for change in history.changes])
 
+for bundle in history.bundles:
+    print(bundle.rank, bundle.similarity, bundle.added, bundle.dropped)
+    print(bundle.codes(1388))
+    print(bundle.mapping())
+
 result = cb.compatibility(cb.item(1388, "011241"), cb.item(1389, "011241"))
 print(result.exact, result.source_coverage, result.target_coverage, result.similarity)
 ```

@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 
     import polars as pl
 
+    from .api.bundle import Bundle
     from .api.category import Category
     from .api.change import Change
     from .api.codebook import Codebook
@@ -19,6 +20,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "CSV_COLUMNS",
+    "Bundle",
     "Category",
     "Change",
     "Codebook",
@@ -95,6 +97,10 @@ def __getattr__(name: str):
         from .production.build import build_all
 
         return build_all
+    if name == "Bundle":
+        from .api.bundle import Bundle
+
+        return Bundle
     if name == "History":
         from .api.history import History
 
