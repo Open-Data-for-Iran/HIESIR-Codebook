@@ -3,13 +3,16 @@
 from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
+from types import SimpleNamespace
 
+import polars as pl
 import pytest
 
 from hiesir_codebook import Codebook
 from hiesir_codebook.query import alternatives as module
 from hiesir_codebook.query.alternatives import alternatives
 from hiesir_codebook.query.comparison import Blocker, reconstruct
+from hiesir_codebook.query.compatibility import expenditure
 
 
 @pytest.fixture(scope="module")
@@ -56,6 +59,43 @@ def test_ties_share_a_rank(cb, monkeypatch):
     assert [o.rank for o in r.options] == [1, 1] and r.best == r.options
     assert {o.similarity for o in r.options} == {Fraction(1, 2)}
     assert all(o.within(0.5) and not o.within(0.4) for o in r.options)
+
+
+def test_corrected_weights_preserve_ties_at_inclusive_limit(cb, monkeypatch):
+    tables = SimpleNamespace(
+        code_corrections=pl.DataFrame(
+            {"year": [1388], "raw_code": ["99999"], "expenditure_code": ["011241"]}
+        ),
+        code_usage=pl.DataFrame(
+            {
+                "year": [1388] * 5,
+                "raw_code": ["011111", "011242", "011241", "99999", "011243"],
+                "expenditure_share": [0.15, 0.15, 0.1, 0.2, 0.0],
+            }
+        ),
+    )
+    monkeypatch.setattr(cb, "_expenditure", expenditure(SimpleNamespace(tables=tables)))
+    r = alternatives(cb, pick(cb, 1388, "011111", "011242"), [1389])
+    assert len(r.best) == 2
+    assert all(o.similarity == Fraction(1, 2) and o.within(0.5) for o in r.best)
+
+
+def test_ranking_compares_adjacent_scores_without_rescanning(cb, monkeypatch):
+    # Count comparisons instead of relying on machine-dependent timings.
+    class Score(Fraction):
+        comparisons = 0
+
+        def __eq__(self, other):
+            Score.comparisons += 1
+            return super().__eq__(other)
+
+    request = pick(cb, 1383, "011115", "011221", "011243", "011245", "012218", "012217")
+    scores = iter(Score(n // 2, 32) for n in range(1, 64))
+    monkeypatch.setattr(module, "_score", lambda *_: (next(scores), None))
+    options = alternatives(cb, request, [1404]).options
+    assert len(options) == 63
+    assert [o.rank for o in options] == [1 + 2 * (n // 2) for n in range(63)]
+    assert Score.comparisons <= 2 * len(options)
 
 
 def test_missing_and_zero_weights_leave_options_visible(cb, monkeypatch):

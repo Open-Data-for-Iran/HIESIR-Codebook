@@ -87,9 +87,11 @@ class Alternatives:
         return tuple(o for o in self.options if o.rank == 1)
 
 
-def _decimal(value: float | None) -> Fraction | None:
+def _decimal(value: float | Fraction | None) -> Fraction | None:
     # The published decimal rather than its binary approximation, so that
     # equal scores tie and a difference equal to the limit passes.
+    if isinstance(value, Fraction):
+        return value
     if value is None or not isfinite(value):
         return None
     return Fraction(str(value))
@@ -171,9 +173,15 @@ def alternatives(cb: Codebook, source: Selection, years: Iterable[int]) -> Alter
                 )
             )
     found.sort(key=_order)
-    scores = [o.similarity for o in found]
-    ranked = (o if o.similarity is None else replace(o, rank=scores.index(o.similarity) + 1) for o in found)
-    return Alternatives(seeds, requested, tuple(ranked), tuple(lost))
+    # Ties share the position of their first member. Unscored options sort last.
+    rank = 0
+    for index, option in enumerate(found):
+        if option.similarity is None:
+            break
+        if index == 0 or option.similarity != found[index - 1].similarity:
+            rank = index + 1
+        found[index] = replace(option, rank=rank)
+    return Alternatives(seeds, requested, tuple(found), tuple(lost))
 
 
 def _sorted(items: Iterable[Item]) -> tuple[Item, ...]:

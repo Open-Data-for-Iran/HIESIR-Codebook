@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
+from fractions import Fraction
 from math import fsum, isfinite
 from typing import TYPE_CHECKING, Literal
 
@@ -120,7 +121,11 @@ def expenditure(cb: Codebook):
         code = fixes.get((year, raw), raw)
         if code:
             key = year, int(code)
-            result[key] = result.get(key, 0.0) + (value if value is not None and value >= 0 else float("nan"))
+            # Combine corrected codes exactly before any binary floating-point addition.
+            if value is None or not isfinite(value) or value < 0:
+                result[key] = float("nan")
+            else:
+                result[key] = result.get(key, 0) + Fraction(str(value))
     return result
 
 
