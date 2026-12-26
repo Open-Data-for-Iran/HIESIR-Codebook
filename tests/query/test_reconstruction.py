@@ -130,6 +130,34 @@ def test_gaps(cb, monkeypatch, start, target):
     assert r.result(target).obstacles[0].blockers == (Blocker(1386, "missing questionnaire"),)
 
 
+def test_missing_questionnaire_after_merge_preserves_first_failure(cb, monkeypatch):
+    seed = cb.item(1388, "011242")
+    before_gap = reconstruct(cb, seed, [1389]).result(1389)
+    monkeypatch.setattr(cb._index, "years", tuple(y for y in cb.years if y != 1390))
+    r = reconstruct(cb, seed, [1388, 1389, 1391])
+    assert r.unavailable_years == (1389, 1391)
+    assert r.result(1389) == before_gap
+    assert r.result(1391).reason == "unconfirmed"
+    assert r.result(1391).obstacles == r.result(1389).obstacles
+
+
+def test_observation_gap_only_blocks_its_own_component(cb, monkeypatch):
+    source = pick(cb, 1388, "011242", "011111")
+    observations = cb._index.observations
+    sid = source[1]._row["series_id"]
+    monkeypatch.setitem(observations, sid, tuple(row for row in observations[sid] if row[0] != 1389))
+    result = reconstruct(cb, source, [1390]).result(1390)
+    assert result.inseparable == (cb.item(1390, "011241"),)
+    assert {b for o in result.obstacles for b in o.blockers} == {
+        Blocker(1389, "missing observation", "011111")
+    }
+
+    # A gap in the merged series itself invalidates the evidence beyond it.
+    merged = cb.item(1389, "011241")._row["series_id"]
+    monkeypatch.setitem(observations, merged, tuple(row for row in observations[merged] if row[0] != 1390))
+    assert reconstruct(cb, source, [1391]).result(1391).reason == "unconfirmed"
+
+
 def test_invalid_requests(cb):
     seed = cb.item(1385, "011111")
     with pytest.raises(ValueError, match="at least one"):

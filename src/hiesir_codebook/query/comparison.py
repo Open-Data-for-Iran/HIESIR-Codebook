@@ -275,18 +275,22 @@ def _inseparable(cb: Codebook, source: tuple[Item, ...], result: AnnualResult) -
     A complete merge establishes this. Regroupings and later splits do not,
     because the recorded links leave the internal allocation unknown.
     """
-    unlinked = {"introduced", "discontinued"}
-    if any(b.reason not in unlinked for o in result.obstacles for b in o.blockers):
-        return ()
     reference = source[0].year
     lo, hi = sorted((reference, result.year))
+    # First failures can precede a gap that prevents any further projection.
+    if any(y not in cb.years or not same_scheme(y - 1, y) for y in range(lo + 1, hi + 1)):
+        return ()
     events = cb.changes(years=range(lo + 1, hi + 1), kind="item")
     requested = _ids(source)
     failed = [i for o in result.obstacles for i in o.items]
     found = []
     for item in _items_in(cb, _project(failed, events, reference < result.year).possible, result.year):
         scope = _project([item], events, result.year < reference).certain
-        if scope & requested and scope - requested:
+        if not (scope & requested and scope - requested):
+            continue
+        # Check only this candidate's component, including gaps after its first failure.
+        _, _, blockers = _component(cb, item._row["series_id"], lo, hi)
+        if all(b.reason in {"introduced", "discontinued"} for b in blockers):
             found.append(item)
     return tuple(found)
 
